@@ -135,3 +135,13 @@ Every proof task starts here (PLAN.md section 1, "Reuse first"). Newest entries 
 - Suites are parameterised, with P-384 primary, P-521 for high assurance and P-256 for legacy only (gap 10).
 - JOSE sign-then-encrypt becomes our own LN3 lemma.
 - Gap-DH is to be added to VCVio.
+
+## Night 1 implementation searches — 2026-12-11
+
+Base b1310f7; ACL2/community books bc6f4f49e81a0711214a8d91f0d06e0e084d2204. These are searches of the pinned filenames and Lisp definitions, not claims about other versions.
+
+- Package 1. Reuse Kestrel crypto/sha-2 SHA-256/384/512, crypto/hmac HMAC-SHA-256 and HMAC-SHA-512 and their block/key-pad pattern. No concrete HMAC-SHA-384 or RFC 5869 HKDF book located under kestrel/crypto (terms hmac, hkdf, extract, expand). For curves use ecurve/short-weierstrass, generic point predicates and scalar operation, BV pack/unpack, and the number-theory/defprime certificate method where required. P-384/P-521, aliases secp384r1/secp521r1 and a SEC1 codec were not located by the filename search. SEC 2 v2 and FIPS 186-5 are trusted domain-parameter sources.
+- Package 2. Reuse std/strings/base64 and its decode-of-encode theorem, byte-list BV pack/unpack and list take/nthcdr. Searches of std, kestrel and projects for base64url, base64-url and length-prefixed found no matching strict URL codec or exact four-octet field-list parser. Existing standard decoder needs an explicit canonical acceptor for this profile.
+- Package 3. Reuse kestrel/crypto/aes/aes-spec AES::aes-256-encrypt, block then key. Community Books filenames gcm/ghash/gctr and Kestrel crypto Lisp contents GHASH/GCTR/Galois-counter-mode yielded no mode implementation. NIST SP 800-38D defines the mode.
+- Package 4. Reuse generic curve operations plus package 1, the secp256k1 RFC 6979 pattern in kestrel/crypto/ecdsa, SHA-2 and package 2 length encoding where applicable. Searches of Lisp filenames for ECDSA/ECDH and concat-kdf in Kestrel yielded no P-384/P-521 ES384/ES512 instance or JOSE Concat KDF. RFC 6979 and RFC 7518 supply the algorithm framing.
+- Package 5. Reuse SHA-384/512, prime-field and short-Weierstrass operations and package 1 parameters. Searched the installed Lisp filenames in kestrel and std for hash-to-curve, expand-message, sswu and 9380 without a match. RFC 9380 sections 5, 6, 8 and appendices J/K supply suites and fixtures.
