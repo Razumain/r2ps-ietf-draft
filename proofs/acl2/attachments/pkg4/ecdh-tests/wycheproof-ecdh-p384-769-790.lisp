@@ -1,0 +1,117 @@
+; C2SP/Wycheproof c0cfeee0654850a5f407628a00381e6e685227cd
+; testvectors_v1/ecdh_secp384r1_ecpoint_test.json, tcId 769--790.
+; JSON SHA-256 ffa7835fe1de359dff762c8f1272b98acebd5578e2f855d969051ff956c6dca3.
+; The SEC 1 profile accepts uncompressed points. The optional compressed-key
+; fixture is therefore expected to be rejected in this profile.
+(in-package "ACL2")
+(include-book "wycheproof-ecdh-support")
+
+; tcId 769, valid.
+(assert-event (r2ps-ecdh-kat :p384 #x00ffffffffffffffffffffffffffffffffffffffffffffffffc7634d81f4372ddf581a0db248b0a77aecec196accc52959
+  (hex-string-to-bytes! "04e9dfaaab808b3aac1ccca7cc6242a7ee583249afe8ee8f66b904cc8eec34ad334456e00f33a94de8b5169cf0199550c020156e9651734ff999c5f3ea62b83d0083a6093f234457251ecf72c41e4df7cea2420b5454a7f690034380bac981e92e")
+  (hex-string-to-bytes! "2ecf9dc47e8b07ae61ddbd1680ead02698e9e8469f78d5a28328e48d0c9d7a2ac787e50cba58cc44a32fb1235d2d7027")))
+
+; tcId 770, valid.
+(assert-event (r2ps-ecdh-kat :p384 #x00ffffffffffffffffffffffffffffffffffffffffffffffffc7634d81f4372ddf581a0db248b0a77aecec196accc52969
+  (hex-string-to-bytes! "04e9dfaaab808b3aac1ccca7cc6242a7ee583249afe8ee8f66b904cc8eec34ad334456e00f33a94de8b5169cf0199550c020156e9651734ff999c5f3ea62b83d0083a6093f234457251ecf72c41e4df7cea2420b5454a7f690034380bac981e92e")
+  (hex-string-to-bytes! "06ee9f55079d3d3c18c683ba33e0d2521be97c4fbf7917bf3b6287d58ffcde2df88842e3f5530b39549ac20974b1b60e")))
+
+; tcId 771, valid.
+(assert-event (r2ps-ecdh-kat :p384 #x00ffffffffffffffffffffffffffffffffffffffffffffffffc7634d81f4372ddf581a0db248b0a77aecec196accc52970
+  (hex-string-to-bytes! "04e9dfaaab808b3aac1ccca7cc6242a7ee583249afe8ee8f66b904cc8eec34ad334456e00f33a94de8b5169cf0199550c020156e9651734ff999c5f3ea62b83d0083a6093f234457251ecf72c41e4df7cea2420b5454a7f690034380bac981e92e")
+  (hex-string-to-bytes! "455aea9924330bd6d2d6403478327900e172e93598e254cf6d8eb13f0a3d21be51a46107333844e61dfa3d80df6928e9")))
+
+; tcId 772, valid.
+(assert-event (r2ps-ecdh-kat :p384 #x00ffffffffffffffffffffffffffffffffffffffffffffffffc7634d81f4372ddf581a0db248b0a77aecec196accc52971
+  (hex-string-to-bytes! "04e9dfaaab808b3aac1ccca7cc6242a7ee583249afe8ee8f66b904cc8eec34ad334456e00f33a94de8b5169cf0199550c020156e9651734ff999c5f3ea62b83d0083a6093f234457251ecf72c41e4df7cea2420b5454a7f690034380bac981e92e")
+  (hex-string-to-bytes! "024c5281487216058270cd1cfe259e948310e4adc263a9edaa4da0bc3f5f8ce8ffc88ae41b2c050bf6dd9c8c66857237")))
+
+; tcId 773, invalid.
+(assert-event (r2ps-ecdh-kat :p384 #x00c6cafb74e2a50c82c7a63d13294bfea13d0bc504ba2b08a392c9081bf3815d9e44d969ed7f05ffd1d8594355053c6147
+  (hex-string-to-bytes! "04000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000")
+  nil))
+
+; tcId 774, invalid.
+(assert-event (r2ps-ecdh-kat :p384 #x00c6cafb74e2a50c82c7a63d13294bfea13d0bc504ba2b08a392c9081bf3815d9e44d969ed7f05ffd1d8594355053c6147
+  (hex-string-to-bytes! "04000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001")
+  nil))
+
+; tcId 775, invalid.
+(assert-event (r2ps-ecdh-kat :p384 #x00c6cafb74e2a50c82c7a63d13294bfea13d0bc504ba2b08a392c9081bf3815d9e44d969ed7f05ffd1d8594355053c6147
+  (hex-string-to-bytes! "04000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000fffffffe")
+  nil))
+
+; tcId 776, invalid.
+(assert-event (r2ps-ecdh-kat :p384 #x00c6cafb74e2a50c82c7a63d13294bfea13d0bc504ba2b08a392c9081bf3815d9e44d969ed7f05ffd1d8594355053c6147
+  (hex-string-to-bytes! "04000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000ffffffff")
+  nil))
+
+; tcId 777, invalid.
+(assert-event (r2ps-ecdh-kat :p384 #x00c6cafb74e2a50c82c7a63d13294bfea13d0bc504ba2b08a392c9081bf3815d9e44d969ed7f05ffd1d8594355053c6147
+  (hex-string-to-bytes! "04000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000")
+  nil))
+
+; tcId 778, invalid.
+(assert-event (r2ps-ecdh-kat :p384 #x00c6cafb74e2a50c82c7a63d13294bfea13d0bc504ba2b08a392c9081bf3815d9e44d969ed7f05ffd1d8594355053c6147
+  (hex-string-to-bytes! "04000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001")
+  nil))
+
+; tcId 779, invalid.
+(assert-event (r2ps-ecdh-kat :p384 #x00c6cafb74e2a50c82c7a63d13294bfea13d0bc504ba2b08a392c9081bf3815d9e44d969ed7f05ffd1d8594355053c6147
+  (hex-string-to-bytes! "04000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000fffffffe")
+  nil))
+
+; tcId 780, invalid.
+(assert-event (r2ps-ecdh-kat :p384 #x00c6cafb74e2a50c82c7a63d13294bfea13d0bc504ba2b08a392c9081bf3815d9e44d969ed7f05ffd1d8594355053c6147
+  (hex-string-to-bytes! "04000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000ffffffff")
+  nil))
+
+; tcId 781, invalid.
+(assert-event (r2ps-ecdh-kat :p384 #x00c6cafb74e2a50c82c7a63d13294bfea13d0bc504ba2b08a392c9081bf3815d9e44d969ed7f05ffd1d8594355053c6147
+  (hex-string-to-bytes! "04fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000fffffffe000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000")
+  nil))
+
+; tcId 782, invalid.
+(assert-event (r2ps-ecdh-kat :p384 #x00c6cafb74e2a50c82c7a63d13294bfea13d0bc504ba2b08a392c9081bf3815d9e44d969ed7f05ffd1d8594355053c6147
+  (hex-string-to-bytes! "04fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000fffffffe000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001")
+  nil))
+
+; tcId 783, invalid.
+(assert-event (r2ps-ecdh-kat :p384 #x00c6cafb74e2a50c82c7a63d13294bfea13d0bc504ba2b08a392c9081bf3815d9e44d969ed7f05ffd1d8594355053c6147
+  (hex-string-to-bytes! "04fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000fffffffefffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000fffffffe")
+  nil))
+
+; tcId 784, invalid.
+(assert-event (r2ps-ecdh-kat :p384 #x00c6cafb74e2a50c82c7a63d13294bfea13d0bc504ba2b08a392c9081bf3815d9e44d969ed7f05ffd1d8594355053c6147
+  (hex-string-to-bytes! "04fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000fffffffefffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000ffffffff")
+  nil))
+
+; tcId 785, invalid.
+(assert-event (r2ps-ecdh-kat :p384 #x00c6cafb74e2a50c82c7a63d13294bfea13d0bc504ba2b08a392c9081bf3815d9e44d969ed7f05ffd1d8594355053c6147
+  (hex-string-to-bytes! "04fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000ffffffff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000")
+  nil))
+
+; tcId 786, invalid.
+(assert-event (r2ps-ecdh-kat :p384 #x00c6cafb74e2a50c82c7a63d13294bfea13d0bc504ba2b08a392c9081bf3815d9e44d969ed7f05ffd1d8594355053c6147
+  (hex-string-to-bytes! "04fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000ffffffff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001")
+  nil))
+
+; tcId 787, invalid.
+(assert-event (r2ps-ecdh-kat :p384 #x00c6cafb74e2a50c82c7a63d13294bfea13d0bc504ba2b08a392c9081bf3815d9e44d969ed7f05ffd1d8594355053c6147
+  (hex-string-to-bytes! "04fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000fffffffe")
+  nil))
+
+; tcId 788, invalid.
+(assert-event (r2ps-ecdh-kat :p384 #x00c6cafb74e2a50c82c7a63d13294bfea13d0bc504ba2b08a392c9081bf3815d9e44d969ed7f05ffd1d8594355053c6147
+  (hex-string-to-bytes! "04fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000ffffffff")
+  nil))
+
+; tcId 789, invalid.
+(assert-event (r2ps-ecdh-kat :p384 #x00c6cafb74e2a50c82c7a63d13294bfea13d0bc504ba2b08a392c9081bf3815d9e44d969ed7f05ffd1d8594355053c6147
+  (hex-string-to-bytes! "")
+  nil))
+
+; tcId 790, invalid.
+(assert-event (r2ps-ecdh-kat :p384 #x2b9e57572da6cf4fb58cb94eab8df19383a136f219f2a515776a8bf48e1538dd1d811946c16d9f0184c9ce5cdf1dac51
+  (hex-string-to-bytes! "024424530ea70bace90601f8d5869e4179a6cd689b6a18fdfec50cecf17cb836d24820211ada67815b42c2c2606303f69e")
+  nil))
