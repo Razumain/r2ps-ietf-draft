@@ -1,10 +1,37 @@
 # R2PS formal proof plan
 
-Status: planning, revision 2 (2026-12-11). Nothing is built yet. Baseline: `draft-santesson-r2ps.md` at upstream commit `fc13cd4` (draft dated 2026-10-30).
+Status: planning, revision 3 (2026-12-11). Nothing is built yet. Baseline: `draft-santesson-r2ps.md` at upstream commit `fc13cd4` (draft dated 2026-10-30).
 
 This plan proves the security of R2PS, assuming its building blocks (OPAQUE, JWS, JWE, ECDSA, ECDH-ES, AES-GCM, HKDF, WebAuthn) are secure, and yields a proven reference implementation. In revision 1, ACL2 carried the symbolic proof and the implementation, and Lean 4 carried the computational proof that justifies the symbolic crypto assumption, plus a reusable framework. The first reuse survey (section 3) found Lean frameworks for symbolic proofs, so where the symbolic layer lives is now an open decision (D-sym, section 4).
 
 Gaps are tracked in the living table [R2PS formal-proof gaps](https://claude.ai/artifact/AfQHcovSqxKcYZQZoeUkyd), which is authoritative for gap status.
+
+## 0. Background for agents
+
+**The protocol.** R2PS (Remote Two-factor Protected Services) is an IETF Internet-Draft by Stefan Santesson (IDsec Solutions) and Peter Altmann (SIROS Foundation). Clients send stateless requests to a remote service, for example a remote WSCA/WSCD for EUDI wallets.
+- Each message is a JWS signed by the sender's context key, wrapped in a JWE.
+- In 1FA mode, the JWE uses ECDH-ES to the recipient's static key, which proves possession of the device key.
+- In 2FA mode, it uses a session key from a second-factor protocol: OPAQUE for a PIN or password, or FIDO2 with user verification.
+- DE-PWD hardens short PINs with a device-held key.
+
+**The repo.** This directory is a clone of `github.com/Razumain/r2ps-ietf-draft`, which uses the standard i-d-template.
+- The spec source is `draft-santesson-r2ps.md` (kramdown-rfc). Line references in our documents are to upstream commit `fc13cd4`.
+- All proof work is on the local branch `formal-proof`; `main` tracks upstream.
+- Pushing is disabled on purpose. Never push, re-enable push or open a PR without Peter's explicit request.
+- Commit as `AltmannPeter <peter@siros.org>`, which is already set in the repo config.
+
+**The machine.** `9950-proof`, reached with `ssh peter@192.168.8.167`.
+- ACL2 is at `~/acl2`, with Kestrel books.
+- Lean 4.36.0 is installed via elan. `~/mcp` has the VCVio and mathlib pins to reuse.
+- `~/bin/gate.sh` shows the capped gate pattern. Receipts go to `~/receipts`.
+
+**What to read first.**
+1. `proofs/WORKPLAN.md`: the work items, their dependencies and status. Pick items from it and update their status in your commits.
+2. This plan.
+3. `proofs/REUSE.md`: log your reuse search there before any proof.
+4. The gaps table (link above), which is authoritative for gap status. If you can't open it, ask Peter.
+
+**Confidentiality.** The draft is public, so it may be delegated to third-party models. Statement approval and spec decisions are Peter's.
 
 ## 1. Working rules
 
@@ -324,7 +351,8 @@ Rust and GNAT/SPARK are not installed on the 9950 yet.
 
 | Phase | Content | Exit |
 |-------|---------|------|
-| P0 | Repo, branch, plan, first reuse survey | Plan revision 2 committed locally |
+| P0 | Repo, branch, plan, first reuse survey, work plan | Done |
+| P0b | Security goals first: threat model, event vocabulary, precise statements of G1–G9, traceability to the spec and to eIDAS, approval (WORKPLAN WP1) | Statements approved by Peter; no proof of a goal starts before its statement is approved |
 | P1 | D-sym spike: the same slice in ACL2 and in LeanDY or DyLean; attack traces for gaps 1–3 | D-sym decided with evidence |
 | P2 | Full L1 in the chosen system: FIDO2, registration, update, suites; attacks for gaps 4–7, 9 and 10; optional ProVerif cross-check | All gaps have attack traces |
 | P3 | Spec fixes with Stefan; proofs of G1–G9 | Section 5.8 met; handler contract started |
@@ -338,6 +366,8 @@ Rust and GNAT/SPARK are not installed on the 9950 yet.
 ```
 proofs/
   PLAN.md                this file
+  WORKPLAN.md            work items, dependencies, status
+  GOALS.md               threat model, event vocabulary, approved goal statements, traceability (WP1)
   REUSE.md               reuse searches and decisions, per proof task
   HANDLER-CONTRACT.md    per-message checks, state and outputs (from P3)
   TRUST.md               trust base (from P5)
