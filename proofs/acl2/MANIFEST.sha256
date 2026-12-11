@@ -110,3 +110,41 @@ e2c24b155de31d2f34675b2a3a5ac89d3fa353b32af6cab7537f4b2b87f82bbd  proofs/acl2/at
 # cert_pl_wall_s=0.416 process_wall_s=0.39 peak_rss_kib=580024 receipt=/home/peter/receipts/642409d-9950-night1-pkg1.log
 5f1f9e8b89fa51c4ab3a43664f3feccbdb45a207c2a5d177a88adea58e6f6986  proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-tc67.lisp
 abf98cf108fd359403684d5bd9d0fcec7a2d32801e7f3f0b68b544505604f098  proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-tc67.cert
+
+# pkg5 source_commit=fef17950807dc6ec1c81c32178a80dc9fc913cdd receipt=/home/peter/receipts/fef1795-9950-night1-pkg5.log
+# cert_pl_wall_s=0.292 process_wall_s=0.26 peak_rss_kib=361584 receipt=/home/peter/receipts/fef1795-9950-night1-pkg5.log
+fd06819271d7833b2f15a2a9008aabce9e0367ce80909b581d22471f5de64ee1  proofs/acl2/attachments/pkg5/expand-message-xmd.lisp
+4a8abdaa75c00c0d5411b0dcbe0037fc742365780d1647f7c2bff665ae3ed7aa  proofs/acl2/attachments/pkg5/expand-message-xmd.cert
+# cert_pl_wall_s=0.700 process_wall_s=0.67 peak_rss_kib=610512 receipt=/home/peter/receipts/fef1795-9950-night1-pkg5.log
+2298b5b39158f1d10f6f8d39b0af510d0996d91945334bc1d69cd3db23012602  proofs/acl2/attachments/pkg5/hash-to-curve.lisp
+adad7a0f3e3f1a3d5c44f5aea9f6e3f945f981b53b74eb68f9895dbfc6d0b22a  proofs/acl2/attachments/pkg5/hash-to-curve.cert
+# cert_pl_wall_s=0.196 process_wall_s=0.16 peak_rss_kib=322880 receipt=/home/peter/receipts/fef1795-9950-night1-pkg5.log
+a1eed9dc5d7c03319168e7bfeab750f6c41824c8420145149c7436b5af48c60a  proofs/acl2/attachments/pkg5/hash-to-field.lisp
+25dd05dab9f24bfbc128008ccbb9dbb2b200e755098d268a67604d3a5972bc70  proofs/acl2/attachments/pkg5/hash-to-field.cert
+# cert_pl_wall_s=0.732 process_wall_s=0.70 peak_rss_kib=614640 receipt=/home/peter/receipts/fef1795-9950-night1-pkg5.log
+7af0bc301b6f88f5f05a1da7313981e1a7b4fb965f50e5e18be5908192fcce5d  proofs/acl2/attachments/pkg5/rfc9380-curve-vectors.lisp
+c11a55f97363dbcbe796d8ca123b1988cd3115be1ffcaf768ce3f2f41edbad12  proofs/acl2/attachments/pkg5/rfc9380-curve-vectors.cert
+# cert_pl_wall_s=0.189 process_wall_s=0.16 peak_rss_kib=346820 receipt=/home/peter/receipts/fef1795-9950-night1-pkg5.log
+8f46468711e0ce870e100a7e596a47c5f6b0aa43ef43a968cec07a1f3a7532cf  proofs/acl2/attachments/pkg5/rfc9380-field-vectors.lisp
+a5a7d735cbe07e0ea877845015a4eeaa0209c07aedcc14303a4797635080fe09  proofs/acl2/attachments/pkg5/rfc9380-field-vectors.cert
+# cert_pl_wall_s=0.627 process_wall_s=0.59 peak_rss_kib=607496 receipt=/home/peter/receipts/fef1795-9950-night1-pkg5.log
+254d5cbec50defc1acc33b4cb90e8ef74aaf57cea71c0b74e425c11c34e55526  proofs/acl2/attachments/pkg5/rfc9380-map-vectors.lisp
+5f8da186a454efb67e9bbedc8fc5f38c47a755be990f53332d7bf08c08d3ac65  proofs/acl2/attachments/pkg5/rfc9380-map-vectors.cert
+# cert_pl_wall_s=0.074 process_wall_s=0.03 peak_rss_kib=216240 receipt=/home/peter/receipts/fef1795-9950-night1-pkg5.log
+1f05663b78dfa5e01e6560cdc22ec4f239c924e5fdb6cd0db105916985fe0ed1  proofs/acl2/attachments/pkg5/rfc9380-test-support.lisp
+b1d8d07d08226ec0898a6ed4235b597d641094718b4865876371b59a1f9fc52c  proofs/acl2/attachments/pkg5/rfc9380-test-support.cert
+# cert_pl_wall_s=0.192 process_wall_s=0.16 peak_rss_kib=337476 receipt=/home/peter/receipts/fef1795-9950-night1-pkg5.log
+2c6e95bf34880a16dcfd3992e09d0ab080443f0599e123c0759616f630976bb1  proofs/acl2/attachments/pkg5/rfc9380-xmd-vectors.lisp
+787e6688230ed3bef88f35f5da25617190864c5fe68f405546df23335759b1e9  proofs/acl2/attachments/pkg5/rfc9380-xmd-vectors.cert
+# cert_pl_wall_s=0.172 process_wall_s=0.14 peak_rss_kib=308200 receipt=/home/peter/receipts/fef1795-9950-night1-pkg5.log
+8e78f8a0a8af05a1489ed4fa9aa4e07aeecf3e2c619626c2c3cd504fd610379d  proofs/acl2/attachments/pkg5/simple-swu.lisp
+cc196c97a30e2221b8be65fa073aaaf8eb9f0ce1bcf99a13a3707e683b30a542  proofs/acl2/attachments/pkg5/simple-swu.cert
+# cert_pl_wall_s=0.706 process_wall_s=0.67 peak_rss_kib=611336 receipt=/home/peter/receipts/fef1795-9950-night1-pkg5.log
+47e86289e5ef0666ef8e0666ad50ec7a39e93b716a41f0c5497f8835309229a7  proofs/acl2/attachments/pkg5/swu-curves.lisp
+08d81d809268df66abf72934db87fc69c42db83b9da67910277676b54f8ae1e7  proofs/acl2/attachments/pkg5/swu-curves.cert
+# cert_pl_wall_s=0.177 process_wall_s=0.15 peak_rss_kib=310084 receipt=/home/peter/receipts/fef1795-9950-night1-pkg5.log
+3ec12becfc0cb2a7d67f9f4d049f31563253ce60ef178d7ac2fa98726a40998d  proofs/acl2/attachments/pkg5/swu-map-correctness.lisp
+eacf01076c7d283c6541c659d4488c6bf567939bcd04d7402bad77a37c2967eb  proofs/acl2/attachments/pkg5/swu-map-correctness.cert
+# cert_pl_wall_s=0.223 process_wall_s=0.19 peak_rss_kib=334856 receipt=/home/peter/receipts/fef1795-9950-night1-pkg5.log
+b2ed29642fbbeddce5f5197b71e35348bffe300cbb61396e4752f22fa68ebd0b  proofs/acl2/attachments/pkg5/swu-square-root.lisp
+8bf9b22402c61612b1d9156dbe85ac6b490201ecf409aca267d0d66bc760e351  proofs/acl2/attachments/pkg5/swu-square-root.cert
