@@ -427,3 +427,4 @@ proofs/
 | 2026-12-11 | Assurance: start with named correspondence assumptions (a), escalate to a checked bridge (b) if needed | Peter |
 | 2026-12-11 | Suites: mixed suites accepted, with a per-role map so device keys can move to P-384 | Peter |
 | 2026-12-11 | Co-resident malware handling left to policy | Peter |
+| 2026-12-11 | Threat-model scope: insider clients and attacker-controlled contexts in scope; no TLS assumed; compliance tokens out of scope (trusted input by contract); metadata privacy out of scope; quantum attackers out until a PQ suite; secure-element physical attacks modelled only as key extraction | Peter |

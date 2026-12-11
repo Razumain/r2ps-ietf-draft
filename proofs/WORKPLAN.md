@@ -17,7 +17,7 @@ The tracker for [PLAN.md](PLAN.md), revision 4. Each item has an id, its depende
 | Work package | Phase | Items | Done |
 |--------------|-------|-------|------|
 | WP0 Setup and review | P0 | 5 | 5 |
-| WP1 Security goals and threat model | P0b | 10 | 0 (W1.2 doing) |
+| WP1 Security goals and threat model | P0b | 10 (W1.2 has 13 sub-tasks) | 0 (W1.1 delegated to Codex; W1.2 doing) |
 | WP2 Gaps, profiles and freeze | P0b–P3 | 7 | 0 |
 | WP3 D-sym spike | P1 | 4 | 0 |
 | WP4 Full symbolic model | P2 | 9 | 0 |
@@ -42,7 +42,7 @@ The tracker for [PLAN.md](PLAN.md), revision 4. Each item has an id, its depende
 | ID | Item | Depends | Done when | Owner | Status |
 |----|------|---------|-----------|-------|--------|
 | W1.1 | Reuse search for goal formulations: Cryptis OPAQUE statements and threat scenarios; Lowe's agreement hierarchy; Jacomme and Kremer on multi-factor authentication; RFC 9807 §9.2 and §10; Barbosa et al. and Bindel et al. notions; EU 2015/1502 Annex §2.2.1 and §2.3.1; EU 2024/2979 (consolidated) Articles 4(2), 5, 5a and Annex Ia | W0.5 | `REUSE.md` entry: sources, versions, what is adopted from each | Agent | todo |
-| W1.2 | Threat model: parties, honest behaviour, network attacker, corruption and device events with timing, clock model, erasure, out of scope, assumptions A1–A3 and onward | W1.1 | `GOALS.md` §Threat model complete, every assumption numbered | Agent | doing (A1–A3, TM-1–TM-3 in) |
+| W1.2 | Threat model: parties, honest behaviour, network attacker, corruption and device events with timing, clock model, erasure, out of scope, assumptions A1–A3 and onward | W1.1 | `GOALS.md` §Threat model complete, every assumption numbered | Agent | doing: A1–A3 and TM-1 to TM-3 are in; split into W1.2a–m below |
 | W1.3 | Event vocabulary: send and receive events kept apart (`ClientSend`, `SigVerified`, `SessionCreated`, `ServiceAccepted`, `Effect`, `AttemptReserved`, `Lock`, `AdminUnlock`, `Block`, `GenerationChange`, `Erase`, corruption and device events), with exact parameters | W1.2 | `GOALS.md` §Events; goals use only these | Agent | todo |
 | W1.4 | Typed statements for G1–G9. Each gives claim type, role and mode, quantified adversary, parameters, observable outcome, corruption timing, variant, assumptions, exclusions, and the spec clauses relied on | W1.3 | `GOALS.md` §Goals complete | Agent | todo |
 | W1.5 | Traceability: every BCP 14 form (MUST, SHOULD, SHALL, MAY and their negations), conditional table rules, profile choices, and obligations imported from JOSE, WebAuthn and OPAQUE. Each rule gets a clause id, enforcing role, disposition (goal, assumption or not security-relevant) and evidence owner | W1.4 | Matrix in `GOALS.md`; unmapped rules become gaps | Agent | todo |
@@ -51,6 +51,33 @@ The tracker for [PLAN.md](PLAN.md), revision 4. Each item has an id, its depende
 | W1.8 | Type-check a small statement interface (types only, not a model) and validate the W1.7 witnesses and game setups on it, including the G2 receiver test | W1.7 | Interface builds; each witness and setup is checked | Agent | todo |
 | W1.9 | Approval per goal, recording the goal hash and the threat-model hash; reopened when a relevant policy, profile or clause changes | W1.5, W1.6, W1.8 | Hashes recorded in `GOALS.md` | Peter | todo |
 | W1.10 | Sync the gaps table and the ledger with findings from W1.4–W1.6 | W1.5, W1.6 | Updated | Agent | todo |
+
+
+### W1.2 sub-tasks
+
+Scope decisions by Peter (2026-12-11):
+1. Insider attackers are in scope: a legitimate client in the same context, and control of other contexts.
+2. No TLS is assumed; R2PS's own protection carries all security.
+3. Compliance tokens are out of scope. They are an optional input the server trusts by contract, and no goal depends on them.
+4. Metadata privacy is out of scope.
+5. Quantum attackers are out of scope until a post-quantum suite is specified.
+6. Physical attacks on the secure element are modelled only as key extraction.
+
+| ID | Sub-task | Produces in `GOALS.md` | Depends | Status |
+|----|----------|------------------------|---------|--------|
+| W1.2a | Parties and key inventory: user, client app, device key store, FIDO authenticator, R2PS server (WSCA) per context, HSM backend, out-of-band authority, administrator, configuration provider; keys per party and role (the per-role suite map) | §Parties | none | todo |
+| W1.2b | Honest behaviour per role: follows the spec variant, never stores the factor, fresh IVs, erasure on time, server checks; the user enters the PIN only into the genuine client | §Honest behaviour | W1.2a | todo |
+| W1.2c | Network and insider attacker: full Dolev–Yao control, no TLS; insider clients in the same context and attacker-controlled contexts (decisions 1–2) | §Attacker | W1.2a | todo |
+| W1.2d | Corruption and device events: device extraction, signing access, UV-gated operation, DE-PWD operation, factor leak, database leak, server control, session reveal, out-of-band authority compromise, administrator compromise; for each, what it reveals or grants and which goals it excludes | §Corruption | W1.2a, W1.1 | todo |
+| W1.2e | Timing and adaptivity: static or adaptive; before, during or after a session; compromise after completion for forward secrecy; allowed corruptions per goal (feeds W1.4) | §Timing | W1.2d, W1.1 | todo |
+| W1.2f | Clock model: `iat` windows, skew bound, session, token and reservation expiry; whose clock counts; client clock untrusted | §Clock | W1.2a | todo |
+| W1.2g | Erasure model: what each endpoint erases and when (ephemeral keys, CEK, session keys, OPAQUE state, reservations), as events | §Erasure | W1.2a | todo |
+| W1.2h | State and persistence: replay cache (A2), counters (A1), credential store and generations, one logical server, restart out of scope | §State | W1.2a | todo |
+| W1.2i | Trust contracts and bootstrapping: context keys and configuration, out-of-band authorization issuance, administrator-unlock authentication; compliance tokens as an out-of-scope trusted input (decision 3) | §Trust contracts (A3) | W1.2a | todo |
+| W1.2j | Out of scope: availability and DoS, side channels, physical attacks beyond extraction, quantum attackers, metadata privacy, the compliance verifier, co-resident malware (decisions 3–6 and policy) | §Out of scope | none | todo |
+| W1.2k | Assumption register: every assumption numbered, justified, owned and linked to its goals; crypto assumptions listed separately from operational ones | §Assumptions | W1.2b–W1.2j | todo |
+| W1.2l | Threat scenarios against goals: stolen device, phished PIN, malware, database breach, server compromise, malicious insider client, compromised out-of-band channel; which goals must still hold in each (Peter confirms) | §Scenarios | W1.2d, W1.2e, W1.1 | todo |
+| W1.2m | Consistency and handover: TM-1 to TM-3 updated; every event is used by some goal; Codex review; threat-model hash ready for W1.9 | Review record | W1.2a–W1.2l | todo |
 
 ## WP2 Gaps, profiles and freeze
 
