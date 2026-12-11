@@ -20,11 +20,11 @@ The tracker for [PLAN.md](PLAN.md), revision 4. Each item has an id, its depende
 | WP1 Security goals and threat model | P0b | 10 | 0 (W1.2 doing) |
 | WP2 Gaps, profiles and freeze | P0b–P3 | 7 | 0 |
 | WP3 D-sym spike | P1 | 4 | 0 |
-| WP4 Full symbolic model | P2 | 8 | 0 |
+| WP4 Full symbolic model | P2 | 9 | 0 |
 | WP5 Symbolic proofs and contract | P3 | 9 | 0 |
 | WP6 Wire format (L2) | P4 | 7 | 0 |
 | WP7 Implementation (L3) | P5 | 6 | 0 |
-| WP8 Lean computational proofs | P6 | 9 | 0 |
+| WP8 Lean computational proofs | P6 | 10 | 0 |
 | WP9 Production implementation | P7 | 4 | 0 |
 
 ## WP0 Setup and review
@@ -80,11 +80,12 @@ The tracker for [PLAN.md](PLAN.md), revision 4. Each item has an id, its depende
 | W4.1 | FIDO `create_session`: distinct key roles, gap 4 variants, relying-party checks; platform and roaming witnesses | W3.4 | Witnesses execute | Agent | todo |
 | W4.2 | G7 transitions and commit rule (enrolment, update, recovery) and administrator unlock, for both mechanisms; tests for a retry and an old finalize in flight | W3.4 | Witnesses and negative tests execute | Agent | todo |
 | W4.3 | Per-role suites, G9 receiver checks, two contexts sharing identifiers (G8) | W3.4, W2.5 | Witnesses execute | Agent | todo |
-| W4.4 | Attempt policy (reservations, tallies N and K, epochs) and the registration-evaluate interface (gap 13) | W3.4, W2.7 | Invariant checks execute | Agent | todo |
-| W4.5 | Closure evidence per ledger row: attack traces and witnesses | W4.1–W4.4, W2.1 | Every open row has its evidence | Agent | todo |
+| W4.4 | Attempt policy (reservations, tallies N and K, epochs) and the registration-evaluate interface (gap 13) | W3.4, W2.7, W4.9 | Invariant checks execute | Agent | todo |
+| W4.5 | Closure evidence per ledger row: attack traces and witnesses | W4.1–W4.4, W4.9, W2.1 | Every open row has its evidence | Agent | todo |
 | W4.6 | Run the W1.7 sanity specifications on the frozen model | W2.6, W4.5 | All pass on the freeze revision | Agent | todo |
-| W4.7 | Full deduction relation for the selected algebra: terminating checker, soundness and completeness modulo equations, coverage table | W4.1–W4.4 | Certified | Agent | todo |
+| W4.7 | Full deduction relation for the selected algebra: terminating checker, soundness and completeness modulo equations, coverage table | W4.1–W4.4, W4.9 | Certified | Agent | todo |
 | W4.8 | Optional ProVerif or Tamarin cross-check on the same slice, using published FIDO2 artifacts | W4.5 | Results and measured effort in `REUSE.md` | Agent | todo |
+| W4.9 | OPAQUE interface model (PLAN §5.3):<br>- OPRF keys per server seed, credential identifier and generation, with both gap 13 variants;<br>- registration evaluate and finalize;<br>- login KE1, KE2 and KE3, with the client learning the outcome at KE2;<br>- records and seed leakage on `db-leak`;<br>- DE-PWD effective inputs through the CAK device operation;<br>- one tested candidate per useful evaluation under the active key | W3.4, W1.1 | Honest registration and login witnesses execute under both gap 13 variants; under draft-04, an executable trace shows uncounted registration evaluations under the active key (gap 13 evidence); under the generation-specific variant, the same trace is invalid | Agent | todo |
 
 ## WP5 Symbolic proofs and contract (P3)
 
@@ -135,9 +136,10 @@ All depend on W2.6, W4.6 and W4.7.
 | W8.4 | LN2 authenticity reduction, with a ledger of terms and one worked budget | W8.3, W8.5 | Proved | Agent | todo |
 | W8.5 | LN3 lemmas: 1FA public-key and 2FA shared-key composition, aPAKE to channel, replay, nonce echo | W8.3 | Proved | Agent | todo |
 | W8.6 | LN4 replay against the pinned schema, both exporters, the frozen contract and the expected post-states | W5.9, W7.5, W8.3 | Every regression trace replays | Agent | todo |
-| W8.7 | Transfer record per goal: the theorem, or the named residual assumption (PLAN §4.2) | W8.4, W8.8, W8.9 | PLAN §4.2 table filled | Agent | todo |
+| W8.7 | Transfer record per goal: the theorem, or the named residual assumption (PLAN §4.2) | W8.4, W8.8, W8.9, W8.10 | PLAN §4.2 table filled | Agent | todo |
 | W8.8 | LN-P: G3 privacy game and reduction | W8.3, W8.5 | Proved | Agent | todo |
-| W8.9 | LN-G: G5 budget and probability theorem | W8.3, W4.4 | Proved | Agent | todo |
+| W8.9 | LN-G: G5 budget and probability theorem, using the W8.10 outcome | W8.3, W4.4, W2.7, W8.10 | Proved | Agent | todo |
+| W8.10 | LN-O: scope check of the cited OPAQUE proof (Jarecki, Krawczyk, Xu; RFC 9807 §10) against R2PS's composition: one server seed across credentials, generations and contexts; the registration-evaluate interface; the session key as channel key through the CEK derivation; DE-PWD inputs. If covered (expected with generation-specific identifiers), LN1 uses the aPAKE assumption as a black box with its scope stated. If not, a separately budgeted OPRF model in Lean under a reduction-chosen one-more-DH assumption | W8.1, W2.7, W4.9 | Written scope argument per composition feature, reviewed; either the black-box use is justified or the fallback is scoped and budgeted | Agent | todo |
 
 ## WP9 Production implementation (P7)
 

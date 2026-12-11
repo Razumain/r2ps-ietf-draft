@@ -197,11 +197,17 @@ Corruption and device events are kept separate:
 Erasure events at each endpoint remove the material that could rebuild a key, including ephemeral and cached state.
 
 ### 5.3 Ideal building blocks and profiles
-- **OPAQUE.**
-  - An ideal aPAKE with the guessing semantics of RFC 9807 §9.2: the client can learn the outcome from KE2.
-  - The full configuration is set in section 7.3.
-  - Identities are bound at byte level to client and server/context.
-  - Assumptions beyond the cited proof are stated: multiple keys, cross-context use, and the registration-evaluate interface (gap 13).
+- **OPAQUE, interface-level model (W4.9).** OPAQUE is modelled at the level of its OPRF and message flow, not its internal cryptography. The key exchange inside stays ideal. The model has:
+  - **OPRF keys** per server seed, credential identifier and credential generation. Registration and login under the same identifier share a key (RFC 9807 §5.2.2 and §6.3.2). Both gap 13 variants are modelled: the identifier as in draft-04, and a generation-specific identifier.
+  - **Registration:** evaluate, which is stateless with no authorization in draft-04 (L430), then finalize with a record and out-of-band authorization.
+  - **Login:** KE1, KE2, KE3. The client learns the outcome at KE2 (RFC 9807 §9.2), so an honest client with a wrong PIN aborts there.
+  - **Records and server compromise.** `db-leak` reveals the records and the OPRF seed, which allows offline testing of a candidate only through its effective password input.
+  - **DE-PWD:** that input is `depwd(dh(d, h2c(pw)), context, client_id)`, so computing it for a guess needs the CAK device operation.
+  - **Ideal guessing semantics.** Each useful evaluation under the active key is one tested candidate, and the attempt policy of section 7.4 charges it.
+  - **Identities** bound at byte level to client and server or context; the full configuration is in section 7.3.
+  - **Assumptions beyond the cited proof** are listed: multiple keys, cross-context use, and the registration-evaluate interface (gap 13).
+
+  The statements and threat scenarios of Cryptis's OPAQUE case study are reused through W1.1.
 - **WebAuthn.**
   - The CSK, the credential key and the ephemeral ECDH keys are distinct roles.
   - The draft's reading (assertion verified under the CSK) is a discrepancy variant; for the cited roaming extension the signing key is not the credential key.
@@ -334,7 +340,18 @@ Starts from the W2.6 freeze. Each item begins with a `REUSE.md` search.
   - GCM bounds are per key, counting both directions and verification queries.
   - One worked deployment budget.
 - **LN-P, G3 privacy (W8.8).** The left/right game and its reduction.
-- **LN-G, G5 guessing (W8.9).** The budget and probability theorem of section 7.4.
+- **LN-O, scope of the OPAQUE assumption (W8.10).** Check whether the cited OPAQUE proof (Jarecki, Krawczyk, Xu; RFC 9807 §10) covers R2PS's composition, which has:
+  - one server seed shared by many credentials, generations and contexts;
+  - registration evaluate exposed as a separate interface;
+  - the session key used as a channel key through the CEK derivation;
+  - DE-PWD inputs.
+
+  Two outcomes:
+  - **Covered**, expected once gap 13 is fixed with generation-specific identifiers so that registration evaluate runs under an unrelated key. LN1 then uses the aPAKE assumption as a black box, with its scope stated.
+  - **Not covered.** Model the OPRF in Lean under a one-more-Diffie–Hellman-style assumption chosen by the reduction, and prove what G5 needs with the extra interface. This is research-grade, and gets its own budget.
+
+  W2.7 (the gap 13 decision) gates this item.
+- **LN-G, G5 guessing (W8.9).** The budget and probability theorem of section 7.4, using the LN-O outcome. It depends directly on W2.7.
 - **LN3, framework lemmas (W8.5).**
   - Separate claims for public-key 1FA and shared-key 2FA: signer, recipient, header binding and key ownership, using An–Dodis–Rabin's distinctions.
   - aPAKE key to channel; replay cache; nonce echo.
@@ -373,11 +390,11 @@ Rocq is fully capable: SSProve, Cryptis (including the OPAQUE case study above),
 | P0 | Repo, plan, reuse survey, work plan, two review rounds | Done (revision 4) |
 | P0b | WP1: threat model, events, typed statements, traceability, witnesses checked before approval | Approved statement and threat-model hashes per goal |
 | P1 | D-sym spike with equal budgets: secrecy invariant, interleaved correspondence, one handler step on bytes; gap 1 | D-sym decided on recorded metrics; a documented failure counts |
-| P2 | Full L1 (FIDO, G7 transitions, suites, attempt policy); W4.7 full deduction; attacks and witnesses for every open gap | Gap ledger complete; sanity specifications pass on the frozen model |
+| P2 | Full L1 (OPAQUE interface model, FIDO, G7 transitions, suites, attempt policy); W4.7 full deduction; attacks and witnesses for every open gap | Gap ledger complete; sanity specifications pass on the frozen model |
 | P3 | Spec fixes; W2.6 freeze; G1–G9 symbolic proofs; handler contract | Proofs on the frozen variant |
 | P4 | L2 wire format, including the W6.7 decision | Certified |
 | P5 | L3 with actual attachments or contracts; refinement; independent interop | Release gate (section 1) |
-| P6 | Lean: LN1, LN2, LN-P, LN-G, LN3, LN4, the transfer record | Theorems or named residual assumptions per goal |
+| P6 | Lean: LN1, LN-O (OPAQUE scope), LN2, LN-P, LN-G, LN3, LN4, the transfer record | Theorems or named residual assumptions per goal |
 | P7 | Production build and conformance harness | Independent peers each way; expected post-states |
 
 ## 13. Repository layout (planned)
@@ -398,7 +415,7 @@ proofs/
 |------|------------|
 | Secrecy and deduction proofs are expensive (Cryptis's OPAQUE case study alone has about 3,100 lines of specifications and proofs) | The spike measures this; budgets come from those measurements |
 | The correspondence assumptions are not enough for a release | Escalate to option (b) with its own budget |
-| Gap 13 (registration-evaluate oracle) | Settle the credential identifier profile early; G5 waits for it |
+| Gap 13 (registration-evaluate oracle) | Settle the credential identifier profile early (W2.7). Without a fix, the cited OPAQUE proof may not cover R2PS, and LN-O falls back to a research-grade OPRF model |
 | Device hardware is P-256 today | Mixed suites with a per-role map |
 | Spec churn | Spec variants and the W2.6 freeze |
 
