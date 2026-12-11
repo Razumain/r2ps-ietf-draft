@@ -1,135 +1,149 @@
 # R2PS formal proof work plan
 
-The tracker for [PLAN.md](PLAN.md). Each item has an id, its dependencies, a done-when test, an owner and a status. Update the status in the same commit as the work, and put the item id in the commit message (for example `W1.4: state G1 precisely`).
+The tracker for [PLAN.md](PLAN.md), revision 4. Each item has an id, its dependencies, a done-when test, an owner and a status. Update the status in the same commit as the work, with the item id in the commit message.
 
 - **Status values:** `todo`, `doing`, `blocked` (say on what), `done` (with the commit).
 - **Owners:**
   - **Agent:** any coding agent.
   - **Peter:** an owner decision or approval.
   - **Stefan:** settled via Peter.
-- **Gates:**
-  - No proof of a goal starts before its statement is approved (W1.8).
-  - No proof task starts without a `REUSE.md` entry.
+- **Gates (PLAN §1):**
+  - No proof of a goal before its statement and threat-model hashes are approved (W1.9).
+  - No proof task without a `REUSE.md` entry.
+  - Every gate states its command, corpus version, expected counts or proof names, resource bounds and fresh-checkout receipt.
 
 ## Progress
 
 | Work package | Phase | Items | Done |
 |--------------|-------|-------|------|
-| WP0 Setup | P0 | 3 | 3 |
-| WP1 Security goals and threat model | P0b | 9 | 0 (W1.2 doing) |
-| WP2 Gap triage and spec fixes | P0b–P3 | 5 | 0 |
+| WP0 Setup and review | P0 | 5 | 5 |
+| WP1 Security goals and threat model | P0b | 10 | 0 (W1.2 doing) |
+| WP2 Gaps, profiles and freeze | P0b–P3 | 7 | 0 |
 | WP3 D-sym spike | P1 | 4 | 0 |
-| WP4 Full symbolic model | P2 | 6 | 0 |
-| WP5 Symbolic proofs | P3 | 7 | 0 |
-| WP6 Wire format (L2) | P4 | 6 | 0 |
+| WP4 Full symbolic model | P2 | 8 | 0 |
+| WP5 Symbolic proofs and contract | P3 | 9 | 0 |
+| WP6 Wire format (L2) | P4 | 7 | 0 |
 | WP7 Implementation (L3) | P5 | 6 | 0 |
-| WP8 Lean computational proof | P6 | 6 | 0 |
+| WP8 Lean computational proofs | P6 | 9 | 0 |
 | WP9 Production implementation | P7 | 4 | 0 |
 
-## WP0 Setup
+## WP0 Setup and review
 
 | ID | Item | Depends | Done when | Owner | Status |
 |----|------|---------|-----------|-------|--------|
-| W0.1 | Clone the repo on the 9950; branch `formal-proof`; disable push | none | Repo exists, push URL disabled | Agent | done (e0a8a4d) |
-| W0.2 | Plan revision 2 and first reuse survey | W0.1 | `PLAN.md` and `REUSE.md` committed | Agent | done (31e58e5) |
-| W0.3 | Agent background in the plan, and this work plan | W0.2 | Plan revision 3 and `WORKPLAN.md` committed | Agent | done (this commit) |
+| W0.1 | Clone the repo, branch `formal-proof`, disable push | none | Push URL disabled | Agent | done (e0a8a4d) |
+| W0.2 | Plan revision 2 and first reuse survey | W0.1 | Committed | Agent | done (31e58e5) |
+| W0.3 | Agent background and work plan | W0.2 | Committed | Agent | done (d0c9b2e) |
+| W0.4 | Assurance target for the release | W0.3 | Recorded in PLAN §4.3 and §15 | Peter | done: (a) named correspondence assumptions first, (b) checked bridge if needed (2026-12-11) |
+| W0.5 | Two review rounds with Codex, applied | W0.3 | Plan revision 4 committed | Agent | done (this commit) |
 
 ## WP1 Security goals and threat model (first)
 
-This package makes the statements accurate before anything is proved. Its output is `proofs/GOALS.md`.
+| ID | Item | Depends | Done when | Owner | Status |
+|----|------|---------|-----------|-------|--------|
+| W1.1 | Reuse search for goal formulations: Cryptis OPAQUE statements and threat scenarios; Lowe's agreement hierarchy; Jacomme and Kremer on multi-factor authentication; RFC 9807 §9.2 and §10; Barbosa et al. and Bindel et al. notions; EU 2015/1502 Annex §2.2.1 and §2.3.1; EU 2024/2979 (consolidated) Articles 4(2), 5, 5a and Annex Ia | W0.5 | `REUSE.md` entry: sources, versions, what is adopted from each | Agent | todo |
+| W1.2 | Threat model: parties, honest behaviour, network attacker, corruption and device events with timing, clock model, erasure, out of scope, assumptions A1–A3 and onward | W1.1 | `GOALS.md` §Threat model complete, every assumption numbered | Agent | doing (A1–A3, TM-1–TM-3 in) |
+| W1.3 | Event vocabulary: send and receive events kept apart (`ClientSend`, `SigVerified`, `SessionCreated`, `ServiceAccepted`, `Effect`, `AttemptReserved`, `Lock`, `AdminUnlock`, `Block`, `GenerationChange`, `Erase`, corruption and device events), with exact parameters | W1.2 | `GOALS.md` §Events; goals use only these | Agent | todo |
+| W1.4 | Typed statements for G1–G9. Each gives claim type, role and mode, quantified adversary, parameters, observable outcome, corruption timing, variant, assumptions, exclusions, and the spec clauses relied on | W1.3 | `GOALS.md` §Goals complete | Agent | todo |
+| W1.5 | Traceability: every BCP 14 form (MUST, SHOULD, SHALL, MAY and their negations), conditional table rules, profile choices, and obligations imported from JOSE, WebAuthn and OPAQUE. Each rule gets a clause id, enforcing role, disposition (goal, assumption or not security-relevant) and evidence owner | W1.4 | Matrix in `GOALS.md`; unmapped rules become gaps | Agent | todo |
+| W1.6 | eIDAS and EUDI mapping as an assurance input: factor categories, the authentication mechanism and attack potential, the WSCA obligations; sole control (Article 26(c)) only if the service claims that signature property | W1.4 | `GOALS.md` §eIDAS | Agent | todo |
+| W1.7 | Witnesses and sanity specifications:<br>- a witness reaching the antecedent of every branch, including lock, administrator unlock, block, recovery and update;<br>- a G3 game setup whose positive witness reaches a challenge;<br>- the G5 accounting invariant;<br>- weakened-model checks where informative, with redundant hypotheses recorded | W1.4 | `GOALS.md` §Sanity | Agent | todo |
+| W1.8 | Type-check a small statement interface (types only, not a model) and validate the W1.7 witnesses and game setups on it, including the G2 receiver test | W1.7 | Interface builds; each witness and setup is checked | Agent | todo |
+| W1.9 | Approval per goal, recording the goal hash and the threat-model hash; reopened when a relevant policy, profile or clause changes | W1.5, W1.6, W1.8 | Hashes recorded in `GOALS.md` | Peter | todo |
+| W1.10 | Sync the gaps table and the ledger with findings from W1.4–W1.6 | W1.5, W1.6 | Updated | Agent | todo |
+
+## WP2 Gaps, profiles and freeze
 
 | ID | Item | Depends | Done when | Owner | Status |
 |----|------|---------|-----------|-------|--------|
-| W1.1 | Reuse search for how goals like ours are stated: Lowe's agreement hierarchy; Jacomme and Kremer's formal analysis of multi-factor authentication (threat scenarios for 2FA); the guessing semantics of the OPAQUE and aPAKE UC functionality; the goal definitions in ePrint 2020/756 and 2022/1029; eIDAS level of assurance high (EU 2015/1502, §2.2.1) and CEM high attack potential | W0.3 | `REUSE.md` entry listing the sources read and what we adopt from each | Agent | todo |
-| W1.2 | Threat model: parties and honest behaviour; network attacker; corruption events and when they may happen (static or adaptive, before or after a session); clock model for `iat` windows and expiry; out of scope (DoS, side channels, bootstrapping of context keys); numbered assumptions A1… (for example: context keys bootstrapped securely, the client never stores the factor, fresh IVs, good randomness) | W1.1 | `GOALS.md` §Threat model, with every assumption numbered and justified | Agent | doing (GOALS.md started with A1 and TM-1 to TM-3 from Peter's gap 2 decision) |
-| W1.3 | Event vocabulary shared by ACL2, Lean and ProVerif: `ClientSend`, `ServerAccept`, `SessionCreated`, `FactorProved`, `Registered`, `Updated`, the corruption events, and so on, each with exact parameters | W1.2 | `GOALS.md` §Events; every goal in W1.4 uses only these events | Agent | todo |
-| W1.4 | Precise statements of G1–G9. For each: an informal sentence; a formal statement over the events; corruption conditions; agreement level and the data agreed on; assumptions used; gaps it depends on; the spec clauses it relies on, with line numbers | W1.3 | `GOALS.md` §Goals is complete for G1–G9 | Agent | todo |
-| W1.5 | Traceability from the spec to the goals: map every MUST, SHOULD and MUST NOT in the draft to a goal, an assumption, or "not security-relevant", and every goal clause back to spec text. Anything unmapped becomes a new gap or goal | W1.4 | Traceability matrix in `GOALS.md`; gaps table updated | Agent | todo |
-| W1.6 | Regulatory check: show which goals deliver the level-of-assurance-high properties (two factors from different categories, protection against high attack potential, replay resistance, sole control) and the EUDI WSCA expectations, or record each one as out of scope | W1.4 | `GOALS.md` §eIDAS mapping | Agent | todo |
-| W1.7 | Sanity specifications per goal, run later in W4.5: an honest witness trace showing the goal is not vacuous, and for each corruption condition a counterexample trace once that condition is dropped, showing the condition is necessary | W1.4 | `GOALS.md` §Sanity tests lists the witness and the counterexamples for every goal | Agent | todo |
-| W1.8 | Statement approval: Peter, with Stefan where the spec intent is unclear, approves each goal statement | W1.4–W1.7 | The approved commit hash is recorded per goal in `GOALS.md` | Peter | todo |
-| W1.9 | Sync the gaps table with new gaps found in W1.4–W1.6 | W1.5, W1.6 | Table and change log updated | Agent | todo |
-
-## WP2 Gap triage and spec fixes
-
-| ID | Item | Depends | Done when | Owner | Status |
-|----|------|---------|-----------|-------|--------|
-| W2.1 | Classify each gap as spec fix, assumption, proof obligation (for example, gap 8's lemma) or editorial | W1.5 | Class recorded in the gaps table | Agent | todo |
-| W2.2 | Draft the fix text for each spec-fix gap, one local commit per gap (not pushed) | W2.1 | One commit per gap on `formal-proof` | Agent | todo |
-| W2.3 | Settle the fixes with Stefan | W2.2 | Gap status set to Settled in spec or Modelled as assumption | Peter, Stefan | todo |
-| W2.4 | Gap 10: check Android StrongBox curves and ES384 and ES512 support in FIDO2 authenticators (reuse search) | W0.3 | `REUSE.md` entry; findings added to gap 10 | Agent | todo |
-| W2.5 | Gap 10: choose the device option (mixed suites, software keys wrapped by hardware, or post-quantum) and write the suite text | W2.4 | Decision recorded; spec commit | Peter, Stefan | todo |
+| W2.1 | `GAPS-LEDGER.md`: one current row per gap, with disposition (spec fix, assumption, "proof obligation assigned" or editorial), owner, closure evidence (PLAN §5.5) and goals; history kept separately; gap 8 split into 8a and 8b | W1.5 | Ledger committed and matching the gaps table | Agent | todo |
+| W2.2 | Fix text for each spec-fix gap, one local commit per gap | W2.1 | Commits on `formal-proof` | Agent | todo |
+| W2.3 | Settle the fixes with Stefan | W2.2 | Ledger dispositions final | Peter, Stefan | todo |
+| W2.4 | Reuse search: ES384 and ES512 support in FIDO2 authenticators; Apple and Google P-384 hardware status (Peter's report) | W0.5 | `REUSE.md` entry | Agent | todo |
+| W2.5 | Gap 10 profile text: per-role suite map, full OPAQUE configuration, 32-byte CEK derivation, FIDO and DE-PWD HKDF inputs, known-answer vectors | W2.4, W2.7 | Spec commit and vectors | Agent, Peter | todo |
+| W2.6 | Freeze: frozen draft revision, approved goal and threat-model hashes, ledger dispositions, suite profile, model and event-interface revision | W1.9, W2.3, W2.5 | Freeze record with hashes; consumers pin it | Peter | todo |
+| W2.7 | Gap 13 decision: the credential-identifier profile, plus the handling of registration evaluate on active or blocked slots | W2.1 | Decision recorded; spec commit | Peter, Stefan | todo |
 
 ## WP3 D-sym spike (P1)
 
 | ID | Item | Depends | Done when | Owner | Status |
 |----|------|---------|-----------|-------|--------|
-| W3.1 | Reuse check for the spike: LeanDY's port effort to Lean 4.36 (dependencies, API drift); where the DyLean code is; any Dolev–Yao work in ACL2 | W1.8 for G1 and G2 | `REUSE.md` entry with an effort estimate | Agent | todo |
-| W3.2 | Spike in ACL2: term-algebra subset, `derivable-p`, `valid-trace-p`, 1FA and 2FA wrapping, OPAQUE `create_session` over the ideal aPAKE, one 2FA service; the gap 1 attack trace; the G1 honest witness; a proof of G2 | W3.1 | Certifies under the gate; receipt saved | Agent | todo |
-| W3.3 | The same slice in LeanDY or DyLean | W3.1 | Builds under the gate; axiom audit clean | Agent | todo |
-| W3.4 | Comparison report (effort, proof size, automation, execution, trust base) and the D-sym decision | W3.2, W3.3 | Decision recorded in `PLAN.md` section 4 | Peter | todo |
+| W3.1 | Reuse check: reproduce DyLean natively on Lean 4.37-rc1; estimate the LeanDY port; search for Dolev–Yao work in ACL2. Equal budgets fixed for both candidates | W1.9 for G1, G2, G3 | `REUSE.md` entry with budgets | Agent | todo |
+| W3.2 | ACL2 spike. The slice: 1FA and 2FA wrapping, OPAQUE `create_session` over the ideal aPAKE, one 2FA service. Within it:<br>- a deduction relation with a checker proved sound and complete for the slice;<br>- one secrecy invariant;<br>- one correspondence under interleaving;<br>- one handler step on received bytes;<br>- the gap 1 attack | W3.1 | Certifies under the gate, or a documented failure | Agent | todo |
+| W3.3 | The same slice in DyLean (LeanDY as fallback) | W3.1 | Builds with a clean axiom audit, or a documented failure | Agent | todo |
+| W3.4 | Report the metrics for both candidates (port time, proof effort, cold build, memory, assumptions, remaining obligations, uncovered rules) and decide D-sym | W3.2, W3.3 | Decision in PLAN §4.4 | Peter | todo |
 
 ## WP4 Full symbolic model (P2)
 
 | ID | Item | Depends | Done when | Owner | Status |
 |----|------|---------|-----------|-------|--------|
-| W4.1 | FIDO2 `create_session` with an ideal WebAuthn authenticator, reusing the ePrint 2022/1029 model shape | W3.4 | Honest FIDO2 run executes | Agent | todo |
-| W4.2 | `2fa_registration` and `2fa_update` roles, for OPAQUE and FIDO2 | W3.4 | Honest runs execute | Agent | todo |
-| W4.3 | Cipher suites and suite binding (G9) | W3.4, W2.5 | Suite atom in the context configuration; honest runs on S384 and S521 | Agent | todo |
-| W4.4 | One executable attack trace for each open gap, valid under draft-04 and violating its goal | W4.1–W4.3 | One `attacks/gapN` file per open gap | Agent | todo |
-| W4.5 | Run the W1.7 sanity specifications for every goal | W4.1–W4.3 | Every witness and counterexample executes as specified | Agent | todo |
-| W4.6 | Optional ProVerif cross-check, reusing published FIDO2 models | W4.4 | Results compared with the gap list in `REUSE.md` | Agent | todo |
+| W4.1 | FIDO `create_session`: distinct key roles, gap 4 variants, relying-party checks; platform and roaming witnesses | W3.4 | Witnesses execute | Agent | todo |
+| W4.2 | G7 transitions and commit rule (enrolment, update, recovery) and administrator unlock, for both mechanisms; tests for a retry and an old finalize in flight | W3.4 | Witnesses and negative tests execute | Agent | todo |
+| W4.3 | Per-role suites, G9 receiver checks, two contexts sharing identifiers (G8) | W3.4, W2.5 | Witnesses execute | Agent | todo |
+| W4.4 | Attempt policy (reservations, tallies N and K, epochs) and the registration-evaluate interface (gap 13) | W3.4, W2.7 | Invariant checks execute | Agent | todo |
+| W4.5 | Closure evidence per ledger row: attack traces and witnesses | W4.1–W4.4, W2.1 | Every open row has its evidence | Agent | todo |
+| W4.6 | Run the W1.7 sanity specifications on the frozen model | W2.6, W4.5 | All pass on the freeze revision | Agent | todo |
+| W4.7 | Full deduction relation for the selected algebra: terminating checker, soundness and completeness modulo equations, coverage table | W4.1–W4.4 | Certified | Agent | todo |
+| W4.8 | Optional ProVerif or Tamarin cross-check on the same slice, using published FIDO2 artifacts | W4.5 | Results and measured effort in `REUSE.md` | Agent | todo |
 
-## WP5 Symbolic proofs (P3)
+## WP5 Symbolic proofs and contract (P3)
 
-| ID | Item | Depends | Done when | Owner | Status |
-|----|------|---------|-----------|-------|--------|
-| W5.1 | Regularity lemmas for long-term secrets | W4.5 | Certified | Agent | todo |
-| W5.2 | G3: secrecy and forward secrecy | W5.1 | Certified for the fixed variant | Agent | todo |
-| W5.3 | G1 and G4: agreement, including injectivity | W5.2 | Certified | Agent | todo |
-| W5.4 | G2, G7, G8 and G9 | W5.1 | Certified | Agent | todo |
-| W5.5 | G5: guess counting, using the gap 2 resolution | W5.2, W2.3 | Certified | Agent | todo |
-| W5.6 | G6: server compromise, with the CAK dual-use lemma (gap 8) | W5.2 | Certified | Agent | todo |
-| W5.7 | `HANDLER-CONTRACT.md`: per message, the checks, state and outputs | W2.3 | Reviewed against the model | Agent | todo |
+All depend on W2.6, W4.6 and W4.7.
+
+| ID | Item | Done when | Owner | Status |
+|----|------|-----------|-------|--------|
+| W5.1 | Regularity lemmas for long-term secrets | Certified | Agent | todo |
+| W5.2 | G3 symbolic secrecy and forward secrecy (matching endpoints, erasure) | Certified | Agent | todo |
+| W5.3 | G1 and G4 correspondences, including injectivity and pending-request consumption | Certified | Agent | todo |
+| W5.4 | G2, G8, G9 receiver checks | Certified | Agent | todo |
+| W5.5 | G7 commit rule | Certified | Agent | todo |
+| W5.6 | G5 accounting invariant, covering every evaluation under the active key | Certified | Agent | todo |
+| W5.7 | G6 under the device-operation interface, with the CAK cross-use lemma (8b) | Certified | Agent | todo |
+| W5.8 | `HANDLER-CONTRACT.md` from the freeze, with its hash pinned | Reviewed against the model | Agent | todo |
+| W5.9 | Trace schema and L1 exporter (independent of L3) | Schema pinned; exporter runs | Agent | todo |
 
 ## WP6 Wire format, L2 (P4)
 
 | ID | Item | Depends | Done when | Owner | Status |
 |----|------|---------|-----------|-------|--------|
-| W6.1 | Reuse evaluation of Kestrel `json`, `json-parser` and `std/strings/base64` | W5.7 | `REUSE.md` entry and decision | Agent | todo |
-| W6.2 | base64 and base64url (no padding): round trip and injectivity | W6.1 | Certified | Agent | todo |
-| W6.3 | JSON parse and serialise; canonical form; duplicate-member rejection (gap 9) | W6.1 | Certified | Agent | todo |
-| W6.4 | JWS and JWE compact serialisation; the `jwe_hash` byte theorem | W6.2, W6.3 | Certified | Agent | todo |
-| W6.5 | `LP()` and the fixed transcript encoding (gap 7) | W6.2 | Certified | Agent | todo |
-| W6.6 | Abstraction α and γ, with α(γ(m)) = m | W6.3–W6.5 | Certified | Agent | todo |
+| W6.1 | Reuse evaluation: Kestrel `json`, `json-parser`, bridge, `std/strings/base64` | W5.8 | `REUSE.md` decision | Agent | todo |
+| W6.2 | Strict base64 and base64url | W6.1 | Certified | Agent | todo |
+| W6.3 | JSON value domain, semantic equality, UTF-8, duplicate rejection | W6.1 | Certified | Agent | todo |
+| W6.4 | Compact serialisation keeping the original segments; `jwe_hash` | W6.2, W6.3 | Certified | Agent | todo |
+| W6.5 | `LP()` and transcripts | W6.2 | Certified | Agent | todo |
+| W6.6 | Partial parser, α and γ, defined post-state for every accepted or rejected input | W6.3–W6.5, W6.7 | Certified | Agent | todo |
+| W6.7 | WebAuthn trust boundary: proved codecs, or a trusted verifier with attestation policy and boundary tests (evaluate EverCBOR) | W2.6 | Decision and contract recorded | Agent, Peter | todo |
 
 ## WP7 Implementation, L3 (P5)
 
 | ID | Item | Depends | Done when | Owner | Status |
 |----|------|---------|-----------|-------|--------|
-| W7.1 | Constrained crypto interfaces, with functional-correctness constraints only, parameterised by suite | W6.6 | Certified | Agent | todo |
-| W7.2 | Attachments: HMAC-SHA-384, HKDF, Concat KDF; P-384 and P-521 ECDH and ECDSA; AES-256-GCM; RFC 9380 hash-to-curve; WebAuthn verification; OPAQUE foreign call | W7.1 | Each passes its RFC or NIST test vectors | Agent | todo |
-| W7.3 | Handlers and concrete state | W7.1 | Honest runs execute end to end on bytes | Agent | todo |
-| W7.4 | Refinement theorem under `PerfectCrypto` | W7.3, WP5 | Certified | Agent | todo |
-| W7.5 | Test vectors: RFC vectors plus generated R2PS vectors; interop both directions | W7.2, W7.3 | Vectors committed in `proofs/traces/` | Agent | todo |
-| W7.6 | `TRUST.md` | W7.4 | Lists the kernel, the trust tags, the attachments and `PerfectCrypto` | Agent | todo |
+| W7.1 | Crypto interfaces by suite, with the attachment-obligation table | W6.6 | Certified | Agent | todo |
+| W7.2 | Attachments and external contracts (OPAQUE, the WebAuthn verifier if trusted), with certificates | W7.1, W6.7 | Each passes independent vectors; contracts recorded | Agent | todo |
+| W7.3 | Handlers and state; witness implementations for development runs | W7.1 | End-to-end runs on bytes (development gate) | Agent | todo |
+| W7.4 | Refinement under the PLAN §4.1 predicates | W7.3, WP5 | Certified | Agent | todo |
+| W7.5 | Independent interop both ways at the claimed layer, vectors with expected accept, reject and post-state, and the concrete exporter | W7.2, W7.3, W5.9 | Passes with expected counts | Agent | todo |
+| W7.6 | `TRUST.md`, audited against the actual attachment versions | W7.2, W7.4 | Audited | Agent | todo |
 
-## WP8 Lean computational proof (P6, from spec freeze)
+## WP8 Lean computational proofs (P6)
 
 | ID | Item | Depends | Done when | Owner | Status |
 |----|------|---------|-----------|-------|--------|
-| W8.1 | Reuse audit: VCVio `AKE/UAKE`, `Interaction/UC`, `SymmEncAlg`, `SignatureAlg`, `DiffieHellman`; ePrint 2025/1700 | W2.3 | `REUSE.md` entry | Agent | todo |
-| W8.2 | Gap-DH assumption and an AEAD game, written to be contributed to VCVio | W8.1 | Builds; axiom audit clean | Agent | todo |
-| W8.3 | LN1: the computational model | W8.2 | Builds | Agent | todo |
-| W8.4 | LN2: the bad-event theorem bounding `Pr[¬PerfectCrypto]` | W8.3 | Proved, with explicit terms | Agent | todo |
-| W8.5 | LN3: framework lemmas (sign-then-encrypt with header binding, aPAKE key to channel, replay cache, nonce echo) | W8.3 | Proved | Agent | todo |
-| W8.6 | LN4: replay of the L1 and L3 traces | W7.5, W8.3 | Every regression trace replays | Agent | todo |
+| W8.1 | Reuse audit at VCVio pin `1527575`, declaration by declaration | W2.6 | `REUSE.md` entry | Agent | todo |
+| W8.2 | AEAD-with-associated-data game, and the DH assumption the reduction requires | W8.1 | Builds; clean audit | Agent | todo |
+| W8.3 | LN1 model, with sampling laws and resource budget | W8.2 | Builds | Agent | todo |
+| W8.4 | LN2 authenticity reduction, with a ledger of terms and one worked budget | W8.3, W8.5 | Proved | Agent | todo |
+| W8.5 | LN3 lemmas: 1FA public-key and 2FA shared-key composition, aPAKE to channel, replay, nonce echo | W8.3 | Proved | Agent | todo |
+| W8.6 | LN4 replay against the pinned schema, both exporters, the frozen contract and the expected post-states | W5.9, W7.5, W8.3 | Every regression trace replays | Agent | todo |
+| W8.7 | Transfer record per goal: the theorem, or the named residual assumption (PLAN §4.2) | W8.4, W8.8, W8.9 | PLAN §4.2 table filled | Agent | todo |
+| W8.8 | LN-P: G3 privacy game and reduction | W8.3, W8.5 | Proved | Agent | todo |
+| W8.9 | LN-G: G5 budget and probability theorem | W8.3, W4.4 | Proved | Agent | todo |
 
 ## WP9 Production implementation (P7)
 
 | ID | Item | Depends | Done when | Owner | Status |
 |----|------|---------|-----------|-------|--------|
-| W9.1 | D-impl decision, SPARK or Rust, based on where the server runs | W3.4 | Recorded in `PLAN.md` section 10 | Peter | todo |
-| W9.2 | Install the chosen toolchain on the 9950 | W9.1 | Toolchain version recorded | Agent | todo |
-| W9.3 | Implementation of the protocol core against the handler contract | W9.2, W5.7 | Builds; proves no runtime errors (SPARK) or passes Kani (Rust) | Agent | todo |
-| W9.4 | Conformance harness: vectors, trace replay, differential fuzzing against L3 | W9.3, W7.5 | Passes everything | Agent | todo |
+| W9.1 | D-impl decision; record the chosen PLAN §4.5 row | W3.4 | Recorded | Peter | todo |
+| W9.2 | Install the toolchain on the 9950 | W9.1 | Version recorded | Agent | todo |
+| W9.3 | Protocol core against the handler contract | W9.2, W5.8 | SPARK: GNATprove absence-of-runtime-error proof. Rust: named Kani harnesses with input and loop bounds | Agent | todo |
+| W9.4 | Conformance: an independent peer each way, cookbook fixtures as extra evidence, expected post-states, differential testing against L3 | W9.3, W7.5 | Passes with expected counts | Agent | todo |

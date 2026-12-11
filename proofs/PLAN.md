@@ -1,389 +1,412 @@
 # R2PS formal proof plan
 
-Status: planning, revision 3 (2026-12-11). Nothing is built yet. Baseline: `draft-santesson-r2ps.md` at upstream commit `fc13cd4` (draft dated 2026-10-30).
+Status: planning, revision 4 (2026-12-11). Nothing is built yet. Baseline: `draft-santesson-r2ps.md` at upstream commit `fc13cd4` (draft dated 2026-10-30).
 
-This plan proves the security of R2PS, assuming its building blocks (OPAQUE, JWS, JWE, ECDSA, ECDH-ES, AES-GCM, HKDF, WebAuthn) are secure, and yields a proven reference implementation. In revision 1, ACL2 carried the symbolic proof and the implementation, and Lean 4 carried the computational proof that justifies the symbolic crypto assumption, plus a reusable framework. The first reuse survey (section 3) found Lean frameworks for symbolic proofs, so where the symbolic layer lives is now an open decision (D-sym, section 4).
+Revision 4 applies two rounds of critical review by a Codex agent and Peter's decisions. The review files are in `~/Documents/r2ps-review/` on Peter's Mac:
+- `round1/REVIEW-codex.md`, R1-01 to R1-33;
+- `round2/REVIEW-codex-round2.md`, R2-01 to R2-17;
+- `round2/CONFIRM-codex.md`, the confirmation;
+- `round1/RESPONSE-claude.md` and `round2/RESPONSE-claude-round2.md`, our responses.
 
-Gaps are tracked in the living table [R2PS formal-proof gaps](https://claude.ai/artifact/AfQHcovSqxKcYZQZoeUkyd), which is authoritative for gap status.
+The plan proves the security of R2PS, assuming its building blocks (OPAQUE, JWS, JWE, ECDSA, ECDH-ES, AES-GCM, HKDF, WebAuthn) are secure, and produces a proven reference implementation. Gaps are tracked in the living table [R2PS formal-proof gaps](https://claude.ai/artifact/AfQHcovSqxKcYZQZoeUkyd), which is authoritative for gap status (14 gaps on 2026-12-11).
 
 ## 0. Background for agents
 
 **The protocol.** R2PS (Remote Two-factor Protected Services) is an IETF Internet-Draft by Stefan Santesson (IDsec Solutions) and Peter Altmann (SIROS Foundation). Clients send stateless requests to a remote service, for example a remote WSCA/WSCD for EUDI wallets.
 - Each message is a JWS signed by the sender's context key, wrapped in a JWE.
-- In 1FA mode, the JWE uses ECDH-ES to the recipient's static key, which proves possession of the device key.
-- In 2FA mode, it uses a session key from a second-factor protocol: OPAQUE for a PIN or password, or FIDO2 with user verification.
+- In 1FA mode, the JWE uses ECDH-ES to the recipient's static key, and the inner JWS shows possession of the device key.
+- In 2FA mode, the JWE uses a session key from a second-factor protocol: OPAQUE for a PIN, or FIDO2 with user verification.
 - DE-PWD hardens short PINs with a device-held key.
 
 **The repo.** This directory is a clone of `github.com/Razumain/r2ps-ietf-draft`, which uses the standard i-d-template.
-- The spec source is `draft-santesson-r2ps.md` (kramdown-rfc). Line references in our documents are to upstream commit `fc13cd4`.
-- All proof work is on the local branch `formal-proof`; `main` tracks upstream.
+- The spec source is `draft-santesson-r2ps.md`. Line references are to upstream `fc13cd4`.
+- All work is on the local branch `formal-proof`; `main` tracks upstream.
 - Pushing is disabled on purpose. Never push, re-enable push or open a PR without Peter's explicit request.
-- Commit as `AltmannPeter <peter@siros.org>`, which is already set in the repo config.
+- Commits use the identity `AltmannPeter <peter@siros.org>`, which is already in the repo config.
 
 **The machine.** `9950-proof`, reached with `ssh peter@192.168.8.167`.
-- ACL2 is at `~/acl2`, with Kestrel books.
-- Lean 4.36.0 is installed via elan. `~/mcp` has the VCVio and mathlib pins to reuse.
+- ACL2 is at `~/acl2` (Kestrel books).
+- Lean 4.36.0 is installed via elan. `~/mcp` has the VCVio and mathlib pins.
 - `~/bin/gate.sh` shows the capped gate pattern. Receipts go to `~/receipts`.
 
 **What to read first.**
-1. `proofs/WORKPLAN.md`: the work items, their dependencies and status. Pick items from it and update their status in your commits.
-2. This plan.
-3. `proofs/REUSE.md`: log your reuse search there before any proof.
-4. The gaps table (link above), which is authoritative for gap status. If you can't open it, ask Peter.
+1. `proofs/WORKPLAN.md`: items, dependencies, status. Update status in the same commit as the work, with the item id in the message.
+2. `proofs/GOALS.md`: threat model and goal statements.
+3. This plan.
+4. `proofs/REUSE.md`: log your reuse search there before any proof.
+5. The gaps table; ask Peter if you can't open it.
 
-**Confidentiality.** The draft is public, so it may be delegated to third-party models. Statement approval and spec decisions are Peter's.
+**Confidentiality.** The draft is public, so it may be delegated to third-party models. Statement approval, policy and spec decisions are Peter's.
 
 ## 1. Working rules
 
-- **Machine.** All work happens on the 9950 proof machine (`9950-proof`, Ryzen 9 9950X3D, 32 threads, 121 GiB) in `~/r2ps-ietf-draft`.
-- **Branch.** Work goes on the local branch `formal-proof`; upstream `main` is left untouched so it can be merged in.
-- **Commits.** Local commits only. Pushing is disabled. Nothing is pushed and no PR is opened without Peter's explicit request.
-- **Spec fixes.** Each spec fix that closes a gap is one local commit to `draft-santesson-r2ps.md`.
-- **Reuse first.** Before proving anything, search for existing definitions, lemmas, proofs and models that can be reused: VCVio, LeanDY, DyLean, Mathlib, Kestrel and the other ACL2 community books, published Tamarin, ProVerif, CryptoVerif and EasyCrypt models, and ePrint and arXiv papers. Record every search in `proofs/REUSE.md`, with what was found, what was not, links and the decision taken. A proof task without a `REUSE.md` entry does not start.
-- **Gates.** Proof runs use the machine's memory caps (`~/.local/bin/capped`, `proofs.slice`) and leave a receipt in `~/receipts`. ACL2 forbids `skip-proofs` and `defaxiom`; trust tags are allowed only in audited attachment books. Lean forbids `sorry`, and the axiom audit must show only `propext`, `Classical.choice` and `Quot.sound`.
+- **Where and how to commit.** On the 9950, local branch `formal-proof`, local commits only. Each spec fix that closes a gap is one commit to the draft.
+- **Reuse first.** Before proving anything, search VCVio, DyLean, LeanDY, Mathlib, Kestrel and the other ACL2 books, Cryptis, published ProVerif, Tamarin, CryptoVerif and EasyCrypt models, and ePrint and arXiv.
+  - Record each search in `proofs/REUSE.md`, classifying each asset as a definition, a proved property, a partial parameter set or a test fixture.
+  - A negative result records corpus, revision, search terms and date.
+  - A proof task without a `REUSE.md` entry does not start.
+- **Statements before proofs.** No proof of a goal starts until its statement and the threat model are approved, recorded as two hashes in `GOALS.md` (W1.8).
+  - An approval reopens when a relevant policy, profile or spec clause changes.
+  - Only affected approvals are invalidated.
+- **Gates.** Every gate states:
+  - a command;
+  - an input corpus and its version;
+  - expected case counts, or the names of the proofs and harnesses;
+  - resource bounds;
+  - a receipt from a fresh checkout of the approved revision, under `~/.local/bin/capped` and `proofs.slice`.
+
+  ACL2 forbids `skip-proofs` and `defaxiom`, and trust tags are allowed only in audited attachment books. Lean forbids `sorry`, and its transitive axiom audit must show only `propext`, `Classical.choice` and `Quot.sound`. A sanity witness evaluated natively counts as an executable test, not as a proof.
+- **What a release may claim.** Every implementation-level claim names the correspondence assumptions it rests on (section 4.3).
 
 ## 2. Security goals
 
-| ID | Goal | Statement |
-|----|------|-----------|
-| G1 | Server-side agreement | If the server accepts a 2FA request of type T with data D for (context, client_id), then that client's CSK signed exactly (T, D, nonce, JWE header), within a session that `create_session` set up after the user proved the registered second factor. The session is unexpired, its task allows T, and the request is accepted at most once. |
-| G2 | Mode enforcement | A service type that requires 2FA is never accepted under 1FA. |
-| G3 | Confidentiality | Request and response `data` stay secret, with forward secrecy for 2FA once the session key is destroyed. |
-| G4 | Response authentication | The client accepts a response only if the server produced it for that request. |
-| G5 | Two-factor property | An attacker holding only the device keys gets at most one second-factor guess per online attempt; one holding only the second factor gets nothing. |
-| G6 | Server compromise | After the OPRF key and credential records leak, an offline dictionary attack still needs the CAK when DE-PWD is used. |
-| G7 | Enrolment | A second factor is registered only with valid authorization, and replaced only inside a `2fa_update` session. |
-| G8 | Context separation | No message, key or session from one context is accepted in another. |
-| G9 | Suite binding | Both parties use the cipher suite configured for the context; an attacker cannot downgrade it. |
+`GOALS.md` holds the threat model, the assumptions (A1 onward) and, from W1.4, the precise statements. Each statement records:
+- claim type, role and mode;
+- the quantified adversary and the parameters;
+- the observable outcome and the corruption timing;
+- the spec variant, assumptions and exclusions;
+- the spec clauses it relies on.
 
-Each goal is stated with explicit corruption conditions.
+The summaries below are not the statements.
 
-## 3. Reuse inventory (first survey, 2026-12-11)
+| ID | Goal | Claim type | Summary |
+|----|------|-----------|---------|
+| G1 | Server-side agreement | Correspondence, injective | When the server accepts a 2FA service request, there is an earlier matching client send. The match covers context, client, signer key, session, mode, service type, nonce, `data`, and `jwe_hash` (the digest of the encoded protected header; IV and ciphertext are not covered). The acceptance also requires a completed factor session, a task that allows the type, and an unexpired session. Provenance is over the signed input, not over the signature bytes, because ECDSA signatures are malleable. Attributes derived from the session or the digest are kept apart from fields the CSK signs directly. Each request is accepted at most once. |
+| G2 | Mode enforcement | Receiver check | Dispatch follows an independent service-mode policy. A type that requires 2FA is never accepted under 1FA, and unknown types are rejected. |
+| G3 | Confidentiality | Symbolic secrecy plus a computational privacy game | Symbolically: keys and eligible `data` are not derivable. Computationally: a left/right game over equal-length eligible payloads in both directions, with permitted metadata and queries. Forward secrecy covers matching endpoints, erasure, and corruption allowed after completion, per mechanism, with 1FA responses in scope. |
+| G4 | Response authentication | Correspondence | The client accepts a response only if it matches a pending request entry (peer, context, mode, session, request identity). That entry is consumed on acceptance. Covers authenticated service responses and errors; transport errors are out of scope. |
+| G5 | Bounded guessing | Accounting invariant plus a probability bound | Up to the first unauthorized acceptance or replacement, for one credential generation: useful evaluations ≤ the policy budget (section 7.4 and A1). Success probability ≤ the mass of the most likely allowed guesses, which is min(1, q/M) when uniform, plus the cryptographic deviation. FIDO has its own G5, for local UV under the authenticator's policy. |
+| G6 | Server compromise | Conditional bound | After database disclosure (OPRF key and records), offline guessing needs access to the client's DE-PWD device operation. This holds under a stated device-operation interface; key extraction, signing access and UV-gated operations are separate corruptions. |
+| G7 | Credential change | Authorization and commit | Three transitions change the credential generation:<br>1. first enrolment: empty slot plus out-of-band authorization;<br>2. update: current credential plus a `2fa_update` task over one complete two-round run;<br>3. recovery: blocked credential plus out-of-band authorization scoped to principal and context.<br>Each is one logical commit (section 5.4). |
+| G8 | Context separation | Receiver check | With at least two contexts that share local identifiers, the receiver looks up keys and sessions per context, and nothing from one context is accepted in another. |
+| G9 | Suite enforcement | Receiver check | The received JOSE algorithm, key type, curve, mode and header match the per-role suite map in the authenticated context configuration. This is enforcement of configuration, not resistance to downgrade in a negotiation. |
 
-`REUSE.md` continues this list per proof task.
+## 3. Reuse inventory (as corrected 2026-12-11)
+
+`REUSE.md` holds the dated log, including the corrections made after review.
 
 ### ACL2 (books on the 9950, ACL2 `bc6f4f49`)
-| Asset | Use | Missing |
-|-------|-----|---------|
-| Kestrel `crypto/sha-2`: SHA-224, SHA-256, SHA-384, SHA-512 | hashes, `jwe_hash`, transcripts | none |
-| Kestrel `crypto/hmac`: HMAC-SHA-256, HMAC-SHA-512 | HKDF base | HMAC-SHA-384, HKDF, Concat KDF |
-| Kestrel `crypto/ecurve`: prime fields, generic short-Weierstrass, secp256k1 | template for P-384 and P-521 | P-384 and P-521 parameters, point encoding |
-| Kestrel `crypto/ecdsa`: deterministic ECDSA (RFC 6979) on secp256k1 | template for ES384 and ES512 | NIST curves |
-| Kestrel `crypto/aes` block spec; `crypto/interfaces` and `attachments` (`definterface-*`) | AES-256 block; the constrained-function-plus-attachment pattern for L3 | GCM mode |
-| Kestrel `json` (ABNF grammar, values) and `json-parser`; `std/strings/base64` | wire format (L2) | base64url without padding, duplicate-member rejection, round-trip theorems |
-| Kestrel `c/atc` (ACL2 to proved C), `java/atj` (ACL2 to Java) | possible code generation | Ada or Rust |
-| A Dolev–Yao protocol library | none found in the local books | everything |
+| Asset | Kind | Use | Missing |
+|-------|------|-----|---------|
+| Kestrel `crypto/sha-2` (224, 256, 384, 512) | definitions and tests | hashes, transcripts | none |
+| Kestrel `crypto/hmac` (SHA-256, SHA-512); `crypto/attachments` | definitions; attachment examples | the HMAC used by HKDF | HMAC-SHA-384, HKDF |
+| Kestrel `crypto/ecurve` (generic short-Weierstrass, secp256k1), `crypto/primes` (P-256 orders) | definitions; partial parameters | base for P-384 and P-521 | P-384 and P-521 parameters, verifier correctness, point validation and encodings |
+| Kestrel `crypto/ecdsa` (deterministic secp256k1 signing) | signing definitions | template | verification, joint sign/verify properties, NIST curves |
+| Kestrel `crypto/aes` block spec; `crypto/interfaces` (`definterface-*`) | definitions; the interface pattern | AES-256 block; L3 interfaces | GCM |
+| `std/strings/base64` | a proved theorem: decoding an encoding gives back the input | padded base64 | strict acceptance, base64url without padding |
+| Kestrel `json`, `json-parser`, the parser-to-value bridge | definitions | L2 | encodable value domain (the value type admits all rationals), UTF-8 validation, duplicate rejection |
+| Kestrel `c/atc`, `java/atj` | code generators | possible | Ada or Rust |
+| A Dolev–Yao library in ACL2 | none found | | everything |
 
-### Lean 4
-| Asset | Use | Caveats |
-|-------|-----|---------|
-| [VCVio](https://github.com/Verified-zkEVM/VCV-io) (Lean 4.36.0; the `~/mcp` pin is `1527575`): `SignatureAlg`, `SymmEncAlg` (IND-CPA, IND-CCA), `AsymmEncAlg` (IND-CCA), `KeyEncapMech`, `DataEncapMech`, `MacAlg`, `PRF`, `HardnessAssumptions/DiffieHellman` (DLog, CDH, DDH), `AKE/UAKE`, `Interaction/UC`, `FujisakiOkamoto` | LN1 primitive games; UC for the aPAKE assumption; AKE patterns | No gap-DH or strong-DH; check UAKE against our needs |
-| VCVio `Interop/Aeneas` (hax 0.5 and Aeneas, Rust lifted into `OracleComp`) | path from Rust code to VCVio | Experimental; covers only small functions today |
-| [LeanDY](https://github.com/SecPriv/leandy) ([paper](https://arxiv.org/pdf/2607.03406)): DY*-style symbolic library, trace and type-based proofs, stateful unbounded protocols | candidate for the symbolic layer | LGPL-3; pinned to Lean 4.24.0-rc1 (port to 4.36 needed); small example set |
-| DyLean ([Wallez and Cremers, ePrint 2026/1493](https://eprint.iacr.org/2026/1493)): customisable symbolic semantics and equational theories, DY*-style loops | candidate for the symbolic layer | Code not located yet |
-| [Lean 4 formalisation of symbolic-to-computational soundness (ePrint 2025/1700)](https://eprint.iacr.org/2025/1700) | possible formal link between symbolic and computational layers | Research; scope to be checked |
+### Lean 4 and other provers
+| Asset | Kind | Use | Caveats |
+|-------|------|-----|---------|
+| [VCVio](https://github.com/Verified-zkEVM/VCV-io) at the build pin `1527575` (Lean 4.36.0): `SignatureAlg` (EUF-CMA, SUF-CMA), `SymmEncAlg`, `AsymmEncAlg`, `KeyEncapMech`, `MacAlg`, `PRF`, `HardnessAssumptions` (DLog, CDH, DDH, SDH, t-SDH), generic group model, `Interaction/UC`, reduction-budget examples | definitions and framework | LN1–LN2 | No AEAD-with-associated-data game. `AKE/UAKE` is one-way authentication only, with no compromise or forward secrecy. The DH assumption is chosen by the reduction (Gap-CDH is not present). Record imports at declaration level. |
+| VCVio `Interop` (hax and Aeneas) | experimental bridge | Rust route | Small coverage; its own trust base |
+| [DyLean](https://github.com/BobDyLean/dylean) `066c6f9` (Lean 4.37.0-rc1), [ePrint 2026/1493](https://eprint.iacr.org/2026/1493) | symbolic framework | primary Lean candidate for D-sym. Its SignedDH example has security theorems and an honest-run witness | Different toolchain. The witness's axiom footprint differs from its theorems', so treat witnesses as tests |
+| [LeanDY](https://github.com/SecPriv/leandy) `e070598` (Lean 4.24.0-rc1, LGPL-3) | symbolic framework | alternative candidate | Needs a port; few examples |
+| [Cryptis](https://github.com/arthuraa/cryptis/tree/60d04787d78f6d6295a61c884eb3ad15f428930d/examples/opaque) `60d0478` (Rocq/Iris), [arXiv 2612.06040](https://arxiv.org/abs/2612.06040) | machine-checked symbolic OPAQUE (HMQV instantiation): agreement, forward secrecy, compromise, offline guessing | reuse its statements, threat scenarios and oracle interfaces in WP1 | Different logic; not the RFC 9807 3DH composition |
+| [Lean 4 symbolic-soundness formalisation, ePrint 2025/1700](https://eprint.iacr.org/2025/1700) | theorem for same-shape expressions under specific encryption hypotheses | prior art for C-P1 | Not a ready theorem for this active, stateful protocol |
 
-### Published analyses
-| Work | Use |
-|------|-----|
-| OPAQUE UC proof (Jarecki, Krawczyk, Xu; paper only) | the aPAKE assumption; no mechanised OPAQUE proof was found |
-| OEKE proof in CryptoVerif | pattern for a mechanised password-AKE proof |
-| [Barbosa, Boldyreva, Chen, Warinschi, ePrint 2020/756](https://eprint.iacr.org/2020/756) (WebAuthn and CTAP2 provable security) | the WebAuthn assumption for the `fido2` mode |
-| [Bindel, Cremers, Zhao, ePrint 2022/1029](https://eprint.iacr.org/2022/1029) (CTAP 2.1 and WebAuthn 2, including post-quantum) | symbolic WebAuthn model to reuse for gaps 4–6 |
-| [ProVerif models of FIDO2 (Guan et al.)](https://cactilab.github.io/assets/pdf/jingjing2022fido2.pdf) | ProVerif cross-check |
-| JOSE sign-then-encrypt with header binding | none found; becomes our own LN3 lemma |
+### Published analyses and fixtures
+| Work | Kind | Use |
+|------|------|-----|
+| OPAQUE UC proof (Jarecki, Krawczyk, Xu); RFC 9807 §9.2 and §10 | paper proof; guidance | aPAKE assumption and its scope (single server key, no batching); attempt accounting |
+| [Barbosa et al., ePrint 2020/756](https://eprint.iacr.org/2020/756); [Bindel, Cremers, Zhao, ePrint 2022/1029](https://eprint.iacr.org/2022/1029) | **computational** proofs | security notions for the `fido2` mode |
+| [Guan et al., FIDO2Verif](https://github.com/CactiLab/FIDO2Verif) (ProVerif); [Schrempp, ETH](https://www.research-collection.ethz.ch/entities/publication/b0534f61-f14d-4ba2-8cc6-ba191ce1bb8d) (Tamarin) | symbolic models | symbolic WebAuthn interface. Both predate R2PS's raw-signing extension and ECDHE transcript |
+| OEKE in CryptoVerif | mechanised password-AKE proof | methodology |
+| [An, Dodis, Rabin](https://www.iacr.org/archive/eurocrypt2002/23320080/adr.pdf) | formal framework for joint signature and encryption (insider and outsider) | the LN3 composition definitions |
+| [RFC 7520 §6](https://www.rfc-editor.org/rfc/rfc7520.html#section-6), [JOSE cookbook](https://github.com/ietf-jose/cookbook) | fixtures | nested JWS/JWE test vectors (different algorithms) |
+| [Tamarin-to-Gobra/VeriFast refinement](https://github.com/viperproject/protocol-verification-refinement), [EverParse CBOR](https://github.com/project-everest/everparse/blob/master/README-cbor.md), [DeepMind theorem map](https://github.com/google-deepmind/code-verification/blob/main/docs/PAPER_MAP.md) | leads | implementation refinement; CBOR and COSE codecs; examples of theorem structure |
 
-## 4. Architecture and the D-sym decision
+## 4. Architecture
 
-Two theorems are needed, and they meet at one explicit hypothesis.
-- **(a) The design is secure.** The protocol meets G1–G9 against a Dolev–Yao network attacker, with crypto treated as perfect.
-- **(b) The code implements the design.** The executable handlers, running on bytes, refine the symbolic protocol.
+### 4.1 Three kinds of theorem
+1. **Symbolic design theorems (L1).** All goals, against a Dolev–Yao attacker.
+2. **Implementation refinement (L3 to L1).** Trace properties for the executable handlers.
+3. **Computational theorems (Lean):**
+   - an authenticity reduction bounding the authenticity bad events;
+   - a G3 privacy game and reduction;
+   - a G5 budget and probability theorem;
+   - a G6 post-compromise bound where one is promised.
 
-**PerfectCrypto.** Crypto functions in the implementation carry only functional-correctness constraints, such as `verify(pk(sk), m, sign(sk, m, r)) = t`, which real implementations satisfy. Security rests on a trace predicate `PerfectCrypto(tr)`, which forbids these bad events:
-- a verifying signature under an honest key that no honest party produced;
-- an AEAD ciphertext accepted under an honest key that was not honestly produced;
-- a collision of nonces, IVs or session ids;
-- a correct password guess beyond the counted online guesses.
+There is no global `PerfectCrypto`. Each needed good-event condition is its own predicate, for example `NoForgery(signer)`, `NoAEADForgery(key)`, `Fresh(nonce)` and `IVUnique(key)`, and each computational term says which predicate it discharges.
 
-Theorems (a) and (b) assume `PerfectCrypto`. The Lean computational proof (LN2) bounds `Pr[¬PerfectCrypto]`.
+### 4.2 Transfer obligations
+`PLAN.md` keeps one row per goal, filled in by W8.7. It names:
+- the source and target semantics;
+- the adversary and its resource overhead;
+- the observations;
+- whether the link is **checked** or **assumed**.
 
-**D-sym: where does the symbolic layer (a) live?** Open; decide at the end of P1.
+| Claim kind | What the link must show |
+|------------|-------------------------|
+| Safety (G1, G2, G4, G7, G8, G9) | Every real violation outside the goal's bad events induces a symbolic violation, covering initial state, rejection steps, exposure and erasure |
+| Privacy (G3) | Both challenge experiments and the allowed leakage are preserved |
+| Guessing (G5) | Every useful evaluation maps to an accounted event |
+| G6 | A post-compromise claim of its own |
+
+### 4.3 Assurance decision (Peter, 2026-12-11)
+Start with **(a)**: the links between the ACL2 handlers, the symbolic model and the Lean computational model are **named correspondence assumptions**. Every implementation-level claim states them, and LN4 checks them by replaying traces. Finite replay checks examples, not the link.
+
+Move to **(b)**, a checked bridge (a simulation proof, a certified translation, or a direct computational game over the implementation), only if needed; it then gets its own deliverable and budget. Sharing one logic is not sufficient on its own: two models in Lean still need a correspondence proof.
+
+### 4.4 D-sym: where L1 lives
+Open; decided by the P1 spike (W3.4).
 
 | Option | For | Against |
 |--------|-----|---------|
-| **ACL2 (revision 1)** | Same system as the implementation (L3), so (a) and (b) share definitions and the refinement is a formal ACL2 theorem; stable, mature prover | The Dolev–Yao library is built from scratch; secrecy lemmas are the most work |
-| **Lean, reusing LeanDY or DyLean** | Reuse instead of a new library; same system as the computational proof, with a possible formal soundness link (ePrint 2025/1700); same system as the Rust-to-Lean route (VCVio Interop) | LeanDY needs porting from Lean 4.24-rc1 and has few examples; DyLean code not located; if the implementation stays in ACL2, the design-to-code link becomes a hand-checked correspondence |
+| ACL2 | Same system as L3, so the refinement is an ACL2 theorem; mature prover | Dolev–Yao library built from scratch |
+| Lean (DyLean first, LeanDY second) | Reuse; same system as the computational proof and the Rust route | Toolchain differences (4.37-rc1, 4.24-rc1); the ACL2 L3 cannot refine a Lean L1 by an ACL2 theorem, so that link becomes an assumption under 4.3(a) |
 
-**P1 spike.** Model the same slice in both, then decide on evidence:
-- 1FA and 2FA wrapping;
-- OPAQUE `create_session` over the ideal aPAKE;
-- one generic 2FA service;
-- the gap 1 attack and the G2 proof.
+### 4.5 Executables per branch
+| D-sym | D-impl | Proved reference | Its refinement theorem | Production build | Assumed links |
+|-------|--------|------------------|------------------------|------------------|---------------|
+| ACL2 | Rust or SPARK | ACL2 L3 | L3 refines L1 (ACL2) | Rust or SPARK, conformance-tested | L1 to Lean |
+| Lean | Rust | ACL2 L3 (conformance-tested), or Rust core extracted to Lean | for the Rust core, via hax/Aeneas against a Lean L1 | Rust | ACL2 L3 to Lean L1, if the ACL2 L3 is kept |
+| Lean | SPARK | ACL2 L3 | none to the Lean L1 | SPARK, conformance-tested | ACL2 L3 to Lean L1 |
 
-**What each option means for the rest of the stack:**
-- **D-sym = ACL2:** sections 5 and 6 stand as written. The implementation is ACL2 L3. A production Rust or SPARK build is checked against it by testing.
-- **D-sym = Lean:** sections 5.1 and 6 move to LeanDY or DyLean. A proven production implementation would then be Rust verified through hax and Aeneas into Lean. ACL2 keeps L2 (wire format) and the executable reference oracle only, or drops out.
+Every branch keeps a proved reference apart from a conformance-tested production build, and names which properties each covers. Rust memory safety, a Kani result for a stated harness and SPARK absence of runtime errors each cover specific properties only.
 
-## 5. Symbolic part (a): the design is secure (layer L1)
+## 5. Symbolic part (L1)
 
-Written for ACL2; the same content applies if D-sym picks Lean.
+### 5.1 Term algebra and attacker
+- **Sorted constructors, destructors and projections:**
+  - `pk`, `sign` (the signed input is visible), `hash`;
+  - AEAD with associated data: `aead(k, iv, ad, m)`;
+  - a DH sub-algebra over validated points: `pk(x)`, `h2c(m)` and attacker points, with `dh(a, pk(b)) = dh(b, pk(a))`;
+  - KDFs with distinct purposes: `concatkdf` (JOSE, SHA-256), `hkdf` (labelled), `depwd`.
+- **Public metadata, observable errors and the allowed device operations** are listed explicitly.
+- **Deduction.** The deduction relation is defined inductively and independently. The executable checker `derivable-p` is proved terminating, sound and complete for that relation, modulo the equations:
+  - for the spike's constructors in W3.2;
+  - for the full algebra in W4.7, with a table of covered operations.
+- **`parts` and readable knowledge** are defined separately.
+- **The mapping** from concrete receiver operations to this algebra goes in the transfer table.
 
-### 5.1 Term algebra
-Messages are `fty` sum types:
-- atoms: agents, contexts, client_ids, nonces, timestamps, strings, keys, suite ids;
-- `pair`, and `hash(m)`;
-- `pk(sk)` and `sign(sk, m)`;
-- `senc(k, iv, m)` for AEAD under the 2FA session key;
-- a DH sub-algebra: `dh(secret, point)`, where a point is `pk(x)`, `h2c(m)` or attacker-made, and a normaliser makes `dh(a, pk(b))` equal to `dh(b, pk(a))`.
+### 5.2 Corruption and device events
+Corruption and device events are kept separate:
+- `extract-device(C)`;
+- `sign-access(C)`, an unrestricted signing API;
+- `uv-op(C)`, a UV-gated operation;
+- `depwd-op(C)`;
+- `db-leak(ctx)`, the OPRF key and records;
+- `server-control(ctx)`;
+- `leak-factor(C)`;
+- `reveal-session(sid)`, permitted only for sessions that neither are, nor match, the test session.
 
-Derived keys are distinct constructors: `concatkdf(z, alg, apu, apv)`, `hkdf(ikm, salt, info)` and `depwd(z, context, client_id)`. The 1FA JWE is `aead(concatkdf(dh(e, pkR), …), iv, hdr, m)` with a fresh ephemeral `e`.
+Erasure events at each endpoint remove the material that could rebuild a key, including ephemeral and cached state.
 
-The model is the same for every curve. The cipher suite is an atom bound to the context configuration. That is enough for G9 (no downgrade) and for the CAK dual-use lemma (gap 8): `dh(d, h2c(pw))` is both the DE-PWD input and the ECDH-ES secret an attacker obtains by sending `epk = h2c(pw)`.
+### 5.3 Ideal building blocks and profiles
+- **OPAQUE.**
+  - An ideal aPAKE with the guessing semantics of RFC 9807 §9.2: the client can learn the outcome from KE2.
+  - The full configuration is set in section 7.3.
+  - Identities are bound at byte level to client and server/context.
+  - Assumptions beyond the cited proof are stated: multiple keys, cross-context use, and the registration-evaluate interface (gap 13).
+- **WebAuthn.**
+  - The CSK, the credential key and the ephemeral ECDH keys are distinct roles.
+  - The draft's reading (assertion verified under the CSK) is a discrepancy variant; for the cited roaming extension the signing key is not the credential key.
+  - Honest platform and roaming witnesses use the keys and API their profile actually supports.
+  - The relying party checks challenge, origin, RP ID, type, UP, UV and the token.
+- **FIDO session key.** The ECDHE and transcript follow gap 7's fix if gap 11 makes them normative. Otherwise they are delegated to a named profile, with the claims that depend on it listed.
 
-### 5.2 Attacker
-- **Dolev–Yao.** Knowledge is closed under `analz` and `synth`. Derivability is decidable for this algebra, so `derivable-p` is executable.
-- **Corruptions:**
-  - `corrupt-device(C)` reveals CSK and CAK;
-  - `leak-factor(C)` reveals the password;
-  - `corrupt-server(ctx)` reveals SSK, the static ECDH key, the OPRF key and the credential records;
-  - `reveal-session(sid)` reveals a 2FA session key after it has expired.
+### 5.4 Protocol state, traces and commit rules
+- **Spec variants.** A `spec-variant` record carries one flag per gap disposition.
+- **Replay contract (A2).**
+  - Namespace: (context, client_id, nonce).
+  - Retention covers the whole interval in which the same signed input can pass validation.
+  - Check and insert are atomic.
+  - Persistence and linearisability are assumed for every admitted execution; restart is out of scope.
+  - At-most-once external effects only under an effect-commit contract.
+- **Pending OPAQUE login (gap 12).** Lookup and consumption are bound to role, context, client, credential generation, protocol, phase, task and expiry. Two variants:
+  - a single pending run per client and context;
+  - an authenticated continuation carrying `session_id`.
+- **Attempt accounting.** Per section 7.4.
+- **G7 commit rule.**
+  - Each transition names the slot, the expected old generation, the new record and the operation.
+  - The slot state is checked: empty, active, locked or blocked.
+  - Out-of-band authorization is bound to principal, context and registration, and is single-use with expiry.
+  - Validation, consumption, the generation change and invalidation of pending logins, challenges, reservations and update state form one logical commit. On failure the old generation is kept.
+  - The update response is built under the old protected exchange.
+  - An administrator unlock reopens a locked account. It is not a generation change.
 
-### 5.3 Ideal building blocks
-- **OPAQUE as an ideal aPAKE.**
-  - A server run `sid` yields a fresh `pakekey(sid)`, shared by client and server, only if the client's password input matches the stored record.
-  - Each server run gives the attacker at most one `test-pw(sid, guess)`.
-  - After `corrupt-server`, the attacker may run offline `test-pw` against the records. With DE-PWD, those tests need `dh(d, h2c(guess))` and hence the CAK.
-  - Ideal registration stores a record only on a `finalize` that carries valid authorization.
-- **WebAuthn as an ideal authenticator.** Reuse the Bindel–Cremers–Zhao model shape. An assertion is `sign(credsk, authData(rpIdHash, flags) ‖ hash(clientData(type, challenge, origin)))`. It carries UV only after a `user-verified(C)` event.
-- **Session keys.**
-  - OPAQUE: `pakekey(sid)`.
-  - FIDO2: `hkdf(dh(ec, pk(es)), nonce, dst ‖ transcript)`.
+### 5.5 Gap closure
+A versioned ledger (W2.1) gives each gap its disposition, owner, closure evidence and affected goals. Examples:
 
-### 5.4 Protocol and traces
-- **Traces** are explicit event lists.
-- **Validity.** `valid-trace-p` checks each honest step's precondition against the prefix, and checks that each attacker send carries a `derivable-p` message.
-- **Roles** cover:
-  - 1FA and 2FA wrapping;
-  - `create_session` over OPAQUE and FIDO2;
-  - `2fa_registration` and `2fa_update`;
-  - one 2FA-only and one 1FA-allowed generic service.
-- **Spec variants.** A `spec-variant` record carries one flag per gap fix, so "draft-04 as written" and each fixed version stay checkable.
+| Gap | Closure evidence |
+|-----|------------------|
+| 1 | Agreement and context binding, with an honest concurrent-run witness |
+| 2, 13 | The policy assumption A1, coverage of all evaluations under the active key, and the conditional budget |
+| 3 | A complete two-round update commits exactly one change (progress kept apart from safety) |
+| 4, 5, 11 | Distinct key roles and relying-party obligations; a successful ceremony; failed validation leaves state unchanged |
+| 6 | Atomic single-use consumption until expiry |
+| 7 | A frozen transcript grammar, injective on legal inputs; both sides derive the same key |
+| 8a, 8b | Response binding and mode check (G4, plus G3 where it applies); CAK cross-use lemma (G6, plus G3 where it applies) |
+| 9 | Duplicate detection on received JSON, nested `data` included (L2) |
+| 10 | Approved per-role profile, a feasible device, receiver enforcement |
+| 12 | Pending-login selection under the chosen variant |
+| 14 | Reconciled failure-response schema, with failed responses covered by codec and handler tests |
 
-### 5.5 Gap workflow
-1. `attacks/gapN.lisp` holds a concrete trace that is valid under draft-04 and violates the goal, checked by execution.
-2. The fix is settled with Stefan and committed to the draft.
-3. The fix becomes a variant flag.
-4. An `assert-event` shows the attack trace is invalid under the fixed variant, and it stays as a regression test.
-5. The gaps table is updated.
-
-Gaps settled as assumptions become explicit theorem hypotheses.
-
-### 5.6 Proof sequence
-1. **Regularity.** Long-term secrets never occur in `parts` of the traffic unless their owner is corrupted.
-2. **Key secrecy (G3).** Including forward secrecy.
-3. **Agreement (G1, G4).** Injectivity comes from the replay cache.
-4. **Local checks (G2, G7, G8, G9).**
-5. **Guess counting (G5).**
-6. **Compromise (G6).**
-
-### 5.7 Optional automatic cross-check
-A ProVerif or Tamarin model of the same abstraction, reusing the published FIDO2 models. It finds attacks within days and gives an independent check of the gap list. It is not a proof of record: section 11 explains why.
-
-### 5.8 Exit
-G1–G9 are proved for the fixed variant, every open gap has an executable attack trace, and the gate passes.
-
-## 6. Implementation part (b): the code implements the design (layers L2 and L3)
+## 6. Implementation part (L2, L3)
 
 ### 6.1 Layer L2: wire format
-- **Base64.** base64url without padding for the compact JOSE parts; standard base64 with padding for binary payload members. Both get round-trip and injectivity theorems.
-- **JSON.**
-  - The parser covers full RFC 8259 JSON (Kestrel's `json` and `json-parser` are evaluated for reuse); the serialiser emits one canonical form.
-  - Theorems: `parse(serialize(v)) = v`, and `serialize` is injective.
-  - Duplicate member names are rejected (gap 9).
-- **Compact serialisation.** JWE has five parts, JWS three. Theorems: round trip, and `jwe_hash` covers exactly the octets before the first `.`.
-- **`LP()`.** Injectivity, including the fixed transcript encoding for gap 7.
-- **Abstraction.** α maps bytes to terms and γ maps terms to bytes, with α(γ(m)) = m.
+- **Values.** An encodable JSON domain (integers, plus a decimal policy if needed, not arbitrary rationals), semantic equality for objects and numbers, and strict UTF-8.
+- **Duplicates.** Rejected at every object level (gap 9).
+- **Base64.** Strict alphabets: base64url without padding for compact JOSE, standard padded base64 for payload members. The existing base64 theorem is reused.
+- **Original bytes.** The compact segments are kept for JWS verification, JWE associated data and `jwe_hash`.
+- **Partial parser.** Every accepted input has a well-formed interpretation, and every accepted or rejected input has a defined handler post-state.
+- **`LP()` and transcripts.** Injectivity, plus α and γ.
+- **WebAuthn (W6.7).** One of two:
+  - proved codecs (authData, the hash of the received `clientDataJSON`, CBOR attestation objects, COSE keys, DER versus raw ECDSA);
+  - a trusted verifier with boundary tests and a stated attestation policy.
+
+  EverCBOR is to be evaluated.
 
 ### 6.2 Layer L3: implementation
-- **Handlers.** `server-step` and `client-step` map a state and bytes to a new state and bytes. The state holds:
-  - the session table;
-  - the replay cache;
-  - the credential store;
-  - the set of used tokens;
-  - guess counters;
-  - the context's suite configuration.
-- **Crypto.** Each primitive is a constrained function with functional-correctness constraints only, attached by `defattach`. The suite is a parameter (section 7):
+- **Handlers.** Over bytes, with entropy and time threaded through inputs.
+- **Crypto interfaces.** Parameterised by suite. For each primitive the attachment table records:
+  - its logical signature and admissibility witness;
+  - its coupled constraints (for example joint sign/verify);
+  - its guard obligations and the attachment certificate.
 
-| Primitive | Attachment source |
-|-----------|-------------------|
-| SHA-256, SHA-384, SHA-512 | Kestrel (present) |
-| HMAC-SHA-256, HMAC-SHA-512; HMAC-SHA-384 | Kestrel (present); SHA-384 variant new |
-| HKDF, Concat KDF | New, over HMAC |
-| ECDH and ECDSA on P-384 and P-521 (ES384, ES512); P-256 for legacy contexts | New, on Kestrel's generic short-Weierstrass and RFC 6979 books |
-| AES-256-GCM | New GCM mode over Kestrel's AES-256 block |
-| Hash-to-curve (RFC 9380): `P384_XMD:SHA-384_SSWU_RO_`, `P521_XMD:SHA-512_SSWU_RO_` | New |
-| OPAQUE (RFC 9807, OPRF suites P384-SHA384 and P521-SHA512 from RFC 9497) | Foreign call under a trust tag; the proofs use only its constraints |
-| WebAuthn verification | New, over ECDSA and L2 |
+  Foreign code (OPAQUE, and possibly the WebAuthn verifier) is an external contract covering error behaviour, randomness, memory, ABI and version, and owner. The reference theorem is conditional on these contracts.
+- **Refinement.** Under the predicates of section 4.1. Witness implementations allow early development runs. The release gate needs the actual attachments or contracts.
+- **Trust base.** In `TRUST.md`.
 
-- **Refinement theorem.** For every byte trace `tr` of the handlers, interleaved with arbitrary attacker inputs: if `PerfectCrypto(tr)`, then α(tr) is a valid L1 trace, and so G1–G9 hold. It is proved with one simulation lemma per handler.
-- **Trust base.** Listed in `proofs/TRUST.md`.
+## 7. Cipher suites and policy
 
-### 6.3 Exit
-The refinement theorem is proved. The reference implementation interoperates both ways on RFC test vectors and on the R2PS test vectors it generates itself.
+### 7.1 Rationale
+Moving off P-256 is Peter's **policy decision**, taken ahead of migration timelines: NIST IR 8547 (final 2026-10-27), NIST's December statement, browser preferences. It is not a claimed classical break.
+- Classical security strengths are 192 bits for P-384 and 256 bits for P-521 (SP 800-57).
+- The suites here are proposed profiles. Today the draft says ES256 SHOULD, FIDO uses ES256, and DE-PWD covers a P-256 CAK.
 
-## 7. Cipher suites
+### 7.2 Suites and device capability
+| Suite | Signature | ECDH-ES (JOSE KDF) | Session-key KDF | AEAD | Role |
+|-------|-----------|--------------------|-----------------|------|------|
+| S384 | ES384 | P-384, Concat KDF SHA-256 (RFC 7518 §4.6.2) | HKDF-SHA-384 | A256GCM | Primary |
+| S521 | ES512 (P-521) | P-521, Concat KDF SHA-256 | HKDF-SHA-512 | A256GCM | High assurance |
+| S256 | ES256 | P-256, Concat KDF SHA-256 | HKDF-SHA-256 | A256GCM | Device hardware and legacy |
+| PQ | ML-DSA | ML-KEM or hybrid | to define | A256GCM | Later; needs its own model |
 
-P-256 is expected to be deprecated sooner than planned:
-- NIST IR 8547 (final, 2026-10-27) deprecates elliptic-curve algorithms after 2030 and disallows them after 2035, and NIST has announced a more aggressive revised timeline.
-- Public claims from December 2026 say 128-bit curves are partially weakened. No break has been demonstrated as of 2026-12-08.
+- **Mixed suites accepted (Peter, 2026-12-11).** The context configuration holds a **per-role suite map**: server keys, CSK, CAK, credential signer, ephemeral keys. Device keys can then move from P-256 to P-384 without a protocol change.
+- **Device support.** Apple's documented Secure Enclave API and Android's portable StrongBox subset support P-256 for EC today. Peter reports that Apple and Google are moving quickly to P-384. Capability is recorded per API, role and attestation tier. A wrapped software key has a different extraction boundary.
 
-The proofs and the reference implementation are therefore parameterised by a suite. The draft hardwires P-256 (ES256, the P-256 DE-PWD profile, FIDO2 ES256), so the suite needs spec text (gap 10).
+### 7.3 OPAQUE configuration and key derivation (gap 10)
+- **The full RFC 9807 configuration:**
+  - OPRF suite (P384-SHA384 or P521-SHA512 from RFC 9497);
+  - KDF, MAC and hash;
+  - KSF and its parameters;
+  - Group and Context;
+  - identities and a **credential identifier**, generation-specific per gap 13's recommendation;
+  - credential-version mapping.
+- **Session key to CEK.** The OPAQUE session key (48 or 64 bytes with HKDF-SHA-384 or -512) goes through a labelled HKDF to a 32-byte A256GCM CEK, with salt, label and encodings fixed. The export key stays out of the channel.
+- **FIDO and DE-PWD** use byte-exact HKDF inputs, domain-separation tags and point encodings.
+- **DH extraction.** A separate argument covers DH input under a public salt.
+- **Vectors.** Known-answer vectors for each profile and direction.
 
-| Suite | Signature | Key agreement | Hash, KDF | AEAD | OPAQUE OPRF | Hash-to-curve | Role |
-|-------|-----------|---------------|-----------|------|-------------|---------------|------|
-| S384 | ES384 (P-384) | ECDH-ES P-384 | SHA-384, HKDF-SHA-384 | A256GCM | P384-SHA384 | P384_XMD:SHA-384_SSWU_RO_ | Primary |
-| S521 | ES512 (P-521) | ECDH-ES P-521 | SHA-512, HKDF-SHA-512 | A256GCM | P521-SHA512 | P521_XMD:SHA-512_SSWU_RO_ | High assurance |
-| S256 | ES256 | ECDH-ES P-256 | SHA-256, HKDF-SHA-256 | A256GCM | P256-SHA256 | P256_XMD:SHA-256_SSWU_RO_ | Legacy only (see constraint below) |
-| PQ (later) | ML-DSA | ML-KEM or hybrid | SHA-384 or SHA-3 | A256GCM | open research | none | Migration target |
-
-"P-512" means P-521: JOSE's ES512 is ECDSA on P-521 with SHA-512.
-
-**Device constraint.**
-- Apple's Secure Enclave supports only P-256 for elliptic-curve keys. Its newer additions are post-quantum ML-KEM types.
-- On iOS, a hardware-held CSK and CAK, the possession factor, cannot be P-384 or P-521 today.
-- Android StrongBox and the support for ES384 and ES512 among FIDO2 authenticators still need checking.
-
-Options to decide with Stefan, recorded under gap 10:
-1. Mixed suites: P-384 or P-521 on the server, P-256 in device hardware.
-2. Software P-384 keys wrapped by the hardware, which weakens the possession factor.
-3. Skip to post-quantum or hybrid suites where the device supports them.
-
-**Effect on the proofs.**
-- **Symbolic layer:** unchanged.
-- **LN2:** the bounds use the group order: about 2^-192 per guess on P-384 and 2^-260 on P-521.
-- **L3:** needs the new curve parameters and SHA-384 variants listed in 6.2.
+### 7.4 Attempt policy (A1; Peter, 2026-12-11; WSCA policy, recommendations only)
+- **Where a wrong PIN shows.** With standard OPAQUE, an honest client with a wrong PIN aborts after KE2, and an attacker never needs to send KE3. A wrong PIN is therefore seen only as a KE2 without a successful login.
+- **Reservation.** An attempt is reserved atomically and idempotently before KE2 is released. It is keyed by context, credential generation, epoch, pending run and expiry, and charged at most once per tally.
+- **Tally N.** After at most N KE2 without a successful login (N = 3 suggested), the WSCA takes a mitigating action of its choice, for example a lock with administrator unlock. An administrator unlock resets only this tally and cancels outstanding reservations from the old epoch.
+- **Tally K.** A lifetime tally of KE2 without a successful login is reset **only** by a successful login. At K the credential is permanently blocked, and re-registration with out-of-band authorization is required.
+- **Failed KE3** (failed client authentication from an authenticated device) counts toward both tallies.
+- **Completion.** A reservation issued before exhaustion may finalize until it expires, but only in its own generation and epoch. A successful KE3 resets each tally once. A stale KE3 after a generation change is rejected.
+- **Other evaluation interfaces.** Every evaluation under the active credential's OPRF key, registration evaluate included (gap 13), is charged or provably independent.
+- **G5 bound:**
+  - Up to the first unauthorized success, useful evaluations are at most min(K, N(U+1)) per interval between successes, where U is the number of administrator unlocks.
+  - The probability term uses the fixed upper bound H on all events that reopen the budget.
+  - Co-resident malware is a policy matter (TM-2).
 
 ## 8. Lean 4 part
 
-Starts when the spec is frozen after the gap fixes, in parallel with L2 and L3. Each item begins with its `REUSE.md` search.
+Starts from the W2.6 freeze. Each item begins with a `REUSE.md` search.
 
-### LN1: computational model
-- **Setting.** The protocol is a VCVio oracle computation in the random-oracle model.
-- **Primitive games, reused from VCVio:**
-  - `SignatureAlg` (EUF-CMA) for ES384 and ES512;
-  - `SymmEncAlg` (IND-CPA, IND-CCA) together with `MacAlg`, or an AEAD game added to VCVio, for A256GCM;
-  - `HardnessAssumptions/DiffieHellman` for ECDH-ES. Gap-DH or strong-DH is not in VCVio and must be added.
-  - `PRF` for HKDF, or a random oracle where its input is a DH value.
-- **OPAQUE.** Assumed indistinguishable from an ideal aPAKE, stated in VCVio's `Interaction/UC` with an advantage parameter. The Jarecki–Krawczyk–Xu proof is cited, not mechanised.
-- **Check `AKE/UAKE`** for reusable AKE definitions.
-
-### LN2: bad-event theorem (discharges PerfectCrypto)
-```
-Pr[¬PerfectCrypto] ≤ Adv_EUF-CMA(ES384/ES512)·n_keys
-                   + Adv_AEAD(GCM)·n_sessions
-                   + Adv_gapDH + Adv_aPAKE
-                   + q_online/|D|
-                   + collision terms (nonces 2^-128 each, IVs q²/2^97 per session key, …)
-```
-- `q_online` is the number of online guesses, bounded by the gap 2 fix, and `|D|` is the size of the password dictionary.
-- The `q_online/|D|` term is the figure an eIDAS "high attack potential" assessment needs.
-- **Study ePrint 2025/1700** as a way to make the step from LN2 to symbolic a formal theorem, not only a matched definition.
-
-### LN3: reusable framework
-Lemmas, each contributed upstream to VCVio or the formal-prover library where it fits (publishing to the organisation's private library is an owner action):
-- sign-then-encrypt with header binding (`jwe_hash`), for which no prior formal analysis was found;
-- aPAKE key to an AEAD channel;
-- a replay cache gives injective agreement;
-- the nonce echo binds the response;
-- a gap-DH assumption for VCVio.
-
-### LN4: cross-check against the symbolic layer
-- A Lean executable of the handler contract replays traces exported from L1 and L3.
-- The shared JSON trace format lives in `proofs/traces/`.
-- If D-sym picks Lean, LN4 shrinks to checking L3 traces only.
-
-### Toolchain and exit
-- **Pins.** Lean 4.36.0, with VCVio and mathlib pinned to the revisions `~/mcp` uses.
-- **Gate.** Capped.
-- **Exit.** LN2 is proved with explicit terms, LN4 replays every regression trace, and the axiom audit is clean.
+- **LN1, the computational model.** A VCVio oracle computation, with each LN2 term given its sampling law and resource budget.
+  - **Primitive games:**
+    - VCVio's EUF-CMA (and SUF-CMA where signature bytes matter);
+    - an AEAD-with-associated-data game with forgery checking, prototyped and contributed to VCVio;
+    - a DH assumption selected by the reduction;
+    - PRF, or a random oracle with a separate extraction argument.
+  - **aPAKE.** Stated through `Interaction/UC` with an advantage parameter.
+- **LN2, the authenticity reduction (W8.4).**
+  - A ledger links each term to its source game, event and reduction loss.
+  - The resource budget covers time, users, keys, sessions, queries, message lengths and key lifetimes.
+  - Collisions are bounded per experiment by Q(Q−1)/2^(b+1), using each sampled value's actual law.
+  - GCM bounds are per key, counting both directions and verification queries.
+  - One worked deployment budget.
+- **LN-P, G3 privacy (W8.8).** The left/right game and its reduction.
+- **LN-G, G5 guessing (W8.9).** The budget and probability theorem of section 7.4.
+- **LN3, framework lemmas (W8.5).**
+  - Separate claims for public-key 1FA and shared-key 2FA: signer, recipient, header binding and key ownership, using An–Dodis–Rabin's distinctions.
+  - aPAKE key to channel; replay cache; nonce echo.
+  - The lemmas LN2, LN-P and LN-G need are their predecessors.
+- **LN4, replay (W8.6).** Consumes the pinned trace schema, both exporters, the frozen contract and the expected post-states.
+- **Toolchain.** Lean 4.36.0 with the `~/mcp` pins; the capped gate; a transitive axiom audit.
 
 ## 9. Handler contract
 
-`proofs/HANDLER-CONTRACT.md` gives, for each message and each role, what is checked, stored and emitted, including the suite check. It is the shared definition cited by L1, L3, LN1, LN4 and any production implementation. It starts after the first gap fixes settle.
+`proofs/HANDLER-CONTRACT.md` is produced by W5.7 from the W2.6 freeze. For each message and role it gives the checks, state and outputs, including the suite check, the attempt reservation and the commit rules. Its hash is pinned for every consumer.
 
-## 10. Implementation language (D-impl)
+## 10. Implementation language
 
-- **Proven reference: ACL2 L3**, if D-sym picks ACL2. Its handlers are the proved ones, and it serves as the test oracle.
-- **Production build: Rust or SPARK.** It is checked against the reference with shared test vectors, trace replay and differential fuzzing. Its protocol core is a pure state machine with crypto behind interfaces.
+The table in section 4.5 sets the options. In every branch the assurance of each component is recorded by release, backend, property and missing proof.
 
-| | SPARK (Ada) | Rust |
-|---|---|---|
-| Built-in assurance | GNATprove proves no runtime errors (overflow, range, bounds) for the whole program, and functional contracts | Memory safety from the type system; panics and overflow need Kani, Verus or Creusot |
-| Link to our proofs | Contracts transcribed by hand from the ACL2 handlers or the handler contract; no ACL2-to-SPARK or SPARK-to-Lean bridge | hax and Aeneas extract Rust into Lean, and VCVio `Interop` lifts it into its games (experimental, small coverage) |
-| Verified crypto available | libsparkcrypto: SHA-2, HMAC, AES-CBC, ECDSA, mostly runtime-error proofs, dated; no P-384 ECDH, AES-GCM, HKDF or OPAQUE found | libcrux (verified: AES-GCM, SHA-2, ML-KEM, ML-DSA); RustCrypto `p384` (unverified); OPAQUE crates; Rust code generated by fiat-crypto |
-| Certification track record | Long: Common Criteria high levels, separation kernels, avionics; fits bounded-memory HSM or WSCD firmware | Growing; little high-EAL history yet |
-| JSON and JOSE | Written by hand | Mature crates |
+| Option | Assurance | Notes |
+|--------|-----------|-------|
+| SPARK | GNATprove: no runtime errors, plus contracts | No proof link to Lean or ACL2 except contracts transcribed by hand. libsparkcrypto is dated. `hkdf_ada` has runtime-error evidence for HKDF-SHA-256. There is no SPARK P-384 or AES-GCM. Fits certified-module firmware. |
+| Rust | Memory safety; Kani for named, bounded harnesses | hax and Aeneas lead into Lean (VCVio Interop, experimental). libcrux is verified per component: `libcrux-aes` 0.0.10 carries a "pre-verification" badge, and `libcrux-aead` 0.0.10 says AES-GCM "has not been formally verified yet". Fiat-crypto proves arithmetic, and trust depends on the backend. |
+| Lean | Compiled | Not recommended as the implementation language |
 
-Recommendation:
-- Choose **SPARK** if the R2PS server, acting as the WSCA, runs inside a certified module, where proofs of no runtime errors and Common Criteria evidence matter most. Expect to write P-384, GCM and HKDF yourself or bind C code outside the proofs.
-- Otherwise choose **Rust**: better crypto, and the only route into the Lean proofs.
+D-impl (W9.1) depends on D-sym and on where the server runs. Rust and GNAT are not installed on the 9950 yet.
 
-Lean is not recommended as an implementation language.
+## 11. Tool choice
 
-Rust and GNAT/SPARK are not installed on the 9950 yet.
+ProVerif and Tamarin give symbolic results, and their effort for this protocol has not been measured. They are an optional cross-check (W4.6) on the same slice, using the published FIDO2 artifacts.
+- A correspondence result, an inconclusive search and a replayable proof script mean different things, and none is a computational bound.
+- Tamarin-to-implementation refinement work exists as prior art.
 
-## 11. Why not ProVerif, Tamarin or Coq as the main tool
-
-- **ProVerif and Tamarin.**
-  - They are automatic and good at finding attacks, but they return a tool verdict, not a checkable proof object.
-  - ProVerif handles mutable state poorly: replay caches, single-use tokens, guess counters and session expiry cause false attacks or non-termination. Tamarin handles state better, but needs hand-written lemmas and can be slow.
-  - Neither connects to an implementation, except Rust through hax's ProVerif backend, and neither gives computational bounds.
-  - They are used as an optional cross-check (5.7), reusing the published FIDO2 models.
-- **Coq (Rocq).**
-  - Fully capable: SSProve or FCF for computational proofs, VST and CompCert for C, fiat-crypto for verified field arithmetic, and a hax backend.
-  - The reasons not to use it are practical:
-    - it is not in this team's toolchain;
-    - formal-prover supports Lean and ACL2;
-    - Lean now has comparable frameworks (VCVio, LeanDY, DyLean).
-  - Its reusable outputs can still be used without adopting the prover: code generated by fiat-crypto, or results cited from SSProve or EasyCrypt proofs.
+Rocq is fully capable: SSProve, Cryptis (including the OPAQUE case study above), fiat-crypto and VST. It is not chosen because it is outside the team's toolchain and formal-prover; team expertise is a valid criterion. Results from any external prover need an explicit correspondence to the R2PS definitions.
 
 ## 12. Phases
 
 | Phase | Content | Exit |
 |-------|---------|------|
-| P0 | Repo, branch, plan, first reuse survey, work plan | Done |
-| P0b | Security goals first: threat model, event vocabulary, precise statements of G1–G9, traceability to the spec and to eIDAS, approval (WORKPLAN WP1) | Statements approved by Peter; no proof of a goal starts before its statement is approved |
-| P1 | D-sym spike: the same slice in ACL2 and in LeanDY or DyLean; attack traces for gaps 1–3 | D-sym decided with evidence |
-| P2 | Full L1 in the chosen system: FIDO2, registration, update, suites; attacks for gaps 4–7, 9 and 10; optional ProVerif cross-check | All gaps have attack traces |
-| P3 | Spec fixes with Stefan; proofs of G1–G9 | Section 5.8 met; handler contract started |
-| P4 | L2 wire format | Section 6.1 certified |
-| P5 | L3 implementation and refinement | Section 6.3 met; `TRUST.md` complete |
-| P6 | Lean LN1–LN4, from spec freeze, parallel with P4–P5 | Section 8 exit met |
-| P7 | Production implementation in Rust or SPARK, with the conformance harness | Passes all vectors and replays |
+| P0 | Repo, plan, reuse survey, work plan, two review rounds | Done (revision 4) |
+| P0b | WP1: threat model, events, typed statements, traceability, witnesses checked before approval | Approved statement and threat-model hashes per goal |
+| P1 | D-sym spike with equal budgets: secrecy invariant, interleaved correspondence, one handler step on bytes; gap 1 | D-sym decided on recorded metrics; a documented failure counts |
+| P2 | Full L1 (FIDO, G7 transitions, suites, attempt policy); W4.7 full deduction; attacks and witnesses for every open gap | Gap ledger complete; sanity specifications pass on the frozen model |
+| P3 | Spec fixes; W2.6 freeze; G1–G9 symbolic proofs; handler contract | Proofs on the frozen variant |
+| P4 | L2 wire format, including the W6.7 decision | Certified |
+| P5 | L3 with actual attachments or contracts; refinement; independent interop | Release gate (section 1) |
+| P6 | Lean: LN1, LN2, LN-P, LN-G, LN3, LN4, the transfer record | Theorems or named residual assumptions per goal |
+| P7 | Production build and conformance harness | Independent peers each way; expected post-states |
 
 ## 13. Repository layout (planned)
 
 ```
 proofs/
-  PLAN.md                this file
-  WORKPLAN.md            work items, dependencies, status
-  GOALS.md               threat model, event vocabulary, approved goal statements, traceability (WP1)
-  REUSE.md               reuse searches and decisions, per proof task
-  HANDLER-CONTRACT.md    per-message checks, state and outputs (from P3)
-  TRUST.md               trust base (from P5)
+  PLAN.md  WORKPLAN.md  GOALS.md  REUSE.md
+  HANDLER-CONTRACT.md (P3)   TRUST.md (P5)   GAPS-LEDGER.md (W2.1)
   acl2/  model/ attacks/ proofs/ wire/ impl/ attachments/
-  lean/                  LN1–LN4, and L1 if D-sym = Lean
+  lean/                  LN1–LN4, LN-P, LN-G; and L1 if D-sym = Lean
   proverif/              optional cross-check
-  traces/                shared JSON trace format and exported traces
+  traces/                trace schema, exported traces, vectors
 ```
 
 ## 14. Risks
 
 | Risk | Mitigation |
 |------|------------|
-| Secrecy lemmas in ACL2 take too long | D-sym spike measures this before committing |
-| LeanDY port effort; DyLean code unavailable | Spike checks both; ACL2 remains the fallback |
-| OPAQUE attachment widens the trust base | Stop the reference at the aPAKE interface and drive it from an external harness |
-| VCVio maturity; no gap-DH | Budget framework work in LN1 and contribute it upstream |
-| Device hardware limited to P-256 | Decide suite options under gap 10 before P2 |
-| Spec churn | Spec variants; L2 and L3 wait for P3 |
+| Secrecy and deduction proofs are expensive (Cryptis's OPAQUE case study alone has about 3,100 lines of specifications and proofs) | The spike measures this; budgets come from those measurements |
+| The correspondence assumptions are not enough for a release | Escalate to option (b) with its own budget |
+| Gap 13 (registration-evaluate oracle) | Settle the credential identifier profile early; G5 waits for it |
+| Device hardware is P-256 today | Mixed suites with a per-role map |
+| Spec churn | Spec variants and the W2.6 freeze |
+
+## 15. Decision log
+
+| Date | Decision | By |
+|------|----------|----|
+| 2026-12-11 | Guess limit is WSCA policy. Recommended: N KE2 without success, then a mitigating action; lifetime cap K reset only by success, then a permanent block; failed KE3 counts toward both; administrator unlock resets N only | Peter |
+| 2026-12-11 | Assurance: start with named correspondence assumptions (a), escalate to a checked bridge (b) if needed | Peter |
+| 2026-12-11 | Suites: mixed suites accepted, with a per-role map so device keys can move to P-384 | Peter |
+| 2026-12-11 | Co-resident malware handling left to policy | Peter |

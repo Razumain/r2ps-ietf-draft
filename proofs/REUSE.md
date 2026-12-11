@@ -2,7 +2,62 @@
 
 Every proof task starts here (PLAN.md section 1, "Reuse first"). Newest entries first. Each entry records the task, where we searched, what was found and not found, and the decision.
 
+## 2026-12-11: corrections after review rounds 1 and 2
+
+**Task.** Correct the first survey using Codex's reviews (R1-23 to R1-29, R2 quotations), which were spot-checked by Claude.
+
+**Errata to the first survey:**
+- **"No mechanised OPAQUE proof" is wrong.**
+  - [Cryptis](https://github.com/arthuraa/cryptis/tree/60d04787d78f6d6295a61c884eb3ad15f428930d/examples/opaque) at `60d0478` (Rocq/Iris; [arXiv 2612.06040](https://arxiv.org/abs/2612.06040)) has a machine-checked symbolic OPAQUE case study with an HMQV instantiation, covering agreement, forward secrecy, compromise and offline guessing.
+  - Kind: proved properties in another logic. Use: statements, threat scenarios and oracle interfaces for WP1.
+  - Not the RFC 9807 3DH composition.
+- **"DyLean code not located" is wrong.**
+  - [BobDyLean/dylean](https://github.com/BobDyLean/dylean) at `066c6f9`, on Lean 4.37.0-rc1.
+  - The SignedDH example has security theorems and an honest-run witness whose axiom footprint differs from the theorems'.
+- **VCVio was surveyed at `17c73b97`, not at the build pin `1527575`.** At the pin:
+  - SDH and t-SDH and a generic group model are present;
+  - Gap-CDH is not;
+  - `AKE/UAKE` covers one-way authentication only, with no compromise or forward secrecy;
+  - there is no AEAD-with-associated-data game.
+
+  Decision: choose the DH assumption from the reduction, and record imports at declaration level.
+- **Bindel, Cremers and Zhao (ePrint 2022/1029) and Barbosa et al. (ePrint 2020/756) are computational proofs, not symbolic models.**
+  - The symbolic artifacts are [Guan et al., FIDO2Verif](https://github.com/CactiLab/FIDO2Verif) (ProVerif) and [Schrempp, ETH](https://www.research-collection.ethz.ch/entities/publication/b0534f61-f14d-4ba2-8cc6-ba191ce1bb8d) (Tamarin).
+  - All predate R2PS's raw-signing extension and ECDHE transcript.
+- **ACL2 assets were under-credited.**
+  - `std/strings/base64` proves that decoding an encoding returns the input. It is permissive on input and has no URL variant.
+  - Kestrel has P-256 order primality material and a JSON parser-to-value bridge.
+  - The Kestrel JSON value type admits all rationals, and the parser omits UTF-8 validation.
+- **"No formal analysis of sign-then-encrypt" was too broad.**
+  - [An, Dodis and Rabin](https://www.iacr.org/archive/eurocrypt2002/23320080/adr.pdf) give a formal framework (insider and outsider).
+  - [RFC 7520 §6](https://www.rfc-editor.org/rfc/rfc7520.html#section-6) and the [JOSE cookbook](https://github.com/ietf-jose/cookbook) give nested fixtures.
+  - The exact R2PS byte-level header-binding theorem is still ours (LN3).
+- **"libcrux verified: AES-GCM" was wrong.**
+  - The `libcrux-aes` 0.0.10 badge reads "pre-verification".
+  - The `libcrux-aead` 0.0.10 page says: "The implementations of AES-GCM 128 and AES-GCM 256 have not been formally verified yet."
+  - Assurance is recorded per component, release, backend and property.
+  - `b-erdem/hkdf_ada` gives SPARK HKDF-SHA-256 with runtime-error evidence.
+  - Fiat-crypto proves arithmetic; trust depends on the target backend.
+- **"P-256 weakened" framing withdrawn.**
+  - NIST IR 8547 and the December statement concern quantum migration of all these curves.
+  - Moving off P-256 is Peter's policy decision.
+  - Android's portable StrongBox subset lists "ECDSA, ECDH P-256" (developer.android.com, checked 2026-12-11).
+
+**New entries:**
+- **RFC 9807 §9.2, paragraph 2.** KE2 lets the client learn the outcome, and "the server should treat any client which fails to send a subsequent KE3 message as an authentication failure". This supports PLAN §7.4.
+- **RFC 9807 §5.2.2 and §6.3.2.** Registration and login derive the OPRF key from the same seed and credential identifier (gap 13).
+
+**Leads to evaluate:**
+- [Tamarin-to-Gobra/VeriFast refinement](https://github.com/viperproject/protocol-verification-refinement);
+- [EverParse CBOR](https://github.com/project-everest/everparse/blob/master/README-cbor.md) (W6.7);
+- the [DeepMind code-verification theorem map](https://github.com/google-deepmind/code-verification/blob/main/docs/PAPER_MAP.md);
+- the [Lean symbolic-soundness artifact](https://github.com/ravst/SymbolicCryptographyLean), which covers same-shape expressions only.
+
+**Format rule from now on.** Every asset is classified as a definition, a proved property, a partial parameter set or a test fixture. Every negative result records corpus, revision, search terms and date.
+
 ## 2026-12-11: first survey, before any proof (P0)
+
+*Partly superseded by the corrections above.*
 
 **Task.** Find what the whole plan can reuse.
 
