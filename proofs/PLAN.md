@@ -45,6 +45,9 @@ The plan proves the security of R2PS, assuming its building blocks (OPAQUE, JWS,
   - Record each search in `proofs/REUSE.md`, classifying each asset as a definition, a proved property, a partial parameter set or a test fixture.
   - A negative result records corpus, revision, search terms and date.
   - A proof task without a `REUSE.md` entry does not start.
+- **Trusted sources are used, not re-checked (Peter, 2026-12-11).** Well-established sources are cited and used as given, not re-verified: certified ACL2 and Kestrel books, published Lean libraries at their pins, RFCs, NIST and SEC standards (curve parameters, test vectors), Wycheproof, and peer-reviewed results. Effort goes into what is new to R2PS. Two exceptions:
+  - mechanical obligations a prover itself requires, for example a primality certificate that a field library demands;
+  - checking a citation, version or claim that a reviewer introduced, as opposed to the source itself.
 - **Statements before proofs.** No proof of a goal starts until its statement and the threat model are approved, recorded as two hashes in `GOALS.md` (W1.8).
   - An approval reopens when a relevant policy, profile or spec clause changes.
   - Only affected approvals are invalidated.
@@ -427,4 +430,5 @@ proofs/
 | 2026-12-11 | Assurance: start with named correspondence assumptions (a), escalate to a checked bridge (b) if needed | Peter |
 | 2026-12-11 | Suites: mixed suites accepted, with a per-role map so device keys can move to P-384 | Peter |
 | 2026-12-11 | Co-resident malware handling left to policy | Peter |
+| 2026-12-11 | Well-established sources are used without re-checking them; effort goes to what is new | Peter |
 | 2026-12-11 | Threat-model scope: insider clients and attacker-controlled contexts in scope; no TLS assumed; compliance tokens out of scope (trusted input by contract); metadata privacy out of scope; quantum attackers out until a PQ suite; secure-element physical attacks modelled only as key extraction | Peter |
