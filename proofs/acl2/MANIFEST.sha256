@@ -39,3 +39,74 @@ cf6e88cbf830fbbba619bbf769ddb183e621a45d48c0bcac706132f7730e13a6  proofs/acl2/at
 # cert_pl_wall_s=0.397 process_wall_s=0.37 peak_rss_kib=450500 receipt=/home/peter/receipts/435b102-9950-night1-pkg3.log
 c971a899ce7caf2a3f13f5223159387104e5377011f675c57600e448905331e4  proofs/acl2/attachments/pkg3/gcm-wycheproof-tests.lisp
 eeda8f216fac45c50a9fd9ece99bf78b14d3383bd667a097c6be13040499b2be  proofs/acl2/attachments/pkg3/gcm-wycheproof-tests.cert
+
+# pkg1 source_commit=642409d7b2b909cba45e4586d9ffed10d874e5af receipt=/home/peter/receipts/642409d-9950-night1-pkg1.log
+# cert_pl_wall_s=1.277 process_wall_s=1.24 peak_rss_kib=618056 receipt=/home/peter/receipts/642409d-9950-night1-pkg1.log
+23b8b34fc73badf003ffde6954c2110431bc91ecb55e97d6c176cc1d1a5ca501  proofs/acl2/attachments/pkg1/curves/curve-tests.lisp
+19951c65ee85512ac37d8a92e08860fa68cae8883b609dc36eb0d3f41a78ad5b  proofs/acl2/attachments/pkg1/curves/curve-tests.cert
+# cert_pl_wall_s=0.118 process_wall_s=0.08 peak_rss_kib=268536 receipt=/home/peter/receipts/642409d-9950-night1-pkg1.log
+c7876d12e3f06f5d356d6b386926172ea5d0cba212d811c04e53ab6872e0b72f  proofs/acl2/attachments/pkg1/curves/nist-curve-parameters.lisp
+8ca5f035ed549f2a4378d478b23388ad82bf8fed8d2e59828286f8e96c9c20c5  proofs/acl2/attachments/pkg1/curves/nist-curve-parameters.cert
+# cert_pl_wall_s=0.630 process_wall_s=0.60 peak_rss_kib=607440 receipt=/home/peter/receipts/642409d-9950-night1-pkg1.log
+dc1c5f34e30378409008ebb21ded5ce64ac39e1002d1363b7f5e5cb681a4ea76  proofs/acl2/attachments/pkg1/curves/nist-curves.lisp
+8dd65488815d42d6591c33e25fb75bb1fef65f260bba51fe7ac716d20cd55b99  proofs/acl2/attachments/pkg1/curves/nist-curves.cert
+# cert_pl_wall_s=0.199 process_wall_s=0.16 peak_rss_kib=324064 receipt=/home/peter/receipts/642409d-9950-night1-pkg1.log
+0ac7bf1b2a3e45e9ebbbb256846e6e8b3e9fb03e8151278b1e1de5410dab2f33  proofs/acl2/attachments/pkg1/curves/p384-field-prime.lisp
+ba832842c24a3db570ec0d5ff8aaccc8815e401fb5727fe367fe8a97d350dd7b  proofs/acl2/attachments/pkg1/curves/p384-field-prime.cert
+# cert_pl_wall_s=0.209 process_wall_s=0.17 peak_rss_kib=337160 receipt=/home/peter/receipts/642409d-9950-night1-pkg1.log
+1015cf8c4bfc7f738767bee55c4b709c699b4eb933cc3fa0d84644460a392d7f  proofs/acl2/attachments/pkg1/curves/p521-field-prime.lisp
+1e224ae603abf2411003780ea4d1b8d06dacf9c1f5eba5fd507c5ea15905c995  proofs/acl2/attachments/pkg1/curves/p521-field-prime.cert
+# cert_pl_wall_s=0.653 process_wall_s=0.64 peak_rss_kib=610928 receipt=/home/peter/receipts/642409d-9950-night1-pkg1.log
+651127151d7dfafaf2c3f6951cfb3b0ebd4b8359dd1447097f7d441fddc73dfc  proofs/acl2/attachments/pkg1/curves/sec1-uncompressed.lisp
+bb59e1af795ba38efbd95f5bfc4842c3eb0ab9898521a6ac9c81895fa9a9036d  proofs/acl2/attachments/pkg1/curves/sec1-uncompressed.cert
+# cert_pl_wall_s=0.215 process_wall_s=0.18 peak_rss_kib=333740 receipt=/home/peter/receipts/642409d-9950-night1-pkg1.log
+8238ecb1efc03e3707ba8e92747a63f80f855d7eb1dd1e6dac38dc44384fd5d1  proofs/acl2/attachments/pkg1/kdf/hkdf.lisp
+6ca90439337bb60f461cc396139f4cbe21008744a169309de9935b0901d81d13  proofs/acl2/attachments/pkg1/kdf/hkdf.cert
+# cert_pl_wall_s=0.180 process_wall_s=0.15 peak_rss_kib=325356 receipt=/home/peter/receipts/642409d-9950-night1-pkg1.log
+dcb528eda542672e560370ed4d04cedd1edaa06bd3cf94883e9b5133c4a6e66b  proofs/acl2/attachments/pkg1/kdf/hmac-hkdf-vectors.lisp
+a87b9a8e17048e5ddfabcd65ec13c51de87f71e012876fd310a297d3cb26292d  proofs/acl2/attachments/pkg1/kdf/hmac-hkdf-vectors.cert
+# cert_pl_wall_s=0.189 process_wall_s=0.15 peak_rss_kib=311436 receipt=/home/peter/receipts/642409d-9950-night1-pkg1.log
+f83b21f19719bd59442234f6362724aaa895c939df56745792d3fe4fe53102c9  proofs/acl2/attachments/pkg1/kdf/hmac-sha-384.lisp
+6711b7a9e1695fcc6cbd7feb55451a85208298fc824f6f7c80b8ad08a1c4e744  proofs/acl2/attachments/pkg1/kdf/hmac-sha-384.cert
+# cert_pl_wall_s=0.223 process_wall_s=0.19 peak_rss_kib=405984 receipt=/home/peter/receipts/642409d-9950-night1-pkg1.log
+97d0fe9481dce6ce6d57bab5993a8e71605057d2af4a865250d4283c1708e0e1  proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-128.lisp
+885984e00b4d149044a193f3100706cb9f03578cb641e363e129428927863b87  proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-128.cert
+# cert_pl_wall_s=0.222 process_wall_s=0.18 peak_rss_kib=406204 receipt=/home/peter/receipts/642409d-9950-night1-pkg1.log
+cb3d9356438917220f3f4f9ee57776f6e9643e55c7625598af2ea77e79363c27  proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-160.lisp
+1566ebd384b603cda20fc0105e26958607d5d96c564bdc4d65bf55b6ca4de9c5  proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-160.cert
+# cert_pl_wall_s=0.218 process_wall_s=0.19 peak_rss_kib=406592 receipt=/home/peter/receipts/642409d-9950-night1-pkg1.log
+cd7ad8db65616c322b6c6770c2beaecab65a371f366cb9548db835caf86b8190  proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-256.lisp
+ad563db7db2b1412559046d3ffa0cd92c2ff493928776c09dc62f49e34810086  proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-256.cert
+# cert_pl_wall_s=0.192 process_wall_s=0.17 peak_rss_kib=370144 receipt=/home/peter/receipts/642409d-9950-night1-pkg1.log
+7db27a295e6c30c644352fa6c778ad2048e3c537008ecbddc759f4572504bff2  proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-384.lisp
+b8c348d0cf0b1df5020274531843c077bd2018ef6afed2dce2636f396e0a2ee8  proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-384.cert
+# cert_pl_wall_s=0.408 process_wall_s=0.38 peak_rss_kib=579880 receipt=/home/peter/receipts/642409d-9950-night1-pkg1.log
+fe4340faa36f1d173e5d597b630cfb9616a7198876fd10a64c4aeb92454140f7  proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-tc21.lisp
+cf6f9896798eb988b90b5c3a0a6cbfb0c1e4a583f285f806eea0c38a6fe9e938  proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-tc21.cert
+# cert_pl_wall_s=0.420 process_wall_s=0.38 peak_rss_kib=579560 receipt=/home/peter/receipts/642409d-9950-night1-pkg1.log
+7279fe0e443e95c013107faa5d98cc317af53b947e327f44974d8414a8a73e3c  proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-tc44.lisp
+76f7bc17a4ef398d7883f12f0173bc1c34ae59c4dcfc60705b005459118b3374  proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-tc44.cert
+# cert_pl_wall_s=0.412 process_wall_s=0.38 peak_rss_kib=579332 receipt=/home/peter/receipts/642409d-9950-night1-pkg1.log
+d3a7b8307bfd1a71c1ffbdbefed58b5ae92eb77e2d5b9aea57d227d1e07256dd  proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-tc67.lisp
+197888f43f0b44016aad898c40489149448b2e52e9cef78d495fac3888dac5a3  proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-tc67.cert
+# cert_pl_wall_s=0.204 process_wall_s=0.18 peak_rss_kib=395128 receipt=/home/peter/receipts/642409d-9950-night1-pkg1.log
+18a96bca3d6f1b2b7366fdbc3f97bac8f63e3b429cad1427432dd77baea832bf  proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-128.lisp
+843568c751cdbb611306093fecf5f594d11b373e1ca7d4c85c627a7d0cb0bc92  proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-128.cert
+# cert_pl_wall_s=0.214 process_wall_s=0.18 peak_rss_kib=394852 receipt=/home/peter/receipts/642409d-9950-night1-pkg1.log
+0be9967525cd3f36617f186772a3534cf341b4927c62953d7b451422c2047feb  proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-160.lisp
+19ea035b909d4173144a679693eacb9cb3321619396bc2ea8fa1bcab19f827b9  proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-160.cert
+# cert_pl_wall_s=0.219 process_wall_s=0.18 peak_rss_kib=393960 receipt=/home/peter/receipts/642409d-9950-night1-pkg1.log
+515ab9271e27e5d4db99969e9782361c50dc5deb6059909be523108967e6fa09  proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-256.lisp
+0214bd2d4250af711a30c4a1335f37525d6e09d39dd874262873fe42b35235ff  proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-256.cert
+# cert_pl_wall_s=0.206 process_wall_s=0.17 peak_rss_kib=370444 receipt=/home/peter/receipts/642409d-9950-night1-pkg1.log
+e7c7823558a11641d13ad601bd9bcd21a0d19722e76418a34d3fbb85d1c995fd  proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-512.lisp
+0416a2416fbe1f258855fe0d8ebd38d4616d36fb9f9a6c24deb1c3d81eb44ced  proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-512.cert
+# cert_pl_wall_s=0.412 process_wall_s=0.39 peak_rss_kib=579716 receipt=/home/peter/receipts/642409d-9950-night1-pkg1.log
+3b924105f0cc567b9e39cdbaf5ecf4370ca1f4b13136316828e9cf08a4001c0f  proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-tc21.lisp
+e2c24b155de31d2f34675b2a3a5ac89d3fa353b32af6cab7537f4b2b87f82bbd  proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-tc21.cert
+# cert_pl_wall_s=0.417 process_wall_s=0.39 peak_rss_kib=579340 receipt=/home/peter/receipts/642409d-9950-night1-pkg1.log
+69f743272d8af5681e3c67bedac1e31d4d0ec5026f8a3731b52bb7381141aa62  proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-tc44.lisp
+4782294ae6879dc1e8ffefc9eb83ab50c37fd22268fda9caef73424dbc4564da  proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-tc44.cert
+# cert_pl_wall_s=0.416 process_wall_s=0.39 peak_rss_kib=580024 receipt=/home/peter/receipts/642409d-9950-night1-pkg1.log
+5f1f9e8b89fa51c4ab3a43664f3feccbdb45a207c2a5d177a88adea58e6f6986  proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-tc67.lisp
+abf98cf108fd359403684d5bd9d0fcec7a2d32801e7f3f0b68b544505604f098  proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-tc67.cert
