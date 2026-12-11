@@ -2,6 +2,42 @@
 
 Every proof task starts here (PLAN.md section 1, "Reuse first"). Newest entries first. Each entry records the task, where we searched, what was found and not found, and the decision.
 
+## 2026-12-11: W1.1, how goals like ours are stated
+
+**Task.** W1.1, the reuse search for goal formulations, done by Codex and self-reviewed. The full report, with its search ledger, adoption summary per goal and candidate W1.3 events, is `proofs/reuse/W1.1-reuse.md` (SHA-256 `9c7897e4…`). Claude reviewed it on 2026-12-11; well-established sources were used as given.
+
+**Sources, as pinned in the report:**
+- Cryptis OPAQUE `60d0478`, six games, and arXiv §§VI–VII;
+- Lowe (CSFW 1997);
+- Jacomme and Kremer (CSF 2018, TOPS 2021). Their ProVerif repository was not reachable anonymously, so the results are cited from the papers;
+- RFC 9807 §§5.2.2, 6, 7, 9.2 and 10;
+- Barbosa et al., ePrint 2020/756, corrected 2022-05-26 (Theorem 1; Theorems 6–7 for composition);
+- Bindel et al., ePrint 2022/1029 v1.1;
+- WebAuthn Level 3 (2026-08-25) and CTAP 2.2;
+- EU 2015/1502 (consolidated 2022-07-11; the factor definitions are in Annex §1), EU 2024/2979 (consolidated 2026-08-11), ECCG ACM v3.0 and CEM:2022;
+- DyLean `066c6f9`, SignedDH.
+
+**Adopted:**
+- Lowe's injective agreement on the full tuple for G1.
+- G4 split into peer-origin correspondence and one-time consumption of the pending entry.
+- G3: key and data non-derivability plus the left/right game. Forward secrecy is stated per mechanism. 1FA's static recipient key limits the claim for that branch.
+- G5: the useful-evaluation invariant for OPAQUE, and a separate local-UV claim for FIDO under the authenticator's policy.
+- G6: device-query history counts, including queries made before the database leak.
+- G7: one authorized commit per change. UV trust established at enrolment is carried as a credential invariant (draft L641–651, WebAuthn §7.1).
+- The W1.3 candidate event set.
+
+**Not adopted:**
+- The first-login UV gap. It was withdrawn on self-review, since normal enrolment establishes UV trust.
+- Any claim that a signed UV flag shows a person's identity or intent.
+- Any reading of an absent KE3 as a PIN diagnosis.
+
+**Not found:**
+- a finite-PIN budget, charging under the active key, or a left/right payload game in Cryptis;
+- multi-key or batching coverage in the RFC 9807 analysis;
+- R2PS conformance results in the regulatory sources.
+
+**Open, for Peter (W1.4):** how an active slot whose factor is lost becomes eligible for recovery. Either a validated loss report moves the generation to a recovery-eligible state, or an authenticated loss determination is a precondition of a single OOB-authorized replacement commit.
+
 ## 2026-12-11: corrections after review rounds 1 and 2
 
 **Task.** Correct the first survey using Codex's reviews (R1-23 to R1-29, R2 quotations), which were spot-checked by Claude.
