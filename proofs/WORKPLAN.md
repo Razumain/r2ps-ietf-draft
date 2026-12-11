@@ -16,7 +16,7 @@ The tracker for [PLAN.md](PLAN.md). Each item has an id, its dependencies, a don
 | Work package | Phase | Items | Done |
 |--------------|-------|-------|------|
 | WP0 Setup | P0 | 3 | 3 |
-| WP1 Security goals and threat model | P0b | 9 | 0 |
+| WP1 Security goals and threat model | P0b | 9 | 0 (W1.2 doing) |
 | WP2 Gap triage and spec fixes | P0b–P3 | 5 | 0 |
 | WP3 D-sym spike | P1 | 4 | 0 |
 | WP4 Full symbolic model | P2 | 6 | 0 |
@@ -41,7 +41,7 @@ This package makes the statements accurate before anything is proved. Its output
 | ID | Item | Depends | Done when | Owner | Status |
 |----|------|---------|-----------|-------|--------|
 | W1.1 | Reuse search for how goals like ours are stated: Lowe's agreement hierarchy; Jacomme and Kremer's formal analysis of multi-factor authentication (threat scenarios for 2FA); the guessing semantics of the OPAQUE and aPAKE UC functionality; the goal definitions in ePrint 2020/756 and 2022/1029; eIDAS level of assurance high (EU 2015/1502, §2.2.1) and CEM high attack potential | W0.3 | `REUSE.md` entry listing the sources read and what we adopt from each | Agent | todo |
-| W1.2 | Threat model: parties and honest behaviour; network attacker; corruption events and when they may happen (static or adaptive, before or after a session); clock model for `iat` windows and expiry; out of scope (DoS, side channels, bootstrapping of context keys); numbered assumptions A1… (for example: context keys bootstrapped securely, the client never stores the factor, fresh IVs, good randomness) | W1.1 | `GOALS.md` §Threat model, with every assumption numbered and justified | Agent | todo |
+| W1.2 | Threat model: parties and honest behaviour; network attacker; corruption events and when they may happen (static or adaptive, before or after a session); clock model for `iat` windows and expiry; out of scope (DoS, side channels, bootstrapping of context keys); numbered assumptions A1… (for example: context keys bootstrapped securely, the client never stores the factor, fresh IVs, good randomness) | W1.1 | `GOALS.md` §Threat model, with every assumption numbered and justified | Agent | doing (GOALS.md started with A1 and TM-1 to TM-3 from Peter's gap 2 decision) |
 | W1.3 | Event vocabulary shared by ACL2, Lean and ProVerif: `ClientSend`, `ServerAccept`, `SessionCreated`, `FactorProved`, `Registered`, `Updated`, the corruption events, and so on, each with exact parameters | W1.2 | `GOALS.md` §Events; every goal in W1.4 uses only these events | Agent | todo |
 | W1.4 | Precise statements of G1–G9. For each: an informal sentence; a formal statement over the events; corruption conditions; agreement level and the data agreed on; assumptions used; gaps it depends on; the spec clauses it relies on, with line numbers | W1.3 | `GOALS.md` §Goals is complete for G1–G9 | Agent | todo |
 | W1.5 | Traceability from the spec to the goals: map every MUST, SHOULD and MUST NOT in the draft to a goal, an assumption, or "not security-relevant", and every goal clause back to spec text. Anything unmapped becomes a new gap or goal | W1.4 | Traceability matrix in `GOALS.md`; gaps table updated | Agent | todo |
