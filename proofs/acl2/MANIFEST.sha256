@@ -16,3 +16,26 @@ d038568e1f781dd85b5bcaaf7928d6c2f507dadecfccc6a7fffab0407ab876f4  proofs/acl2/wi
 # cert_pl_wall_s=0.300 process_wall_s=0.27 peak_rss_kib=384524 receipt=/home/peter/receipts/6458b7d-9950-night1-pkg2.log
 b5e341ce803ca95374e12d9ab57b6e32c9c0e2f029f0f2b75fe11a9184ee8394  proofs/acl2/wire/pkg2/wire-tests.lisp
 6a6d040424bac840e77739d4f5f1ce3845c1327c3aa08d778609add5c0d146b2  proofs/acl2/wire/pkg2/wire-tests.cert
+
+# pkg3 source_commit=435b102c573802a411ed442bbb5331e6458cea35 receipt=/home/peter/receipts/435b102-9950-night1-pkg3.log
+# cert_pl_wall_s=0.229 process_wall_s=0.20 peak_rss_kib=347144 receipt=/home/peter/receipts/435b102-9950-night1-pkg3.log
+a6d9acc6498f30e6bf790a458d9f06be5da1b2ff74de102f2c4ef42c15d48407  proofs/acl2/attachments/pkg3/gcm-cavp-decrypt-tests.lisp
+ef98364d9486c577bd3f1ef918a5ac2e9ce63375841de28d54bde87214ec9cd9  proofs/acl2/attachments/pkg3/gcm-cavp-decrypt-tests.cert
+# cert_pl_wall_s=0.240 process_wall_s=0.21 peak_rss_kib=349960 receipt=/home/peter/receipts/435b102-9950-night1-pkg3.log
+865ec58cbe76d22d69d378ec8c4eff4db58e305e2f2f6920472965cf63e8a5ca  proofs/acl2/attachments/pkg3/gcm-cavp-encrypt-tests.lisp
+bec2a3cefeac124a5fe8b2608f4c6f16b941100d7d8c616d62fd5cc6b9a0f962  proofs/acl2/attachments/pkg3/gcm-cavp-encrypt-tests.cert
+# cert_pl_wall_s=0.268 process_wall_s=0.23 peak_rss_kib=371424 receipt=/home/peter/receipts/435b102-9950-night1-pkg3.log
+56b068916596c3850d4b5956bb519f542afe88c0fdb26cd001af19f9bd2620b4  proofs/acl2/attachments/pkg3/gcm-core.lisp
+9def0ca8c02cffc88d587914729696d81541f8473b1b611646c871aeeaca0476  proofs/acl2/attachments/pkg3/gcm-core.cert
+# cert_pl_wall_s=0.316 process_wall_s=0.29 peak_rss_kib=383208 receipt=/home/peter/receipts/435b102-9950-night1-pkg3.log
+219a543d5549249f84af561e9a81a328c1d4c6cf5fba8199c9b8ba7d7c6d3f3b  proofs/acl2/attachments/pkg3/gcm-guards.lisp
+44a4745cd7842be4e04d4aaabb9b9aac198a5743668f904055798e96b86cbd25  proofs/acl2/attachments/pkg3/gcm-guards.cert
+# cert_pl_wall_s=0.204 process_wall_s=0.18 peak_rss_kib=329160 receipt=/home/peter/receipts/435b102-9950-night1-pkg3.log
+2dd3a8d5e14d1b905fec7a00788a5165a525254818afb49a3e2f135406435749  proofs/acl2/attachments/pkg3/gcm-proofs.lisp
+8a821271e07b54432ca3907774400a94aadfd70c68d77ed9983ae076d1912a07  proofs/acl2/attachments/pkg3/gcm-proofs.cert
+# cert_pl_wall_s=0.211 process_wall_s=0.17 peak_rss_kib=329224 receipt=/home/peter/receipts/435b102-9950-night1-pkg3.log
+cf6e88cbf830fbbba619bbf769ddb183e621a45d48c0bcac706132f7730e13a6  proofs/acl2/attachments/pkg3/gcm-test-support.lisp
+0bc92e62a24b17105bbc5d3bc1b00b0ac8d0e8ff5ef0ebe20f54d914aa21d2c4  proofs/acl2/attachments/pkg3/gcm-test-support.cert
+# cert_pl_wall_s=0.397 process_wall_s=0.37 peak_rss_kib=450500 receipt=/home/peter/receipts/435b102-9950-night1-pkg3.log
+c971a899ce7caf2a3f13f5223159387104e5377011f675c57600e448905331e4  proofs/acl2/attachments/pkg3/gcm-wycheproof-tests.lisp
+eeda8f216fac45c50a9fd9ece99bf78b14d3383bd667a097c6be13040499b2be  proofs/acl2/attachments/pkg3/gcm-wycheproof-tests.cert
