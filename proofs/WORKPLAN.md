@@ -17,7 +17,7 @@ The tracker for [PLAN.md](PLAN.md), revision 4. Each item has an id, its depende
 | Work package | Phase | Items | Done |
 |--------------|-------|-------|------|
 | WP0 Setup and review | P0 | 5 | 5 |
-| WP1 Security goals and threat model | P0b | 11 (W1.2 has 13 sub-tasks) | 1 done (W1.1). W1.2 in progress. W1.11 in review (all four core clauses approved). |
+| WP1 Security goals and threat model | P0b | 11 (W1.2 has 13 sub-tasks) | 1 done (W1.1). W1.2 in progress. W1.11 in review (all four core clauses and PI-2 approved). |
 | WP2 Gaps, profiles and freeze | P0b–P3 | 8 | 0 |
 | WP3 D-sym spike | P1 | 4 | 0 |
 | WP4 Full symbolic model | P2 | 9 | 0 |
@@ -51,7 +51,7 @@ The tracker for [PLAN.md](PLAN.md), revision 4. Each item has an id, its depende
 | W1.8 | Type-check a small statement interface (types only, not a model) and validate the W1.7 witnesses and game setups on it, including the G2 receiver test, and type-check the policy interface with the recommended policy as an instance | W1.7, W1.11 | Interface builds; each witness and setup is checked | Agent | todo |
 | W1.9 | Approval per goal, recording the goal hash and the threat-model hash, which covers the policy interface but not `WSCA-POLICY.md`; reopened when the interface, a profile or a relevant clause changes | W1.5, W1.6, W1.8, W1.11 | Hashes recorded in `GOALS.md` | Peter | todo |
 | W1.10 | Sync the gaps table and the ledger with findings from W1.4–W1.6 | W1.5, W1.6 | Updated | Agent | todo |
-| W1.11 | Policy interface (PLAN §5.6). Refine the layered contract and draft candidate normative requirements in `GOALS.md` §Policy interface. Keep concrete recommendations in `proofs/WSCA-POLICY.md` and classify the W1.2 statements. | W1.2 | Every goal names the layers and PI items it uses. The recommended instance is stated as a witness. | Agent | Peter approved PI-1, PI-5 and PI-6 on 2026-12-12 and PI-7 on 2026-12-13. Mechanism modules, optional clauses and W1.2h remain in review. G3 disclosure condition open. |
+| W1.11 | Policy interface (PLAN §5.6). Refine the layered contract and draft candidate normative requirements in `GOALS.md` §Policy interface. Keep concrete recommendations in `proofs/WSCA-POLICY.md` and classify the W1.2 statements. | W1.2 | Every goal names the layers and PI items it uses. The recommended instance is stated as a witness. | Agent | Peter approved PI-1, PI-5 and PI-6 on 2026-12-12 and PI-7 and PI-2 on 2026-12-13. Remaining module clauses, optional clauses and W1.2h remain in review. G3 disclosure condition open. |
 
 
 ### W1.2 sub-tasks

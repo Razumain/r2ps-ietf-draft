@@ -226,7 +226,7 @@ Session binding and response matching remain subject to gaps 1 and 8a. (Draft *D
 
 ### Policy interface
 
-**W1.11 review, PLAN §5.6.** Peter approved PI-1, PI-5 and PI-6 on 2026-12-12 and PI-7 on 2026-12-13. The remaining clauses are proposals. The following requirements are candidate specification text. They define one contract for WSCA policy. Each base goal is stated for every policy satisfying the layers used by that goal, subject to its other protocol checks and assumptions. The WSCA operator is responsible for conformance.
+**W1.11 review, PLAN §5.6.** Peter approved PI-1, PI-5 and PI-6 on 2026-12-12 and PI-7 and PI-2 on 2026-12-13. The remaining clauses are proposals. The following requirements are candidate specification text. They define one contract for WSCA policy. Each base goal is stated for every policy satisfying the layers used by that goal, subject to its other protocol checks and assumptions. The WSCA operator is responsible for conformance.
 
 #### Candidate normative requirements
 
@@ -260,7 +260,12 @@ A WSCA policy MUST satisfy the core, the module for each enabled authentication 
 
 **OPAQUE module for each enabled OPAQUE slot**
 
-- **PI-2. Charge before release.** A WSCA policy MUST charge each evaluation under an active OPRF key to the corresponding slot and generation before exposing its output. This applies to KE2, registration and every other evaluation route. The server MUST withhold the output if it cannot charge the evaluation. Only evaluations provably independent of that key are outside this requirement.
+- **PI-2. Charge before release.** Before releasing the result of an OPRF evaluation performed under the OPRF key of a currently installed credential, the WSCA MUST atomically charge the evaluation against the corresponding credential slot and generation.
+
+  This requirement applies irrespective of the protocol operation through which the evaluation is requested or the credential's lock or block status.
+
+  If the evaluation cannot be charged, the WSCA MUST NOT release its result.
+
 - **PI-3. No refund.** A WSCA policy MUST preserve charges after failure, cancellation, expiry or any other unsuccessful closure. Within a generation, only a fresh successful OPAQUE authentication in that slot may start a new accounting interval. The same success MUST NOT reset the interval twice. A reopening MUST preserve earlier charges in the interval.
 - **PI-4. Bounded reopening.** A WSCA policy MUST declare a finite bound `B(h)` and enforce it on the total number of chargeable evaluations in every prefix of each accounting interval, including concurrent runs. The first interval starts at installation. An interval ends with the next successful authentication, including its evaluation, or at replacement or the end of observation if there is no such success. The next interval starts immediately after a success. The policy MUST count in `h` every event granting additional capacity within the interval. This capacity remains subject to `B(h)`.
 
@@ -277,6 +282,8 @@ A WSCA policy MUST satisfy the core, the module for each enabled authentication 
 #### Proof scope and dependencies
 
 The normative proposal above ends before this subsection. PI-6 relies on A7a. PI-7 invokes A6b and leaves the client's independent A6a triggers intact. PI-O1 uses A3. PI-2 and PI-F1 specify obligations whose protocol implementations remain open under gaps 13 and 6 respectively.
+
+**PI-2 scope.** Evaluations performed under an OPRF key demonstrably independent of any currently installed credential's OPRF key are outside this accounting requirement.
 
 **PI-5 scope.** PI-5 governs logical credential state. It imposes no storage retention requirement. A temporary unlock under PI-O1 preserves the generation. Revocation under PI-O2 permanently invalidates the client registration and its slots. Neither action makes a previously occupied slot eligible for first enrolment under that registration.
 
