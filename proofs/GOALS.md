@@ -60,6 +60,10 @@ The draft requires the server to echo the nonce. The full pending-request checks
 
 **Device key store.** The device key store protects the keys it holds and the cryptographic operations it performs. It enforces any authentication requirements configured for each key. (PLAN §§5.2, 15.)
 
+**FIDO authenticator.** The authenticator enforces its local user verification and retry policies. It sets the user presence (UP) and user verification (UV) flags only when the respective requirements are met.
+
+At registration, the authenticator creates a WebAuthn credential for the relying party. It signs assertions with the credential's private key. In the roaming profile, it also signs the supplied JWS signing input with the CSK using the WebAuthn `sign` extension. (Draft *FIDO2 Authenticator protocol*, L516–529, and *2fa_registration*, L606–608, L641–651. PLAN §2, G5, and §5.3. W1.1 reuse report, FIDO G1/G5/G7.)
+
 ### Assumptions
 
 **A1, online guessing policy.** The guess limit is WSCA policy, not a protocol requirement. These are the recommendations Peter decided on 2026-12-11 (PLAN §7.4):
