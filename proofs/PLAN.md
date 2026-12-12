@@ -59,7 +59,7 @@ The plan proves the security of R2PS, assuming its building blocks (OPAQUE, JWS,
   - a receipt from a fresh checkout of the approved revision, under `~/.local/bin/capped` and `proofs.slice`.
 
   ACL2 forbids `skip-proofs` and `defaxiom`, and trust tags are allowed only in audited attachment books. Lean forbids `sorry`, and its transitive axiom audit must show only `propext`, `Classical.choice` and `Quot.sound`. A sanity witness evaluated natively counts as an executable test, not as a proof.
-- **Machine-auditable artefacts (Peter, 2026-12-12).** Everything an auditor needs lives under `proofs/`, so the future R2PS repository can be checked by machine. ACL2 books are certified in the repository checkout against the pinned books install (`~/acl2/books`, not a private copy). Their `.cert`, `.port` and `.cert.out` files are committed with the sources, and `acl2/MANIFEST.sha256` records the digests. Compiled `.fasl` files are not committed. Lean projects commit their `lake-manifest.json` and axiom-audit output. `AUDIT.md` says how to check the digests and re-certify from source.
+- **Machine-auditable artefacts (Peter, 2026-12-12).** Everything an auditor needs lives under `proofs/`, so the future R2PS repository can be checked by machine. ACL2 books are certified in the repository checkout against the pinned books install (`~/acl2/books`, not a private copy). Their `.cert`, `.port` and `.cert.out` files are committed with the sources, and `acl2/MANIFEST.sha256` records the digests. Compiled `.fasl` files are not committed. Lean projects commit their `lake-manifest.json` and axiom-audit output. `AUDIT.md` says how to check the digests and re-certify from source. `CERTIFICATION.md` is the growing certification report: every certification batch adds an entry there, with its receipts in `acl2/receipts/` and the worker's own report archived under `reports/` (Peter, 2026-12-12).
 - **What a release may claim.** Every implementation-level claim names the correspondence assumptions it rests on (section 4.3).
 
 ## 2. Security goals
@@ -405,7 +405,8 @@ Rocq is fully capable: SSProve, Cryptis (including the OPAQUE case study above),
 
 ```
 proofs/
-  PLAN.md  WORKPLAN.md  GOALS.md  REUSE.md  AUDIT.md
+  PLAN.md  WORKPLAN.md  GOALS.md  REUSE.md  AUDIT.md  CERTIFICATION.md
+  reports/               workers' certification reports, verbatim
   HANDLER-CONTRACT.md (P3)   TRUST.md (P5)   GAPS-LEDGER.md (W2.1)
   acl2/  model/ attacks/ proofs/ wire/ impl/ attachments/
   lean/                  LN1–LN4, LN-P, LN-G; and L1 if D-sym = Lean

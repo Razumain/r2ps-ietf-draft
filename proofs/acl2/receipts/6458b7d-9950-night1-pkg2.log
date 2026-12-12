@@ -1,0 +1,43 @@
+package=pkg2
+commit=6458b7d6631e27243d9d0d2cb3b026f81644e2e1
+worktree=/home/peter/r2ps-wt-night1
+acl2_system_books=/home/peter/r2ps-wt-night1/.night1/books (bc6f4f49e81a0711214a8d91f0d06e0e084d2204)
+command=/home/peter/r2ps-wt-night1/.night1/cert proofs/acl2/wire/pkg2/base64.lisp proofs/acl2/wire/pkg2/base64url.lisp proofs/acl2/wire/pkg2/lp-fields.lisp proofs/acl2/wire/pkg2/lp.lisp proofs/acl2/wire/pkg2/wire-tests.lisp
+mode=Individual or grouped cert.pl runs in detached tmux. Each target below has its actual invocation log. Capped at 8 GiB; global locking; timeout 59s. ACL2 returns 43 after successful certification.
+result=PASS
+book_count=5
+first_measured_job_utc=2026-12-11T22:55:54Z
+last_measured_job_utc=2026-12-11T23:01:36Z
+wall_span_s=342
+sum_of_per_book_cert_pl_wall_s=1.249
+max_single_job_peak_kib=384524
+
+book=proofs/acl2/wire/pkg2/base64.lisp status=PASS cert_pl_wall_s=0.271 process_wall_s=0.24 peak_rss_kib=362988 start=2026-12-11T22:55:54Z finish=2026-12-11T22:55:55Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797029754573399317-337417.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797029754895831187-337429.meta
+source_sha256=bbffd15328591d169deff8daafc8762a491c08e1fcdde49f7a16ddc1545be43b
+cert_sha256=0e2f3ecf9e345fce0c7d66b55d730b008a9ba6699fa1725cef2569974d14d25f
+
+book=proofs/acl2/wire/pkg2/base64url.lisp status=PASS cert_pl_wall_s=0.305 process_wall_s=0.27 peak_rss_kib=383632 start=2026-12-11T22:56:19Z finish=2026-12-11T22:56:19Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797029778963196828-337731.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797029779278039077-337745.meta
+source_sha256=3e25f1d0d84443e283152fbb25294ee664e8dea4807735b3a68b862b18b8f24d
+cert_sha256=816a238a3c9599f6aed73786e04a698354e696c932a6c6f7e5396152b353f009
+
+book=proofs/acl2/wire/pkg2/lp-fields.lisp status=PASS cert_pl_wall_s=0.184 process_wall_s=0.15 peak_rss_kib=305880 start=2026-12-11T23:00:13Z finish=2026-12-11T23:00:13Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797030012888910800-341950.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797030013213753985-341964.meta
+source_sha256=6d9a101df2e1e175c231607f86c9abe9bf21d5ae9744a3e8d51c6a66f758aa01
+cert_sha256=ee458de2425c0ac011912dfd0ee76725826528d75afc1a6b5a32d81efae38515
+
+book=proofs/acl2/wire/pkg2/lp.lisp status=PASS cert_pl_wall_s=0.189 process_wall_s=0.16 peak_rss_kib=311404 start=2026-12-11T22:58:41Z finish=2026-12-11T22:58:41Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797029921272877693-340060.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797029921609077835-340116.meta
+source_sha256=d038568e1f781dd85b5bcaaf7928d6c2f507dadecfccc6a7fffab0407ab876f4
+cert_sha256=8029c7ae3cf524858d824e9282f0d64f7444ef1e5a0373422f7c96a326a52be7
+
+book=proofs/acl2/wire/pkg2/wire-tests.lisp status=PASS cert_pl_wall_s=0.300 process_wall_s=0.27 peak_rss_kib=384524 start=2026-12-11T23:01:36Z finish=2026-12-11T23:01:36Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797030096079893202-342823.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797030096556277439-342835.meta
+source_sha256=b5e341ce803ca95374e12d9ab57b6e32c9c0e2f029f0f2b75fe11a9184ee8394
+cert_sha256=6a6d040424bac840e77739d4f5f1ce3845c1327c3aa08d778609add5c0d146b2

@@ -1,0 +1,94 @@
+# R2PS certification report
+
+*A living record of every machine-checked result in this repository. New certification batches are added as numbered entries in section 5, and the summary tables in sections 3 and 4 are updated with them. Earlier entries are never rewritten; a correction is recorded as a new entry.*
+
+**Status, 2026-12-12.** 145 ACL2 books are certified: the cryptographic and encoding building blocks for the S384 and S521 suites. They make up batch 1 (entry 5.1), certified again at its final path as entry 5.2. No protocol-level theorem is certified yet. No Lean result is certified yet.
+
+## 1. Method
+
+**What a certificate shows.** ACL2 writes a `.cert` file only after it has admitted every event in a book and checked every proof. Test vectors are written as `assert-event` forms, so a book does not certify if a vector fails. For a Lean result, the equivalent evidence is a clean `lake build` together with the axiom audit (PLAN §1).
+
+**Rules every entry meets.**
+- No `skip-proofs`, `defaxiom` or trust tags in our books. No `sorry` in Lean, which may use only `propext`, `Classical.choice` and `Quot.sound`.
+- Each ACL2 book certifies in under 60 seconds; a slower book is split.
+- Proof jobs run under `~/.local/bin/capped` in `proofs.slice` on the 9950, and each run leaves a receipt.
+- The certificates committed to the repository are produced in the repository checkout against the pinned books install. Their digests are recorded in `acl2/MANIFEST.sha256`.
+- Well-established sources are used as given (PLAN §1): certified Community and Kestrel Books, RFCs, NIST and SEC standards, and Wycheproof. Only mechanical prover obligations and newly introduced claims are checked.
+
+**Trusted base.** ACL2 and SBCL; the Community and Kestrel Books we include, at their pin; and the external vector files, at their pins. `AUDIT.md` explains how to check the digests and certify again from source.
+
+## 2. Toolchain
+
+| Component | Pin |
+|-----------|-----|
+| ACL2 and Community/Kestrel Books | `bc6f4f49e81a0711214a8d91f0d06e0e084d2204` (2026-03-23), ACL2 8.7 |
+| Lisp | SBCL 2.6.0 (Debian) |
+| Books install for committed certificates | `/home/peter/acl2/books` |
+| Repository path for committed certificates | `/home/peter/r2ps-ietf-draft` |
+| Wycheproof | C2SP/wycheproof `c0cfeee0654850a5f407628a00381e6e685227cd` |
+| RFC 9380 vectors | cfrg/draft-irtf-cfrg-hash-to-curve `664b13592116cecc9e52fb192dcde0ade36f904e` |
+| NIST GCM vectors | CAVS 14.0 (2012-08-31), archive SHA-256 `f9fc479e…f26a023` |
+| Lean | 4.36.0; not yet used for a certified result |
+
+## 3. Ledger
+
+| Entry | Date | What | Books | Commit | Evidence |
+|-------|------|------|------:|--------|----------|
+| 5.1 | 2026-12-11 | Night-1: crypto and encoding building blocks, by Codex | 145 | `e6587b2` (merged as `890d6b8`) | `reports/2026-12-11-night-1-codex.md`; receipts `acl2/receipts/*-night1-*.log` |
+| 5.2 | 2026-12-12 | Batch 1 certified again in the main checkout; certificates committed | 145 | `3f69d61` | `acl2/receipts/4300287-9950-certify-main.log`; manifest SHA-256 `0162ae25…8796b` |
+
+## 4. Certified results by component
+
+Paths are relative to `proofs/acl2/`. "Work item" refers to `WORKPLAN.md`.
+
+| Component | Books | Main theorems | External checks | Work item |
+|-----------|-------|---------------|-----------------|-----------|
+| HMAC-SHA-384/512, HKDF-SHA-256/384/512 | `attachments/pkg1/kdf/` (17) | `len-of-r2ps-hkdf-expand`; HMAC built on Kestrel's construction | RFC 4231 (7 cases); RFC 5869 A.1–A.3; Wycheproof HKDF, 83 cases each for SHA-384 and SHA-512 | W7.2 |
+| P-384 and P-521 curves, SEC 1 points | `attachments/pkg1/curves/` (6) | `*-generator-valid`, `*-point-add-closure`, `*-point-mul-closure`, `*-sec1-decode-of-encode`; field primality by Kestrel's Pratt procedure | RFC 5903 §§8.2–8.3; SEC 2 parameters | W7.2 |
+| Strict base64 and base64url | `wire/pkg2/` (2 + tests) | `decode-of-encode`, `encode-injective`, `accepted-is-canonical` | RFC 4648 §10, plus negative cases | W6.2 |
+| `LP()` framing | `wire/pkg2/` (2 + tests) | `r2ps-lp-encode-injective`, `r2ps-lp-parse-fields-of-concat`, `r2ps-lp-concat-injective`; bound 2³² octets | parser boundary cases | W6.5 |
+| AES-256-GCM | `attachments/pkg3/` (7) | `aes256-gcm-decrypt-of-encrypt`, `aes256-gcm-accepts-iff-tag-matches`, rejection of every other tag for fixed inputs | NIST CAVP (25 encrypt, 50 decrypt); Wycheproof 105 cases | W7.2 |
+| ECDSA ES384/ES512 | `attachments/pkg4/ec/`, `ecdsa-tests/` | `es384-sign-direct-verifies`, `es512-sign-direct-verifies`, `r2ps-ecdsa-sign-equals-direct`, `r2ps-ecdsa-raw-decode-of-encode` | RFC 6979 P-384 and P-521 vectors; Wycheproof P1363, 280 + 318 cases | W7.2 |
+| Curve group laws | `attachments/pkg4/group/`, `group-regular/` | `r2ps-p384-addition-associative`, `r2ps-p521-addition-associative`, [n]G = O, scalar linearity and periodicity | — | W7.2 |
+| ECDH and JOSE Concat KDF | `attachments/pkg4/ec/ecdh.lisp`, `ecdh-tests/`, `kdf/` | `r2ps-ecdh-length-when-successful` (48 or 66 octets), `len-of-r2ps-jose-concat-kdf`, `len-of-r2ps-jose-a256gcm-key` | Wycheproof ECDH, 790 + 661 cases; RFC 7518 Appendix C | W7.2 |
+| RFC 9380 hash-to-curve | `attachments/pkg5/` (12) | `swu-map-satisfies-curve-equation`, `*-hash-to-curve-member`, `*-de-pwd-hash-to-curve-success-is-finite` | RFC 9380 K.1–K.3 (30 XMD outputs); J.2.1 and J.3.1 (10 inputs each, every step) | W7.2 |
+
+**Scope limits of these results.** They are functional-correctness results, not security proofs. Security comes from the Lean computational layer and the assumptions in GOALS.md.
+- GCM: rejection is proved for a changed tag at fixed inputs. There is no claim that every change to the AAD is rejected, since distinct AADs can share a tag.
+- The ES384 and ES512 sign-verifies theorems assume only that the signer returned a signature.
+- Hash-to-curve: the raw output is a group element and can be the point at infinity. The DE-PWD API rejects infinity, and success yields a finite point.
+- Constant-time behaviour and side channels are out of scope here.
+
+## 5. Entries
+
+### 5.1 Night-1 building blocks (2026-12-11)
+
+**Who and where.** Codex ran the batch on the 9950 on branch `codex/night-1`, based on `b1310f7`. It finished at 23:36 UTC on 2026-12-11. The brief is in `~/Documents/r2ps-review/night-1/BATCH.md`. Codex's full report is archived unchanged as `reports/2026-12-11-night-1-codex.md` (SHA-256 `6c913d72…6cb512`).
+
+| Package | Books | Source commit | Longest book | Receipt |
+|---------|------:|---------------|-------------:|---------|
+| 1 · HMAC, HKDF, curves, SEC 1 | 23 | `642409d` | 1.277 s | `642409d-9950-night1-pkg1.log` |
+| 2 · base64, `LP()` | 5 | `6458b7d` | 0.305 s | `6458b7d-9950-night1-pkg2.log` |
+| 3 · AES-256-GCM | 7 | `435b102` | 0.397 s | `435b102-9950-night1-pkg3.log` |
+| 4 · ECDSA, ECDH, Concat KDF, group laws | 98 | `d1eb92d` | 14.567 s | `d1eb92d-9950-night1-pkg4.log` (core checkpoint `d615da1-…-pkg4-core.log`) |
+| 5 · hash-to-curve | 12 | `fef1795` | 0.732 s | `fef1795-9950-night1-pkg5.log` |
+
+All 145 books loaded together in 1.002 s (`e6587b2-9950-night1-joint.log`). The largest peak RSS for a single job was 610 MiB. Up to four certifier processes ran in parallel, each capped at 8 GiB and timed out at 59 s.
+
+**Review (Claude, 2026-12-12).** All 290 manifest digests matched. No forbidden forms were found. The longest book was under 60 s. Reuse of Kestrel and Community Books was confirmed from the include-books. The certifications were trusted on the digests, per Peter's rule, and not repeated for review. The branch was merged into `formal-proof` as `890d6b8`.
+
+**Note.** Codex certified against a private copy of the pinned books tree (`.night1/books` in its worktree), because the books install lacked some dependency certificates. The source tree was identical. Those certificates are valid only inside that worktree, which led to entry 5.2.
+
+### 5.2 Batch 1 at its final path (2026-12-12)
+
+All 145 books were certified in `/home/peter/r2ps-ietf-draft` against `/home/peter/acl2/books`. `cert.pl -j 12` ran under `capped 64`. Including the 44 Community Books dependencies it certified in the books install, it built 189 books in 50.42 s of wall time, with exit status 0 and a peak RSS of 3.4 GiB. The whole run took under 60 s, so every book did.
+
+The `.cert`, `.port` and `.cert.out` files were committed in `3f69d61`. `MANIFEST.sha256` holds the new certificate digests, and every source digest equals the one from entry 5.1. The receipt is `acl2/receipts/4300287-9950-certify-main.log`.
+
+## 6. Adding an entry
+
+1. Certify in the repository checkout against the pinned books install, under `capped`. Keep the receipt in `acl2/receipts/`.
+2. Run the forbidden-forms search and check the 60-second rule against the timings.
+3. Commit the sources, `.cert`, `.port` and `.cert.out` files and the receipt. Update `MANIFEST.sha256`.
+4. Archive the worker's own report, unchanged, under `reports/`.
+5. Add an entry to section 5. Update sections 3 and 4, and the status line at the top. Never edit an earlier entry.

@@ -1,0 +1,402 @@
+System books directory is /home/peter/acl2/books
+Making /home/peter/r2ps-ietf-draft/../acl2/books/clause-processors/ev-find-rules.cert on 12-Dec-2026 08:28:36.436
+Making /home/peter/r2ps-ietf-draft/../acl2/books/clause-processors/remove-hyp.cert on 12-Dec-2026 08:28:36.436
+Making /home/peter/r2ps-ietf-draft/../acl2/books/tools/def-functional-instance.cert on 12-Dec-2026 08:28:36.436
+Making /home/peter/r2ps-ietf-draft/../acl2/books/clause-processors/magic-ev.cert on 12-Dec-2026 08:28:36.436
+Making /home/peter/r2ps-ietf-draft/../acl2/books/std/system/non-parallel-book.cert on 12-Dec-2026 08:28:36.436
+Making /home/peter/r2ps-ietf-draft/../acl2/books/data-structures/no-duplicates.cert on 12-Dec-2026 08:28:36.436
+Making /home/peter/r2ps-ietf-draft/../acl2/books/system/sublis-var.cert on 12-Dec-2026 08:28:36.436
+Making /home/peter/r2ps-ietf-draft/../acl2/books/tools/easy-simplify.cert on 12-Dec-2026 08:28:36.436
+Making /home/peter/r2ps-ietf-draft/../acl2/books/clause-processors/term-vars.cert on 12-Dec-2026 08:28:36.436
+Making /home/peter/r2ps-ietf-draft/../acl2/books/std/basic/arith-equivs.cert on 12-Dec-2026 08:28:36.436
+Making /home/peter/r2ps-ietf-draft/../acl2/books/tools/match-tree.cert on 12-Dec-2026 08:28:36.436
+Making /home/peter/r2ps-ietf-draft/../acl2/books/std/util/defaggregate.cert on 12-Dec-2026 08:28:36.436
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/data-structures/no-duplicates.cert (0.082s) at 12-Dec-2026 08:28:36.519[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/clause-processors/ev-find-rules.cert (0.087s) at 12-Dec-2026 08:28:36.524[0m
+Making /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/typed-lists-light/items-have-len.cert on 12-Dec-2026 08:28:36.533
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/std/system/non-parallel-book.cert (0.097s) at 12-Dec-2026 08:28:36.535[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/clause-processors/remove-hyp.cert (0.100s) at 12-Dec-2026 08:28:36.537[0m
+Making /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/typed-lists-light/all-true-listp.cert on 12-Dec-2026 08:28:36.537
+Making /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/bv-lists/bv-arrayp.cert on 12-Dec-2026 08:28:36.547
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/tools/def-functional-instance.cert (0.112s) at 12-Dec-2026 08:28:36.550[0m
+Making /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/bv-lists/bvxor-list.cert on 12-Dec-2026 08:28:36.549
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/tools/easy-simplify.cert (0.115s) at 12-Dec-2026 08:28:36.553[0m
+Making /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/bv/ops64.cert on 12-Dec-2026 08:28:36.562
+Making /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/crypto/aes/portcullis.cert on 12-Dec-2026 08:28:36.565
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/typed-lists-light/all-true-listp.cert (0.063s) at 12-Dec-2026 08:28:36.600[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/typed-lists-light/items-have-len.cert (0.077s) at 12-Dec-2026 08:28:36.610[0m
+Making /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/typed-lists-light/all-integerp-of-repeat.cert on 12-Dec-2026 08:28:36.613
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/crypto/aes/portcullis.cert (0.049s) at 12-Dec-2026 08:28:36.614[0m
+Making /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/crypto/hmac/portcullis.cert on 12-Dec-2026 08:28:36.623
+Making /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/crypto/padding/pad-to-896.cert on 12-Dec-2026 08:28:36.626
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/clause-processors/magic-ev.cert (0.194s) at 12-Dec-2026 08:28:36.631[0m
+Making /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/utilities/hex-char-to-val.cert on 12-Dec-2026 08:28:36.644
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/bv-lists/bv-arrayp.cert (0.111s) at 12-Dec-2026 08:28:36.659[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/system/sublis-var.cert (0.227s) at 12-Dec-2026 08:28:36.665[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/curves/nist-curve-parameters.cert on 12-Dec-2026 08:28:36.672
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/typed-lists-light/all-integerp-of-repeat.cert (0.060s) at 12-Dec-2026 08:28:36.674[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/crypto/hmac/portcullis.cert (0.054s) at 12-Dec-2026 08:28:36.678[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/curves/p384-field-prime.cert on 12-Dec-2026 08:28:36.678
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/bv/ops64.cert (0.123s) at 12-Dec-2026 08:28:36.687[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/curves/p521-field-prime.cert on 12-Dec-2026 08:28:36.687
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg2/lp.cert on 12-Dec-2026 08:28:36.691
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg5/rfc9380-test-support.cert on 12-Dec-2026 08:28:36.700
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/utilities/hex-char-to-val.cert (0.056s) at 12-Dec-2026 08:28:36.701[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/bv-lists/bvxor-list.cert (0.152s) at 12-Dec-2026 08:28:36.704[0m
+Making /home/peter/r2ps-ietf-draft/../acl2/books/clause-processors/use-by-hint.cert on 12-Dec-2026 08:28:36.715
+Making /home/peter/r2ps-ietf-draft/../acl2/books/clause-processors/join-thms.cert on 12-Dec-2026 08:28:36.717
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg5/rfc9380-test-support.cert (0.060s) at 12-Dec-2026 08:28:36.761[0m
+Making /home/peter/r2ps-ietf-draft/../acl2/books/system/meta-extract.cert on 12-Dec-2026 08:28:36.774
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/std/basic/arith-equivs.cert (0.340s) at 12-Dec-2026 08:28:36.779[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/curves/nist-curve-parameters.cert (0.106s) at 12-Dec-2026 08:28:36.780[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/std/util/defaggregate.cert (0.344s) at 12-Dec-2026 08:28:36.785[0m
+Making /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/crypto/hmac/hmac-sha-256.cert on 12-Dec-2026 08:28:36.792
+Making /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/arrays-2d/arrays-2d.cert on 12-Dec-2026 08:28:36.792
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/clause-processors/join-thms.cert (0.078s) at 12-Dec-2026 08:28:36.796[0m
+Making /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/utilities/hex-string-to-bytes.cert on 12-Dec-2026 08:28:36.798
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/p384-group-prime.cert on 12-Dec-2026 08:28:36.811
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/clause-processors/use-by-hint.cert (0.096s) at 12-Dec-2026 08:28:36.812[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/crypto/padding/pad-to-896.cert (0.191s) at 12-Dec-2026 08:28:36.818[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/p521-group-prime.cert on 12-Dec-2026 08:28:36.825
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg5/simple-swu.cert on 12-Dec-2026 08:28:36.831
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/system/meta-extract.cert (0.059s) at 12-Dec-2026 08:28:36.834[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/clause-processors/term-vars.cert (0.396s) at 12-Dec-2026 08:28:36.834[0m
+Making /home/peter/r2ps-ietf-draft/../acl2/books/clause-processors/ev-theoremp.cert on 12-Dec-2026 08:28:36.846
+Making /home/peter/r2ps-ietf-draft/../acl2/books/centaur/bitops/ihsext-basics.cert on 12-Dec-2026 08:28:36.847
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/curves/p384-field-prime.cert (0.214s) at 12-Dec-2026 08:28:36.893[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg2/lp.cert (0.201s) at 12-Dec-2026 08:28:36.893[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/tools/match-tree.cert (0.457s) at 12-Dec-2026 08:28:36.897[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/curves/p521-field-prime.cert (0.212s) at 12-Dec-2026 08:28:36.900[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/kdf/concat-kdf.cert on 12-Dec-2026 08:28:36.906
+Making /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/crypto/sha-2/sha-512.cert on 12-Dec-2026 08:28:36.906
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg2/lp-fields.cert on 12-Dec-2026 08:28:36.910
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/utilities/hex-string-to-bytes.cert (0.116s) at 12-Dec-2026 08:28:36.915[0m
+Making /home/peter/r2ps-ietf-draft/../acl2/books/clause-processors/generalize.cert on 12-Dec-2026 08:28:36.913
+Making /home/peter/r2ps-ietf-draft/../acl2/books/clause-processors/unify-subst.cert on 12-Dec-2026 08:28:36.929
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/arrays-2d/arrays-2d.cert (0.172s) at 12-Dec-2026 08:28:36.966[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/curves/nist-curves.cert on 12-Dec-2026 08:28:36.979
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/crypto/hmac/hmac-sha-256.cert (0.190s) at 12-Dec-2026 08:28:36.983[0m
+Making /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/arrays-2d/bv-arrays-2d.cert on 12-Dec-2026 08:28:36.996
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg5/simple-swu.cert (0.171s) at 12-Dec-2026 08:28:37.003[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg5/swu-square-root.cert on 12-Dec-2026 08:28:37.017
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/p384-group-prime.cert (0.209s) at 12-Dec-2026 08:28:37.021[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/p521-group-prime.cert (0.213s) at 12-Dec-2026 08:28:37.041[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg2/lp-fields.cert (0.172s) at 12-Dec-2026 08:28:37.083[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/kdf/concat-kdf.cert (0.209s) at 12-Dec-2026 08:28:37.116[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/kdf/concat-kdf-tests.cert on 12-Dec-2026 08:28:37.129
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/clause-processors/ev-theoremp.cert (0.312s) at 12-Dec-2026 08:28:37.160[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/arrays-2d/bv-arrays-2d.cert (0.177s) at 12-Dec-2026 08:28:37.175[0m
+Making /home/peter/r2ps-ietf-draft/../acl2/books/clause-processors/meta-extract-user.cert on 12-Dec-2026 08:28:37.173
+Making /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/crypto/aes/aes-spec.cert on 12-Dec-2026 08:28:37.187
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg5/swu-square-root.cert (0.213s) at 12-Dec-2026 08:28:37.232[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/crypto/sha-2/sha-512.cert (0.329s) at 12-Dec-2026 08:28:37.238[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg5/swu-map-correctness.cert on 12-Dec-2026 08:28:37.246
+Making /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/crypto/sha-2/sha-384.cert on 12-Dec-2026 08:28:37.250
+Making /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/crypto/hmac/hmac-sha-512.cert on 12-Dec-2026 08:28:37.250
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/kdf/concat-kdf-tests.cert (0.179s) at 12-Dec-2026 08:28:37.309[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/crypto/sha-2/sha-384.cert (0.159s) at 12-Dec-2026 08:28:37.410[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/crypto/hmac/hmac-sha-512.cert (0.171s) at 12-Dec-2026 08:28:37.422[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg5/expand-message-xmd.cert on 12-Dec-2026 08:28:37.423
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/hmac-sha-384.cert on 12-Dec-2026 08:28:37.423
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg5/swu-map-correctness.cert (0.188s) at 12-Dec-2026 08:28:37.436[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/clause-processors/generalize.cert (0.656s) at 12-Dec-2026 08:28:37.574[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/hmac-sha-384.cert (0.183s) at 12-Dec-2026 08:28:37.608[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/hkdf.cert on 12-Dec-2026 08:28:37.621
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/curves/nist-curves.cert (0.663s) at 12-Dec-2026 08:28:37.644[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ec-key.cert on 12-Dec-2026 08:28:37.657
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/curves/sec1-uncompressed.cert on 12-Dec-2026 08:28:37.657
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg5/swu-curves.cert on 12-Dec-2026 08:28:37.657
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg5/expand-message-xmd.cert (0.302s) at 12-Dec-2026 08:28:37.726[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg5/rfc9380-xmd-vectors.cert on 12-Dec-2026 08:28:37.739
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg5/hash-to-field.cert on 12-Dec-2026 08:28:37.740
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/clause-processors/unify-subst.cert (0.888s) at 12-Dec-2026 08:28:37.824[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/hkdf.cert (0.211s) at 12-Dec-2026 08:28:37.833[0m
+Making /home/peter/r2ps-ietf-draft/../acl2/books/std/util/wizard.cert on 12-Dec-2026 08:28:37.837
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/hmac-hkdf-vectors.cert on 12-Dec-2026 08:28:37.845
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-128.cert on 12-Dec-2026 08:28:37.845
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-160.cert on 12-Dec-2026 08:28:37.845
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/kestrel/crypto/aes/aes-spec.cert (0.698s) at 12-Dec-2026 08:28:37.889[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-256.cert on 12-Dec-2026 08:28:37.902
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg5/rfc9380-xmd-vectors.cert (0.184s) at 12-Dec-2026 08:28:37.925[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg5/hash-to-field.cert (0.198s) at 12-Dec-2026 08:28:37.939[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-384.cert on 12-Dec-2026 08:28:37.938
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-tc21.cert on 12-Dec-2026 08:28:37.951
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/hmac-hkdf-vectors.cert (0.178s) at 12-Dec-2026 08:28:38.025[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-tc44.cert on 12-Dec-2026 08:28:38.038
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/std/util/wizard.cert (0.218s) at 12-Dec-2026 08:28:38.057[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-160.cert (0.215s) at 12-Dec-2026 08:28:38.062[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-128.cert (0.215s) at 12-Dec-2026 08:28:38.062[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-tc67.cert on 12-Dec-2026 08:28:38.070
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-128.cert on 12-Dec-2026 08:28:38.074
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-160.cert on 12-Dec-2026 08:28:38.074
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-256.cert (0.215s) at 12-Dec-2026 08:28:38.119[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-256.cert on 12-Dec-2026 08:28:38.132
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-384.cert (0.198s) at 12-Dec-2026 08:28:38.137[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-512.cert on 12-Dec-2026 08:28:38.150
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-160.cert (0.208s) at 12-Dec-2026 08:28:38.284[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-128.cert (0.216s) at 12-Dec-2026 08:28:38.291[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-tc21.cert on 12-Dec-2026 08:28:38.297
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-tc44.cert on 12-Dec-2026 08:28:38.303
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ec-key.cert (0.670s) at 12-Dec-2026 08:28:38.328[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-256.cert (0.207s) at 12-Dec-2026 08:28:38.341[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-tc67.cert on 12-Dec-2026 08:28:38.341
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-512.cert (0.195s) at 12-Dec-2026 08:28:38.346[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdh.cert on 12-Dec-2026 08:28:38.359
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg3/gcm-core.cert on 12-Dec-2026 08:28:38.359
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/curves/sec1-uncompressed.cert (0.712s) at 12-Dec-2026 08:28:38.370[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdsa-raw.cert on 12-Dec-2026 08:28:38.384
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/clause-processors/meta-extract-user.cert (1.237s) at 12-Dec-2026 08:28:38.416[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-tc21.cert (0.468s) at 12-Dec-2026 08:28:38.422[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg5/swu-curves.cert (0.765s) at 12-Dec-2026 08:28:38.424[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/generator-annihilation.cert on 12-Dec-2026 08:28:38.429
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/scalar-binary.cert on 12-Dec-2026 08:28:38.434
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/affine-addition.cert on 12-Dec-2026 08:28:38.437
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-tc44.cert (0.477s) at 12-Dec-2026 08:28:38.519[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg5/hash-to-curve.cert on 12-Dec-2026 08:28:38.534
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-tc67.cert (0.485s) at 12-Dec-2026 08:28:38.557[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg5/rfc9380-field-vectors.cert on 12-Dec-2026 08:28:38.570
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg3/gcm-core.cert (0.284s) at 12-Dec-2026 08:28:38.645[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg5/rfc9380-map-vectors.cert on 12-Dec-2026 08:28:38.658
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-tc21.cert (0.470s) at 12-Dec-2026 08:28:38.769[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg5/rfc9380-field-vectors.cert (0.206s) at 12-Dec-2026 08:28:38.778[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-tc44.cert (0.479s) at 12-Dec-2026 08:28:38.786[0m
+Making /home/peter/r2ps-ietf-draft/../acl2/books/clause-processors/witness-cp.cert on 12-Dec-2026 08:28:38.783
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/curves/curve-tests.cert on 12-Dec-2026 08:28:38.791
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg3/gcm-proofs.cert on 12-Dec-2026 08:28:38.798
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-tc67.cert (0.485s) at 12-Dec-2026 08:28:38.828[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg3/gcm-proofs.cert (0.205s) at 12-Dec-2026 08:28:39.004[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg3/gcm-guards.cert on 12-Dec-2026 08:28:39.017
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdh.cert (0.659s) at 12-Dec-2026 08:28:39.019[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-support.cert on 12-Dec-2026 08:28:39.031
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/scalar-binary.cert (0.639s) at 12-Dec-2026 08:28:39.074[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/scalar-linearity.cert on 12-Dec-2026 08:28:39.087
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdsa-raw.cert (0.710s) at 12-Dec-2026 08:28:39.095[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdsa-math.cert on 12-Dec-2026 08:28:39.108
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/affine-addition.cert (0.718s) at 12-Dec-2026 08:28:39.158[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/curve-negation.cert on 12-Dec-2026 08:28:39.171
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group-regular/line-intersection.cert on 12-Dec-2026 08:28:39.170
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg5/hash-to-curve.cert (0.734s) at 12-Dec-2026 08:28:39.269[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg5/rfc9380-curve-vectors.cert on 12-Dec-2026 08:28:39.282
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg5/rfc9380-map-vectors.cert (0.652s) at 12-Dec-2026 08:28:39.312[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg3/gcm-guards.cert (0.341s) at 12-Dec-2026 08:28:39.360[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg3/gcm-test-support.cert on 12-Dec-2026 08:28:39.376
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg3/gcm-test-support.cert (0.200s) at 12-Dec-2026 08:28:39.578[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg3/gcm-cavp-encrypt-tests.cert on 12-Dec-2026 08:28:39.591
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg3/gcm-cavp-decrypt-tests.cert on 12-Dec-2026 08:28:39.591
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/centaur/bitops/ihsext-basics.cert (2.759s) at 12-Dec-2026 08:28:39.619[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg3/gcm-wycheproof-tests.cert on 12-Dec-2026 08:28:39.632
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-support.cert (0.691s) at 12-Dec-2026 08:28:39.723[0m
+Making /home/peter/r2ps-ietf-draft/../acl2/books/centaur/bitops/integer-length.cert on 12-Dec-2026 08:28:39.736
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/scalar-linearity.cert (0.712s) at 12-Dec-2026 08:28:39.801[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-001-048.cert on 12-Dec-2026 08:28:39.813
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg3/gcm-cavp-encrypt-tests.cert (0.248s) at 12-Dec-2026 08:28:39.841[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg3/gcm-cavp-decrypt-tests.cert (0.254s) at 12-Dec-2026 08:28:39.847[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdsa-math.cert (0.745s) at 12-Dec-2026 08:28:39.854[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-049-096.cert on 12-Dec-2026 08:28:39.854
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-097-144.cert on 12-Dec-2026 08:28:39.860
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/curve-negation.cert (0.691s) at 12-Dec-2026 08:28:39.863[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-145-192.cert on 12-Dec-2026 08:28:39.866
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-193-240.cert on 12-Dec-2026 08:28:39.876
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group-regular/line-intersection.cert (0.717s) at 12-Dec-2026 08:28:39.889[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-241-288.cert on 12-Dec-2026 08:28:39.903
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/clause-processors/witness-cp.cert (1.178s) at 12-Dec-2026 08:28:39.969[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-289-336.cert on 12-Dec-2026 08:28:39.982
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg5/rfc9380-curve-vectors.cert (0.765s) at 12-Dec-2026 08:28:40.048[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-337-384.cert on 12-Dec-2026 08:28:40.061
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg3/gcm-wycheproof-tests.cert (0.433s) at 12-Dec-2026 08:28:40.069[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-385-432.cert on 12-Dec-2026 08:28:40.081
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/centaur/bitops/integer-length.cert (0.405s) at 12-Dec-2026 08:28:40.144[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-433-480.cert on 12-Dec-2026 08:28:40.157
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/curves/curve-tests.cert (1.442s) at 12-Dec-2026 08:28:40.233[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-481-528.cert on 12-Dec-2026 08:28:40.247
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/generator-annihilation.cert (2.031s) at 12-Dec-2026 08:28:40.461[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-529-576.cert on 12-Dec-2026 08:28:40.474
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-001-048.cert (5.335s) at 12-Dec-2026 08:28:45.151[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-577-624.cert on 12-Dec-2026 08:28:45.167
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-289-336.cert (5.318s) at 12-Dec-2026 08:28:45.302[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-049-096.cert (5.455s) at 12-Dec-2026 08:28:45.310[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-625-672.cert on 12-Dec-2026 08:28:45.316
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-673-720.cert on 12-Dec-2026 08:28:45.323
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-241-288.cert (5.455s) at 12-Dec-2026 08:28:45.360[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-097-144.cert (5.514s) at 12-Dec-2026 08:28:45.376[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-721-768.cert on 12-Dec-2026 08:28:45.373
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-145-192.cert (5.515s) at 12-Dec-2026 08:28:45.383[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-769-790.cert on 12-Dec-2026 08:28:45.389
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-001-032.cert on 12-Dec-2026 08:28:45.398
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-193-240.cert (5.535s) at 12-Dec-2026 08:28:45.414[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-033-064.cert on 12-Dec-2026 08:28:45.427
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-385-432.cert (5.347s) at 12-Dec-2026 08:28:45.430[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-065-096.cert on 12-Dec-2026 08:28:45.444
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-433-480.cert (5.326s) at 12-Dec-2026 08:28:45.486[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-481-528.cert (5.243s) at 12-Dec-2026 08:28:45.492[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-097-128.cert on 12-Dec-2026 08:28:45.499
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-337-384.cert (5.442s) at 12-Dec-2026 08:28:45.506[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-129-160.cert on 12-Dec-2026 08:28:45.504
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-161-192.cert on 12-Dec-2026 08:28:45.519
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-529-576.cert (5.310s) at 12-Dec-2026 08:28:45.787[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-193-224.cert on 12-Dec-2026 08:28:45.800
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-769-790.cert (1.229s) at 12-Dec-2026 08:28:46.620[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-225-256.cert on 12-Dec-2026 08:28:46.634
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-625-672.cert (5.036s) at 12-Dec-2026 08:28:50.354[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-257-288.cert on 12-Dec-2026 08:28:50.369
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-577-624.cert (5.371s) at 12-Dec-2026 08:28:50.541[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-289-320.cert on 12-Dec-2026 08:28:50.555
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-673-720.cert (5.359s) at 12-Dec-2026 08:28:50.685[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-721-768.cert (5.311s) at 12-Dec-2026 08:28:50.687[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-353-384.cert on 12-Dec-2026 08:28:50.699
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-321-352.cert on 12-Dec-2026 08:28:50.699
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-065-096.cert (9.138s) at 12-Dec-2026 08:28:54.584[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-385-416.cert on 12-Dec-2026 08:28:54.599
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-129-160.cert (9.116s) at 12-Dec-2026 08:28:54.623[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-417-448.cert on 12-Dec-2026 08:28:54.636
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-001-032.cert (9.437s) at 12-Dec-2026 08:28:54.837[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-449-480.cert on 12-Dec-2026 08:28:54.851
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-097-128.cert (9.509s) at 12-Dec-2026 08:28:55.010[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-161-192.cert (9.489s) at 12-Dec-2026 08:28:55.010[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-481-512.cert on 12-Dec-2026 08:28:55.023
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-513-544.cert on 12-Dec-2026 08:28:55.023
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-033-064.cert (9.637s) at 12-Dec-2026 08:28:55.067[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-545-576.cert on 12-Dec-2026 08:28:55.080
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-193-224.cert (9.416s) at 12-Dec-2026 08:28:55.218[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-577-608.cert on 12-Dec-2026 08:28:55.232
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-225-256.cert (9.399s) at 12-Dec-2026 08:28:56.036[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-609-640.cert on 12-Dec-2026 08:28:56.051
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-257-288.cert (9.546s) at 12-Dec-2026 08:28:59.917[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-641-661.cert on 12-Dec-2026 08:28:59.931
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-321-352.cert (9.300s) at 12-Dec-2026 08:29:00.002[0m
+Making /home/peter/r2ps-ietf-draft/../acl2/books/centaur/bitops/logbitp-mismatch.cert on 12-Dec-2026 08:29:00.017
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-353-384.cert (9.367s) at 12-Dec-2026 08:29:00.069[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdsa-verify.cert on 12-Dec-2026 08:29:00.083
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-289-320.cert (9.575s) at 12-Dec-2026 08:29:00.133[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/rfc6979.cert on 12-Dec-2026 08:29:00.146
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/centaur/bitops/logbitp-mismatch.cert (0.442s) at 12-Dec-2026 08:29:00.461[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdsa-scalar-proof.cert on 12-Dec-2026 08:29:00.475
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-641-661.cert (0.774s) at 12-Dec-2026 08:29:00.708[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/scalar-periodicity.cert on 12-Dec-2026 08:29:00.722
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdsa-verify.cert (0.812s) at 12-Dec-2026 08:29:00.897[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/outer-vertical.cert on 12-Dec-2026 08:29:00.910
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/rfc6979.cert (0.882s) at 12-Dec-2026 08:29:01.030[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group-regular/coordinate-kernel.cert on 12-Dec-2026 08:29:01.044
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdsa-scalar-proof.cert (0.836s) at 12-Dec-2026 08:29:01.314[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group-regular/nonsingularity.cert on 12-Dec-2026 08:29:01.327
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/outer-vertical.cert (0.703s) at 12-Dec-2026 08:29:01.614[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/wycheproof-es384-tests.cert on 12-Dec-2026 08:29:01.628
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group-regular/coordinate-kernel.cert (0.781s) at 12-Dec-2026 08:29:01.827[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/wycheproof-es512-tests.cert on 12-Dec-2026 08:29:01.841
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group-regular/nonsingularity.cert (0.728s) at 12-Dec-2026 08:29:02.057[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-003-037.cert on 12-Dec-2026 08:29:02.070
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/scalar-periodicity.cert (1.734s) at 12-Dec-2026 08:29:02.459[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-038-069.cert on 12-Dec-2026 08:29:02.473
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/wycheproof-es384-tests.cert (1.482s) at 12-Dec-2026 08:29:03.112[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-070-101.cert on 12-Dec-2026 08:29:03.126
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-003-037.cert (1.490s) at 12-Dec-2026 08:29:03.563[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-102-133.cert on 12-Dec-2026 08:29:03.577
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-417-448.cert (9.280s) at 12-Dec-2026 08:29:03.919[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-134-167.cert on 12-Dec-2026 08:29:03.933
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-609-640.cert (7.954s) at 12-Dec-2026 08:29:04.008[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-168-199.cert on 12-Dec-2026 08:29:04.022
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-385-416.cert (9.453s) at 12-Dec-2026 08:29:04.055[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-200-231.cert on 12-Dec-2026 08:29:04.068
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-513-544.cert (9.132s) at 12-Dec-2026 08:29:04.158[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-232-263.cert on 12-Dec-2026 08:29:04.172
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-449-480.cert (9.466s) at 12-Dec-2026 08:29:04.320[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-545-576.cert (9.248s) at 12-Dec-2026 08:29:04.331[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-264-280.cert on 12-Dec-2026 08:29:04.334
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-003-037.cert on 12-Dec-2026 08:29:04.344
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-577-608.cert (9.210s) at 12-Dec-2026 08:29:04.444[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-038-069.cert on 12-Dec-2026 08:29:04.458
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-481-512.cert (9.460s) at 12-Dec-2026 08:29:04.486[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-070-101.cert on 12-Dec-2026 08:29:04.499
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/wycheproof-es512-tests.cert (2.800s) at 12-Dec-2026 08:29:04.643[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-102-133.cert on 12-Dec-2026 08:29:04.656
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-038-069.cert (2.933s) at 12-Dec-2026 08:29:05.409[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-134-165.cert on 12-Dec-2026 08:29:05.423
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-003-037.cert (2.661s) at 12-Dec-2026 08:29:07.007[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-166-199.cert on 12-Dec-2026 08:29:07.024
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-264-280.cert (4.117s) at 12-Dec-2026 08:29:08.454[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-200-231.cert on 12-Dec-2026 08:29:08.468
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-134-167.cert (4.983s) at 12-Dec-2026 08:29:08.919[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-232-263.cert on 12-Dec-2026 08:29:08.933
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-168-199.cert (5.789s) at 12-Dec-2026 08:29:09.813[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-264-295.cert on 12-Dec-2026 08:29:09.827
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-070-101.cert (7.339s) at 12-Dec-2026 08:29:10.469[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-296-318.cert on 12-Dec-2026 08:29:10.483
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-200-231.cert (6.672s) at 12-Dec-2026 08:29:10.742[0m
+Making /home/peter/r2ps-ietf-draft/../acl2/books/centaur/bitops/equal-by-logbitp.cert on 12-Dec-2026 08:29:10.756
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-038-069.cert (6.338s) at 12-Dec-2026 08:29:10.799[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdsa.cert on 12-Dec-2026 08:29:10.812
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-102-133.cert (7.271s) at 12-Dec-2026 08:29:10.851[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdsa-conditional-proof.cert on 12-Dec-2026 08:29:10.866
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-232-263.cert (7.076s) at 12-Dec-2026 08:29:11.251[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/assoc-exceptional.cert on 12-Dec-2026 08:29:11.265
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdsa.cert (0.788s) at 12-Dec-2026 08:29:11.605[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/tangent-addition.cert on 12-Dec-2026 08:29:11.618
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdsa-conditional-proof.cert (0.837s) at 12-Dec-2026 08:29:11.706[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group-regular/secant-slopes.cert on 12-Dec-2026 08:29:11.720
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/assoc-exceptional.cert (0.690s) at 12-Dec-2026 08:29:11.957[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/centaur/bitops/equal-by-logbitp.cert (1.208s) at 12-Dec-2026 08:29:11.969[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/rfc6979-es384-tests.cert on 12-Dec-2026 08:29:11.971
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/rfc6979-es512-tests.cert on 12-Dec-2026 08:29:11.981
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/tangent-addition.cert (0.821s) at 12-Dec-2026 08:29:12.442[0m
+Making /home/peter/r2ps-ietf-draft/../acl2/books/std/strings/base64.cert on 12-Dec-2026 08:29:12.456
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group-regular/secant-slopes.cert (0.819s) at 12-Dec-2026 08:29:12.541[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/rfc6979-proof.cert on 12-Dec-2026 08:29:12.555
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/rfc6979-proof.cert (0.883s) at 12-Dec-2026 08:29:13.440[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/chord-reversal.cert on 12-Dec-2026 08:29:13.455
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/chord-reversal.cert (0.709s) at 12-Dec-2026 08:29:14.167[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group-regular/secant-associativity.cert on 12-Dec-2026 08:29:14.180
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/rfc6979-es384-tests.cert (2.225s) at 12-Dec-2026 08:29:14.197[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdsa-group-proof.cert on 12-Dec-2026 08:29:14.212
+[32mBuilt /home/peter/r2ps-ietf-draft/../acl2/books/std/strings/base64.cert (1.866s) at 12-Dec-2026 08:29:14.327[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/affine-cancellation.cert on 12-Dec-2026 08:29:14.341
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdsa-group-proof.cert (0.765s) at 12-Dec-2026 08:29:14.979[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg2/base64.cert on 12-Dec-2026 08:29:14.993
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group-regular/secant-associativity.cert (0.990s) at 12-Dec-2026 08:29:15.173[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/affine-cancellation.cert (0.838s) at 12-Dec-2026 08:29:15.182[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdsa-direct.cert on 12-Dec-2026 08:29:15.187
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group-regular/outer-tangent-associativity.cert on 12-Dec-2026 08:29:15.195
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg2/base64.cert (0.330s) at 12-Dec-2026 08:29:15.325[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg2/base64url.cert on 12-Dec-2026 08:29:15.339
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg2/base64url.cert (0.334s) at 12-Dec-2026 08:29:15.676[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg2/wire-tests.cert on 12-Dec-2026 08:29:15.690
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg2/wire-tests.cert (0.334s) at 12-Dec-2026 08:29:16.026[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdsa-direct.cert (0.865s) at 12-Dec-2026 08:29:16.054[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group-regular/outer-tangent-associativity.cert (1.064s) at 12-Dec-2026 08:29:16.261[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group-regular/inner-tangent-associativity.cert on 12-Dec-2026 08:29:16.275
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/rfc6979-es512-tests.cert (4.506s) at 12-Dec-2026 08:29:16.489[0m
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group-regular/inner-tangent-associativity.cert (1.117s) at 12-Dec-2026 08:29:17.395[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/associativity.cert on 12-Dec-2026 08:29:17.408
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/associativity.cert (1.170s) at 12-Dec-2026 08:29:18.582[0m
+Making /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdsa-concrete-proof.cert on 12-Dec-2026 08:29:18.595
+[32mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdsa-concrete-proof.cert (0.706s) at 12-Dec-2026 08:29:19.304[0m
+[32;1mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-200-231.cert (11.942s) at 12-Dec-2026 08:29:20.413[0m
+[32;1mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-166-199.cert (14.119s) at 12-Dec-2026 08:29:21.146[0m
+[32;1mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-070-101.cert (17.170s) at 12-Dec-2026 08:29:21.671[0m
+[32;1mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-102-133.cert (17.127s) at 12-Dec-2026 08:29:21.785[0m
+[32;1mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-134-165.cert (16.929s) at 12-Dec-2026 08:29:22.355[0m
+[32;1mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-296-318.cert (12.082s) at 12-Dec-2026 08:29:22.568[0m
+[32;1mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-232-263.cert (16.308s) at 12-Dec-2026 08:29:25.244[0m
+[32;1mBuilt /home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-264-295.cert (15.934s) at 12-Dec-2026 08:29:25.764[0m
+	Command being timed: "/home/peter/acl2/books/build/cert.pl -j 12 proofs/acl2/attachments/pkg1/curves/curve-tests.lisp proofs/acl2/attachments/pkg1/curves/nist-curve-parameters.lisp proofs/acl2/attachments/pkg1/curves/nist-curves.lisp proofs/acl2/attachments/pkg1/curves/p384-field-prime.lisp proofs/acl2/attachments/pkg1/curves/p521-field-prime.lisp proofs/acl2/attachments/pkg1/curves/sec1-uncompressed.lisp proofs/acl2/attachments/pkg1/kdf/hkdf.lisp proofs/acl2/attachments/pkg1/kdf/hmac-hkdf-vectors.lisp proofs/acl2/attachments/pkg1/kdf/hmac-sha-384.lisp proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-128.lisp proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-160.lisp proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-256.lisp proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-384.lisp proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-tc21.lisp proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-tc44.lisp proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-tc67.lisp proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-128.lisp proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-160.lisp proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-256.lisp proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-512.lisp proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-tc21.lisp proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-tc44.lisp proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-tc67.lisp proofs/acl2/attachments/pkg3/gcm-cavp-decrypt-tests.lisp proofs/acl2/attachments/pkg3/gcm-cavp-encrypt-tests.lisp proofs/acl2/attachments/pkg3/gcm-core.lisp proofs/acl2/attachments/pkg3/gcm-guards.lisp proofs/acl2/attachments/pkg3/gcm-proofs.lisp proofs/acl2/attachments/pkg3/gcm-test-support.lisp proofs/acl2/attachments/pkg3/gcm-wycheproof-tests.lisp proofs/acl2/attachments/pkg4/ec/ec-key.lisp proofs/acl2/attachments/pkg4/ec/ecdh.lisp proofs/acl2/attachments/pkg4/ec/ecdsa-concrete-proof.lisp proofs/acl2/attachments/pkg4/ec/ecdsa-conditional-proof.lisp proofs/acl2/attachments/pkg4/ec/ecdsa-direct.lisp proofs/acl2/attachments/pkg4/ec/ecdsa-group-proof.lisp proofs/acl2/attachments/pkg4/ec/ecdsa-math.lisp proofs/acl2/attachments/pkg4/ec/ecdsa-raw.lisp proofs/acl2/attachments/pkg4/ec/ecdsa-scalar-proof.lisp proofs/acl2/attachments/pkg4/ec/ecdsa-verify.lisp proofs/acl2/attachments/pkg4/ec/ecdsa.lisp proofs/acl2/attachments/pkg4/ec/p384-group-prime.lisp proofs/acl2/attachments/pkg4/ec/p521-group-prime.lisp proofs/acl2/attachments/pkg4/ec/rfc6979-es384-tests.lisp proofs/acl2/attachments/pkg4/ec/rfc6979-es512-tests.lisp proofs/acl2/attachments/pkg4/ec/rfc6979-proof.lisp proofs/acl2/attachments/pkg4/ec/rfc6979.lisp proofs/acl2/attachments/pkg4/ec/wycheproof-es384-tests.lisp proofs/acl2/attachments/pkg4/ec/wycheproof-es512-tests.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-001-048.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-049-096.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-097-144.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-145-192.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-193-240.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-241-288.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-289-336.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-337-384.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-385-432.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-433-480.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-481-528.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-529-576.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-577-624.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-625-672.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-673-720.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-721-768.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-769-790.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-001-032.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-033-064.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-065-096.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-097-128.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-129-160.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-161-192.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-193-224.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-225-256.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-257-288.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-289-320.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-321-352.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-353-384.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-385-416.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-417-448.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-449-480.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-481-512.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-513-544.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-545-576.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-577-608.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-609-640.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-641-661.lisp proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-support.lisp proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-003-037.lisp proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-038-069.lisp proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-070-101.lisp proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-102-133.lisp proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-134-167.lisp proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-168-199.lisp proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-200-231.lisp proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-232-263.lisp proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-264-280.lisp proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-003-037.lisp proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-038-069.lisp proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-070-101.lisp proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-102-133.lisp proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-134-165.lisp proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-166-199.lisp proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-200-231.lisp proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-232-263.lisp proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-264-295.lisp proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-296-318.lisp proofs/acl2/attachments/pkg4/group-regular/coordinate-kernel.lisp proofs/acl2/attachments/pkg4/group-regular/inner-tangent-associativity.lisp proofs/acl2/attachments/pkg4/group-regular/line-intersection.lisp proofs/acl2/attachments/pkg4/group-regular/nonsingularity.lisp proofs/acl2/attachments/pkg4/group-regular/outer-tangent-associativity.lisp proofs/acl2/attachments/pkg4/group-regular/secant-associativity.lisp proofs/acl2/attachments/pkg4/group-regular/secant-slopes.lisp proofs/acl2/attachments/pkg4/group/affine-addition.lisp proofs/acl2/attachments/pkg4/group/affine-cancellation.lisp proofs/acl2/attachments/pkg4/group/assoc-exceptional.lisp proofs/acl2/attachments/pkg4/group/associativity.lisp proofs/acl2/attachments/pkg4/group/chord-reversal.lisp proofs/acl2/attachments/pkg4/group/curve-negation.lisp proofs/acl2/attachments/pkg4/group/generator-annihilation.lisp proofs/acl2/attachments/pkg4/group/outer-vertical.lisp proofs/acl2/attachments/pkg4/group/scalar-binary.lisp proofs/acl2/attachments/pkg4/group/scalar-linearity.lisp proofs/acl2/attachments/pkg4/group/scalar-periodicity.lisp proofs/acl2/attachments/pkg4/group/tangent-addition.lisp proofs/acl2/attachments/pkg4/kdf/concat-kdf-tests.lisp proofs/acl2/attachments/pkg4/kdf/concat-kdf.lisp proofs/acl2/attachments/pkg5/expand-message-xmd.lisp proofs/acl2/attachments/pkg5/hash-to-curve.lisp proofs/acl2/attachments/pkg5/hash-to-field.lisp proofs/acl2/attachments/pkg5/rfc9380-curve-vectors.lisp proofs/acl2/attachments/pkg5/rfc9380-field-vectors.lisp proofs/acl2/attachments/pkg5/rfc9380-map-vectors.lisp proofs/acl2/attachments/pkg5/rfc9380-test-support.lisp proofs/acl2/attachments/pkg5/rfc9380-xmd-vectors.lisp proofs/acl2/attachments/pkg5/simple-swu.lisp proofs/acl2/attachments/pkg5/swu-curves.lisp proofs/acl2/attachments/pkg5/swu-map-correctness.lisp proofs/acl2/attachments/pkg5/swu-square-root.lisp proofs/acl2/wire/pkg2/base64.lisp proofs/acl2/wire/pkg2/base64url.lisp proofs/acl2/wire/pkg2/lp-fields.lisp proofs/acl2/wire/pkg2/lp.lisp proofs/acl2/wire/pkg2/wire-tests.lisp"
+	User time (seconds): 447.74
+	System time (seconds): 81.72
+	Percent of CPU this job got: 1049%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:50.42
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3551180
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 558
+	Minor (reclaiming a frame) page faults: 88616519
+	Voluntary context switches: 12603
+	Involuntary context switches: 3022
+	Swaps: 0
+	File system inputs: 38904
+	File system outputs: 42856
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

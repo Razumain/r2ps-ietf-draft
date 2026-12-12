@@ -1,0 +1,22 @@
+commit=e6587b2f75b5c843386e19a8e610357da80a6f0c
+worktree=/home/peter/r2ps-wt-night1
+command=.night1/cert proofs/acl2/.night1-audit/integrate-final.lisp
+cert_pl_run=.night1/logs/n1-1797032168214848832-367331.out
+cert_pl_exit=0
+Built /home/peter/r2ps-wt-night1/proofs/acl2/.night1-audit/integrate-final.cert (1.002s) at 12-Dec-2026 00:36:10.343
+start=2026-12-11T23:36:09Z
+cwd=/home/peter/r2ps-wt-night1/proofs/acl2/.night1-audit
+target=proofs/acl2/.night1-audit/integrate-final
+script=./workxxx.integrate-final.cert.4153292.SH
+slot=0
+finish=2026-12-11T23:36:10Z
+status=43
+Command exited with non-zero status 43
+seconds=0.97 peak_kib=620604 status=43
+PASS 145 committed source blobs, 145 retained certs, 5 receipts; all timed and trust checks passed.
+source/receipt coverage: {'pkg2': [5, 5], 'pkg3': [7, 7], 'pkg1': [23, 23], 'pkg5': [12, 12], 'pkg4': [98, 98]}
+23ad1a7331df559360cc371ba08824042e44d7c45545d6655f5a14d1f5867801  proofs/acl2/MANIFEST.sha256
+c6c388e77780f85ac0592bd145ce764347f516b255087d0383ce249fe2aef7ac  proofs/acl2/.night1-audit/integrate-final.lisp
+1745aec2444a267486e7b25361efcb808e4a552f0a5ab3f2ff369b11cd7d45e9  proofs/acl2/.night1-audit/integrate-final.cert
+formal_proof=b1310f70519ba50ab5b342c71b12751717f27d3a
+result=PASS

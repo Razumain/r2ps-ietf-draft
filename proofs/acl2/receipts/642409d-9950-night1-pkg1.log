@@ -1,0 +1,151 @@
+package=pkg1
+commit=642409d7b2b909cba45e4586d9ffed10d874e5af
+worktree=/home/peter/r2ps-wt-night1
+acl2_system_books=/home/peter/r2ps-wt-night1/.night1/books (bc6f4f49e81a0711214a8d91f0d06e0e084d2204)
+command=/home/peter/r2ps-wt-night1/.night1/cert proofs/acl2/attachments/pkg1/curves/curve-tests.lisp proofs/acl2/attachments/pkg1/curves/nist-curve-parameters.lisp proofs/acl2/attachments/pkg1/curves/nist-curves.lisp proofs/acl2/attachments/pkg1/curves/p384-field-prime.lisp proofs/acl2/attachments/pkg1/curves/p521-field-prime.lisp proofs/acl2/attachments/pkg1/curves/sec1-uncompressed.lisp proofs/acl2/attachments/pkg1/kdf/hkdf.lisp proofs/acl2/attachments/pkg1/kdf/hmac-hkdf-vectors.lisp proofs/acl2/attachments/pkg1/kdf/hmac-sha-384.lisp proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-128.lisp proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-160.lisp proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-256.lisp proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-384.lisp proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-tc21.lisp proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-tc44.lisp proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-tc67.lisp proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-128.lisp proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-160.lisp proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-256.lisp proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-512.lisp proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-tc21.lisp proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-tc44.lisp proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-tc67.lisp
+mode=Individual or grouped cert.pl runs in detached tmux. Each target below has its actual invocation log. Capped at 8 GiB; global locking; timeout 59s. ACL2 returns 43 after successful certification.
+result=PASS
+book_count=23
+first_measured_job_utc=2026-12-11T22:55:41Z
+last_measured_job_utc=2026-12-11T23:04:23Z
+wall_span_s=522
+sum_of_per_book_cert_pl_wall_s=7.853
+max_single_job_peak_kib=618056
+
+book=proofs/acl2/attachments/pkg1/curves/curve-tests.lisp status=PASS cert_pl_wall_s=1.277 process_wall_s=1.24 peak_rss_kib=618056 start=2026-12-11T23:00:01Z finish=2026-12-11T23:00:02Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797030000684716265-341670.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797030001423890222-341690.meta
+source_sha256=23b8b34fc73badf003ffde6954c2110431bc91ecb55e97d6c176cc1d1a5ca501
+cert_sha256=19951c65ee85512ac37d8a92e08860fa68cae8883b609dc36eb0d3f41a78ad5b
+
+book=proofs/acl2/attachments/pkg1/curves/nist-curve-parameters.lisp status=PASS cert_pl_wall_s=0.118 process_wall_s=0.08 peak_rss_kib=268536 start=2026-12-11T22:56:22Z finish=2026-12-11T22:56:22Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797029781370407402-337806.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797029782021215165-337820.meta
+source_sha256=c7876d12e3f06f5d356d6b386926172ea5d0cba212d811c04e53ab6872e0b72f
+cert_sha256=8ca5f035ed549f2a4378d478b23388ad82bf8fed8d2e59828286f8e96c9c20c5
+
+book=proofs/acl2/attachments/pkg1/curves/nist-curves.lisp status=PASS cert_pl_wall_s=0.630 process_wall_s=0.60 peak_rss_kib=607440 start=2026-12-11T22:56:47Z finish=2026-12-11T22:56:48Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797029807179835506-338243.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797029807833843288-338258.meta
+source_sha256=dc1c5f34e30378409008ebb21ded5ce64ac39e1002d1363b7f5e5cb681a4ea76
+cert_sha256=8dd65488815d42d6591c33e25fb75bb1fef65f260bba51fe7ac716d20cd55b99
+
+book=proofs/acl2/attachments/pkg1/curves/p384-field-prime.lisp status=PASS cert_pl_wall_s=0.199 process_wall_s=0.16 peak_rss_kib=324064 start=2026-12-11T22:55:41Z finish=2026-12-11T22:55:41Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797029740883080832-337211.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797029741258470015-337223.meta
+source_sha256=0ac7bf1b2a3e45e9ebbbb256846e6e8b3e9fb03e8151278b1e1de5410dab2f33
+cert_sha256=ba832842c24a3db570ec0d5ff8aaccc8815e401fb5727fe367fe8a97d350dd7b
+
+book=proofs/acl2/attachments/pkg1/curves/p521-field-prime.lisp status=PASS cert_pl_wall_s=0.209 process_wall_s=0.17 peak_rss_kib=337160 start=2026-12-11T22:55:49Z finish=2026-12-11T22:55:49Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797029748892316987-337284.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797029749275616837-337356.meta
+source_sha256=1015cf8c4bfc7f738767bee55c4b709c699b4eb933cc3fa0d84644460a392d7f
+cert_sha256=1e224ae603abf2411003780ea4d1b8d06dacf9c1f5eba5fd507c5ea15905c995
+
+book=proofs/acl2/attachments/pkg1/curves/sec1-uncompressed.lisp status=PASS cert_pl_wall_s=0.653 process_wall_s=0.64 peak_rss_kib=610928 start=2026-12-11T22:58:55Z finish=2026-12-11T22:58:55Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797029934569930938-340749.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797029935302474249-340766.meta
+source_sha256=651127151d7dfafaf2c3f6951cfb3b0ebd4b8359dd1447097f7d441fddc73dfc
+cert_sha256=bb59e1af795ba38efbd95f5bfc4842c3eb0ab9898521a6ac9c81895fa9a9036d
+
+book=proofs/acl2/attachments/pkg1/kdf/hkdf.lisp status=PASS cert_pl_wall_s=0.215 process_wall_s=0.18 peak_rss_kib=333740 start=2026-12-11T23:04:19Z finish=2026-12-11T23:04:19Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797030258617935219-344702.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797030259205522766-344743.meta
+source_sha256=8238ecb1efc03e3707ba8e92747a63f80f855d7eb1dd1e6dac38dc44384fd5d1
+cert_sha256=6ca90439337bb60f461cc396139f4cbe21008744a169309de9935b0901d81d13
+
+book=proofs/acl2/attachments/pkg1/kdf/hmac-hkdf-vectors.lisp status=PASS cert_pl_wall_s=0.180 process_wall_s=0.15 peak_rss_kib=325356 start=2026-12-11T23:04:19Z finish=2026-12-11T23:04:19Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797030258617935219-344702.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797030259434813041-344769.meta
+source_sha256=dcb528eda542672e560370ed4d04cedd1edaa06bd3cf94883e9b5133c4a6e66b
+cert_sha256=a87b9a8e17048e5ddfabcd65ec13c51de87f71e012876fd310a297d3cb26292d
+
+book=proofs/acl2/attachments/pkg1/kdf/hmac-sha-384.lisp status=PASS cert_pl_wall_s=0.189 process_wall_s=0.15 peak_rss_kib=311436 start=2026-12-11T23:04:19Z finish=2026-12-11T23:04:19Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797030258617935219-344702.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797030259003410947-344716.meta
+source_sha256=f83b21f19719bd59442234f6362724aaa895c939df56745792d3fe4fe53102c9
+cert_sha256=6711b7a9e1695fcc6cbd7feb55451a85208298fc824f6f7c80b8ad08a1c4e744
+
+book=proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-128.lisp status=PASS cert_pl_wall_s=0.223 process_wall_s=0.19 peak_rss_kib=405984 start=2026-12-11T23:04:19Z finish=2026-12-11T23:04:19Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797030258617935219-344702.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797030259629130710-344797.meta
+source_sha256=97d0fe9481dce6ce6d57bab5993a8e71605057d2af4a865250d4283c1708e0e1
+cert_sha256=885984e00b4d149044a193f3100706cb9f03578cb641e363e129428927863b87
+
+book=proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-160.lisp status=PASS cert_pl_wall_s=0.222 process_wall_s=0.18 peak_rss_kib=406204 start=2026-12-11T23:04:19Z finish=2026-12-11T23:04:20Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797030258617935219-344702.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797030259866131646-344824.meta
+source_sha256=cb3d9356438917220f3f4f9ee57776f6e9643e55c7625598af2ea77e79363c27
+cert_sha256=1566ebd384b603cda20fc0105e26958607d5d96c564bdc4d65bf55b6ca4de9c5
+
+book=proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-256.lisp status=PASS cert_pl_wall_s=0.218 process_wall_s=0.19 peak_rss_kib=406592 start=2026-12-11T23:04:20Z finish=2026-12-11T23:04:20Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797030258617935219-344702.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797030260101366464-344850.meta
+source_sha256=cd7ad8db65616c322b6c6770c2beaecab65a371f366cb9548db835caf86b8190
+cert_sha256=ad563db7db2b1412559046d3ffa0cd92c2ff493928776c09dc62f49e34810086
+
+book=proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-384.lisp status=PASS cert_pl_wall_s=0.192 process_wall_s=0.17 peak_rss_kib=370144 start=2026-12-11T23:04:20Z finish=2026-12-11T23:04:20Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797030258617935219-344702.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797030260334167137-344879.meta
+source_sha256=7db27a295e6c30c644352fa6c778ad2048e3c537008ecbddc759f4572504bff2
+cert_sha256=b8c348d0cf0b1df5020274531843c077bd2018ef6afed2dce2636f396e0a2ee8
+
+book=proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-tc21.lisp status=PASS cert_pl_wall_s=0.408 process_wall_s=0.38 peak_rss_kib=579880 start=2026-12-11T23:04:20Z finish=2026-12-11T23:04:20Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797030258617935219-344702.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797030260540368129-344905.meta
+source_sha256=fe4340faa36f1d173e5d597b630cfb9616a7198876fd10a64c4aeb92454140f7
+cert_sha256=cf6f9896798eb988b90b5c3a0a6cbfb0c1e4a583f285f806eea0c38a6fe9e938
+
+book=proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-tc44.lisp status=PASS cert_pl_wall_s=0.420 process_wall_s=0.38 peak_rss_kib=579560 start=2026-12-11T23:04:20Z finish=2026-12-11T23:04:21Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797030258617935219-344702.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797030260963791355-344933.meta
+source_sha256=7279fe0e443e95c013107faa5d98cc317af53b947e327f44974d8414a8a73e3c
+cert_sha256=76f7bc17a4ef398d7883f12f0173bc1c34ae59c4dcfc60705b005459118b3374
+
+book=proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-tc67.lisp status=PASS cert_pl_wall_s=0.412 process_wall_s=0.38 peak_rss_kib=579332 start=2026-12-11T23:04:21Z finish=2026-12-11T23:04:21Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797030258617935219-344702.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797030261399026485-344963.meta
+source_sha256=d3a7b8307bfd1a71c1ffbdbefed58b5ae92eb77e2d5b9aea57d227d1e07256dd
+cert_sha256=197888f43f0b44016aad898c40489149448b2e52e9cef78d495fac3888dac5a3
+
+book=proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-128.lisp status=PASS cert_pl_wall_s=0.204 process_wall_s=0.18 peak_rss_kib=395128 start=2026-12-11T23:04:21Z finish=2026-12-11T23:04:22Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797030258617935219-344702.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797030261823691502-344991.meta
+source_sha256=18a96bca3d6f1b2b7366fdbc3f97bac8f63e3b429cad1427432dd77baea832bf
+cert_sha256=843568c751cdbb611306093fecf5f594d11b373e1ca7d4c85c627a7d0cb0bc92
+
+book=proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-160.lisp status=PASS cert_pl_wall_s=0.214 process_wall_s=0.18 peak_rss_kib=394852 start=2026-12-11T23:04:22Z finish=2026-12-11T23:04:22Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797030258617935219-344702.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797030262041282543-345017.meta
+source_sha256=0be9967525cd3f36617f186772a3534cf341b4927c62953d7b451422c2047feb
+cert_sha256=19ea035b909d4173144a679693eacb9cb3321619396bc2ea8fa1bcab19f827b9
+
+book=proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-256.lisp status=PASS cert_pl_wall_s=0.219 process_wall_s=0.18 peak_rss_kib=393960 start=2026-12-11T23:04:22Z finish=2026-12-11T23:04:22Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797030258617935219-344702.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797030262269114737-345083.meta
+source_sha256=515ab9271e27e5d4db99969e9782361c50dc5deb6059909be523108967e6fa09
+cert_sha256=0214bd2d4250af711a30c4a1335f37525d6e09d39dd874262873fe42b35235ff
+
+book=proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-512.lisp status=PASS cert_pl_wall_s=0.206 process_wall_s=0.17 peak_rss_kib=370444 start=2026-12-11T23:04:22Z finish=2026-12-11T23:04:22Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797030258617935219-344702.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797030262502271048-345215.meta
+source_sha256=e7c7823558a11641d13ad601bd9bcd21a0d19722e76418a34d3fbb85d1c995fd
+cert_sha256=0416a2416fbe1f258855fe0d8ebd38d4616d36fb9f9a6c24deb1c3d81eb44ced
+
+book=proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-tc21.lisp status=PASS cert_pl_wall_s=0.412 process_wall_s=0.39 peak_rss_kib=579716 start=2026-12-11T23:04:22Z finish=2026-12-11T23:04:23Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797030258617935219-344702.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797030262723237817-345241.meta
+source_sha256=3b924105f0cc567b9e39cdbaf5ecf4370ca1f4b13136316828e9cf08a4001c0f
+cert_sha256=e2c24b155de31d2f34675b2a3a5ac89d3fa353b32af6cab7537f4b2b87f82bbd
+
+book=proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-tc44.lisp status=PASS cert_pl_wall_s=0.417 process_wall_s=0.39 peak_rss_kib=579340 start=2026-12-11T23:04:23Z finish=2026-12-11T23:04:23Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797030258617935219-344702.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797030263150946105-345299.meta
+source_sha256=69f743272d8af5681e3c67bedac1e31d4d0ec5026f8a3731b52bb7381141aa62
+cert_sha256=4782294ae6879dc1e8ffefc9eb83ab50c37fd22268fda9caef73424dbc4564da
+
+book=proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-tc67.lisp status=PASS cert_pl_wall_s=0.416 process_wall_s=0.39 peak_rss_kib=580024 start=2026-12-11T23:04:23Z finish=2026-12-11T23:04:23Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797030258617935219-344702.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797030263582232140-345329.meta
+source_sha256=5f1f9e8b89fa51c4ab3a43664f3feccbdb45a207c2a5d177a88adea58e6f6986
+cert_sha256=abf98cf108fd359403684d5bd9d0fcec7a2d32801e7f3f0b68b544505604f098

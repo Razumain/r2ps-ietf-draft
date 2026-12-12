@@ -1,0 +1,55 @@
+package=pkg3
+commit=435b102c573802a411ed442bbb5331e6458cea35
+worktree=/home/peter/r2ps-wt-night1
+acl2_system_books=/home/peter/r2ps-wt-night1/.night1/books (bc6f4f49e81a0711214a8d91f0d06e0e084d2204)
+command=/home/peter/r2ps-wt-night1/.night1/cert proofs/acl2/attachments/pkg3/gcm-cavp-decrypt-tests.lisp proofs/acl2/attachments/pkg3/gcm-cavp-encrypt-tests.lisp proofs/acl2/attachments/pkg3/gcm-core.lisp proofs/acl2/attachments/pkg3/gcm-guards.lisp proofs/acl2/attachments/pkg3/gcm-proofs.lisp proofs/acl2/attachments/pkg3/gcm-test-support.lisp proofs/acl2/attachments/pkg3/gcm-wycheproof-tests.lisp
+mode=Individual or grouped cert.pl runs in detached tmux. Each target below has its actual invocation log. Capped at 8 GiB; global locking; timeout 59s. ACL2 returns 43 after successful certification.
+result=PASS
+book_count=7
+first_measured_job_utc=2026-12-11T22:55:39Z
+last_measured_job_utc=2026-12-11T22:59:56Z
+wall_span_s=257
+sum_of_per_book_cert_pl_wall_s=1.865
+max_single_job_peak_kib=450500
+
+book=proofs/acl2/attachments/pkg3/gcm-cavp-decrypt-tests.lisp status=PASS cert_pl_wall_s=0.229 process_wall_s=0.20 peak_rss_kib=347144 start=2026-12-11T22:59:54Z finish=2026-12-11T22:59:55Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797029994525733234-341497.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797029994986426091-341509.meta
+source_sha256=a6d9acc6498f30e6bf790a458d9f06be5da1b2ff74de102f2c4ef42c15d48407
+cert_sha256=ef98364d9486c577bd3f1ef918a5ac2e9ce63375841de28d54bde87214ec9cd9
+
+book=proofs/acl2/attachments/pkg3/gcm-cavp-encrypt-tests.lisp status=PASS cert_pl_wall_s=0.240 process_wall_s=0.21 peak_rss_kib=349960 start=2026-12-11T22:59:53Z finish=2026-12-11T22:59:54Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797029993516153903-341461.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797029993987208084-341473.meta
+source_sha256=865ec58cbe76d22d69d378ec8c4eff4db58e305e2f2f6920472965cf63e8a5ca
+cert_sha256=bec2a3cefeac124a5fe8b2608f4c6f16b941100d7d8c616d62fd5cc6b9a0f962
+
+book=proofs/acl2/attachments/pkg3/gcm-core.lisp status=PASS cert_pl_wall_s=0.268 process_wall_s=0.23 peak_rss_kib=371424 start=2026-12-11T22:55:39Z finish=2026-12-11T22:55:39Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797029738980431526-337136.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797029739439441064-337149.meta
+source_sha256=56b068916596c3850d4b5956bb519f542afe88c0fdb26cd001af19f9bd2620b4
+cert_sha256=9def0ca8c02cffc88d587914729696d81541f8473b1b611646c871aeeaca0476
+
+book=proofs/acl2/attachments/pkg3/gcm-guards.lisp status=PASS cert_pl_wall_s=0.316 process_wall_s=0.29 peak_rss_kib=383208 start=2026-12-11T22:59:37Z finish=2026-12-11T22:59:37Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797029976611425531-341250.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797029977076794688-341264.meta
+source_sha256=219a543d5549249f84af561e9a81a328c1d4c6cf5fba8199c9b8ba7d7c6d3f3b
+cert_sha256=44a4745cd7842be4e04d4aaabb9b9aac198a5743668f904055798e96b86cbd25
+
+book=proofs/acl2/attachments/pkg3/gcm-proofs.lisp status=PASS cert_pl_wall_s=0.204 process_wall_s=0.18 peak_rss_kib=329160 start=2026-12-11T22:56:26Z finish=2026-12-11T22:56:26Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797029786208212661-337947.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797029786663872101-337959.meta
+source_sha256=2dd3a8d5e14d1b905fec7a00788a5165a525254818afb49a3e2f135406435749
+cert_sha256=8a821271e07b54432ca3907774400a94aadfd70c68d77ed9983ae076d1912a07
+
+book=proofs/acl2/attachments/pkg3/gcm-test-support.lisp status=PASS cert_pl_wall_s=0.211 process_wall_s=0.17 peak_rss_kib=329224 start=2026-12-11T22:59:52Z finish=2026-12-11T22:59:53Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797029992506733960-341424.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797029992969186306-341437.meta
+source_sha256=cf6e88cbf830fbbba619bbf769ddb183e621a45d48c0bcac706132f7730e13a6
+cert_sha256=0bc92e62a24b17105bbc5d3bc1b00b0ac8d0e8ff5ef0ebe20f54d914aa21d2c4
+
+book=proofs/acl2/attachments/pkg3/gcm-wycheproof-tests.lisp status=PASS cert_pl_wall_s=0.397 process_wall_s=0.37 peak_rss_kib=450500 start=2026-12-11T22:59:55Z finish=2026-12-11T22:59:56Z
+cert_pl_log=/home/peter/r2ps-wt-night1/.night1/logs/n1-1797029995534606050-341533.out
+process_record=/home/peter/r2ps-wt-night1/.night1/logs/job-1797029995998549596-341545.meta
+source_sha256=c971a899ce7caf2a3f13f5223159387104e5377011f675c57600e448905331e4
+cert_sha256=eeda8f216fac45c50a9fd9ece99bf78b14d3383bd667a097c6be13040499b2be
