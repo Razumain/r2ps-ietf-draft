@@ -449,3 +449,4 @@ proofs/
 | 2026-12-12 | W1.2a, transient keys. Approved the revised inventory and lifetimes for 1FA and 2FA, distinguishing the current draft from the proposed OPAQUE profiles. | Peter |
 | 2026-12-12 | W1.2a, 1FA recipient erasure. The recipient must destroy its derived CEK immediately after the decryption attempt, whether it succeeds or fails. The draft at *1FA mode*, L231, specifies only sender erasure. | Peter |
 | 2026-12-12 | W1.2a, suite selection. S384 (P-384) is the primary suite and may also be used in high-assurance deployments. S521 (P-521) is optional. The role label for S521 in §7.2 does not impose a P-521 requirement for high assurance. | Peter |
+| 2026-12-12 | W1.2a, per-role suites. Trusted configuration fixes the suite for each key role without negotiation during protocol execution. Both endpoints enforce the configured suites. P-256 is reserved for legacy and device compatibility. | Peter |
