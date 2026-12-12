@@ -490,3 +490,9 @@ proofs/
 | 2026-12-12 | W1.2h, ordinary session conflicts. An existing exclusive session prevents another ordinary session. A new exclusive session may replace concurrent sessions only under an explicit termination policy. Otherwise the server rejects the conflicting session. | Peter |
 | 2026-12-12 | W1.2h, credential update. Successfully establishing an exclusive `2fa_update` session, including for a PIN change, terminates all other sessions for the affected credential slot. Failed authentication leaves existing sessions intact. Abandoning the update after establishment does not restore terminated sessions. | Peter |
 | 2026-12-12 | W1.2h, generation change. Invalidate sessions associated with the superseded credential generation. The existing update exchange may protect its final response under §Erasure. | Peter |
+| 2026-12-12 | W1.2h, review point 2. Apply the single active authentication attempt rule to both OPAQUE and FIDO2. A pending FIDO2 authentication challenge counts as an active attempt. A1 tallies remain OPAQUE-specific. | Peter |
+| 2026-12-12 | W1.2h, review point 3. Established sessions survive a temporary credential lock under their existing conditions. | Peter |
+| 2026-12-12 | W1.2h, review point 4. A permanent credential block immediately terminates all sessions for that slot, including credential-update sessions. | Peter |
+| 2026-12-12 | W1.2h, review point 5. Successful OPAQUE authentication resets both tallies once even if subsequent session admission is refused. | Peter |
+| 2026-12-12 | W1.2h, review point 6. Reject a second credential-update session while an update session is active for the slot. | Peter |
+| 2026-12-12 | W1.2h, review point 7. A credential-update session has a short, deployment-defined lifetime that cannot be extended. | Peter |
