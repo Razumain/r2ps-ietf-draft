@@ -74,7 +74,7 @@ The server echoes the request nonce in each protected response, signs with the S
 
 These are proposed requirements for the reviewed variant. Session binding depends on gap 1, FIDO2 verification on gaps 4–6, suite enforcement on gap 10 and OPAQUE run and attempt accounting on gaps 12–13. (Draft *Protection modes and sessions*, L188–195, *Outer JWE object*, L200–245, *Inner JWS object* and *Request data*, L248–278, *Success Response*, L292–296, *create_session*, L386–412 and L478–489, *FIDO2 Authenticator protocol*, L516–529, L565–569 and L641–651, and *Security Considerations*, L747–749. PLAN §§2, 5.3–5.4, 7.4.)
 
-**HSM backend.** The HSM protects the keys it manages and the cryptographic operations it performs. It enforces its configured restrictions on caller access, key use and key export. The R2PS server determines whether the client is authorized to invoke the requested service. (Draft *Applicability under the eIDAS Regulation*, L123–125, and *Definition of service types*, L723–727. PLAN §15, W1.2a key custody and HSM decisions.)
+**HSM backend.** The HSM prevents extraction of the private and secret keys it protects. It enforces the configured restrictions on access and key use and securely performs authorized cryptographic operations within the module. (PLAN §15, W1.2a and W1.2b HSM decisions. Draft *Applicability under the eIDAS Regulation*, L123–125, and *Definition of service types*, L723–727.)
 
 ### Assumptions
 
