@@ -2,6 +2,16 @@
 
 Every proof task starts here (PLAN.md section 1, "Reuse first"). Newest entries first. Each entry records the task, where we searched, what was found and not found, and the decision.
 
+## 2026-12-12: night-1 ACL2 building blocks merged
+
+**Task.** Night-1 batch (packages 1–5), done by Codex, merged into `formal-proof` as `890d6b8`. Codex's own search ledger is the section "Night 1 implementation searches" at the end of this file.
+
+**Reused as given:** Kestrel `hmac`, `sha-2`, `ecurve`, `prime-fields` and `defprime` (with its Pratt primality procedure), and `aes`; Community Books `std/strings/base64`; SEC 2 curve parameters; vectors from RFCs 4231, 4648, 5869, 5903, 6979, 7518 and 9380, NIST CAVP and Wycheproof.
+
+**Built new:** HMAC-SHA-384 and -512 as specialisations of Kestrel's HMAC; HKDF; P-384 and P-521 instances; strict base64(url) and `LP()`; the GCM accept-iff-tag theorems; ES384/ES512 verification of RFC 6979 signatures; the Concat KDF; RFC 9380 hash-to-curve.
+
+**Check.** All 290 `MANIFEST.sha256` digests matched in the worktree, and the longest book took 14.6 s to certify. The certificates are not committed and stay in `~/r2ps-wt-night1`; the main checkout matches all 145 source digests.
+
 ## 2026-12-11: W1.1, how goals like ours are stated
 
 **Task.** W1.1, the reuse search for goal formulations, done by Codex and self-reviewed. The full report, with its search ledger, adoption summary per goal and candidate W1.3 events, is `proofs/reuse/W1.1-reuse.md` (SHA-256 `9c7897e4…`). Claude reviewed it on 2026-12-11; well-established sources were used as given.

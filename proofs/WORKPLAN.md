@@ -134,11 +134,11 @@ All depend on W2.6, W4.6 and W4.7.
 
 | ID | Item | Depends | Done when | Owner | Status |
 |----|------|---------|-----------|-------|--------|
-| W6.1 | Reuse evaluation: Kestrel `json`, `json-parser`, bridge, `std/strings/base64` | W5.8 | `REUSE.md` decision | Agent | todo |
-| W6.2 | Strict base64 and base64url | W6.1 | Certified | Agent | todo |
+| W6.1 | Reuse evaluation: Kestrel `json`, `json-parser`, bridge, `std/strings/base64` | W5.8 | `REUSE.md` decision | Agent | partial: base64 reused in night-1 (`890d6b8`); JSON pending |
+| W6.2 | Strict base64 and base64url | W6.1 | Certified | Agent | done (night-1, `890d6b8`): round trip, injectivity, canonical form, RFC 4648 vectors |
 | W6.3 | JSON value domain, semantic equality, UTF-8, duplicate rejection | W6.1 | Certified | Agent | todo |
 | W6.4 | Compact serialisation keeping the original segments; `jwe_hash` | W6.2, W6.3 | Certified | Agent | todo |
-| W6.5 | `LP()` and transcripts | W6.2 | Certified | Agent | todo |
+| W6.5 | `LP()` and transcripts | W6.2 | Certified | Agent | partial (night-1, `890d6b8`): `LP()` injectivity and unique parsing certified; transcripts pending |
 | W6.6 | Partial parser, α and γ, defined post-state for every accepted or rejected input | W6.3–W6.5, W6.7 | Certified | Agent | todo |
 | W6.7 | WebAuthn trust boundary: proved codecs, or a trusted verifier with attestation policy and boundary tests (evaluate EverCBOR) | W2.6 | Decision and contract recorded | Agent, Peter | todo |
 
@@ -147,7 +147,7 @@ All depend on W2.6, W4.6 and W4.7.
 | ID | Item | Depends | Done when | Owner | Status |
 |----|------|---------|-----------|-------|--------|
 | W7.1 | Crypto interfaces by suite, with the attachment-obligation table | W6.6 | Certified | Agent | todo |
-| W7.2 | Attachments and external contracts (OPAQUE, the WebAuthn verifier if trusted), with certificates | W7.1, W6.7 | Each passes independent vectors; contracts recorded | Agent | todo |
+| W7.2 | Attachments and external contracts (OPAQUE, the WebAuthn verifier if trusted), with certificates | W7.1, W6.7 | Each passes independent vectors; contracts recorded | Agent | partial (night-1, `890d6b8`): HMAC/HKDF SHA-2, P-384/P-521, AES-256-GCM, ES384/ES512, ECDH, Concat KDF, RFC 9380 hash-to-curve certified with vectors; to bind to W7.1 interfaces; OPAQUE and WebAuthn contracts pending |
 | W7.3 | Handlers and state; witness implementations for development runs | W7.1 | End-to-end runs on bytes (development gate) | Agent | todo |
 | W7.4 | Refinement under the PLAN §4.1 predicates | W7.3, WP5 | Certified | Agent | todo |
 | W7.5 | Independent interop both ways at the claimed layer, vectors with expected accept, reject and post-state, and the concrete exporter | W7.2, W7.3, W5.9 | Passes with expected counts | Agent | todo |
