@@ -64,6 +64,16 @@ The draft requires the server to echo the nonce. The full pending-request checks
 
 At registration, the authenticator creates a WebAuthn credential for the relying party. It signs assertions with the credential's private key. Where the authenticator manages the CSK, it signs the supplied JWS signing input using the WebAuthn `sign` extension. (Draft *FIDO2 Authenticator protocol*, L516–529, and *2fa_registration*, L606–608, L641–651. PLAN §2, G5, and §5.3. W1.1 reuse report, FIDO G1/G5/G7.)
 
+**R2PS server.** The server enforces the cryptographic suites configured for the security context. It validates the JWE, verifies the request signature with the client's registered public CSK and checks `jwe_hash` against the encoded JWE protected header. It checks freshness and enforces replay protection under A2 before charging an attempt or executing a service.
+
+The server rejects unknown service types and enforces each service's required protection mode and authorization rules. A 2FA request requires an established, unexpired session bound to the same client and context. The server enforces any agreed task restrictions.
+
+For OPAQUE, the server applies A1 and reserves an attempt before releasing KE2. For FIDO2, it verifies the assertion with the registered WebAuthn credential public key, checks the challenge, type, origin, RP ID hash, UP and UV, and enforces single use of the challenge token.
+
+The server echoes the request nonce in each protected response, signs with the SSK and encrypts with a fresh random 96-bit IV. It erases transient secrets as specified in §Erasure.
+
+These are proposed requirements for the reviewed variant. Session binding depends on gap 1, FIDO2 verification on gaps 4–6, suite enforcement on gap 10 and OPAQUE run and attempt accounting on gaps 12–13. (Draft *Protection modes and sessions*, L188–195, *Outer JWE object*, L200–245, *Inner JWS object* and *Request data*, L248–278, *Success Response*, L292–296, *create_session*, L386–412 and L478–489, *FIDO2 Authenticator protocol*, L516–529, L565–569 and L641–651, and *Security Considerations*, L747–749. PLAN §§2, 5.3–5.4, 7.4.)
+
 ### Assumptions
 
 **A1, online guessing policy.** The guess limit is WSCA policy, not a protocol requirement. These are the recommendations Peter decided on 2026-12-11 (PLAN §7.4):
