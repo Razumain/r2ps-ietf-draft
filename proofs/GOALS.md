@@ -82,6 +82,18 @@ These are proposed requirements for the reviewed variant. Session binding depend
 
 **Configuration provider.** For each security context, the configuration provider supplies the client and server with consistent, authenticated configuration under A3. It binds each peer's registered public keys to the correct identity and key roles and specifies the agreed cryptographic suite for each role. (Draft *Bootstrapping the protocol*, L178–182. PLAN §§2, 7.2 and 15.)
 
+### Attacker
+
+**W1.2c proposal for Peter's review.** Scope decisions 1 and 2 were approved by Peter on 2026-12-11.
+
+**Network.** No security goal relies on TLS or other transport protection. In the symbolic model, the attacker has full control of the network in both directions across concurrent R2PS exchanges (Dolev–Yao). It can observe, delay, suppress, reorder or replay messages and send any message it can derive from its knowledge. The model includes public information, visible metadata and observable errors in that knowledge.
+
+**Insiders and other contexts.** The attacker may operate a legitimately registered client in the same security context as an honest client and may control other security contexts. It may combine the information and key operations available to it in these roles. Different contexts may use the same local identifiers, including `client_id`.
+
+The model grants no initial access to an honest party's private keys, protected operations or internal state solely on the basis of network or insider control. Additional access through compromise is specified separately in §Corruption.
+
+(Draft *Definitions*, L135–142, *Bootstrapping the protocol*, L178–182, and *1FA mode*, L218–229. WORKPLAN W1.2 scope decisions 1–2. PLAN §2, G8, and §§4.1, 5.1–5.2.)
+
 ### Assumptions
 
 **A1, online guessing policy.** The guess limit is WSCA policy, not a protocol requirement. These are the recommendations Peter decided on 2026-12-11 (PLAN §7.4):
