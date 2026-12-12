@@ -259,22 +259,38 @@ A versioned ledger (W2.1) gives each gap its disposition, owner, closure evidenc
 ### 5.6 Policy interface (Peter, 2026-12-12)
 WSCA policy is a parameter of the model, not a fixed rule set. Each goal is proved for every policy that meets the interface below. A policy that meets it is acceptable, whatever its concrete rules.
 
-**Interface (initial; refined in W1.11, approved with the goals in W1.9):**
+**Interface (initial; refined in W1.11, approved with the goals in W1.9).** One contract in layers (Peter, 2026-12-12), not several alternative contracts. Every goal is proved once against the layers it uses. A WSCA policy satisfies the core, the module for each mechanism it enables, and the clause for each optional feature it offers. A feature it doesn't offer has no clause to satisfy.
+
+*Core: every policy.*
 - **PI-1, filter only.** A policy decision may reject, defer, lock, block or terminate. It never accepts: every acceptance still requires all protocol checks to pass. G1, G2, G4, G8 and G9 therefore hold for every policy.
-- **PI-2, charge before release.** Every evaluation under a slot's active OPRF key is charged to that slot's budget before its output (KE2) is released, or is provably independent of that key (gap 13).
-- **PI-3, no refund.** Only a successful authentication in the current generation restores budget. Closing an attempt any other way, by failure, expiry or cancellation, never restores it.
-- **PI-4, bounded reopening.** Between two successful authentications in one generation, the policy permits at most B(h) chargeable evaluations, where h counts budget-reopening events, such as an authorized unlock, and B is a function the policy declares. G5 is stated in terms of B and a fixed bound H on h.
 - **PI-5, generation stability.** Policy actions never install a credential or change a generation. Only the G7 transitions do, under their authorization and the commit rule (section 5.4).
 - **PI-6, atomic application.** Each policy decision is applied atomically with the state change it guards (A7a).
 - **PI-7, termination is a session end.** A session that a policy terminates or invalidates ends for §Erasure exactly as at expiry.
+
+*OPAQUE module: every OPAQUE slot.*
+- **PI-2, charge before release.** Every evaluation under a slot's active OPRF key is charged to that slot's budget before its output (KE2) is released, or is provably independent of that key (gap 13).
+- **PI-3, no refund.** Only a successful authentication in the current generation restores budget. Closing an attempt any other way, by failure, expiry or cancellation, never restores it.
+- **PI-4, bounded reopening.** In one generation, the policy permits at most B(h) chargeable evaluations in each interval that ends with a successful authentication or is still open, including the interval before the first success, where h counts budget-reopening events in that interval. B is a function the policy declares. Reopening grants bounded additional capacity and is distinct from a refund (PI-3). G5 is stated in terms of B and a fixed bound H on h.
+
+*FIDO2 module: every FIDO2 slot.*
+- **PI-F1, single-use challenges.** The policy never relaxes atomic single-use consumption of a challenge until its expiry (gap 6). Guessing of the local verification secret is limited by the authenticator under its own policy. That is an assumption named in the FIDO2 G5 claim, not a WSCA policy obligation.
+
+*Optional-feature clauses: only where the WSCA offers the feature.*
+- **PI-O1, temporary unlock.** Each unlock is a reopening event counted in h (PI-4), is authorized under A3, and cannot lift a permanent block or change the generation (PI-5).
+- **PI-O2, client revocation.** Revocation acts only as a filter (PI-1). It atomically invalidates every slot, pending attempt and session of the client in that context (PI-6), each invalidated session ends under PI-7, and the revoked registration can never authenticate again.
+- **PI-O3, terminating other sessions.** Where admission policy terminates existing sessions, each termination is a session end (PI-7) and is applied atomically with the admission (PI-6). It never transfers a session's binding or keys to another session.
+
+*Profiles and stronger claims.* A deployment profile, such as eIDAS high or the remote wallet, is an instance of the contract with its own values, so its concrete bounds follow from the generic theorems. A claim stronger than a base goal assumes the contract plus a named extra clause (PI-X1 and onward). Its theorem states that clause as a hypothesis, and the base goals do not depend on it.
+
+**Conformance boundary.** The applicable layers are exactly what a WSCA policy document must satisfy to use R2PS safely. W1.11 drafts them as candidate normative requirements on WSCA policy for the draft ("a WSCA policy MUST …"), leaving the values to deployments.
 
 **What stays in the proofs.** The interface, the threat model and assumptions, the protocol state, and the protocol behaviour the goals rely on: the slot key, generation invalidation, an update authorized by the target slot's own credential, and the gap dispositions.
 
 **What moves out.** Concrete policy goes to `proofs/WSCA-POLICY.md` as recommendations: the values of N, K and H; the epoch scheme; session concurrency and exclusivity; the effect of a lock or block on sessions; revocation authority; wallet presentation rules; and the handling of an unconfirmed update. It feeds the draft's Security Considerations and deployment guidance. It is not gated by the W1.9 hashes, and changing it does not reopen a goal unless the changed policy no longer meets the interface.
 
 **In the provers.**
-- **ACL2:** the policy is a set of constrained functions introduced with `encapsulate`, whose constraints are PI-1 to PI-7. The goal theorems are proved about them. Functional instantiation turns each into a theorem about a concrete policy, after discharging the constraints for it.
-- **Lean:** the policy is a structure whose fields are the PI-1 to PI-7 hypotheses, and the goal theorems are universally quantified over it.
+- **ACL2:** the policy is a set of constrained functions introduced with `encapsulate`, whose constraints are the layers in use: one `encapsulate` for the core and one for each module and optional clause, so a theorem cites only the layers it needs. The goal theorems are proved about them. Functional instantiation turns each into a theorem about a concrete policy, after discharging the constraints for it.
+- **Lean:** each layer is a structure of hypotheses, the core extended by each module and clause, and the goal theorems are universally quantified over the layers they use.
 - **Witness:** the recommended policy (section 7.4) is shown to meet the interface (W1.8 for types, W4.4 in the model, W7.3 in the implementation), so the interface is satisfiable and the generic theorems are not vacuous.
 
 ## 6. Implementation part (L2, L3)
