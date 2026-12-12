@@ -435,3 +435,4 @@ proofs/
 | 2026-12-11 | Well-established sources are used without re-checking them; effort goes to what is new | Peter |
 | 2026-12-11 | Threat-model scope: insider clients and attacker-controlled contexts in scope; no TLS assumed; compliance tokens out of scope (trusted input by contract); metadata privacy out of scope; quantum attackers out until a PQ suite; secure-element physical attacks modelled only as key extraction | Peter |
 | 2026-12-12 | W1.2a, party 1 of 9. Accepted the User description in GOALS §Parties as drafted at `38a995c`. | Peter |
+| 2026-12-12 | W1.2a, party 2 of 9. Accepted the Client application description in GOALS §Parties as drafted at `38a995c`. | Peter |
