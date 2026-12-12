@@ -76,6 +76,8 @@ These are proposed requirements for the reviewed variant. Session binding depend
 
 **HSM backend.** The HSM prevents extraction of the private and secret keys it protects. It enforces the configured restrictions on access and key use and securely performs authorized cryptographic operations within the module. (PLAN §15, W1.2a and W1.2b HSM decisions. Draft *Applicability under the eIDAS Regulation*, L123–125, and *Definition of service types*, L723–727.)
 
+**Out-of-band authority.** The authority verifies the user's entitlement to register a second factor. It issues a time-limited, single-use authorization bound to that user, the security context and the specific registration. It arranges delivery to the intended user in accordance with A3. (Draft *Bootstrapping the protocol*, L184, and *2fa_registration*, L414–434. PLAN §§2 and 5.4, G7, specifies the binding, expiry and single-use requirements.)
+
 ### Assumptions
 
 **A1, online guessing policy.** The guess limit is WSCA policy, not a protocol requirement. These are the recommendations Peter decided on 2026-12-11 (PLAN §7.4):
