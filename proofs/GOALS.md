@@ -196,9 +196,11 @@ The FIDO2 key exchange remains subject to gaps 7 and 11. Identification of pendi
 
 The WSCA operator owns A7. The proofs for G1, G5, G7 and G8 must establish that the protocol uses these storage guarantees correctly.
 
-**Credential state.** Each registered client has one credential slot per security context, identified by `(context, client_id)`. The slot holds at most one current second-factor credential, either OPAQUE or FIDO2. Separately registered clients of the same user have distinct slots.
+**Credential state.** A credential slot is identified by `(context, client_id, authentication mechanism)` and holds at most one current credential. A client may have both one OPAQUE credential (including OPAQUE with DE-PWD) and one FIDO2 credential in the same context. Each roaming authenticator is registered as a distinct R2PS client with its own `client_id` in that context.
 
 A slot may be empty, active, temporarily locked or permanently blocked. Each installation creates a new generation within the same slot. The mechanism's credential identifier may change between generations. An accounting epoch groups reservations within an OPAQUE generation under A1.
+
+**Open for Peter's review.** The attempt and session rules below currently apply per slot. Should the single-attempt rule, session admission and update exclusivity apply across both mechanisms for the same client and context?
 
 **Authentication attempts.** The server atomically admits at most one active authentication attempt per credential slot. This rule applies to OPAQUE and FIDO2. An outstanding FIDO2 authentication challenge occupies the slot until the attempt completes, fails, expires or is cancelled. The server rejects additional attempts while one is active. Established sessions do not count as active attempts. The A1 tallies apply only to OPAQUE.
 
