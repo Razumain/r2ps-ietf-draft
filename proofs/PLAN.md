@@ -439,3 +439,4 @@ proofs/
 | 2026-12-12 | W1.2a, party 3 of 9. Distinguish non-exportable keys with high attack resistance from all other keys. | Peter |
 | 2026-12-12 | W1.2a, party 3 of 9. Approved the Device key store description with profile-dependent CAK use for DE-PWD. Address the separation of CAK uses in the later review of gap 8b. | Peter |
 | 2026-12-12 | W1.2a, party 4 of 9. Approved the FIDO authenticator description. The client application relays registration to the WSCA. WebAuthn assertion signing and request JWS signing are distinct logical roles in both the platform and roaming profiles. | Peter |
+| 2026-12-12 | W1.2a, all parties. Model access to specific key operations separately from access to raw key material. Treat extraction as an explicit event. | Peter |
