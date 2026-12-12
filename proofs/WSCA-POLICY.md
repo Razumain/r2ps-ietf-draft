@@ -1,0 +1,80 @@
+# Recommended WSCA policy for R2PS
+
+This document gives a candidate implementation of the policy interface in [GOALS §Policy interface](GOALS.md#policy-interface). It is outside the W1.9 approval hashes. Other policies may satisfy the same interface. The protocol checks in GOALS still apply to every request.
+
+The dated decisions below refer to [PLAN §15](PLAN.md#15-decision-log). They record the recommended deployment choices. Items labelled **Proposal** remain optional and do not block any proof. Conformance checks are planned under WORKPLAN W1.8, W4.4 and W7.3 (PLAN §5.6).
+
+## Attempt accounting
+
+**Peter, 2026-12-11, guess limit and PLAN §7.4. Peter, 2026-12-12, W1.2h attempt concurrency and points 2–5.**
+
+For each OPAQUE slot and generation use a short-term limit `N` and an overall limit `K` between successful authentications. Use positive limits, with `N = 3` suggested. The deployment selects `K`. Fix an upper bound `H` on all reopenings for the G5 experiment. The OPAQUE limits do not govern local FIDO2 user verification.
+
+An honest client with the wrong PIN can stop after KE2. The server sees an incomplete run and cannot infer its cause. A failed KE3 indicates failed authentication from an authenticated device, which by itself does not establish a wrong PIN. (PLAN §7.4 and [RFC 9807 §6.4](https://www.rfc-editor.org/rfc/rfc9807.html#section-6.4).)
+
+1. Begin with both counts at zero. Start a fresh accounting epoch on installation and on each authorized temporary unlock. Never reuse an epoch identifier within a generation.
+2. Apply signature, freshness and replay checks before charging. Reserve each attempt atomically and idempotently against both limits before releasing KE2. Bind it to the slot, generation, epoch, pending run and expiry. Count each applicable registration evaluation as well unless refused or proved independent (gap 13). Reserve no attempt past either limit.
+3. Allow the last permitted reservation to finalize in the current generation and epoch before expiry. Close each reservation once. A valid KE3 resets both counts once, even when session admission is subsequently refused. Failure, cancellation or expiry after release leaves the original charge in both counts. Never charge the same failure a second time.
+4. When a run ends unsuccessfully, permanently block at `K` in preference to any mitigation at `N`. At `N` alone, stop further releases until authorized reopening. A temporary lock with administrator unlock is the recommended mitigation. Neither a time window nor reservation expiry resets a count or unlocks the credential.
+5. On authorized temporary unlock, cancel outstanding old-epoch reservations and preserve all charges against `K`. If this exhausts `K`, apply the permanent block. Otherwise reset only the short-term count, start a new epoch and return the slot to active. No temporary unlock can lift a permanent block. No unlock changes the generation.
+
+**Administrator role.** Peter, 2026-12-12, W1.2a party 8 and W1.2a–c. The HSM operator may designate any entity as credential administrator for temporary unlocks. A3 governs authentication and audit. This role alone confers no authority to replace a credential, clear a permanent block or revoke a client.
+
+**Active attempts.** Peter, 2026-12-12, W1.2h attempt concurrency and point 2. Serialize attempts against the same OPAQUE tallies. Apply the single-attempt rule to FIDO2 as well. A pending FIDO2 authentication challenge occupies the attempt until completion, failure, cancellation or expiry. Established sessions do not count as attempts.
+
+**Proposal.** Apply this limit separately per slot. This allows one OPAQUE run and one FIDO2 challenge on the same client. Serialize their admission decisions under PI-6. Choose finite reservation and challenge lifetimes using A5. The protocol still has to identify the relevant run and enforce challenge single use (gaps 6 and 12).
+
+## Sessions and services
+
+**Peter, 2026-12-12, W1.2h service scope and wallet presentations.** An ordinary session may cover an agreed set of exchanges for one service. Batch document signing, multiple credential issuance and key provisioning can each form one service. Require a separate 2FA session for each wallet presentation, with a device signature specific to the relying party. Bind the session to one presentation and close it on the final disposition of that presentation.
+
+**Peter, 2026-12-12, W1.2h mutual permission, ordinary session conflicts, credential update, credential lifecycle, service concurrency and points 3–7.**
+
+- Use trusted context and task policy for the same client and context across mechanisms. Default to exclusive sessions. Every pair of coexisting sessions must mutually permit concurrency. A client cannot grant this permission.
+- Reject an ordinary request for a new session if an exclusive session conflicts. Replacement of concurrent ordinary sessions by an exclusive ordinary session requires an explicit termination policy. An ordinary session cannot displace an update.
+- Reject a second update in the same slot. A credential update becomes exclusive in its own slot upon successful session establishment. Terminate ordinary sessions of that slot in the same decision. Use a short, deployment-defined, non-extendable deadline. End the update on final disposition, cancellation, invalidation or expiry. Abandonment or failure after establishment does not restore terminated sessions.
+- A temporary lock leaves established sessions in force. Permanent block terminates all sessions of that slot, including updates. A PIN change leaves FIDO2 sessions intact and FIDO2 replacement leaves OPAQUE sessions intact. Client revocation ends sessions across all its mechanisms in that context.
+- Check compatibility and apply all resulting terminations and admission atomically. Failed authentication or unsuccessful admission leaves existing sessions intact except for independent expiry, revocation or the effects of permanent block.
+
+**Proposals for deployments.** The following choices remain open and do not affect approval of the interface.
+
+| Situation | Suggested handling |
+| --- | --- |
+| New session conflicts with a session in another slot | Reject the new session and leave all existing sessions intact. Limit ordinary replacement to compatible admission after removing eligible ordinary sessions from the requesting slot only. |
+| PIN change with an active FIDO2 service | Admit only when both services permit coexistence. On conflict reject the update. The client can request it again when the conflicting service ends. |
+| Simultaneous updates of different slots | Default to one update per client and context. If permitted, configure update pairs separately from ordinary services. |
+| Client revocation | Name the revocation authority in deployment configuration. Invalidate all pending attempts, challenges, reservations, sessions and updates for that client registration. Require fresh authorized registration before reuse. |
+
+## Unconfirmed credential updates
+
+**Peter, 2026-12-12, W1.2h point 8 and clarification.** Loss of the final response leaves a committed change intact. The client treats the outcome as indeterminate until it receives authenticated confirmation of that update.
+
+In the remote wallet deployment, the resource operator can notify the app by push or another channel. Where service policy permits, the app can obtain confirmation through a fresh 1FA exchange. Client access to WSCA or WSCD services always requires at least 1FA. Notification and recovery are outside the proof scope. An external notification does not satisfy G4 for the original request.
+
+**Proposal.** Where supported, obtain authenticated confirmation of the affected update before trying the credential again. The erasure deadlines in GOALS §Erasure continue to apply.
+
+## Consequences of the recommended instance
+
+These preserve TM-1 to TM-3 from the W1.2 baseline and the 2026-12-11 attempt policy, with the 2026-12-12 W1.2h clarifications.
+
+**TM-1. Recovery paths.** Temporary unlock opens a new epoch in the same generation. Recovery after permanent block requires a new 1FA registration with out-of-band authorization under A3 and a fresh generation under G7. The earlier recommendation also routes lost factors through authorized re-registration. Eligibility for that case remains open in W1.4.
+
+**TM-2. Guess bound.** Under this instance, `h` counts authorized unlocks in an interval. At most `N` evaluations occur in each of at most `h + 1` portions separated by unlocks. The cumulative count cannot exceed `K`. Hence `B(h) = min(K, N × (h + 1))`. With `h ≤ H` the interval bound is `B(H)`. This requires stopping releases at each threshold and counting every relevant interface. A mitigation that allows unlimited releases after reaching `N` would not establish this bound.
+
+- For a stolen device, apply the per-generation scope of G5 up to the first unauthorized success or replacement. The bound also covers the interval before the first success and a final incomplete interval.
+- With co-resident malware, successive legitimate successes may open further intervals. The single-interval bound cannot be used as a lifetime bound. This deployment observation is outside the proof. Incomplete and failed attempts can be reported to the user. The server cannot infer their cause.
+- Keep key extraction, unrestricted signing, UV-gated operation and DE-PWD device operations separate. An authentic signature alone does not establish user intent.
+
+**TM-3. Lockout and availability.** A party without the CSK or signing access cannot originate a fresh chargeable request when signature checks and replay deduplication precede charging. Delivery failures, interruptions and unavailable clients can still consume quota. G1–G9 give no availability guarantee.
+
+## Candidate witness for PI-1 through PI-7
+
+| Clause | How the instance meets the obligation |
+| --- | --- |
+| PI-1 | Use only the authorized inputs for admission. Retain all independent protocol checks and restrict observations to the goal's permitted disclosures. |
+| PI-2 | Atomically reserve and debit before exposing any covered output. Include all evaluation interfaces under the active key. |
+| PI-3 | Keep unsuccessful charges and start a fresh interval only on valid authentication in the current generation. |
+| PI-4 | Apply both limits and count each reopening as in TM-2. |
+| PI-5 | Keep generations unchanged on all policy actions, including unlock and block. |
+| PI-6 | Commit checks and their effects together, including conflicts between simultaneous admissions. |
+| PI-7 | Route all policy terminations through the ordinary session-end and erasure rules. |

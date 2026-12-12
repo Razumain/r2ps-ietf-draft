@@ -51,7 +51,7 @@ The tracker for [PLAN.md](PLAN.md), revision 4. Each item has an id, its depende
 | W1.8 | Type-check a small statement interface (types only, not a model) and validate the W1.7 witnesses and game setups on it, including the G2 receiver test, and type-check the policy interface with the recommended policy as an instance | W1.7, W1.11 | Interface builds; each witness and setup is checked | Agent | todo |
 | W1.9 | Approval per goal, recording the goal hash and the threat-model hash, which covers the policy interface but not `WSCA-POLICY.md`; reopened when the interface, a profile or a relevant clause changes | W1.5, W1.6, W1.8, W1.11 | Hashes recorded in `GOALS.md` | Peter | todo |
 | W1.10 | Sync the gaps table and the ledger with findings from W1.4–W1.6 | W1.5, W1.6 | Updated | Agent | todo |
-| W1.11 | Policy interface (PLAN §5.6): refine PI-1 to PI-7 in `GOALS.md` §Policy interface; move concrete policy to `proofs/WSCA-POLICY.md` as recommendations; mark each W1.2 statement as interface, protocol state or recommendation | W1.2 | Every goal names the PI items it uses; `WSCA-POLICY.md` holds all concrete policy; the recommended instance is stated as a witness | Agent | todo |
+| W1.11 | Policy interface (PLAN §5.6): refine PI-1 to PI-7 in `GOALS.md` §Policy interface; move concrete policy to `proofs/WSCA-POLICY.md` as recommendations; mark each W1.2 statement as interface, protocol state or recommendation | W1.2 | Every goal names the PI items it uses; `WSCA-POLICY.md` holds all concrete policy; the recommended instance is stated as a witness | Agent | draft interface and candidate instance for review with W1.2h |
 
 
 ### W1.2 sub-tasks
@@ -73,7 +73,7 @@ Scope decisions by Peter (2026-12-11):
 | W1.2e | Timing and adaptivity: static or adaptive; before, during or after a session; compromise after completion for forward secrecy; allowed corruptions per goal (feeds W1.4) | §Timing | W1.2d, W1.1 | todo |
 | W1.2f | Clock model: `iat` windows, skew bound, session, token and reservation expiry; whose clock counts; client clock untrusted | §Clock | W1.2a | approved by Peter, 2026-12-12 |
 | W1.2g | Erasure model: what each endpoint erases and when (ephemeral keys, CEK, session keys, OPAQUE state, reservations), as events | §Erasure | W1.2a | approved by Peter, 2026-12-12 |
-| W1.2h | State and persistence: replay cache (A2), counters (A1), credential store and generations, one logical server, restart out of scope | §State | W1.2a | draft for Peter's review |
+| W1.2h | Protocol state and persistence, replay cache (A2), accounting interface (A1), credential generations and one logical server. Restart is outside scope. | §State | W1.2a | draft for Peter's review |
 | W1.2i | Trust contracts and bootstrapping: context keys and configuration, out-of-band authorization issuance, administrator-unlock authentication; compliance tokens as an out-of-scope trusted input (decision 3) | §Trust contracts (A3) | W1.2a | todo |
 | W1.2j | Out of scope: availability and DoS, side channels, physical attacks beyond extraction, quantum attackers, metadata privacy, the compliance verifier, co-resident malware (decisions 3–6 and policy) | §Out of scope | none | todo |
 | W1.2k | Assumption register: every assumption numbered, justified, owned and linked to its goals; crypto assumptions listed separately from operational ones | §Assumptions | W1.2b–W1.2j | todo |
