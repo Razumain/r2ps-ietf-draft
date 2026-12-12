@@ -226,7 +226,7 @@ Session binding and response matching remain subject to gaps 1 and 8a. (Draft *D
 
 ### Policy interface
 
-**W1.11 review, PLAN §5.6.** Peter approved PI-1, PI-5 and PI-6 on 2026-12-12 and PI-7, PI-2, PI-3, PI-4, PI-F1, PI-O1, PI-O2 and PI-O3 on 2026-12-13. The separate G3 disclosure condition remains open. The following requirements are candidate specification text. They define one contract for WSCA policy. Each base goal is stated for every policy satisfying the layers used by that goal, subject to its other protocol checks and assumptions. The WSCA operator is responsible for conformance.
+**W1.11 review, PLAN §5.6.** Peter approved PI-1, PI-5 and PI-6 on 2026-12-12 and PI-7, PI-2, PI-3, PI-4, PI-F1, PI-O1, PI-O2 and PI-O3 on 2026-12-13. Peter approved the rule for additional deployment disclosures on 2026-12-13. The proposed PI-8 wording for G3 is under review. The following requirements are candidate specification text. They define one contract for WSCA policy. Each base goal is stated for every policy satisfying the layers used by that goal, subject to its other protocol checks and assumptions. The WSCA operator is responsible for conformance.
 
 #### Candidate normative requirements
 
@@ -328,6 +328,14 @@ A WSCA policy MUST satisfy the core, the module for each enabled authentication 
 
   The WSCA MUST NOT transfer session bindings or keys from one session to another.
 
+**G3 only (proposal under review)**
+
+- **PI-8. Confidentiality of policy decisions.** For each applicable confidentiality claim, the permitted disclosures and the observer to whom they apply MUST be defined independently of the WSCA policy being evaluated.
+
+  The WSCA policy MUST NOT disclose additional information about protected data to that observer through its decisions or their observable effects.
+
+  This requirement applies to both immediate and subsequent observable effects, including those arising from retained policy state.
+
 #### Proof scope and dependencies
 
 The normative proposal above ends before this subsection. PI-6 relies on A7a. PI-7 invokes A6b and leaves the client's independent A6a triggers intact. PI-O1 relies on A3 for administrative unlocks and A5 for automatic expiry. PI-2 and PI-F1 specify obligations whose protocol implementations remain open under gaps 13 and 6 respectively.
@@ -338,7 +346,9 @@ The normative proposal above ends before this subsection. PI-6 relies on A7a. PI
 
 **PI-5 scope.** PI-5 governs logical credential state. It imposes no storage retention requirement. A temporary unlock under PI-O1 preserves the generation. Revocation under PI-O2 permanently invalidates the client registration and its slots. Neither action makes a previously occupied slot eligible for first enrolment under that registration.
 
-**Open question for G3.** PI-1 restricts acceptance. It does not by itself constrain what an observer can learn from policy decisions. A separate proposal (working label PI-8) would define the observer, permitted disclosures and observable effects of policy, including effects through retained state. Its scope and wording remain open. No confidentiality guarantee is assumed from this proposal.
+**G3 deployment disclosures (Peter, 2026-12-13).** A deployment may permit disclosures beyond those allowed by the base G3 claim only under a separate, weaker confidentiality claim that explicitly identifies each additional disclosure. The base claim remains unchanged. Establishing the weaker claim does not establish base G3.
+
+**PI-8 scope (proposed).** PI-1 restricts acceptance. PI-8 would constrain what an observer can learn from policy decisions for each G3 claim. W1.4 will specify the observer, permitted disclosures, eligible payloads and comparison of observable effects for each claim. The exclusion of metadata privacy remains in force. No proof of PI-8 is assumed here.
 
 A deployment profile, including a remote wallet or a high-assurance profile, instantiates this contract with its own parameters. A stronger claim must name any extra policy hypothesis as PI-X1 or a subsequent numbered clause. No base goal depends on a PI-X clause. The concrete instance in [WSCA-POLICY.md](WSCA-POLICY.md) is outside the W1.9 approval hashes.
 
@@ -348,7 +358,7 @@ A deployment profile, including a remote wallet or a high-assurance profile, ins
 | --- | --- | --- | --- | --- |
 | G1 Server agreement | PI-1, PI-5, PI-6, PI-7 | FIDO2 PI-F1 | PI-O2, PI-O3 | Current binding, completed authentication and a live session at acceptance. A2 supplies at-most-once request acceptance. |
 | G2 Mode enforcement | PI-1 | — | — | Independent mode and dispatch checks. |
-| G3 Confidentiality | PI-1, PI-7 | — | PI-O2, PI-O3 | Acceptance checks and erasure at policy-triggered session ends. The condition on observable policy decisions remains open. |
+| G3 Confidentiality | PI-1, PI-7 | — | PI-O2, PI-O3 | Acceptance checks and erasure at policy-triggered session ends. PI-8 is proposed for observable policy effects under the stated G3 claim. Additional disclosures require a separate, weaker claim. |
 | G4 Response authentication | PI-1 | — | — | Client matching and consumption of pending entries under A7b. |
 | G5 OPAQUE guessing | PI-1, PI-5, PI-6 | OPAQUE PI-2, PI-3, PI-4 | PI-O1 | All relevant releases charged and bounded within the correct generation and interval. |
 | G5 FIDO2 local verification | PI-1, PI-6 | FIDO2 PI-F1 | — | Single-use challenge binding on the server. The local guessing bound comes from the authenticator assumption below. |

@@ -67,6 +67,12 @@ These preserve TM-1 to TM-3 from the W1.2 baseline and the 2026-12-11 attempt po
 
 **TM-3. Lockout and availability.** A party without the CSK or signing access cannot originate a fresh chargeable request when signature checks and replay deduplication precede charging. Delivery failures, interruptions and unavailable clients can still consume quota. G1–G9 give no availability guarantee.
 
+## Confidentiality claims
+
+**Peter, 2026-12-13, PLAN §15.** A deployment that permits additional disclosures must identify them explicitly in a separate, weaker G3 claim. The base G3 claim remains unchanged.
+
+For example, if a policy requires extra authentication above a transaction threshold, identify which observers can infer that the threshold was exceeded. If base G3 excludes that disclosure, a deployment permitting it must name the threshold outcome in its separate claim. This example does not set a threshold or authorize any disclosure for the recommended instance.
+
 ## Candidate witness for the layered contract
 
 This instance enables both mechanisms and illustrates all three optional features. Omit a module or optional clause only when its mechanism or feature is absent. The local UV bound is an external assumption (A8). The instance assumes no PI-X clause.
