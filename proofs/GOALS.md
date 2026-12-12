@@ -226,7 +226,7 @@ Session binding and response matching remain subject to gaps 1 and 8a. (Draft *D
 
 ### Policy interface
 
-**W1.11 review, PLAN §5.6.** Peter approved PI-1, PI-5 and PI-6 on 2026-12-12 and PI-7, PI-2, PI-3, PI-4, PI-F1 and PI-O1 on 2026-12-13. The remaining clauses are proposals. The following requirements are candidate specification text. They define one contract for WSCA policy. Each base goal is stated for every policy satisfying the layers used by that goal, subject to its other protocol checks and assumptions. The WSCA operator is responsible for conformance.
+**W1.11 review, PLAN §5.6.** Peter approved PI-1, PI-5 and PI-6 on 2026-12-12 and PI-7, PI-2, PI-3, PI-4, PI-F1, PI-O1 and PI-O2 on 2026-12-13. PI-O3 remains a proposal. The following requirements are candidate specification text. They define one contract for WSCA policy. Each base goal is stated for every policy satisfying the layers used by that goal, subject to its other protocol checks and assumptions. The WSCA operator is responsible for conformance.
 
 #### Candidate normative requirements
 
@@ -306,7 +306,18 @@ A WSCA policy MUST satisfy the core, the module for each enabled authentication 
 
   For OPAQUE, the WSCA MUST count each applied temporary unlock, including automatic expiry, as a budget-reopening event under PI-4, atomically with the unlock under PI-6. PI-3 applies to both forms of unlock.
 
-- **PI-O2. Client revocation.** If the WSCA offers client revocation, its policy MUST atomically invalidate every slot, pending attempt, challenge, reservation, update and session of the revoked client registration in that context. The WSCA MUST NOT accept any further authentication under the revoked registration. Every invalidated session ends under PI-7. Revocation MUST NOT install a replacement credential.
+- **PI-O2. Client revocation.** Where client revocation is supported, the WSCA MUST verify that revocation is authorized under the applicable policy for the specified client registration and security context.
+
+  The WSCA MUST atomically and irreversibly invalidate that registration and all associated credential slots, pending authentication attempts, challenges, reservations, updates and sessions across all authentication mechanisms.
+
+  Revocation MUST NOT affect other client registrations or security contexts.
+
+  Once revocation takes effect, the WSCA MUST reject all requests under the revoked registration, including previously received but unaccepted requests.
+
+  Each invalidated session MUST terminate in accordance with PI-7.
+
+  Revocation MUST NOT install a replacement credential or establish a new client registration. Subsequent enrolment requires a separately authorized registration.
+
 - **PI-O3. Termination of other sessions on admission.** If the WSCA offers this feature, its policy MUST apply those terminations atomically with successful admission. Each displaced session ends under PI-7. The policy MUST NOT transfer a session's bindings or keys to another session.
 
 #### Proof scope and dependencies

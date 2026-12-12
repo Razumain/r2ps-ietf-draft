@@ -43,7 +43,7 @@ An honest client with the wrong PIN can stop after KE2. The server sees an incom
 | New session conflicts with a session in another slot | Reject the new session and leave all existing sessions intact. Limit ordinary replacement to compatible admission after removing eligible ordinary sessions from the requesting slot only. |
 | PIN change with an active FIDO2 service | Admit only when both services permit coexistence. On conflict reject the update. The client can request it again when the conflicting service ends. |
 | Simultaneous updates of different slots | Default to one update per client and context. If permitted, configure update pairs separately from ordinary services. |
-| Client revocation | Name the revocation authority in deployment configuration. Apply PI-O2 to all slots and outstanding state in that context. Never reuse the revoked registration. Any later enrolment requires a new authorized registration. |
+| Client revocation | Name the revocation authority in deployment configuration. Verify authorization for the target registration and context. Apply PI-O2 only to that registration and its associated state across all mechanisms in that context. Never reuse the revoked registration. Any later enrolment requires a new authorized registration. |
 
 ## Unconfirmed credential updates
 
@@ -82,5 +82,5 @@ This instance enables both mechanisms and illustrates all three optional feature
 | OPAQUE | PI-4 | Count each evaluation in the interval in which it is charged. Count all reopenings in that interval and enforce the TM-2 bound throughout, including during concurrent operations. |
 | FIDO2 | PI-F1 | Issue a fresh, cryptographically random challenge with finite expiry. Check and consume it atomically at authentication acceptance, even if session admission later fails. Invalidate it and terminate the ceremony on failed assertion verification for a bound authenticated request. Preserve both outcomes until expiry, then reject by time. Gap 6 remains open. |
 | Optional | PI-O1 | Verify authorization for the slot and current generation and audit the unlock under A3. Count each applied OPAQUE unlock in `h` atomically with the unlock. Preserve the generation, prior charges, accounting interval, permanent blocks and revocations. |
-| Optional | PI-O2 | Atomically invalidate all slots, pending attempts, challenges, reservations, sessions and updates of the revoked client registration in that context. Apply PI-7 to each session and permanently reject authentication under that registration. |
+| Optional | PI-O2 | Atomically and irreversibly invalidate the target registration, its slots, pending attempts, challenges, reservations, sessions and updates. Apply PI-7 to each session. Reject all requests under that registration from revocation onwards, including pending requests. |
 | Optional | PI-O3 | End displaced sessions under PI-7 atomically with successful admission. Never transfer their keys or bindings. |
