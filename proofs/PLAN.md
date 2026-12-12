@@ -445,3 +445,4 @@ proofs/
 | 2026-12-12 | W1.2a, party 7 of 9. Approved the out-of-band authority description. The same organization may operate the authority and the R2PS server. A3 governs authorization issuance, delivery and strength. | Peter |
 | 2026-12-12 | W1.2a, party 8 of 9. The HSM operator determines who may act as administrator for a temporary credential unlock and may designate any entity for this role. | Peter |
 | 2026-12-12 | W1.2a, party 8 of 9. Approved the Administrator description in GOALS §Parties at `ae5789b`, including the limits on unlock authority under A1 and the authentication and audit contract under A3. | Peter |
+| 2026-12-12 | W1.2a, party 9 of 9. Approved the configuration provider as a logical role. Each endpoint enforces the trusted context configuration, including the per-role suite map. Provisioning and establishing authenticity fall under A3. | Peter |
