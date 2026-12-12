@@ -153,6 +153,29 @@ Insert the following after the common field list at L263.
 >
 > The server MUST retain the replay entry for as long as any instance could accept the original signed timestamp. With fixed limits, the server MUST NOT remove the entry until `t > iat + W`.
 
+### Erasure
+
+**W1.2g proposal for Peter's review.**
+
+**A6, effective local erasure.** Each erasure event identifies the endpoint, the message, authentication run or session, and the secret erased. The endpoint removes all local copies of that secret, including cached copies and any transient state from which it can be reconstructed. Each endpoint erases secrets as soon as it no longer needs them, including on failure, cancellation or timeout.
+
+| Material | Endpoint and erasure event |
+| --- | --- |
+| 1FA ephemeral private key and CEK | The sender erases both immediately after constructing the JWE or abandoning construction. |
+| 1FA decryption CEK | The recipient erases it immediately after the decryption attempt, whether it succeeds or fails. |
+| Knowledge factor and DE-PWD | The client erases each value and its secret intermediates immediately after their last use in the current operation. |
+| OPAQUE run state | Each endpoint erases its temporary secrets after their last use in the run. The server erases any remaining secret run state when the run closes, expires or is invalidated. |
+| FIDO2 ephemeral key agreement | Where used, each endpoint erases its ephemeral private key, shared secret and secret derivation inputs after their respective last uses. |
+| 2FA session key and CEK | Each endpoint erases the keys when its session ends, expires or is invalidated. A key used only to derive the CEK is erased immediately after derivation. |
+
+**Reservation closure.** The server closes an OPAQUE reservation on finalization, expiry or cancellation under A1. Closure prevents further use of that reservation. The server retains the accounting and replay records required by A1 and A2.
+
+**Scope.** Expiry ends validity. Claims that depend on erasure require the relevant erasure events at each endpoint. Erasure cannot undo earlier disclosure or rule out derivation from retained long-term keys. G3 assesses forward secrecy separately for each mechanism.
+
+A6 is an operational assumption supporting G3 and the factor-handling premises of G5 and G6. The WSCA operator owns server-side erasure. Client-side erasure depends on the external client implementation. Reservation closure supports G5 and G7. The FIDO2 key exchange remains subject to gaps 7 and 11. Identifying the pending OPAQUE login remains subject to gap 12.
+
+(Draft *Protection modes and sessions*, L195, *1FA mode* and *2FA mode*, L218–245, *OPAQUE protocol*, L469–510, *FIDO2 Authenticator protocol*, L536 and L595–598, *Device-enhanced passwords*, L681–685 and L700–708, and *Security Considerations*, L741. PLAN §§5.2–5.4, 7.3–7.4 and 15.)
+
 ### Assumptions
 
 **A1, online guessing policy.** The guess limit is WSCA policy, not a protocol requirement. These are the recommendations Peter decided on 2026-12-11 (PLAN §7.4):
