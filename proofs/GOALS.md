@@ -226,7 +226,7 @@ Session binding and response matching remain subject to gaps 1 and 8a. (Draft *D
 
 ### Policy interface
 
-**W1.11 review, PLAN §5.6.** Peter approved PI-1 and PI-5 on 2026-12-12. The remaining clauses are proposals. The following requirements are candidate specification text. They define one contract for WSCA policy. Each base goal is stated for every policy satisfying the layers used by that goal, subject to its other protocol checks and assumptions. The WSCA operator is responsible for conformance.
+**W1.11 review, PLAN §5.6.** Peter approved PI-1, PI-5 and PI-6 on 2026-12-12. The remaining clauses are proposals. The following requirements are candidate specification text. They define one contract for WSCA policy. Each base goal is stated for every policy satisfying the layers used by that goal, subject to its other protocol checks and assumptions. The WSCA operator is responsible for conformance.
 
 #### Candidate normative requirements
 
@@ -246,7 +246,12 @@ A WSCA policy MUST satisfy the core, the module for each enabled authentication 
 
   A WSCA policy MUST NOT restore a superseded generation or reactivate any state invalidated by its replacement.
 
-- **PI-6. Atomic application.** A WSCA policy MUST apply each decision atomically with the server transition it guards, using the state current at that transition. Concurrent operations MUST NOT spend the same remaining capacity or act on a superseded authorization.
+- **PI-6. Atomic application.** The WSCA MUST apply each policy decision and all server state changes governed by that decision as a single atomic operation.
+
+  At the point the decision takes effect, it MUST be valid against all relevant server state and applicable time constraints, including when the decision results in no state change.
+
+  Rejection MUST NOT reverse independent protocol effects or cause state changes conditional on acceptance.
+
 - **PI-7. Session end.** A WSCA policy MUST treat termination or invalidation as a session end. The server MUST reject further requests under that session and apply the same server-side key erasure rules as for any other session end.
 
 **OPAQUE module for each enabled OPAQUE slot**
