@@ -78,7 +78,7 @@ This instance enables both mechanisms and illustrates all three optional feature
 | Core | PI-6 | Apply the decision and its governed changes atomically against current state and applicable deadlines. On rejection preserve independent effects, including replay records and attempt charges, and omit acceptance-only effects. |
 | Core | PI-7 | End the session irreversibly. Prevent acceptance of further requests, including pending and deferred requests, and apply the server-side erasure rules. |
 | OPAQUE | PI-2 | Atomically charge the installed credential’s slot and generation before releasing a result under its OPRF key, across all operations and lock states. Withhold the result if the charge cannot be made. |
-| OPAQUE | PI-3 | Keep unsuccessful charges and start a fresh interval only on valid authentication in the current generation. |
+| OPAQUE | PI-3 | Keep all charges for released results in their interval. Start the next interval once on valid OPAQUE authentication for that slot and generation, independently of session admission. Preserve the interval and prior charges on reopening. |
 | OPAQUE | PI-4 | Apply both limits and count each reopening as in TM-2. |
 | FIDO2 | PI-F1 | Preserve atomic single use, retain consumption state through expiry and reject expired challenges. The mechanism remains open under gap 6. |
 | Optional | PI-O1 | Authenticate and audit temporary unlocks under A3, count every OPAQUE unlock in `h`, preserve the generation and never clear a permanent block. |

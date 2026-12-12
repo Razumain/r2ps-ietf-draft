@@ -226,7 +226,7 @@ Session binding and response matching remain subject to gaps 1 and 8a. (Draft *D
 
 ### Policy interface
 
-**W1.11 review, PLAN §5.6.** Peter approved PI-1, PI-5 and PI-6 on 2026-12-12 and PI-7 and PI-2 on 2026-12-13. The remaining clauses are proposals. The following requirements are candidate specification text. They define one contract for WSCA policy. Each base goal is stated for every policy satisfying the layers used by that goal, subject to its other protocol checks and assumptions. The WSCA operator is responsible for conformance.
+**W1.11 review, PLAN §5.6.** Peter approved PI-1, PI-5 and PI-6 on 2026-12-12 and PI-7, PI-2 and PI-3 on 2026-12-13. The remaining clauses are proposals. The following requirements are candidate specification text. They define one contract for WSCA policy. Each base goal is stated for every policy satisfying the layers used by that goal, subject to its other protocol checks and assumptions. The WSCA operator is responsible for conformance.
 
 #### Candidate normative requirements
 
@@ -266,7 +266,14 @@ A WSCA policy MUST satisfy the core, the module for each enabled authentication 
 
   If the evaluation cannot be charged, the WSCA MUST NOT release its result.
 
-- **PI-3. No refund.** A WSCA policy MUST preserve charges after failure, cancellation, expiry or any other unsuccessful closure. Within a generation, only a fresh successful OPAQUE authentication in that slot may start a new accounting interval. The same success MUST NOT reset the interval twice. A reopening MUST preserve earlier charges in the interval.
+- **PI-3. No refund.** Once the WSCA has released an OPRF evaluation result, the corresponding charge under PI-2 MUST NOT be refunded, irrespective of the protocol operation, its outcome or successful delivery of the result.
+
+  Following installation of a credential generation, only successful OPAQUE authentication for that slot and generation may initiate a subsequent accounting interval, irrespective of whether a session is subsequently established.
+
+  A successful authentication MUST NOT initiate more than one accounting interval.
+
+  Reopening the available authentication budget MUST NOT refund previous charges or initiate a new accounting interval.
+
 - **PI-4. Bounded reopening.** A WSCA policy MUST declare a finite bound `B(h)` and enforce it on the total number of chargeable evaluations in every prefix of each accounting interval, including concurrent runs. The first interval starts at installation. An interval ends with the next successful authentication, including its evaluation, or at replacement or the end of observation if there is no such success. The next interval starts immediately after a success. The policy MUST count in `h` every event granting additional capacity within the interval. This capacity remains subject to `B(h)`.
 
 **FIDO2 module for each enabled FIDO2 slot**
