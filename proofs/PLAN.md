@@ -483,3 +483,4 @@ proofs/
 | 2026-12-12 | W1.2g, forward secrecy. Assess G3 separately by mechanism and direction. In 1FA transient erasure alone does not cover subsequent compromise of the recipient's static agreement key. | Peter |
 | 2026-12-12 | W1.2g, A6a and A6b. Separate client and server erasure assumptions. Each claim depends only on the relevant endpoint erasure events. | Peter |
 | 2026-12-12 | W1.2g approved in full. GOALS §Erasure at `6e54e96` covers A6a and A6b, transient secrets, OPAQUE state, session termination and the scope of forward secrecy. | Peter |
+| 2026-12-12 | W1.2h, OPAQUE attempt concurrency. The WSCA permits only one active authentication attempt at a time. Concurrent attempts against the same A1 tallies are excluded. | Peter |
