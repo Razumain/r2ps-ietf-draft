@@ -50,6 +50,14 @@ The P-384 suite is primary, the P-521 suite is optional, and the P-256 suite is 
 
 Peter approved A4 on 2026-12-12 and owns this operational assumption. It separates guessing an undisclosed factor (G5, G6) from learning it through disclosure. The model treats disclosure, including phishing, as a separate factor-leak event. (WORKPLAN W1.2b, W1.2d and W1.2l.)
 
+**Client application.** The client follows the configured protocol variant. It never stores the user's knowledge factor or uses a stored copy. It erases transient secrets at the times specified in §Erasure.
+
+For each request, the client uses the protection mode required by the service and observes any session and task restrictions. It generates a fresh random nonce with at least 128 bits of entropy and a fresh random 96-bit IV.
+
+Before accepting a service response, including an authenticated error, the client validates the JWE and verifies the server's signature. It checks that the server, security context, protection mode, nonce and, where applicable, session match a pending request. On acceptance, it removes that request from the pending list.
+
+The draft requires the server to echo the nonce. The full pending-request checks are proposed for G4 and depend on resolving gap 8a. (Draft *Protection modes and sessions*, L188–195, *1FA mode* and *2FA mode*, L218–245, *Inner JWS object*, L248–263, *Success Response*, L292–296, and *Security Considerations*, L741–749. PLAN §2, G4.)
+
 ### Assumptions
 
 **A1, online guessing policy.** The guess limit is WSCA policy, not a protocol requirement. These are the recommendations Peter decided on 2026-12-11 (PLAN §7.4):
