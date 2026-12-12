@@ -1,0 +1,353 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file cert.acl2:
+(include-book "kestrel/crypto/ecurve/portcullis" :dir :system)
+(include-book "kestrel/crypto/hmac/portcullis" :dir :system)
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "ecdsa-direct.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "../group/associativity.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "ecdsa-concrete-proof" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/attachments/pkg4/ec/ecdsa-concrete-proof
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
+Rules: NIL
+Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
+ "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/hmac/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/acl2/books/kestrel/crypto/hmac/portcullis.lisp"
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...) is
+redundant.  See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/hmac/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/hmac/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/acl2/books/cowles/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/acl2/books/data-structures/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/acl2/books/kestrel/crypto/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/acl2/books/centaur/fty/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/omaps/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/acl2/books/std/omaps/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/acl2/books/kestrel/crypto/sha-2/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/acl2/books/kestrel/crypto/padding/portcullis.lisp"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...) is
+redundant.  See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/hmac/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/hmac/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "cowles/portcullis" ...) is redundant.  See
+:DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "data-structures/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "centaur/fty/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "std/omaps/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "std/omaps/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "ecdsa-direct" ...)
+Rules: NIL
+Time:  0.51 seconds (prove: 0.00, print: 0.00, other: 0.51)
+"/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdsa-direct.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "../group/associativity" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+"/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/associativity.lisp"
+
+Summary
+Form:  ( DEFTHM R2PS-ECDSA-SUPPORTED-CURVE-WHEN-DIRECT-SIGNATURE ...)
+Rules: ((:DEFINITION POSP)
+        (:DEFINITION R2PS-EC-PRIVATE-SCALAR-P)
+        (:DEFINITION R2PS-ECDSA-MESSAGE-P)
+        (:DEFINITION R2PS-ECDSA-SIGN-DIRECT)
+        (:TYPE-PRESCRIPTION R2PS-EC-CURVE-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  63
+R2PS-ECDSA-SUPPORTED-CURVE-WHEN-DIRECT-SIGNATURE
+Goal'
+
+Summary
+Form:  ( DEFTHM R2PS-ECDSA-SIGN-DIRECT-VERIFIES ...)
+Rules: ((:TYPE-PRESCRIPTION R2PS-ECDSA-VERIFY))
+Hint-events: ((:USE R2PS-EC-ASSOCIATIVE-FOR-SUPPORTED-CURVES)
+              (:USE R2PS-ECDSA-SIGN-DIRECT-VERIFIES-UNDER-ASSOCIATIVITY)
+              (:USE R2PS-ECDSA-SUPPORTED-CURVE-WHEN-DIRECT-SIGNATURE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+R2PS-ECDSA-SIGN-DIRECT-VERIFIES
+Subgoal 2
+Subgoal 1
+Subgoal 1'
+
+Summary
+Form:  ( DEFTHM R2PS-ECDSA-SIGN-EQUALS-DIRECT ...)
+Rules: ((:DEFINITION R2PS-ECDSA-SIGN)
+        (:DEFINITION R2PS-ECDSA-SIGN-DIRECT)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE R2PS-EC-ASSOCIATIVE-FOR-SUPPORTED-CURVES)
+        (:TYPE-PRESCRIPTION R2PS-EC-CURVE-P))
+Hint-events: ((:USE R2PS-ECDSA-SIGN-EQUALS-DIRECT-UNDER-ASSOCIATIVITY))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  94
+(:DEFTHMD R2PS-ECDSA-SIGN-EQUALS-DIRECT)
+Goal'
+
+Summary
+Form:  ( DEFTHM ES384-SIGN-DIRECT-VERIFIES ...)
+Rules: ((:DEFINITION ES384-SIGN-DIRECT)
+        (:DEFINITION ES384-VERIFY)
+        (:REWRITE R2PS-ECDSA-SIGN-DIRECT-VERIFIES)
+        (:TYPE-PRESCRIPTION ES384-VERIFY)
+        (:TYPE-PRESCRIPTION R2PS-ECDSA-SIGN-DIRECT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  68
+ES384-SIGN-DIRECT-VERIFIES
+Goal'
+
+Summary
+Form:  ( DEFTHM ES512-SIGN-DIRECT-VERIFIES ...)
+Rules: ((:DEFINITION ES512-SIGN-DIRECT)
+        (:DEFINITION ES512-VERIFY)
+        (:REWRITE R2PS-ECDSA-SIGN-DIRECT-VERIFIES)
+        (:TYPE-PRESCRIPTION ES512-VERIFY)
+        (:TYPE-PRESCRIPTION R2PS-ECDSA-SIGN-DIRECT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  68
+ES512-SIGN-DIRECT-VERIFIES
+
+Summary
+Form:  ( DEFTHM ES384-SIGN-EQUALS-DIRECT ...)
+Rules: ((:DEFINITION ES384-SIGN)
+        (:DEFINITION ES384-SIGN-DIRECT)
+        (:REWRITE R2PS-ECDSA-SIGN-EQUALS-DIRECT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  19
+(:DEFTHMD ES384-SIGN-EQUALS-DIRECT)
+
+Summary
+Form:  ( DEFTHM ES512-SIGN-EQUALS-DIRECT ...)
+Rules: ((:DEFINITION ES512-SIGN)
+        (:DEFINITION ES512-SIGN-DIRECT)
+        (:REWRITE R2PS-ECDSA-SIGN-EQUALS-DIRECT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  19
+(:DEFTHMD ES512-SIGN-EQUALS-DIRECT)
+
+Summary
+Form:  ( INCLUDE-BOOK "ecdsa-concrete-proof" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "ecdsa-concrete-proof" ...)
+Rules: NIL
+Time:  0.55 seconds (prove: 0.00, print: 0.00, other: 0.54)
+Prover steps counted:  331
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.55 seconds realtime, 0.55 seconds runtime
+; (335,900,912 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 63482 Dec 12 08:29 ecdsa-concrete-proof.cert

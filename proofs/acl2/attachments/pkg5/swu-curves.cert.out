@@ -1,0 +1,601 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg5
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "swu-map-correctness.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "../pkg1/curves/nist-curves.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "kestrel/prime-fields/prime-fields-rules.port" :dir :SYSTEM :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "arithmetic-3/top.port" :dir :SYSTEM :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "swu-curves" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/attachments/pkg5/swu-curves
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
+Rules: NIL
+Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
+ "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/acl2/books/cowles/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/acl2/books/data-structures/portcullis.lisp"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...) is
+redundant.  See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "cowles/portcullis" ...) is redundant.  See
+:DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "data-structures/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/acl2/books/kestrel/crypto/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/acl2/books/centaur/fty/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/omaps/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/acl2/books/std/omaps/portcullis.lisp"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+The event ( INCLUDE-BOOK "portcullis" ...) is redundant.  See :DOC
+redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/number-theory/portcullis" ...) is
+redundant.  See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/number-theory/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "cowles/portcullis" ...) is redundant.  See
+:DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "data-structures/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "swu-map-correctness" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+"/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg5/swu-map-correctness.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "../pkg1/curves/nist-curves" ...)
+Rules: NIL
+Time:  0.47 seconds (prove: 0.00, print: 0.00, other: 0.47)
+"/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/curves/nist-curves.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/prime-fields/prime-fields-rules" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+"/home/peter/acl2/books/kestrel/prime-fields/prime-fields-rules.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "arithmetic-3/top" ...)
+Rules: NIL
+Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
+"/home/peter/acl2/books/arithmetic-3/top.lisp"
+
+Summary
+Form:  ( VERIFY-GUARDS SWU-SQUARE)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SWU-SQUARE
+Goal'
+
+Summary
+Form:  ( VERIFY-GUARDS SWU-CUBE)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION NOT)
+        (:DEFINITION POSP)
+        (:FAKE-RUNE-FOR-LINEAR NIL)
+        (:FORWARD-CHAINING PFIELD::FEP-FW-TO-BOUND)
+        (:FORWARD-CHAINING PFIELD::FEP-FW-TO-NATP)
+        (:REWRITE FEP-OF-SWU-SQUARE)
+        (:TYPE-PRESCRIPTION PFIELD::FEP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  88
+SWU-CUBE
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( VERIFY-GUARDS SWU-CURVE-RHS)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION NOT)
+        (:DEFINITION POSP)
+        (:DEFINITION SYNP)
+        (:FAKE-RUNE-FOR-LINEAR NIL)
+        (:FORWARD-CHAINING PFIELD::FEP-FW-TO-BOUND)
+        (:FORWARD-CHAINING PFIELD::FEP-FW-TO-NATP)
+        (:REWRITE PFIELD::ADD-BOUND)
+        (:REWRITE PFIELD::ADD-COMMUTATIVE)
+        (:REWRITE PFIELD::FEP-HOLDS)
+        (:REWRITE FEP-OF-SWU-SQUARE)
+        (:REWRITE PFIELD::MUL-COMMUTATIVE)
+        (:REWRITE PFIELD::MUL-OF-ADD-ARG1)
+        (:TYPE-PRESCRIPTION PFIELD::FEP)
+        (:TYPE-PRESCRIPTION PFIELD::NATP-OF-ADD))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  561
+SWU-CURVE-RHS
+Goal'
+
+Summary
+Form:  ( VERIFY-GUARDS SWU-DENOMINATOR-TERM)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION NOT)
+        (:DEFINITION POSP)
+        (:FAKE-RUNE-FOR-LINEAR NIL)
+        (:FORWARD-CHAINING PFIELD::FEP-FW-TO-BOUND)
+        (:FORWARD-CHAINING PFIELD::FEP-FW-TO-NATP)
+        (:REWRITE FEP-OF-SWU-SQUARE)
+        (:TYPE-PRESCRIPTION PFIELD::FEP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  88
+SWU-DENOMINATOR-TERM
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( VERIFY-GUARDS SWU-FIRST-X)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:COMPOUND-RECOGNIZER POSP-COMPOUND-RECOGNIZER)
+        (:DEFINITION NOT)
+        (:DEFINITION SYNP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:FORWARD-CHAINING PFIELD::FEP-FW-TO-BOUND)
+        (:FORWARD-CHAINING PFIELD::FEP-FW-TO-NATP)
+        (:FORWARD-CHAINING DM::PRIMEP-GT-1)
+        (:REWRITE PFIELD::ADD-BOUND)
+        (:REWRITE PFIELD::ADD-COMMUTATIVE-WHEN-CONSTANT)
+        (:REWRITE PFIELD::EQUAL-OF-0-AND-MUL-GEN)
+        (:REWRITE PFIELD::FEP-HOLDS)
+        (:REWRITE IFIX-WHEN-INTEGERP)
+        (:REWRITE MOD-X-Y-=-X . 3)
+        (:REWRITE PFIELD::MUL-BOUND)
+        (:REWRITE PFIELD::MUL-COMMUTATIVE)
+        (:REWRITE PFIELD::MUL-OF-1-ARG1-GEN)
+        (:REWRITE PFIELD::MUL-OF-ADD-ARG2)
+        (:REWRITE PFIELD::NEG-OF-ADD)
+        (:REWRITE POS-FIX-WHEN-POSP)
+        (:TYPE-PRESCRIPTION PFIELD::FEP)
+        (:TYPE-PRESCRIPTION PFIELD::NATP-OF-ADD)
+        (:TYPE-PRESCRIPTION PFIELD::NATP-OF-MUL)
+        (:TYPE-PRESCRIPTION DM::PRIMEP))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  2303
+SWU-FIRST-X
+Goal'
+Goal''
+Goal'''
+Goal'4'
+
+Summary
+Form:  ( VERIFY-GUARDS SWU-ROOT-CANDIDATE)
+Rules: ((:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION SYNP)
+        (:ELIM FLOOR-MOD-ELIM-WEAK)
+        (:EXECUTABLE-COUNTERPART <)
+        (:EXECUTABLE-COUNTERPART BINARY-*)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART EQL)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART IMPLIES)
+        (:EXECUTABLE-COUNTERPART INTEGERP)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART RATIONALP)
+        (:EXECUTABLE-COUNTERPART UNARY--)
+        (:FAKE-RUNE-FOR-LINEAR NIL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:GENERALIZE FLOOR-BOUNDS-1)
+        (:GENERALIZE FLOOR-BOUNDS-2)
+        (:GENERALIZE FLOOR-BOUNDS-3)
+        (:GENERALIZE MOD-BOUNDS-1)
+        (:GENERALIZE MOD-BOUNDS-2)
+        (:GENERALIZE MOD-BOUNDS-3)
+        (:REWRITE |(* (* x y) z)|)
+        (:REWRITE |(* (+ x y) z)|)
+        (:REWRITE |(* 1 x)|)
+        (:REWRITE |(* c (* d x))|)
+        (:REWRITE |(* x (+ y z))|)
+        (:REWRITE |(* y x)|)
+        (:REWRITE |(+ (+ x y) z)|)
+        (:REWRITE |(+ 0 x)|)
+        (:REWRITE |(+ c (+ d x))|)
+        (:REWRITE |(+ x (- x))|)
+        (:REWRITE |(+ y (+ x z))|)
+        (:REWRITE |(+ y x)|)
+        (:REWRITE |(< (+ c x) d)|)
+        (:REWRITE BUBBLE-DOWN-+-MATCH-1)
+        (:REWRITE NORMALIZE-ADDENDS)
+        (:REWRITE PREFER-POSITIVE-ADDENDS-<)
+        (:REWRITE REMOVE-WEAK-INEQUALITIES-TWO)
+        (:REWRITE SIMPLIFY-SUMS-<)
+        (:TYPE-PRESCRIPTION FLOOR)
+        (:TYPE-PRESCRIPTION FLOOR-NONNEGATIVE-1)
+        (:TYPE-PRESCRIPTION MOD))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  1915
+SWU-ROOT-CANDIDATE
+
+Summary
+Form:  ( VERIFY-GUARDS SWU-SELECT-Y-SIGN)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:EXECUTABLE-COUNTERPART EQL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FORWARD-CHAINING PFIELD::FEP-FW-TO-NATP)
+        (:TYPE-PRESCRIPTION PFIELD::FEP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SWU-SELECT-Y-SIGN
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( VERIFY-GUARDS SWU-MAP)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:COMPOUND-RECOGNIZER POSP-COMPOUND-RECOGNIZER)
+        (:DEFINITION NOT)
+        (:DEFINITION SYNP)
+        (:EXECUTABLE-COUNTERPART EQL)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:FORWARD-CHAINING PFIELD::FEP-FW-TO-BOUND)
+        (:FORWARD-CHAINING PFIELD::FEP-FW-TO-NATP)
+        (:FORWARD-CHAINING DM::PRIMEP-GT-1)
+        (:REWRITE PFIELD::FEP-HOLDS)
+        (:REWRITE FEP-OF-SWU-CURVE-RHS)
+        (:REWRITE FEP-OF-SWU-DENOMINATOR-TERM)
+        (:REWRITE FEP-OF-SWU-FIRST-X)
+        (:REWRITE FEP-OF-SWU-ROOT-CANDIDATE)
+        (:REWRITE FEP-OF-SWU-SQUARE)
+        (:REWRITE PFIELD::MUL-ASSOCIATIVE)
+        (:REWRITE PFIELD::MUL-BOUND)
+        (:REWRITE PFIELD::MUL-COMMUTATIVE)
+        (:REWRITE PFIELD::MUL-COMMUTATIVE-2)
+        (:TYPE-PRESCRIPTION PFIELD::FEP)
+        (:TYPE-PRESCRIPTION PFIELD::NATP-OF-MUL)
+        (:TYPE-PRESCRIPTION DM::PRIMEP))
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Prover steps counted:  1803
+SWU-MAP
+
+Summary
+Form:  ( VERIFY-GUARDS P384-MAP-TO-CURVE-SIMPLE-SWU)
+Rules: ((:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART PFIELD::FEP)
+        (:EXECUTABLE-COUNTERPART MOD)
+        (:REWRITE PRIMEP-OF-P384-FIELD-PRIME-CONSTANT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  9
+P384-MAP-TO-CURVE-SIMPLE-SWU
+
+Summary
+Form:  ( VERIFY-GUARDS P521-MAP-TO-CURVE-SIMPLE-SWU)
+Rules: ((:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART PFIELD::FEP)
+        (:EXECUTABLE-COUNTERPART MOD)
+        (:REWRITE PRIMEP-OF-P521-FIELD-PRIME-CONSTANT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  9
+P521-MAP-TO-CURVE-SIMPLE-SWU
+Goal'
+
+Summary
+Form:  ( DEFTHM SWU-CURVE-MEMBERSHIP-OF-AFFINE ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:COMPOUND-RECOGNIZER POSP-COMPOUND-RECOGNIZER)
+        (:DEFINITION NIST-CURVE-MEMBER-P)
+        (:DEFINITION ECURVE::POINT-IN-PXP-P)
+        (:DEFINITION ECURVE::POINT-ON-WEIERSTRASS-ELLIPTIC-CURVE-P)
+        (:DEFINITION ECURVE::POINTP)
+        (:DEFINITION POSP)
+        (:DEFINITION SWU-CURVE-RHS)
+        (:DEFINITION SWU-SQUARE)
+        (:DEFINITION SYNP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:FORWARD-CHAINING PFIELD::FEP-FW-TO-BOUND)
+        (:FORWARD-CHAINING PFIELD::FEP-FW-TO-NATP)
+        (:REWRITE PFIELD::ADD-COMMUTATIVE)
+        (:REWRITE PFIELD::ADD-COMMUTATIVE-2)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE PFIELD::MUL-ASSOCIATIVE)
+        (:REWRITE PFIELD::MUL-OF-ADD-ARG1)
+        (:TYPE-PRESCRIPTION PFIELD::FEP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  391
+(:DEFTHMD SWU-CURVE-MEMBERSHIP-OF-AFFINE)
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM SWU-CURVE-MEMBERSHIP-OF-RESULT ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:COMPOUND-RECOGNIZER POSP-COMPOUND-RECOGNIZER)
+        (:DEFINITION NOT)
+        (:DEFINITION POSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:FORWARD-CHAINING PFIELD::FEP-FW-TO-BOUND)
+        (:FORWARD-CHAINING PFIELD::FEP-FW-TO-NATP)
+        (:REWRITE CONS-CAR-CDR)
+        (:REWRITE PFIELD::FEP-HOLDS)
+        (:REWRITE FEP-OF-CAR-OF-SWU-MAP)
+        (:REWRITE FEP-OF-CDR-OF-SWU-MAP)
+        (:TYPE-PRESCRIPTION PFIELD::FEP)
+        (:TYPE-PRESCRIPTION SWU-MAP))
+Hint-events: ((:USE SWU-CURVE-MEMBERSHIP-OF-AFFINE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  763
+(:DEFTHMD SWU-CURVE-MEMBERSHIP-OF-RESULT)
+
+Summary
+Form:  ( DEFTHM P384-SWU-EXCEPTIONAL-RHS-IS-SQUARE ...)
+Rules: ((:DEFINITION SWU-FIRST-X)
+        (:EXECUTABLE-COUNTERPART PFIELD::DIV)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART PFIELD::MUL)
+        (:EXECUTABLE-COUNTERPART SWU-CURVE-RHS)
+        (:EXECUTABLE-COUNTERPART SWU-ROOT-CANDIDATE)
+        (:EXECUTABLE-COUNTERPART SWU-SQUARE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  47
+P384-SWU-EXCEPTIONAL-RHS-IS-SQUARE
+
+Summary
+Form:  ( DEFTHM P521-SWU-EXCEPTIONAL-RHS-IS-SQUARE ...)
+Rules: ((:DEFINITION SWU-FIRST-X)
+        (:EXECUTABLE-COUNTERPART PFIELD::DIV)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART PFIELD::MUL)
+        (:EXECUTABLE-COUNTERPART SWU-CURVE-RHS)
+        (:EXECUTABLE-COUNTERPART SWU-ROOT-CANDIDATE)
+        (:EXECUTABLE-COUNTERPART SWU-SQUARE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  47
+P521-SWU-EXCEPTIONAL-RHS-IS-SQUARE
+Goal'
+
+Summary
+Form:  ( DEFTHM P384-MAP-TO-CURVE-SIMPLE-SWU-VALID ...)
+Rules: ((:COMPOUND-RECOGNIZER POSP-COMPOUND-RECOGNIZER)
+        (:DEFINITION P384-CURVE-MEMBER-P)
+        (:DEFINITION P384-MAP-TO-CURVE-SIMPLE-SWU)
+        (:DEFINITION P384-VALID-POINT-P)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART PFIELD::FEP)
+        (:EXECUTABLE-COUNTERPART PFIELD::NEG)
+        (:EXECUTABLE-COUNTERPART SWU-SQUARE)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CONSP-OF-SWU-MAP)
+        (:REWRITE P384-SWU-EXCEPTIONAL-RHS-IS-SQUARE)
+        (:REWRITE PRIMEP-OF-P384-FIELD-PRIME-CONSTANT)
+        (:REWRITE SWU-CURVE-MEMBERSHIP-OF-RESULT)
+        (:REWRITE SWU-MAP-SATISFIES-CURVE-EQUATION)
+        (:TYPE-PRESCRIPTION P384-VALID-POINT-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  141
+P384-MAP-TO-CURVE-SIMPLE-SWU-VALID
+Goal'
+
+Summary
+Form:  ( DEFTHM P521-MAP-TO-CURVE-SIMPLE-SWU-VALID ...)
+Rules: ((:COMPOUND-RECOGNIZER POSP-COMPOUND-RECOGNIZER)
+        (:DEFINITION P521-CURVE-MEMBER-P)
+        (:DEFINITION P521-MAP-TO-CURVE-SIMPLE-SWU)
+        (:DEFINITION P521-VALID-POINT-P)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART PFIELD::FEP)
+        (:EXECUTABLE-COUNTERPART PFIELD::NEG)
+        (:EXECUTABLE-COUNTERPART SWU-SQUARE)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CONSP-OF-SWU-MAP)
+        (:REWRITE P521-SWU-EXCEPTIONAL-RHS-IS-SQUARE)
+        (:REWRITE PRIMEP-OF-P521-FIELD-PRIME-CONSTANT)
+        (:REWRITE SWU-CURVE-MEMBERSHIP-OF-RESULT)
+        (:REWRITE SWU-MAP-SATISFIES-CURVE-EQUATION)
+        (:TYPE-PRESCRIPTION P521-VALID-POINT-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  141
+P521-MAP-TO-CURVE-SIMPLE-SWU-VALID
+
+Summary
+Form:  ( INCLUDE-BOOK "swu-curves" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "swu-curves" ...)
+Rules: NIL
+Time:  0.62 seconds (prove: 0.04, print: 0.00, other: 0.57)
+Prover steps counted:  8306
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.62 seconds realtime, 0.61 seconds runtime
+; (340,869,712 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 45375 Dec 12 08:28 swu-curves.cert

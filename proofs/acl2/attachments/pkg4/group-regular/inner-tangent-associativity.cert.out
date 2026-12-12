@@ -1,0 +1,676 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group-regular
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "outer-tangent-associativity.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "../group/outer-vertical.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "kestrel/prime-fields/prime-fields-rules.port" :dir :SYSTEM :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "inner-tangent-associativity" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/attachments/pkg4/group-regular/inner-tangent-associativity
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
+Rules: NIL
+Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
+ "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/hmac/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/acl2/books/kestrel/crypto/hmac/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/acl2/books/cowles/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/acl2/books/data-structures/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/acl2/books/kestrel/crypto/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/acl2/books/centaur/fty/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/omaps/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/acl2/books/std/omaps/portcullis.lisp"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...) is
+redundant.  See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/hmac/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/hmac/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "cowles/portcullis" ...) is redundant.  See
+:DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "data-structures/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "centaur/fty/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "std/omaps/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "std/omaps/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+The event ( INCLUDE-BOOK "portcullis" ...) is redundant.  See :DOC
+redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/number-theory/portcullis" ...) is
+redundant.  See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/number-theory/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "cowles/portcullis" ...) is redundant.  See
+:DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "data-structures/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "outer-tangent-associativity" ...)
+Rules: NIL
+Time:  0.61 seconds (prove: 0.00, print: 0.00, other: 0.61)
+"/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group-regular/outer-tangent-associativity.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "../group/outer-vertical" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+"/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/outer-vertical.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/prime-fields/prime-fields-rules" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+"/home/peter/acl2/books/kestrel/prime-fields/prime-fields-rules.lisp"
+Goal'
+Goal''
+Goal'''
+Goal'4'
+Goal'5'
+Goal'6'
+Goal'7'
+Goal'8'
+Goal'9'
+Goal'10'
+Goal'11'
+Goal'12'
+Goal'13'
+Goal'14'
+
+Summary
+Form:  ( DEFTHM R2PS-SW-INNER-TANGENT-SLOPE-PRODUCT-WHEN-OUTER-SECANT
+...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:COMPOUND-RECOGNIZER POSP-COMPOUND-RECOGNIZER)
+        (:DEFINITION HIDE)
+        (:DEFINITION NOT)
+        (:DEFINITION POSP)
+        (:DEFINITION SYNP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-LINEAR-EQUALITIES NIL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:FORWARD-CHAINING PFIELD::FEP-FW-TO-BOUND)
+        (:FORWARD-CHAINING PFIELD::FEP-FW-TO-NATP)
+        (:FORWARD-CHAINING PRIMEP-FORWARD-TO-POSP)
+        (:REWRITE PFIELD::ADD-BOUND)
+        (:REWRITE PFIELD::EQUAL-OF-0-AND-SUB)
+        (:REWRITE PFIELD::EQUAL-OF-MUL-AND-MUL-SAME)
+        (:REWRITE PFIELD::FEP-HOLDS)
+        (:REWRITE FEP-OF-R2PS-SW-THIRD-X)
+        (:REWRITE PFIELD::MUL-ASSOCIATIVE)
+        (:REWRITE PFIELD::MUL-BOUND)
+        (:REWRITE PFIELD::MUL-COMMUTATIVE)
+        (:REWRITE PFIELD::MUL-COMMUTATIVE-2)
+        (:REWRITE PFIELD::SUB-BOUND)
+        (:TYPE-PRESCRIPTION PFIELD::FEP)
+        (:TYPE-PRESCRIPTION PFIELD::NATP-OF-ADD)
+        (:TYPE-PRESCRIPTION PFIELD::NATP-OF-MUL)
+        (:TYPE-PRESCRIPTION PFIELD::NATP-OF-SUB)
+        (:TYPE-PRESCRIPTION DM::PRIMEP))
+Hint-events: ((:USE R2PS-SW-CANCEL-TWO-CHORD-FACTORS)
+              (:USE R2PS-SW-LINE-DEFECT-FACTORIZATION)
+              (:USE R2PS-SW-SLOPE-DIFFERENCE-AT-THIRD-POINT)
+              (:USE R2PS-SW-SLOPE-SUM-AT-THIRD-POINT)
+              (:USE R2PS-SW-SQUARE-DIFFERENCE))
+Time:  0.03 seconds (prove: 0.03, print: 0.00, other: 0.00)
+Prover steps counted:  14807
+(:DEFTHMD R2PS-SW-INNER-TANGENT-SLOPE-PRODUCT-WHEN-OUTER-SECANT)
+Subgoal 2
+Subgoal 2'
+Subgoal 2.7
+Subgoal 2.7'
+Subgoal 2.6
+Subgoal 2.5
+Subgoal 2.4
+Subgoal 2.4'
+Subgoal 2.4''
+Subgoal 2.4'''
+Subgoal 2.4'4'
+Subgoal 2.4'5'
+Subgoal 2.4'6'
+Subgoal 2.4'7'
+Subgoal 2.3
+Subgoal 2.3'
+Subgoal 2.3''
+Subgoal 2.3'''
+Subgoal 2.3'4'
+Subgoal 2.3'5'
+Subgoal 2.3'6'
+Subgoal 2.2
+Subgoal 2.2'
+Subgoal 2.2''
+Subgoal 2.2'''
+Subgoal 2.2'4'
+Subgoal 2.2'5'
+Subgoal 2.1
+Subgoal 2.1'
+Subgoal 2.1''
+Subgoal 2.1'''
+Subgoal 2.1'4'
+Subgoal 2.1'5'
+Subgoal 1
+Subgoal 1'
+Subgoal 1.3
+Subgoal 1.2
+Subgoal 1.1
+Subgoal 1.1'
+Subgoal 1.1''
+Subgoal 1.1'''
+Subgoal 1.1'4'
+
+Summary
+Form:  ( DEFTHM R2PS-SW-INNER-TANGENT-SLOPE-PRODUCT ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:COMPOUND-RECOGNIZER POSP-COMPOUND-RECOGNIZER)
+        (:DEFINITION HIDE)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION R2PS-SW-CHORD-SLOPE)
+        (:DEFINITION R2PS-SW-LINE-SUM)
+        (:DEFINITION SYNP)
+        (:ELIM CAR-CDR-ELIM)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:FORWARD-CHAINING PFIELD::FEP-FW-TO-BOUND)
+        (:FORWARD-CHAINING PFIELD::FEP-FW-TO-NATP)
+        (:FORWARD-CHAINING PRIMEP-FORWARD-TO-POSP)
+        (:REWRITE PFIELD::ADD-COMMUTATIVE)
+        (:REWRITE PFIELD::ADD-OF-NEG-SAME-ARG1)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE PFIELD::EQUAL-OF-NEG)
+        (:REWRITE PFIELD::FEP-HOLDS)
+        (:REWRITE FEP-OF-R2PS-SW-TANGENT-SLOPE)
+        (:REWRITE PFIELD::MUL-COMMUTATIVE)
+        (:REWRITE PFIELD::MUL-OF-0-ARG2)
+        (:REWRITE PFIELD::MUL-OF-NEG-ARG1)
+        (:REWRITE PFIELD::MUL-OF-NEG-ARG2)
+        (:REWRITE PFIELD::NEG-OF-NEG-GEN)
+        (:REWRITE PFIELD::NOT-EQUAL-OF-ADD-AND-0-SAME)
+        (:REWRITE R2PS-SW-FINITE-ADD-CHARACTERIZATION)
+        (:REWRITE R2PS-SW-MEMBER-OF-ADD)
+        (:TYPE-PRESCRIPTION ECURVE::CURVE-GROUP-+)
+        (:TYPE-PRESCRIPTION PFIELD::FEP)
+        (:TYPE-PRESCRIPTION PFIELD::NATP-OF-NEG)
+        (:TYPE-PRESCRIPTION NIST-CURVE-MEMBER-P)
+        (:TYPE-PRESCRIPTION DM::PRIMEP)
+        (:TYPE-PRESCRIPTION R2PS-SW-LINE-VALUE))
+Hint-events: ((:USE R2PS-SW-AFFINE-MEMBER-COORDINATES)
+              (:USE R2PS-SW-CHORD-QUOTIENT-ZERO)
+              (:USE R2PS-SW-FINITE-ADD-IS-LINE-SUM)
+              (:USE R2PS-SW-FINITE-SAME-X-IMPLIES-DOUBLING)
+              (:USE R2PS-SW-INNER-TANGENT-SLOPE-PRODUCT-WHEN-OUTER-SECANT)
+              (:USE R2PS-SW-SLOPE-PRODUCT-WHEN-OUTER-TANGENT))
+Time:  0.12 seconds (prove: 0.12, print: 0.00, other: 0.00)
+Prover steps counted:  55334
+(:DEFTHMD R2PS-SW-INNER-TANGENT-SLOPE-PRODUCT)
+Goal'
+
+Summary
+Form:  ( DEFTHM R2PS-SW-REPEATED-ANCHOR-X-IMPLIES-VERTICAL ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:COMPOUND-RECOGNIZER POSP-COMPOUND-RECOGNIZER)
+        (:DEFINITION NOT)
+        (:DEFINITION POSP)
+        (:DEFINITION R2PS-SW-LINE-SUM)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:FORWARD-CHAINING PFIELD::FEP-FW-TO-NATP)
+        (:REWRITE PFIELD::ADD-OF-NEG-SAME-ARG1)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE R2PS-SW-FINITE-ADD-CHARACTERIZATION)
+        (:REWRITE R2PS-SW-LINE-VALUE-AT-ANCHOR)
+        (:TYPE-PRESCRIPTION PFIELD::FEP)
+        (:TYPE-PRESCRIPTION PFIELD::NATP-OF-NEG))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  228
+(:DEFTHMD R2PS-SW-REPEATED-ANCHOR-X-IMPLIES-VERTICAL)
+Goal'
+Goal''
+Goal'''
+Goal'4'
+Goal'5'
+Goal'6'
+Goal'7'
+Goal'8'
+
+Summary
+Form:  ( DEFTHM R2PS-SW-SUM-BACK-TO-SECANT-ANCHOR-IS-SECANT ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:COMPOUND-RECOGNIZER POSP-COMPOUND-RECOGNIZER)
+        (:DEFINITION HIDE)
+        (:DEFINITION NOT)
+        (:DEFINITION POSP)
+        (:DEFINITION R2PS-SW-LINE-SUM)
+        (:DEFINITION SYNP)
+        (:ELIM CAR-CDR-ELIM)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:FORWARD-CHAINING PFIELD::FEP-FW-TO-BOUND)
+        (:FORWARD-CHAINING PFIELD::FEP-FW-TO-NATP)
+        (:REWRITE PFIELD::ADD-COMMUTATIVE)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE CONS-CAR-CDR)
+        (:REWRITE PFIELD::FEP-HOLDS)
+        (:REWRITE R2PS-SW-FINITE-ADD-CHARACTERIZATION)
+        (:TYPE-PRESCRIPTION ECURVE::CURVE-GROUP-+)
+        (:TYPE-PRESCRIPTION PFIELD::FEP)
+        (:TYPE-PRESCRIPTION PFIELD::NATP-OF-NEG))
+Hint-events: ((:USE R2PS-SW-GROUP-ADD-WHEN-SECANT)
+              (:USE R2PS-SW-REPEATED-ANCHOR-X-IMPLIES-VERTICAL))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  3127
+(:DEFTHMD R2PS-SW-SUM-BACK-TO-SECANT-ANCHOR-IS-SECANT)
+Goal'
+
+Summary
+Form:  ( DEFTHM R2PS-SW-DERIVATIVE-AT-INNER-TANGENT-ANCHOR ...)
+Rules: ((:COMPOUND-RECOGNIZER POSP-COMPOUND-RECOGNIZER)
+        (:DEFINITION POSP)
+        (:DEFINITION PFIELD::SUB)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE PFIELD::MUL-OF-ADD-ARG1)
+        (:REWRITE PFIELD::MUL-OF-NEG-ARG1))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  239
+(:DEFTHMD R2PS-SW-DERIVATIVE-AT-INNER-TANGENT-ANCHOR)
+Goal'
+Goal''
+Subgoal 4
+Subgoal 4'
+Subgoal 3
+Subgoal 2
+Subgoal 2'
+Subgoal 2''
+Subgoal 2'''
+Subgoal 2'4'
+Subgoal 2'5'
+Subgoal 2'6'
+Subgoal 2'7'
+Subgoal 2'8'
+Subgoal 2'9'
+Subgoal 1
+Subgoal 1'
+Subgoal 1''
+Subgoal 1'''
+Subgoal 1'4'
+Subgoal 1'5'
+Subgoal 1'6'
+Subgoal 1'7'
+Subgoal 1'8'
+Subgoal 1'9'
+Subgoal 1'10'
+Subgoal 1'11'
+Subgoal 1'12'
+
+Summary
+Form:  ( DEFTHM R2PS-SW-OPPOSITE-INNER-TANGENT-SLOPE-PRODUCT ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:COMPOUND-RECOGNIZER POSP-COMPOUND-RECOGNIZER)
+        (:DEFINITION HIDE)
+        (:DEFINITION NOT)
+        (:DEFINITION R2PS-SW-CHORD-SLOPE)
+        (:DEFINITION R2PS-SW-LINE-SUM)
+        (:DEFINITION SYNP)
+        (:ELIM CAR-CDR-ELIM)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-LINEAR-EQUALITIES NIL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:FORWARD-CHAINING PFIELD::FEP-FW-TO-NATP)
+        (:FORWARD-CHAINING PRIMEP-FORWARD-TO-POSP)
+        (:REWRITE PFIELD::ADD-SAME)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE PFIELD::DIV-OF-0-ARG1)
+        (:REWRITE PFIELD::EQUAL-OF-0-AND-MUL-GEN)
+        (:REWRITE PFIELD::EQUAL-OF-0-AND-SUB)
+        (:REWRITE PFIELD::EQUAL-OF-MUL-CONSTANTS-ALT)
+        (:REWRITE PFIELD::FEP-HOLDS)
+        (:REWRITE FEP-OF-R2PS-SW-CURVE-DERIVATIVE)
+        (:REWRITE FEP-OF-R2PS-SW-SECANT-SLOPE)
+        (:REWRITE FEP-OF-R2PS-SW-TANGENT-SLOPE)
+        (:REWRITE IFIX-WHEN-INTEGERP)
+        (:REWRITE PFIELD::MOD-WHEN-FEP)
+        (:REWRITE PFIELD::MUL-ASSOCIATIVE)
+        (:REWRITE PFIELD::MUL-BOUND)
+        (:REWRITE PFIELD::MUL-COMMUTATIVE)
+        (:REWRITE PFIELD::MUL-COMMUTATIVE-2)
+        (:REWRITE PFIELD::MUL-OF-0-ARG1)
+        (:REWRITE PFIELD::MUL-OF-0-ARG2)
+        (:REWRITE R2PS-SW-FINITE-ADD-CHARACTERIZATION)
+        (:REWRITE R2PS-SW-LINE-VALUE-AT-ANCHOR)
+        (:REWRITE PFIELD::SUB-BOUND)
+        (:REWRITE PFIELD::SUB-SAME)
+        (:TYPE-PRESCRIPTION ECURVE::CURVE-GROUP-+)
+        (:TYPE-PRESCRIPTION PFIELD::FEP)
+        (:TYPE-PRESCRIPTION PFIELD::NATP-OF-MUL)
+        (:TYPE-PRESCRIPTION PFIELD::NATP-OF-NEG)
+        (:TYPE-PRESCRIPTION PFIELD::NATP-OF-SUB)
+        (:TYPE-PRESCRIPTION NIST-CURVE-MEMBER-P)
+        (:TYPE-PRESCRIPTION DM::PRIMEP))
+Hint-events: ((:USE R2PS-SW-AFFINE-MEMBER-COORDINATES)
+              (:USE R2PS-SW-CANCEL-TANGENT-PRODUCT)
+              (:USE R2PS-SW-CHORD-DERIVATIVE-AT-LEFT)
+              (:USE R2PS-SW-DERIVATIVE-AT-INNER-TANGENT-ANCHOR)
+              (:USE R2PS-SW-FINITE-SAME-X-IMPLIES-DOUBLING)
+              (:USE R2PS-SW-GROUP-ADD-WHEN-SECANT)
+              (:USE R2PS-SW-SLOPE-SUM-AT-THIRD-POINT)
+              (:USE R2PS-SW-SUM-BACK-TO-SECANT-ANCHOR-IS-SECANT)
+              (:USE R2PS-SW-TANGENT-SLOPE-EQUATION))
+Time:  0.07 seconds (prove: 0.07, print: 0.00, other: 0.00)
+Prover steps counted:  36038
+(:DEFTHMD R2PS-SW-OPPOSITE-INNER-TANGENT-SLOPE-PRODUCT)
+Goal'
+Goal''
+Goal'''
+Goal'4'
+Goal'5'
+Goal'6'
+Goal'7'
+Goal'8'
+Goal'9'
+Goal'10'
+Goal'11'
+
+Summary
+Form:  ( DEFTHM R2PS-SW-ADD-ASSOCIATIVE-INNER-LEFT-TANGENT-FINITE ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:COMPOUND-RECOGNIZER POSP-COMPOUND-RECOGNIZER)
+        (:DEFINITION HIDE)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION SYNP)
+        (:ELIM CAR-CDR-ELIM)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:FORWARD-CHAINING PFIELD::FEP-FW-TO-NATP)
+        (:FORWARD-CHAINING PRIMEP-FORWARD-TO-POSP)
+        (:REWRITE PFIELD::ADD-COMMUTATIVE)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE FEP-OF-R2PS-SW-CHORD-SLOPE)
+        (:REWRITE PFIELD::MUL-COMMUTATIVE)
+        (:REWRITE R2PS-SW-FINITE-ADD-CHARACTERIZATION)
+        (:REWRITE R2PS-SW-MEMBER-OF-ADD)
+        (:TYPE-PRESCRIPTION ECURVE::CURVE-GROUP-+)
+        (:TYPE-PRESCRIPTION PFIELD::FEP)
+        (:TYPE-PRESCRIPTION NIST-CURVE-MEMBER-P)
+        (:TYPE-PRESCRIPTION DM::PRIMEP))
+Hint-events: ((:USE R2PS-SW-ADD-COMMUTATIVE)
+              (:USE R2PS-SW-AFFINE-MEMBER-COORDINATES)
+              (:USE R2PS-SW-ANCHORED-COMPOSITION-IS-LINE-SUM)
+              (:USE R2PS-SW-COMPOSE-LINE-SUMS-SAME-FROM-SLOPE-PRODUCTS)
+              (:USE R2PS-SW-INNER-TANGENT-SLOPE-PRODUCT)
+              (:USE R2PS-SW-OPPOSITE-INNER-TANGENT-SLOPE-PRODUCT))
+Time:  0.06 seconds (prove: 0.06, print: 0.00, other: 0.00)
+Prover steps counted:  24067
+(:DEFTHMD R2PS-SW-ADD-ASSOCIATIVE-INNER-LEFT-TANGENT-FINITE)
+Goal'
+Goal''
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM R2PS-SW-ADD-ASSOCIATIVE-INNER-RIGHT-TANGENT-FINITE
+...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION SYNP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE PFIELD::ADD-COMMUTATIVE)
+        (:REWRITE R2PS-SW-FINITE-ADD-CHARACTERIZATION)
+        (:REWRITE R2PS-SW-MEMBER-OF-ADD)
+        (:TYPE-PRESCRIPTION ECURVE::CURVE-GROUP-+)
+        (:TYPE-PRESCRIPTION NIST-CURVE-MEMBER-P)
+        (:TYPE-PRESCRIPTION DM::PRIMEP))
+Hint-events: ((:USE R2PS-SW-ADD-ASSOCIATIVE-INNER-LEFT-TANGENT-FINITE)
+              (:USE R2PS-SW-ADD-COMMUTATIVE))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  6244
+(:DEFTHMD R2PS-SW-ADD-ASSOCIATIVE-INNER-RIGHT-TANGENT-FINITE)
+
+Summary
+Form:  ( INCLUDE-BOOK "inner-tangent-associativity" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "inner-tangent-associativity" ...)
+Rules: NIL
+Time:  0.95 seconds (prove: 0.30, print: 0.00, other: 0.64)
+Prover steps counted:  140084
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.95 seconds realtime, 0.95 seconds runtime
+; (415,491,120 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 52665 Dec 12 08:29 inner-tangent-associativity.cert

@@ -1,0 +1,537 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "scalar-binary.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "kestrel/arithmetic-light/even-and-odd.port" :dir :SYSTEM :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "kestrel/arithmetic-light/times.port" :dir :SYSTEM :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "scalar-linearity" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/attachments/pkg4/group/scalar-linearity
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
+Rules: NIL
+Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
+ "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/hmac/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/acl2/books/kestrel/crypto/hmac/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/acl2/books/cowles/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/acl2/books/data-structures/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/acl2/books/kestrel/crypto/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/acl2/books/centaur/fty/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/omaps/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/acl2/books/std/omaps/portcullis.lisp"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+The event ( INCLUDE-BOOK "std/portcullis" ...) is redundant.  See :DOC
+redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "std/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "cowles/portcullis" ...) is redundant.  See
+:DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "scalar-binary" ...)
+Rules: NIL
+Time:  0.50 seconds (prove: 0.00, print: 0.00, other: 0.50)
+"/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/scalar-binary.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/arithmetic-light/even-and-odd" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+"/home/peter/acl2/books/kestrel/arithmetic-light/even-and-odd.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/arithmetic-light/times" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+"/home/peter/acl2/books/kestrel/arithmetic-light/times.lisp"
+
+Summary
+Form:  (DEFUN-SK R2PS-EC-ASSOCIATIVE-P ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Prover steps counted:  902
+R2PS-EC-ASSOCIATIVE-P
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 8585)
+Goal'
+
+Summary
+Form:  ( DEFTHM R2PS-EC-ASSOC-WHEN-ASSOCIATIVE-P ...)
+Rules: NIL
+Hint-events: ((:USE R2PS-EC-ASSOCIATIVE-P-NECC))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+R2PS-EC-ASSOC-WHEN-ASSOCIATIVE-P
+
+Summary
+Form:  ( DEFTHM R2PS-EC-LEFT-IDENTITY ...)
+Rules: ((:DEFINITION P384-POINT-ADD)
+        (:DEFINITION P521-POINT-ADD)
+        (:DEFINITION R2PS-EC-ADD)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE ECURVE::CURVE-GROUP-+-LEFT-IDENTITY))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  36
+R2PS-EC-LEFT-IDENTITY
+
+Summary
+Form:  ( DEFTHM R2PS-EC-RIGHT-IDENTITY ...)
+Rules: ((:DEFINITION P384-POINT-ADD)
+        (:DEFINITION P521-POINT-ADD)
+        (:DEFINITION R2PS-EC-ADD)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE ECURVE::CURVE-GROUP-+-RIGHT-IDENTITY))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  36
+R2PS-EC-RIGHT-IDENTITY
+
+Summary
+Form:  ( DEFTHM R2PS-EC-IDENTITY-MEMBER ...)
+Rules: ((:DEFINITION R2PS-EC-MEMBER-P)
+        (:EXECUTABLE-COUNTERPART P384-CURVE-MEMBER-P)
+        (:EXECUTABLE-COUNTERPART P521-CURVE-MEMBER-P)
+        (:TYPE-PRESCRIPTION R2PS-EC-MEMBER-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  25
+R2PS-EC-IDENTITY-MEMBER
+Goal'
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM R2PS-EC-MUL-OPEN ...)
+Rules: ((:COMPOUND-RECOGNIZER ZP-COMPOUND-RECOGNIZER)
+        (:DEFINITION ECURVE::CURVE-SCALAR-*)
+        (:DEFINITION P384-POINT-ADD)
+        (:DEFINITION P384-POINT-MUL)
+        (:DEFINITION P521-POINT-ADD)
+        (:DEFINITION P521-POINT-MUL)
+        (:DEFINITION R2PS-EC-ADD)
+        (:DEFINITION R2PS-EC-MUL)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE COMMUTATIVITY-OF-*)
+        (:REWRITE R2PS-SW-SCALAR-ONE)
+        (:TYPE-PRESCRIPTION EVENP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1948
+(:DEFTHMD R2PS-EC-MUL-OPEN)
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 8586)
+Subgoal 2
+Subgoal 1
+Subgoal 1'
+
+Summary
+Form:  ( DEFUN R2PS-EC-REPEATED-ADD ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:COMPOUND-RECOGNIZER ZP-COMPOUND-RECOGNIZER)
+        (:DEFINITION NFIX)
+        (:DEFINITION O-FINP)
+        (:DEFINITION O-P)
+        (:DEFINITION O<)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION R2PS-EC-ADD))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  103
+R2PS-EC-REPEATED-ADD
+Subgoal *1/2
+Subgoal *1/1
+
+Summary
+Form:  ( DEFTHM R2PS-EC-MEMBER-OF-REPEATED-ADD ...)
+Rules: ((:COMPOUND-RECOGNIZER ZP-COMPOUND-RECOGNIZER)
+        (:DEFINITION R2PS-EC-REPEATED-ADD)
+        (:INDUCTION R2PS-EC-REPEATED-ADD)
+        (:REWRITE R2PS-EC-IDENTITY-MEMBER)
+        (:REWRITE R2PS-EC-MEMBER-OF-ADD)
+        (:TYPE-PRESCRIPTION R2PS-EC-MEMBER-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  281
+R2PS-EC-MEMBER-OF-REPEATED-ADD
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+Subgoal *1/1''
+Subgoal *1/1'''
+
+Summary
+Form:  ( DEFTHM R2PS-EC-REPEATED-ADD-OF-SUM ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:COMPOUND-RECOGNIZER ZP-COMPOUND-RECOGNIZER)
+        (:DEFINITION FIX)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION R2PS-EC-REPEATED-ADD)
+        (:EXECUTABLE-COUNTERPART <)
+        (:EXECUTABLE-COUNTERPART INTEGERP)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-LINEAR-EQUALITIES NIL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION R2PS-EC-REPEATED-ADD)
+        (:REWRITE ASSOCIATIVITY-OF-+)
+        (:REWRITE R2PS-EC-ASSOC-WHEN-ASSOCIATIVE-P)
+        (:REWRITE R2PS-EC-LEFT-IDENTITY)
+        (:REWRITE R2PS-EC-MEMBER-OF-REPEATED-ADD)
+        (:REWRITE UNICITY-OF-0)
+        (:TYPE-PRESCRIPTION R2PS-EC-ASSOCIATIVE-P)
+        (:TYPE-PRESCRIPTION R2PS-EC-MEMBER-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  850
+R2PS-EC-REPEATED-ADD-OF-SUM
+Subgoal 2
+Subgoal 1
+Subgoal 1'
+
+Summary
+Form:  ( DEFTHM R2PS-EC-REPEATED-ADD-OF-TWICE ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION R2PS-EC-ASSOCIATIVE-P)
+        (:TYPE-PRESCRIPTION R2PS-EC-MEMBER-P))
+Hint-events: ((:USE R2PS-EC-REPEATED-ADD-OF-SUM))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  500
+(:DEFTHMD R2PS-EC-REPEATED-ADD-OF-TWICE)
+Subgoal 3
+Subgoal 2
+Subgoal 2'
+Subgoal 1
+
+Summary
+Form:  ( DEFUN R2PS-EC-SCALAR-INDUCTION ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:COMPOUND-RECOGNIZER ZP-COMPOUND-RECOGNIZER)
+        (:DEFINITION NFIX)
+        (:DEFINITION NOT)
+        (:DEFINITION O-FINP)
+        (:DEFINITION O-P)
+        (:DEFINITION O<)
+        (:DEFINITION SYNP)
+        (:EXECUTABLE-COUNTERPART <)
+        (:EXECUTABLE-COUNTERPART BINARY-*)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:EXECUTABLE-COUNTERPART UNARY-/)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE <-OF-*-CANCEL-2)
+        (:REWRITE <-OF-*-OF-CONSTANT-AND-CONSTANT)
+        (:REWRITE COMMUTATIVITY-OF-*)
+        (:REWRITE INTEGERP-OF-*-OF-1/2-WHEN-EVENP-CHEAP)
+        (:TYPE-PRESCRIPTION EVENP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  255
+R2PS-EC-SCALAR-INDUCTION
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/3''
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2''
+Subgoal *1/2'''
+Subgoal *1/1
+Subgoal *1/1'
+Subgoal *1/1''
+
+Summary
+Form:  ( DEFTHM R2PS-EC-MUL-IS-REPEATED-ADD ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:COMPOUND-RECOGNIZER ZP-COMPOUND-RECOGNIZER)
+        (:DEFINITION FIX)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION R2PS-EC-REPEATED-ADD)
+        (:DEFINITION SYNP)
+        (:EXECUTABLE-COUNTERPART <)
+        (:EXECUTABLE-COUNTERPART BINARY-*)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART INTEGERP)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART UNARY-/)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION R2PS-EC-SCALAR-INDUCTION)
+        (:REWRITE *-OF-*-COMBINE-CONSTANTS)
+        (:REWRITE <-OF-*-OF-CONSTANT-AND-CONSTANT)
+        (:REWRITE COMMUTATIVITY-OF-*)
+        (:REWRITE INTEGERP-OF-*-OF-1/2-WHEN-EVENP-CHEAP)
+        (:REWRITE R2PS-EC-RIGHT-IDENTITY)
+        (:REWRITE UNICITY-OF-1)
+        (:TYPE-PRESCRIPTION EVENP)
+        (:TYPE-PRESCRIPTION R2PS-EC-ASSOCIATIVE-P)
+        (:TYPE-PRESCRIPTION R2PS-EC-MEMBER-P))
+Hint-events: ((:USE R2PS-EC-MUL-OPEN)
+              (:USE R2PS-EC-REPEATED-ADD-OF-TWICE))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  2224
+R2PS-EC-MUL-IS-REPEATED-ADD
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM R2PS-SCALAR-PRODUCT-STEP ...)
+Rules: ((:DEFINITION FIX)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:REWRITE *-OF---ARG2)
+        (:REWRITE COMMUTATIVITY-OF-*)
+        (:REWRITE DISTRIBUTIVITY)
+        (:REWRITE UNICITY-OF-1))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  285
+(:DEFTHMD R2PS-SCALAR-PRODUCT-STEP)
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2''
+Subgoal *1/1
+Subgoal *1/1'
+Subgoal *1/1''
+Subgoal *1/1'''
+
+Summary
+Form:  ( DEFTHM R2PS-EC-REPEATED-ADD-COMPOSES ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:COMPOUND-RECOGNIZER ZP-COMPOUND-RECOGNIZER)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION R2PS-EC-REPEATED-ADD)
+        (:EXECUTABLE-COUNTERPART <)
+        (:EXECUTABLE-COUNTERPART BINARY-*)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART INTEGERP)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-LINEAR-EQUALITIES NIL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:FORWARD-CHAINING <=-OF-*-AND-*-SAME-FORWARD-1)
+        (:FORWARD-CHAINING <=-OF-*-AND-*-SAME-FORWARD-2)
+        (:FORWARD-CHAINING <=-OF-*-AND-*-SAME-FORWARD-3)
+        (:FORWARD-CHAINING <=-OF-*-AND-*-SAME-FORWARD-4)
+        (:INDUCTION R2PS-EC-REPEATED-ADD)
+        (:REWRITE *-OF-0)
+        (:REWRITE COMMUTATIVITY-OF-*)
+        (:REWRITE R2PS-SCALAR-PRODUCT-STEP)
+        (:TYPE-PRESCRIPTION NONNEGATIVE-PRODUCT)
+        (:TYPE-PRESCRIPTION R2PS-EC-ASSOCIATIVE-P)
+        (:TYPE-PRESCRIPTION R2PS-EC-MEMBER-P))
+Hint-events: ((:USE R2PS-EC-REPEATED-ADD-OF-SUM))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1484
+R2PS-EC-REPEATED-ADD-COMPOSES
+Goal'
+
+Summary
+Form:  ( DEFTHM R2PS-EC-MUL-ADD-SCALARS-UNDER-ASSOCIATIVITY ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION NATP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE R2PS-EC-MUL-IS-REPEATED-ADD)
+        (:REWRITE R2PS-EC-REPEATED-ADD-OF-SUM)
+        (:TYPE-PRESCRIPTION R2PS-EC-ASSOCIATIVE-P)
+        (:TYPE-PRESCRIPTION R2PS-EC-MEMBER-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  243
+(:DEFTHMD R2PS-EC-MUL-ADD-SCALARS-UNDER-ASSOCIATIVITY)
+Goal'
+
+Summary
+Form:  ( DEFTHM R2PS-EC-MUL-COMPOSE-UNDER-ASSOCIATIVITY ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION NATP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE R2PS-EC-MEMBER-OF-REPEATED-ADD)
+        (:REWRITE R2PS-EC-MUL-IS-REPEATED-ADD)
+        (:REWRITE R2PS-EC-REPEATED-ADD-COMPOSES)
+        (:TYPE-PRESCRIPTION R2PS-EC-ASSOCIATIVE-P)
+        (:TYPE-PRESCRIPTION R2PS-EC-MEMBER-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  369
+(:DEFTHMD R2PS-EC-MUL-COMPOSE-UNDER-ASSOCIATIVITY)
+
+Summary
+Form:  ( INCLUDE-BOOK "scalar-linearity" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "scalar-linearity" ...)
+Rules: NIL
+Time:  0.56 seconds (prove: 0.03, print: 0.00, other: 0.54)
+Prover steps counted:  9541
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.56 seconds realtime, 0.56 seconds runtime
+; (304,360,592 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 51463 Dec 12 08:28 scalar-linearity.cert
