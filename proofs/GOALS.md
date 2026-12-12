@@ -226,7 +226,7 @@ Session binding and response matching remain subject to gaps 1 and 8a. (Draft *D
 
 ### Policy interface
 
-**W1.11 review, PLAN §5.6.** Peter approved PI-1, PI-5 and PI-6 on 2026-12-12 and PI-7, PI-2 and PI-3 on 2026-12-13. The remaining clauses are proposals. The following requirements are candidate specification text. They define one contract for WSCA policy. Each base goal is stated for every policy satisfying the layers used by that goal, subject to its other protocol checks and assumptions. The WSCA operator is responsible for conformance.
+**W1.11 review, PLAN §5.6.** Peter approved PI-1, PI-5 and PI-6 on 2026-12-12 and PI-7, PI-2, PI-3 and PI-4 on 2026-12-13. The remaining clauses are proposals. The following requirements are candidate specification text. They define one contract for WSCA policy. Each base goal is stated for every policy satisfying the layers used by that goal, subject to its other protocol checks and assumptions. The WSCA operator is responsible for conformance.
 
 #### Candidate normative requirements
 
@@ -274,7 +274,13 @@ A WSCA policy MUST satisfy the core, the module for each enabled authentication 
 
   Reopening the available authentication budget MUST NOT refund previous charges or initiate a new accounting interval.
 
-- **PI-4. Bounded reopening.** A WSCA policy MUST declare a finite bound `B(h)` and enforce it on the total number of chargeable evaluations in every prefix of each accounting interval, including concurrent runs. The first interval starts at installation. An interval ends with the next successful authentication, including its evaluation, or at replacement or the end of observation if there is no such success. The next interval starts immediately after a success. The policy MUST count in `h` every event granting additional capacity within the interval. This capacity remains subject to `B(h)`.
+- **PI-4. Bounded reopening.** For each OPAQUE credential slot and generation, the WSCA policy MUST define a finite upper bound B(h) on the cumulative number of evaluations charged under PI-2 within an accounting interval, where h is the number of budget-reopening events that have occurred during that interval.
+
+  The first accounting interval begins upon credential installation. Each subsequent interval begins immediately following successful OPAQUE authentication under PI-3.
+
+  Every evaluation MUST be counted in the accounting interval in which it is charged. Every event granting additional authentication capacity without initiating a new accounting interval MUST be counted as a budget-reopening event.
+
+  The WSCA MUST enforce B(h) throughout each accounting interval, including during concurrent operations.
 
 **FIDO2 module for each enabled FIDO2 slot**
 
@@ -313,7 +319,7 @@ A deployment profile, including a remote wallet or a high-assurance profile, ins
 | G8 Context separation | PI-1, PI-5, PI-6 | — | PI-O2, PI-O3 | Context-scoped operations preserve bindings and never transfer session keys. |
 | G9 Suite enforcement | PI-1 | — | — | Independent verification of the configured suite for each key role. |
 
-**G5 scope.** For OPAQUE, fix an upper bound `H` on reopenings before the experiment. Use `max { B(i) | 0 ≤ i ≤ H }` per interval, or `B(H)` if `B` is nondecreasing. Include the initial interval and any unfinished interval, counting each interval once. A claim spanning several intervals must account for each. The analysis is per slot and generation up to the first unauthorized success or replacement. It supplies no total across clients or mechanisms sharing a human secret.
+**G5 scope.** For each OPAQUE slot and generation, `B(h)` bounds the evaluations charged in a single accounting interval. Before the experiment, fix an upper bound `H` on reopenings per interval. Use `max { B(i) | 0 ≤ i ≤ H }` per interval, or `B(H)` if `B` is nondecreasing. Include the initial interval and any unfinished interval, counting each interval once. A claim spanning several intervals must account for each. The analysis is per slot and generation up to the first unauthorized success or replacement. It supplies no total across clients or mechanisms sharing a human secret.
 
 The FIDO2 G5 claim names A8 for the local guessing bound. PI-F1 governs the server's challenge handling and supplies no local retry limit.
 
