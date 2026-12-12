@@ -44,7 +44,7 @@ The P-384 suite is primary, the P-521 suite is optional, and the P-256 suite is 
 
 ### Honest behaviour
 
-**W1.2b proposal for Peter's review.**
+**W1.2b approved by Peter on 2026-12-12.**
 
 **User (A4, factor entry).** For OPAQUE, the user enters their PIN or password only into the genuine client application for the intended security context. For FIDO2, the user follows the authenticator's local user verification procedure, which may use a PIN or a biometric. (Draft *Defined authentication protocols*, L466–467, and *FIDO2 Authenticator protocol*, L516–522.)
 
