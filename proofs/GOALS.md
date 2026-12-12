@@ -84,15 +84,25 @@ These are proposed requirements for the reviewed variant. Session binding depend
 
 ### Attacker
 
-**W1.2c proposal for Peter's review.** Scope decisions 1 and 2 were approved by Peter on 2026-12-11.
+**W1.2c proposal for Peter's review.** Peter approved the network and insider scope on 2026-12-11 and the separation of administrative capabilities on 2026-12-12.
 
-**Network.** No security goal relies on TLS or other transport protection. In the symbolic model, the attacker has full control of the network in both directions across concurrent R2PS exchanges (Dolev–Yao). It can observe, delay, suppress, reorder or replay messages and send any message it can derive from its knowledge. The model includes public information, visible metadata and observable errors in that knowledge.
+**Network and knowledge.** No security goal relies on TLS or other transport protection. The symbolic model gives the attacker full Dolev–Yao control over R2PS traffic in both directions across concurrent exchanges.
 
-**Insiders and other contexts.** The attacker may operate a legitimately registered client in the same security context as an honest client and may control other security contexts. It may combine the information and key operations available to it in these roles. Different contexts may use the same local identifiers, including `client_id`.
+The attacker can combine public information, its own inputs and state, observable messages, metadata and errors, and the outputs available to it in each role. Its knowledge includes everything derivable from those sources under the symbolic rules. Observing ciphertext alone does not grant knowledge of its plaintext.
 
-The model grants no initial access to an honest party's private keys, protected operations or internal state solely on the basis of network or insider control. Additional access through compromise is specified separately in §Corruption.
+**Insiders and other security contexts.** The attacker may control registered clients in the same security context as an honest client. It may also control clients and servers in other security contexts. Parties under its control need not follow §Honest behaviour. Different contexts may use identical local identifiers, including `client_id`.
 
-(Draft *Definitions*, L135–142, *Bootstrapping the protocol*, L178–182, and *1FA mode*, L218–229. WORKPLAN W1.2 scope decisions 1–2. PLAN §2, G8, and §§4.1, 5.1–5.2.)
+**Administrative capabilities.** The model distinguishes three capabilities. A single entity may hold any combination of them.
+
+- **Credential administration** allows the credential administrator to authorize the WSCA to lift a temporary credential lock under A1 and A3.
+- **Server administration** gives control over server execution, configuration and state to the extent permitted by the privileges held.
+- **HSM administration** allows the administrative operations permitted by the HSM's security policy.
+
+Authority to invoke a cryptographic operation does not imply access to raw key material.
+
+**Shared servers.** If the attacker controls server execution across several contexts, the model treats the server as attacker-controlled in each of those contexts. G8 evaluates context separation at honest receivers. §Corruption covers the compromise of initially honest parties.
+
+(Draft *Definitions*, L135–142, *Bootstrapping the protocol*, L178–182, and *1FA mode*, L218–229. WORKPLAN W1.2 scope decisions 1–2. PLAN §2, G8, and §§4.1, 5.1–5.2, 15.)
 
 ### Assumptions
 
