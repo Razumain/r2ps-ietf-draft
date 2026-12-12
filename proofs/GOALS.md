@@ -226,7 +226,7 @@ Session binding and response matching remain subject to gaps 1 and 8a. (Draft *D
 
 ### Policy interface
 
-**W1.11 review, PLAN §5.6.** Peter approved PI-1, PI-5 and PI-6 on 2026-12-12. The remaining clauses are proposals. The following requirements are candidate specification text. They define one contract for WSCA policy. Each base goal is stated for every policy satisfying the layers used by that goal, subject to its other protocol checks and assumptions. The WSCA operator is responsible for conformance.
+**W1.11 review, PLAN §5.6.** Peter approved PI-1, PI-5 and PI-6 on 2026-12-12 and PI-7 on 2026-12-13. The remaining clauses are proposals. The following requirements are candidate specification text. They define one contract for WSCA policy. Each base goal is stated for every policy satisfying the layers used by that goal, subject to its other protocol checks and assumptions. The WSCA operator is responsible for conformance.
 
 #### Candidate normative requirements
 
@@ -252,7 +252,11 @@ A WSCA policy MUST satisfy the core, the module for each enabled authentication 
 
   Rejection MUST NOT reverse independent protocol effects or cause state changes conditional on acceptance.
 
-- **PI-7. Session end.** A WSCA policy MUST treat termination or invalidation as a session end. The server MUST reject further requests under that session and apply the same server-side key erasure rules as for any other session end.
+- **PI-7. Session termination.** Termination or invalidation of a session MUST be irreversible.
+
+  Once termination or invalidation takes effect, the WSCA MUST NOT accept any request under that session, including previously received but unaccepted requests.
+
+  The WSCA MUST apply the server-side session key erasure requirements defined in §Erasure.
 
 **OPAQUE module for each enabled OPAQUE slot**
 
