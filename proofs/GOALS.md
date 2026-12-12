@@ -48,7 +48,7 @@ The P-384 suite is primary, the P-521 suite is optional, and the P-256 suite is 
 
 **User (A4, factor entry).** For OPAQUE, the user enters their PIN or password only into the genuine client application for the intended security context. For FIDO2, the user follows the authenticator's local user verification procedure, which may use a PIN or a biometric. (Draft *Defined authentication protocols*, L466–467, and *FIDO2 Authenticator protocol*, L516–522.)
 
-A4 is an operational assumption proposed for Peter's approval. Peter owns the assumption. It separates guessing an undisclosed factor (G5, G6) from learning it through disclosure. The model treats disclosure, including phishing, as a separate factor-leak event. (WORKPLAN W1.2b, W1.2d and W1.2l.)
+Peter approved A4 on 2026-12-12 and owns this operational assumption. It separates guessing an undisclosed factor (G5, G6) from learning it through disclosure. The model treats disclosure, including phishing, as a separate factor-leak event. (WORKPLAN W1.2b, W1.2d and W1.2l.)
 
 ### Assumptions
 

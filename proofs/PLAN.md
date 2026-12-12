@@ -451,3 +451,4 @@ proofs/
 | 2026-12-12 | W1.2a, suite selection. S384 (P-384) is the primary suite and may also be used in high-assurance deployments. S521 (P-521) is optional. The role label for S521 in §7.2 does not impose a P-521 requirement for high assurance. | Peter |
 | 2026-12-12 | W1.2a, per-role suites. Trusted configuration fixes the suite for each key role without negotiation during protocol execution. Both endpoints enforce the configured suites. P-256 is reserved for legacy and device compatibility. | Peter |
 | 2026-12-12 | W1.2a approved in full. GOALS §Parties at `0f914ff` covers the nine parties, their key inventory, transient key lifetimes and per-role suite selection. | Peter |
+| 2026-12-12 | W1.2b, party 1 of 9. Approved A4 on factor entry. The user supplies the OPAQUE knowledge factor only to the genuine client for the intended context and follows the authenticator’s local verification procedure for FIDO2. Factor disclosure is a separate event. | Peter |
