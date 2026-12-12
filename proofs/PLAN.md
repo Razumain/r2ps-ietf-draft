@@ -446,3 +446,5 @@ proofs/
 | 2026-12-12 | W1.2a, party 8 of 9. The HSM operator determines who may act as administrator for a temporary credential unlock and may designate any entity for this role. | Peter |
 | 2026-12-12 | W1.2a, party 8 of 9. Approved the Administrator description in GOALS §Parties at `ae5789b`, including the limits on unlock authority under A1 and the authentication and audit contract under A3. | Peter |
 | 2026-12-12 | W1.2a, party 9 of 9. Approved the configuration provider as a logical role. Each endpoint enforces the trusted context configuration, including the per-role suite map. Provisioning and establishing authenticity fall under A3. | Peter |
+| 2026-12-12 | W1.2a, transient keys. Approved the revised inventory and lifetimes for 1FA and 2FA, distinguishing the current draft from the proposed OPAQUE profiles. | Peter |
+| 2026-12-12 | W1.2a, 1FA recipient erasure. The recipient must destroy its derived CEK immediately after the decryption attempt, whether it succeeds or fails. The draft at *1FA mode*, L231, specifies only sender erasure. | Peter |
