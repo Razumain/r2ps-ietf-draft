@@ -73,7 +73,7 @@ This instance enables both mechanisms and illustrates all three optional feature
 
 | Layer | Clause | How the instance meets the obligation |
 | --- | --- | --- |
-| Core | PI-1 | Use only the authorized inputs for admission. Retain all independent protocol checks and restrict observations to the goal's permitted disclosures. |
+| Core | PI-1 | Apply additional restrictions only within the required protection mode and established bindings. Preserve all protocol checks and confirm continuing validity on deferred acceptance. |
 | Core | PI-5 | Keep generations unchanged on all policy actions, including unlock and block. |
 | Core | PI-6 | Commit checks and their effects together, including conflicts between simultaneous admissions. |
 | Core | PI-7 | Route all policy terminations through the ordinary session-end and erasure rules. |

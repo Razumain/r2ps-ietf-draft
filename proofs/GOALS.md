@@ -8,7 +8,7 @@ W1.2 and W1.11 are in progress. This file will hold the following material.
 - witnesses and sanity checks (W1.7);
 - the approval record, with goal and threat-model hashes (W1.9).
 
-Approval dates below refer to the recorded W1.2 decisions. The W1.11 interface and the revised state text await review. [WSCA-POLICY.md](WSCA-POLICY.md) preserves the recommended instance and TM-1 to TM-3 outside the W1.9 approval hashes.
+Approval dates refer to decisions recorded in PLAN §15. Review of W1.11 and the revised state text is in progress. [WSCA-POLICY.md](WSCA-POLICY.md) preserves the recommended instance and TM-1 to TM-3 outside the W1.9 approval hashes.
 
 ## Threat model
 
@@ -224,7 +224,7 @@ Session binding and response matching remain subject to gaps 1 and 8a. (Draft *D
 
 ### Policy interface
 
-**W1.11 proposal for review, PLAN §5.6.** The following requirements are candidate specification text. They define one contract for WSCA policy. Each base goal is stated for every policy satisfying the layers used by that goal, subject to its other protocol checks and assumptions. The WSCA operator is responsible for conformance.
+**W1.11 review, PLAN §5.6.** Peter approved PI-1 on 2026-12-12. The remaining clauses are proposals. The following requirements are candidate specification text. They define one contract for WSCA policy. Each base goal is stated for every policy satisfying the layers used by that goal, subject to its other protocol checks and assumptions. The WSCA operator is responsible for conformance.
 
 #### Candidate normative requirements
 
@@ -232,7 +232,12 @@ A WSCA policy MUST satisfy the core, the module for each enabled authentication 
 
 **Core for every policy**
 
-- **PI-1. Filter only.** A WSCA policy MAY refuse, defer, restrict, lock, block or terminate. It MUST NOT authorize acceptance on its own, waive a protocol check, rewrite a binding or create an authentication event. A deferred action MUST pass all applicable checks at acceptance. Observable decisions MUST respect the permitted disclosures of the applicable confidentiality claim.
+- **PI-1. Filter only.** A WSCA policy MAY impose additional conditions on the acceptance of an operation.
+
+  A WSCA policy MUST NOT waive or override any applicable protocol requirement, including the required protection mode, weaken or disregard protocol-established bindings, or substitute a policy decision for authentication or other required protocol checks.
+
+  The WSCA MUST ensure that all protocol conditions required to remain valid at the time of acceptance are satisfied, including when acceptance has been deferred.
+
 - **PI-5. Generation stability.** A WSCA policy MUST NOT install or replace credentials, change generations or restore superseded generations. Only authorized protocol transitions under §State may install a credential or change its generation.
 - **PI-6. Atomic application.** A WSCA policy MUST apply each decision atomically with the server transition it guards, using the state current at that transition. Concurrent operations MUST NOT spend the same remaining capacity or act on a superseded authorization.
 - **PI-7. Session end.** A WSCA policy MUST treat termination or invalidation as a session end. The server MUST reject further requests under that session and apply the same server-side key erasure rules as for any other session end.
@@ -257,7 +262,7 @@ A WSCA policy MUST satisfy the core, the module for each enabled authentication 
 
 The normative proposal above ends before this subsection. PI-6 relies on A7a. PI-7 invokes A6b and leaves the client's independent A6a triggers intact. PI-O1 uses A3. PI-2 and PI-F1 specify obligations whose protocol implementations remain open under gaps 13 and 6 respectively.
 
-For confidentiality claims, PI-1 is modelled with a restricted policy input. Observable policy decisions may depend only on the claim's permitted disclosures, public inputs and independent randomness, including through retained policy state. This proposed restriction prevents policy responses from disclosing otherwise protected data.
+**Open question for G3.** PI-1 restricts acceptance. It does not by itself constrain what an observer can learn from policy decisions. A separate proposal (working label PI-8) would define the observer, permitted disclosures and observable effects of policy, including effects through retained state. Its scope and wording remain open. No confidentiality guarantee is assumed from this proposal.
 
 A deployment profile, including a remote wallet or a high-assurance profile, instantiates this contract with its own parameters. A stronger claim must name any extra policy hypothesis as PI-X1 or a subsequent numbered clause. No base goal depends on a PI-X clause. The concrete instance in [WSCA-POLICY.md](WSCA-POLICY.md) is outside the W1.9 approval hashes.
 
@@ -267,11 +272,11 @@ A deployment profile, including a remote wallet or a high-assurance profile, ins
 | --- | --- | --- | --- | --- |
 | G1 Server agreement | PI-1, PI-5, PI-6, PI-7 | FIDO2 PI-F1 | PI-O2, PI-O3 | Current binding, completed authentication and a live session at acceptance. A2 supplies at-most-once request acceptance. |
 | G2 Mode enforcement | PI-1 | — | — | Independent mode and dispatch checks. |
-| G3 Confidentiality | PI-1, PI-7 | — | PI-O2, PI-O3 | Permitted disclosures and erasure at policy-triggered session ends. |
+| G3 Confidentiality | PI-1, PI-7 | — | PI-O2, PI-O3 | Acceptance checks and erasure at policy-triggered session ends. The condition on observable policy decisions remains open. |
 | G4 Response authentication | PI-1 | — | — | Client matching and consumption of pending entries under A7b. |
 | G5 OPAQUE guessing | PI-1, PI-5, PI-6 | OPAQUE PI-2, PI-3, PI-4 | PI-O1 | All relevant releases charged and bounded within the correct generation and interval. |
 | G5 FIDO2 local verification | PI-1, PI-6 | FIDO2 PI-F1 | — | Single-use challenge binding on the server. The local guessing bound comes from the authenticator assumption below. |
-| G6 Server compromise | PI-1 | — | — | No extra policy disclosures before compromise. The post-disclosure claim relies on the DE-PWD device interface, with no reliance on enforcement after takeover. |
+| G6 Server compromise | PI-1 | — | — | Protocol checks before compromise. The post-disclosure claim relies on the DE-PWD device interface, with no reliance on enforcement after takeover. Any additional disclosure assumption requires separate review. |
 | G7 Credential change | PI-1, PI-5, PI-6, PI-7 | FIDO2 PI-F1 | PI-O1, PI-O2, PI-O3 | Authorized commit, current authentication and invalidation of prior authority. A temporary unlock cannot change a generation. |
 | G8 Context separation | PI-1, PI-5, PI-6 | — | PI-O2, PI-O3 | Context-scoped operations preserve bindings and never transfer session keys. |
 | G9 Suite enforcement | PI-1 | — | — | Independent verification of the configured suite for each key role. |
