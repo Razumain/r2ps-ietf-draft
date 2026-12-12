@@ -72,7 +72,7 @@ Scope decisions by Peter (2026-12-11):
 | W1.2e | Timing and adaptivity: static or adaptive; before, during or after a session; compromise after completion for forward secrecy; allowed corruptions per goal (feeds W1.4) | §Timing | W1.2d, W1.1 | todo |
 | W1.2f | Clock model: `iat` windows, skew bound, session, token and reservation expiry; whose clock counts; client clock untrusted | §Clock | W1.2a | approved by Peter, 2026-12-12 |
 | W1.2g | Erasure model: what each endpoint erases and when (ephemeral keys, CEK, session keys, OPAQUE state, reservations), as events | §Erasure | W1.2a | draft for Peter's review |
-| W1.2h | State and persistence: replay cache (A2), counters (A1), credential store and generations, one logical server, restart out of scope | §State | W1.2a | todo |
+| W1.2h | State and persistence: replay cache (A2), counters (A1), credential store and generations, one logical server, restart out of scope | §State | W1.2a | partial draft, reservation closure only |
 | W1.2i | Trust contracts and bootstrapping: context keys and configuration, out-of-band authorization issuance, administrator-unlock authentication; compliance tokens as an out-of-scope trusted input (decision 3) | §Trust contracts (A3) | W1.2a | todo |
 | W1.2j | Out of scope: availability and DoS, side channels, physical attacks beyond extraction, quantum attackers, metadata privacy, the compliance verifier, co-resident malware (decisions 3–6 and policy) | §Out of scope | none | todo |
 | W1.2k | Assumption register: every assumption numbered, justified, owned and linked to its goals; crypto assumptions listed separately from operational ones | §Assumptions | W1.2b–W1.2j | todo |

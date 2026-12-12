@@ -475,3 +475,10 @@ proofs/
 | 2026-12-12 | W1.2f and A3. Include expiry of time-limited out-of-band registration authorization and identify the governing time authority in the external trust contract. | Peter |
 | 2026-12-12 | W1.2f approved in full. GOALS §Clock at `1078104` defines A5, deployment parameters, timestamp freshness, A2 replay retention and expiry, including the A3 time authority for registration authorization. | Peter |
 | 2026-12-12 | Approved the proposed *Inner JWS object* amendment in GOALS §Clock at `1078104` for handover. Replace draft `fc13cd4` L262 and insert the request timestamp and atomic replay rules after L263. | Peter |
+| 2026-12-12 | W1.2g, effective erasure. Define the effect on subsequent compromise of retained endpoint state. Physical memory sanitization remains an implementation responsibility. | Peter |
+| 2026-12-12 | W1.2g, session termination. Order server erasure after final protected response construction, including credential updates. Client erasure follows final response processing, abandonment, local termination or timeout. | Peter |
+| 2026-12-12 | W1.2g, OPAQUE. Distinguish temporary run state, session keys, the export key and persistent records and secrets. Discard the export key immediately unless it has a defined application-specific purpose. | Peter |
+| 2026-12-12 | W1.2g, 1FA. Both endpoints erase the ECDH shared secret and secret intermediates immediately after CEK derivation. | Peter |
+| 2026-12-12 | W1.2g and W1.2h. Move reservation closure and retained accounting state to §State and cross-reference §Erasure for temporary secrets. | Peter |
+| 2026-12-12 | W1.2g, forward secrecy. Assess G3 separately by mechanism and direction. In 1FA transient erasure alone does not cover subsequent compromise of the recipient's static agreement key. | Peter |
+| 2026-12-12 | W1.2g, A6a and A6b. Separate client and server erasure assumptions. Each claim depends only on the relevant endpoint erasure events. | Peter |

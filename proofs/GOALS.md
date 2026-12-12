@@ -155,26 +155,44 @@ Insert the following after the common field list at L263.
 
 ### Erasure
 
-**W1.2g proposal for Peter's review.**
+**W1.2g revised proposal for Peter's review.**
 
-**A6, effective local erasure.** Each erasure event identifies the endpoint, the message, authentication run or session, and the secret erased. The endpoint removes all local copies of that secret, including cached copies and any transient state from which it can be reconstructed. Each endpoint erases secrets as soon as it no longer needs them, including on failure, cancellation or timeout.
+**Effective local erasure.** Each erasure event identifies the endpoint, the affected message, run or session, and the secret erased. After the event, subsequent compromise of that endpoint cannot recover the erased secret from retained copies, caches or residual temporary state. This is an operational assumption. The protocol proof cannot establish physical memory sanitization.
 
-| Material | Endpoint and erasure event |
+- **A6a, client-side erasure.** The client implementation is responsible for effective erasure of client-side secrets.
+- **A6b, server-side erasure.** The WSCA operator is responsible for effective erasure across the logical server, including replicas holding the affected state.
+
+Each claim names the endpoint erasure events it requires. A6a and A6b support G3 where confidentiality depends on prior erasure. G5 and G6 invoke the applicable assumption only where they rely on the absence of residual factor or authentication material.
+
+**Transient secrets.** Each endpoint erases temporary secrets as soon as their last required use ends. Failure, cancellation or timeout triggers erasure of any remaining secrets specific to the abandoned operation.
+
+| Material | Erasure event |
 | --- | --- |
-| 1FA ephemeral private key and CEK | The sender erases both immediately after constructing the JWE or abandoning construction. |
-| 1FA decryption CEK | The recipient erases it immediately after the decryption attempt, whether it succeeds or fails. |
-| Knowledge factor and DE-PWD | The client erases each value and its secret intermediates immediately after their last use in the current operation. |
-| OPAQUE run state | Each endpoint erases its temporary secrets after their last use in the run. The server erases any remaining secret run state when the run closes, expires or is invalidated. |
-| FIDO2 ephemeral key agreement | Where used, each endpoint erases its ephemeral private key, shared secret and secret derivation inputs after their respective last uses. |
-| 2FA session key and CEK | Each endpoint erases the keys when its session ends, expires or is invalidated. A key used only to derive the CEK is erased immediately after derivation. |
+| 1FA ECDH shared secret and secret derivation intermediates | Both endpoints erase these immediately after deriving the CEK or abandoning derivation. |
+| 1FA sender's ephemeral private key and CEK | The sender erases both immediately after constructing the JWE or abandoning construction. |
+| 1FA recipient's CEK | The recipient erases it immediately after the decryption attempt, whether it succeeds or fails. |
+| Knowledge factor, DE-PWD and secret intermediates | The client erases each value immediately after its last use in the current operation. |
+| FIDO2 ephemeral key agreement, where used | Each endpoint erases its ephemeral private key, shared secret and secret derivation intermediates immediately after their respective last uses. |
+| OPAQUE registration and authentication state | Each endpoint erases temporary secrets after their last use, including any provisional session key if establishment fails or is abandoned. The server erases remaining secret run state on completion, expiry or invalidation. |
 
-**Reservation closure.** The server closes an OPAQUE reservation on finalization, expiry or cancellation under A1. Closure prevents further use of that reservation. The server retains the accounting and replay records required by A1 and A2.
+**OPAQUE outputs and persistent state.** The client immediately discards the export key unless it has a defined application-specific purpose. In that case the application governs its lifetime. R2PS never uses the export key for channel encryption. Committed registration records and long-term server secrets follow their own lifecycle under §State. Closing a reservation and erasing the corresponding temporary secrets are separate events.
 
-**Scope.** Expiry ends validity. Claims that depend on erasure require the relevant erasure events at each endpoint. Erasure cannot undo earlier disclosure or rule out derivation from retained long-term keys. G3 assesses forward secrecy separately for each mechanism.
+**2FA session termination.** A key used solely to derive the CEK is erased immediately after derivation. The following rules apply to the remaining session key material, including the CEK.
 
-A6 is an operational assumption supporting G3 and the factor-handling premises of G5 and G6. The WSCA operator owns server-side erasure. Client-side erasure depends on the external client implementation. Reservation closure supports G5 and G7. The FIDO2 key exchange remains subject to gaps 7 and 11. Identifying the pending OPAQUE login remains subject to gap 12.
+- **Server.** When the session ends with a protected response, the server erases the keys immediately after constructing that response or abandoning its construction. A credential update response uses the existing session keys. Otherwise, the server erases the keys upon termination, expiry or invalidation.
+- **Client.** The client erases the keys immediately after processing the final protected response, abandoning the exchange, learning that the session has ended or reaching its local timeout, whichever occurs first.
 
-(Draft *Protection modes and sessions*, L195, *1FA mode* and *2FA mode*, L218–245, *OPAQUE protocol*, L469–510, *FIDO2 Authenticator protocol*, L536 and L595–598, *Device-enhanced passwords*, L681–685 and L700–708, and *Security Considerations*, L741. PLAN §§5.2–5.4, 7.3–7.4 and 15.)
+Server expiry under A5 ends eligibility for new requests. It does not establish client-side erasure. An erasure event at one endpoint establishes nothing about the other.
+
+**Forward secrecy.** G3 assesses each mechanism and direction separately. Erasure cannot undo earlier disclosure. The analysis considers separately whether the same value can be derived from retained long-term keys. In 1FA, erasing transient material alone does not establish forward secrecy against later compromise of the recipient's static agreement key.
+
+The FIDO2 key exchange remains subject to gaps 7 and 11. Identification of pending OPAQUE logins remains subject to gap 12. The update task definition remains subject to gap 3. (Draft *Protection modes and sessions*, L195, *1FA mode* and *2FA mode*, L218–245, *2fa_update*, L443–445, *OPAQUE protocol*, L469–510, *FIDO2 Authenticator protocol*, L536 and L595–598, *Device-enhanced passwords*, L681–685 and L700–708, and *Security Considerations*, L741. PLAN §§5.2–5.4, 7.3–7.4 and 15. [RFC 9807 §9.1](https://www.rfc-editor.org/rfc/rfc9807.html#section-9.1) and [§10.4](https://www.rfc-editor.org/rfc/rfc9807.html#section-10.4).)
+
+### State
+
+**W1.2h partial draft.** Reservation lifecycle moved from §Erasure at Peter's request.
+
+**Reservation closure.** Under A1 the server closes an OPAQUE reservation on finalization, expiry or cancellation, including invalidation by an epoch or credential generation change. A closed reservation cannot be used again. The server preserves the accounting and replay state required by A1 and A2. Expiry alone resets neither tally. The erasure of temporary cryptographic state is governed by §Erasure. (G5 and G7, PLAN §§5.4 and 7.4.)
 
 ### Assumptions
 
