@@ -17,7 +17,7 @@ The tracker for [PLAN.md](PLAN.md), revision 4. Each item has an id, its depende
 | Work package | Phase | Items | Done |
 |--------------|-------|-------|------|
 | WP0 Setup and review | P0 | 5 | 5 |
-| WP1 Security goals and threat model | P0b | 10 (W1.2 has 13 sub-tasks) | 1 (W1.1; W1.2 on hold) |
+| WP1 Security goals and threat model | P0b | 11 (W1.2 has 13 sub-tasks) | 1 (W1.1; W1.2 doing) |
 | WP2 Gaps, profiles and freeze | P0b–P3 | 7 | 0 |
 | WP3 D-sym spike | P1 | 4 | 0 |
 | WP4 Full symbolic model | P2 | 9 | 0 |
@@ -44,13 +44,14 @@ The tracker for [PLAN.md](PLAN.md), revision 4. Each item has an id, its depende
 | W1.1 | Reuse search for goal formulations: Cryptis OPAQUE statements and threat scenarios; Lowe's agreement hierarchy; Jacomme and Kremer on multi-factor authentication; RFC 9807 §9.2 and §10; Barbosa et al. and Bindel et al. notions; EU 2015/1502 Annex §2.2.1 and §2.3.1; EU 2024/2979 (consolidated) Articles 4(2), 5, 5a and Annex Ia | W0.5 | `REUSE.md` entry: sources, versions, what is adopted from each | Agent (Codex) | done: REUSE.md entry and proofs/report/reuse/W1.1-reuse.md |
 | W1.2 | Threat model: parties, honest behaviour, network attacker, corruption and device events with timing, clock model, erasure, out of scope, assumptions A1–A3 and onward | W1.1 | `GOALS.md` §Threat model complete, every assumption numbered | Agent | doing: A1–A3 and TM-1 to TM-3 are in; split into W1.2a–m below |
 | W1.3 | Event vocabulary: send and receive events kept apart (`ClientSend`, `SigVerified`, `SessionCreated`, `ServiceAccepted`, `Effect`, `AttemptReserved`, `Lock`, `AdminUnlock`, `Block`, `GenerationChange`, `Erase`, corruption and device events), with exact parameters | W1.2 | `GOALS.md` §Events; goals use only these | Agent | todo |
-| W1.4 | Typed statements for G1–G9. Each gives claim type, role and mode, quantified adversary, parameters, observable outcome, corruption timing, variant, assumptions, exclusions, and the spec clauses relied on | W1.3 | `GOALS.md` §Goals complete | Agent | todo. Open for Peter when W1.4 starts: how an active slot with a lost factor becomes eligible for recovery (REUSE.md W1.1 entry) |
+| W1.4 | Typed statements for G1–G9, each quantified over every policy meeting the policy interface (PLAN §5.6). Each gives claim type, role and mode, quantified adversary, parameters, observable outcome, corruption timing, variant, assumptions, exclusions, and the spec clauses relied on | W1.3 | `GOALS.md` §Goals complete | Agent | todo. Open for Peter when W1.4 starts: how an active slot with a lost factor becomes eligible for recovery (REUSE.md W1.1 entry) |
 | W1.5 | Traceability: every BCP 14 form (MUST, SHOULD, SHALL, MAY and their negations), conditional table rules, profile choices, and obligations imported from JOSE, WebAuthn and OPAQUE. Each rule gets a clause id, enforcing role, disposition (goal, assumption or not security-relevant) and evidence owner | W1.4 | Matrix in `GOALS.md`; unmapped rules become gaps | Agent | todo |
 | W1.6 | eIDAS and EUDI mapping as an assurance input: factor categories, the authentication mechanism and attack potential, the WSCA obligations; sole control (Article 26(c)) only if the service claims that signature property | W1.4 | `GOALS.md` §eIDAS | Agent | todo |
 | W1.7 | Witnesses and sanity specifications:<br>- a witness reaching the antecedent of every branch, including lock, administrator unlock, block, recovery and update;<br>- a G3 game setup whose positive witness reaches a challenge;<br>- the G5 accounting invariant;<br>- weakened-model checks where informative, with redundant hypotheses recorded | W1.4 | `GOALS.md` §Sanity | Agent | todo |
-| W1.8 | Type-check a small statement interface (types only, not a model) and validate the W1.7 witnesses and game setups on it, including the G2 receiver test | W1.7 | Interface builds; each witness and setup is checked | Agent | todo |
-| W1.9 | Approval per goal, recording the goal hash and the threat-model hash; reopened when a relevant policy, profile or clause changes | W1.5, W1.6, W1.8 | Hashes recorded in `GOALS.md` | Peter | todo |
+| W1.8 | Type-check a small statement interface (types only, not a model) and validate the W1.7 witnesses and game setups on it, including the G2 receiver test, and type-check the policy interface with the recommended policy as an instance | W1.7, W1.11 | Interface builds; each witness and setup is checked | Agent | todo |
+| W1.9 | Approval per goal, recording the goal hash and the threat-model hash, which covers the policy interface but not `WSCA-POLICY.md`; reopened when the interface, a profile or a relevant clause changes | W1.5, W1.6, W1.8, W1.11 | Hashes recorded in `GOALS.md` | Peter | todo |
 | W1.10 | Sync the gaps table and the ledger with findings from W1.4–W1.6 | W1.5, W1.6 | Updated | Agent | todo |
+| W1.11 | Policy interface (PLAN §5.6): refine PI-1 to PI-7 in `GOALS.md` §Policy interface; move concrete policy to `proofs/WSCA-POLICY.md` as recommendations; mark each W1.2 statement as interface, protocol state or recommendation | W1.2 | Every goal names the PI items it uses; `WSCA-POLICY.md` holds all concrete policy; the recommended instance is stated as a witness | Agent | todo |
 
 
 ### W1.2 sub-tasks
@@ -107,7 +108,7 @@ Scope decisions by Peter (2026-12-11):
 | W4.1 | FIDO `create_session`: distinct key roles, gap 4 variants, relying-party checks; platform and roaming witnesses | W3.4 | Witnesses execute | Agent | todo |
 | W4.2 | G7 transitions and commit rule (enrolment, update, recovery) and administrator unlock, for both mechanisms; tests for a retry and an old finalize in flight | W3.4 | Witnesses and negative tests execute | Agent | todo |
 | W4.3 | Per-role suites, G9 receiver checks, two contexts sharing identifiers (G8) | W3.4, W2.5 | Witnesses execute | Agent | todo |
-| W4.4 | Attempt policy (reservations, tallies N and K, epochs) and the registration-evaluate interface (gap 13) | W3.4, W2.7, W4.9 | Invariant checks execute | Agent | todo |
+| W4.4 | Attempt accounting against the policy interface (PLAN §5.6), with the recommended policy (reservations, tallies N and K, epochs) as a witness instance, and the registration-evaluate interface (gap 13) | W3.4, W2.7, W4.9 | Invariant checks execute | Agent | todo |
 | W4.5 | Closure evidence per ledger row: attack traces and witnesses | W4.1–W4.4, W4.9, W2.1 | Every open row has its evidence | Agent | todo |
 | W4.6 | Run the W1.7 sanity specifications on the frozen model | W2.6, W4.5 | All pass on the freeze revision | Agent | todo |
 | W4.7 | Full deduction relation for the selected algebra: terminating checker, soundness and completeness modulo equations, coverage table | W4.1–W4.4, W4.9 | Certified | Agent | todo |
@@ -148,7 +149,7 @@ All depend on W2.6, W4.6 and W4.7.
 |----|------|---------|-----------|-------|--------|
 | W7.1 | Crypto interfaces by suite, with the attachment-obligation table | W6.6 | Certified | Agent | todo |
 | W7.2 | Attachments and external contracts (OPAQUE, the WebAuthn verifier if trusted), with certificates | W7.1, W6.7 | Each passes independent vectors; contracts recorded | Agent | partial (night-1, `890d6b8`): HMAC/HKDF SHA-2, P-384/P-521, AES-256-GCM, ES384/ES512, ECDH, Concat KDF, RFC 9380 hash-to-curve certified with vectors; to bind to W7.1 interfaces; OPAQUE and WebAuthn contracts pending |
-| W7.3 | Handlers and state; witness implementations for development runs | W7.1 | End-to-end runs on bytes (development gate) | Agent | todo |
+| W7.3 | Handlers and state, with the policy as constrained functions (PLAN §5.6) and the recommended policy as one instance; witness implementations for development runs | W7.1 | End-to-end runs on bytes (development gate) | Agent | todo |
 | W7.4 | Refinement under the PLAN §4.1 predicates | W7.3, WP5 | Certified | Agent | todo |
 | W7.5 | Independent interop both ways at the claimed layer, vectors with expected accept, reject and post-state, and the concrete exporter | W7.2, W7.3, W5.9 | Passes with expected counts | Agent | todo |
 | W7.6 | `TRUST.md`, audited against the actual attachment versions | W7.2, W7.4 | Audited | Agent | todo |
@@ -165,7 +166,7 @@ All depend on W2.6, W4.6 and W4.7.
 | W8.6 | LN4 replay against the pinned schema, both exporters, the frozen contract and the expected post-states | W5.9, W7.5, W8.3 | Every regression trace replays | Agent | todo |
 | W8.7 | Transfer record per goal: the theorem, or the named residual assumption (PLAN §4.2) | W8.4, W8.8, W8.9, W8.10 | PLAN §4.2 table filled | Agent | todo |
 | W8.8 | LN-P: G3 privacy game and reduction | W8.3, W8.5 | Proved | Agent | todo |
-| W8.9 | LN-G: G5 budget and probability theorem, using the W8.10 outcome | W8.3, W4.4, W2.7, W8.10 | Proved | Agent | todo |
+| W8.9 | LN-G: G5 budget and probability theorem for every policy meeting the interface (PLAN §5.6), stated in B and H, using the W8.10 outcome | W8.3, W4.4, W2.7, W8.10 | Proved | Agent | todo |
 | W8.10 | LN-O: scope check of the cited OPAQUE proof (Jarecki, Krawczyk, Xu; RFC 9807 §10) against R2PS's composition: one server seed across credentials, generations and contexts; the registration-evaluate interface; the session key as channel key through the CEK derivation; DE-PWD inputs. If covered (expected with generation-specific identifiers), LN1 uses the aPAKE assumption as a black box with its scope stated. If not, a separately budgeted OPRF model in Lean under a reduction-chosen one-more-DH assumption | W8.1, W2.7, W4.9 | Written scope argument per composition feature, reviewed; either the black-box use is justified or the fallback is scoped and budgeted | Agent | todo |
 
 ## WP9 Production implementation (P7)

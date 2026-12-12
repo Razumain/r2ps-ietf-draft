@@ -79,7 +79,7 @@ The summaries below are not the statements.
 | G2 | Mode enforcement | Receiver check | Dispatch follows an independent service-mode policy. A type that requires 2FA is never accepted under 1FA, and unknown types are rejected. |
 | G3 | Confidentiality | Symbolic secrecy plus a computational privacy game | Symbolically: keys and eligible `data` are not derivable. Computationally: a left/right game over equal-length eligible payloads in both directions, with permitted metadata and queries. Forward secrecy covers matching endpoints, erasure, and corruption allowed after completion, per mechanism, with 1FA responses in scope. |
 | G4 | Response authentication | Correspondence | The client accepts a response only if it matches a pending request entry (peer, context, mode, session, request identity). That entry is consumed on acceptance. Covers authenticated service responses and errors; transport errors are out of scope. |
-| G5 | Bounded guessing | Accounting invariant plus a probability bound | Up to the first unauthorized acceptance or replacement, for one credential generation: useful evaluations ≤ the policy budget (section 7.4 and A1). Success probability ≤ the mass of the most likely allowed guesses, which is min(1, q/M) when uniform, plus the cryptographic deviation. FIDO has its own G5, for local UV under the authenticator's policy. |
+| G5 | Bounded guessing | Accounting invariant plus a probability bound | Up to the first unauthorized acceptance or replacement, for one credential generation: useful evaluations ≤ the budget B(h) of any policy meeting the policy interface (section 5.6), where h counts budget-reopening events; section 7.4 is the recommended instance. Success probability ≤ the mass of the most likely allowed guesses, which is min(1, q/M) when uniform, plus the cryptographic deviation. FIDO has its own G5, for local UV under the authenticator's policy. |
 | G6 | Server compromise | Conditional bound | After database disclosure (OPRF key and records), offline guessing needs access to the client's DE-PWD device operation. This holds under a stated device-operation interface; key extraction, signing access and UV-gated operations are separate corruptions. |
 | G7 | Credential change | Authorization and commit | Three transitions change the credential generation:<br>1. first enrolment: empty slot plus out-of-band authorization;<br>2. update: current credential plus a `2fa_update` task over one complete two-round run;<br>3. recovery: blocked credential plus out-of-band authorization scoped to principal and context.<br>Each is one logical commit (section 5.4). |
 | G8 | Context separation | Receiver check | With at least two contexts that share local identifiers, the receiver looks up keys and sessions per context, and nothing from one context is accepted in another. |
@@ -230,7 +230,7 @@ Erasure events at each endpoint remove the material that could rebuild a key, in
 - **Pending OPAQUE login (gap 12).** Lookup and consumption are bound to role, context, client, credential generation, protocol, phase, task and expiry. Two variants:
   - a single pending run per client and context;
   - an authenticated continuation carrying `session_id`.
-- **Attempt accounting.** Per section 7.4.
+- **Attempt accounting.** Through the policy interface (section 5.6). Section 7.4 is the recommended instance.
 - **G7 commit rule.**
   - Each transition names the slot, the expected old generation, the new record and the operation.
   - The slot state is checked: empty, active, locked or blocked.
@@ -255,6 +255,27 @@ A versioned ledger (W2.1) gives each gap its disposition, owner, closure evidenc
 | 10 | Approved per-role profile, a feasible device, receiver enforcement |
 | 12 | Pending-login selection under the chosen variant |
 | 14 | Reconciled failure-response schema, with failed responses covered by codec and handler tests |
+
+### 5.6 Policy interface (Peter, 2026-12-12)
+WSCA policy is a parameter of the model, not a fixed rule set. Each goal is proved for every policy that meets the interface below. A policy that meets it is acceptable, whatever its concrete rules.
+
+**Interface (initial; refined in W1.11, approved with the goals in W1.9):**
+- **PI-1, filter only.** A policy decision may reject, defer, lock, block or terminate. It never accepts: every acceptance still requires all protocol checks to pass. G1, G2, G4, G8 and G9 therefore hold for every policy.
+- **PI-2, charge before release.** Every evaluation under a slot's active OPRF key is charged to that slot's budget before its output (KE2) is released, or is provably independent of that key (gap 13).
+- **PI-3, no refund.** Only a successful authentication in the current generation restores budget. Closing an attempt any other way, by failure, expiry or cancellation, never restores it.
+- **PI-4, bounded reopening.** Between two successful authentications in one generation, the policy permits at most B(h) chargeable evaluations, where h counts budget-reopening events, such as an authorized unlock, and B is a function the policy declares. G5 is stated in terms of B and a fixed bound H on h.
+- **PI-5, generation stability.** Policy actions never install a credential or change a generation. Only the G7 transitions do, under their authorization and the commit rule (section 5.4).
+- **PI-6, atomic application.** Each policy decision is applied atomically with the state change it guards (A7a).
+- **PI-7, termination is a session end.** A session that a policy terminates or invalidates ends for §Erasure exactly as at expiry.
+
+**What stays in the proofs.** The interface, the threat model and assumptions, the protocol state, and the protocol behaviour the goals rely on: the slot key, generation invalidation, an update authorized by the target slot's own credential, and the gap dispositions.
+
+**What moves out.** Concrete policy goes to `proofs/WSCA-POLICY.md` as recommendations: the values of N, K and H; the epoch scheme; session concurrency and exclusivity; the effect of a lock or block on sessions; revocation authority; wallet presentation rules; and the handling of an unconfirmed update. It feeds the draft's Security Considerations and deployment guidance. It is not gated by the W1.9 hashes, and changing it does not reopen a goal unless the changed policy no longer meets the interface.
+
+**In the provers.**
+- **ACL2:** the policy is a set of constrained functions introduced with `encapsulate`, whose constraints are PI-1 to PI-7. The goal theorems are proved about them. Functional instantiation turns each into a theorem about a concrete policy, after discharging the constraints for it.
+- **Lean:** the policy is a structure whose fields are the PI-1 to PI-7 hypotheses, and the goal theorems are universally quantified over it.
+- **Witness:** the recommended policy (section 7.4) is shown to meet the interface (W1.8 for types, W4.4 in the model, W7.3 in the implementation), so the interface is satisfiable and the generic theorems are not vacuous.
 
 ## 6. Implementation part (L2, L3)
 
@@ -314,6 +335,8 @@ Moving off P-256 is Peter's **policy decision**, taken ahead of migration timeli
 - **Vectors.** Known-answer vectors for each profile and direction.
 
 ### 7.4 Attempt policy (A1; Peter, 2026-12-11; WSCA policy, recommendations only)
+This is the recommended instance of the policy interface (section 5.6), with B(h) = min(K, N(h+1)). The proofs do not depend on these values. The full recommendations move to `WSCA-POLICY.md` in W1.11.
+
 - **Where a wrong PIN shows.** With standard OPAQUE, an honest client with a wrong PIN aborts after KE2, and an attacker never needs to send KE3. A wrong PIN is therefore seen only as a KE2 without a successful login.
 - **Reservation.** An attempt is reserved atomically and idempotently before KE2 is released. It is keyed by context, credential generation, epoch, pending run and expiry, and charged at most once per tally.
 - **Tally N.** After at most N KE2 without a successful login (N = 3 suggested), the WSCA takes a mitigating action of its choice, for example a lock with administrator unlock. An administrator unlock resets only this tally and cancels outstanding reservations from the old epoch.
