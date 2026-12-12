@@ -80,6 +80,8 @@ These are proposed requirements for the reviewed variant. Session binding depend
 
 **Administrator.** The administrator may authorize the WSCA to lift a temporary credential lock under A1 only when WSCA policy permits it. Each unlock is subject to the administrator authentication and audit requirements of A3. (PLAN §§7.4 and 15.)
 
+**Configuration provider.** For each security context, the configuration provider supplies the client and server with consistent, authenticated configuration under A3. It binds each peer's registered public keys to the correct identity and key roles and specifies the agreed cryptographic suite for each role. (Draft *Bootstrapping the protocol*, L178–182. PLAN §§2, 7.2 and 15.)
+
 ### Assumptions
 
 **A1, online guessing policy.** The guess limit is WSCA policy, not a protocol requirement. These are the recommendations Peter decided on 2026-12-11 (PLAN §7.4):
