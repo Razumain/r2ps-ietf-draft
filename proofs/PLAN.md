@@ -473,3 +473,5 @@ proofs/
 | 2026-12-12 | W1.2f. Separate the trusted server time assumption A5 from deployment parameters and protocol rules. Require consistent decisions across server instances, accounting for clock differences. | Peter |
 | 2026-12-12 | W1.2f. Retain inclusive timestamp bounds and make the exclusive replay removal condition explicit. Align the proposed specification amendment with A2 by making the replay decision atomic before attempt accounting or service execution. | Peter |
 | 2026-12-12 | W1.2f and A3. Include expiry of time-limited out-of-band registration authorization and identify the governing time authority in the external trust contract. | Peter |
+| 2026-12-12 | W1.2f approved in full. GOALS §Clock at `1078104` defines A5, deployment parameters, timestamp freshness, A2 replay retention and expiry, including the A3 time authority for registration authorization. | Peter |
+| 2026-12-12 | Approved the proposed *Inner JWS object* amendment in GOALS §Clock at `1078104` for handover. Replace draft `fc13cd4` L262 and insert the request timestamp and atomic replay rules after L263. | Peter |

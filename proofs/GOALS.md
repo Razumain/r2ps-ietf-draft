@@ -108,7 +108,7 @@ Authority to invoke a cryptographic operation does not imply access to raw key m
 
 ### Clock
 
-**W1.2f proposal for Peter's review.**
+**W1.2f approved by Peter on 2026-12-12.**
 
 **A5, trusted server time.** The logical R2PS server uses nondecreasing time that stays within a deployment-defined bound of a trusted reference clock. The WSCA operator accounts for clock differences between instances so that freshness and expiry decisions are consistent across the logical server. The server treats the client clock as untrusted.
 
@@ -135,7 +135,7 @@ FIDO2 challenge tokens remain single-use. Their consumption mechanism is open un
 
 (Draft *Inner JWS object*, L261–263, *Second factor establishment and session creation*, L321–327, *Response parameters*, L351, *create_session*, L402–412 and L565–569, and *2fa_registration*, L414–434. PLAN §§5.4 and 7.4. GOALS A1–A3.)
 
-**Proposed specification amendment, draft `fc13cd4`, *Inner JWS object*.** Replace the common field definition at L262 with the following.
+**Proposed specification amendment, draft `fc13cd4`, *Inner JWS object*.** Peter approved this proposal for handover on 2026-12-12. Replace the common field definition at L262 with the following.
 
 > - `iat` (integer) is the sender's stated message creation time in whole Unix seconds.
 
