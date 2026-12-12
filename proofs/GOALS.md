@@ -106,6 +106,20 @@ Authority to invoke a cryptographic operation does not imply access to raw key m
 
 (Draft *Definitions*, L135–142, *Bootstrapping the protocol*, L178–182, and *1FA mode*, L218–229. WORKPLAN W1.2 scope decisions 1–2. PLAN §2, G8, and §§4.1, 5.1–5.2, 15.)
 
+### Clock
+
+**W1.2f proposal for Peter's review.**
+
+**A5, server time.** The R2PS server uses a trusted clock for freshness and expiry decisions. All instances of the logical server share a consistent time base that advances without moving backwards. The server treats the client's clock as untrusted.
+
+**Request freshness.** At server time `t`, a request passes the timestamp check only if `t − W ≤ iat ≤ t + S`. The deployment sets the maximum age `W` and the maximum tolerated future offset `S` in seconds. These limits apply to the signed timestamp. They do not establish when the client actually created the request.
+
+**Replay protection.** Under A2, the server retains an accepted request's nonce in its client and context until the entire acceptance window has closed, including `iat + W`.
+
+**Expiry.** The server checks session validity when accepting a request, FIDO2 challenge token validity when redeeming the token and OPAQUE reservation validity when finalizing the attempt. Each expires at its stated deadline. Earlier invalidation still applies. The server enforces single use of challenge tokens independently of expiry. Expiry of a reservation does not reset either A1 tally.
+
+A5 is an operational assumption owned by the WSCA operator. G1, G5 and G7 rely on consistent time for replay protection, session validity and expiry of authentication or registration state. The future offset limit and exact boundary rules are proposals. The token single-use mechanism remains open under gap 6. (Draft *Inner JWS object*, L261–262, *Second factor establishment and session creation*, L321–327, *Response parameters*, L351, *create_session*, L402–412 and L565–569. PLAN §§5.4 and 7.4. GOALS A1–A2.)
+
 ### Assumptions
 
 **A1, online guessing policy.** The guess limit is WSCA policy, not a protocol requirement. These are the recommendations Peter decided on 2026-12-11 (PLAN §7.4):
