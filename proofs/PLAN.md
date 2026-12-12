@@ -465,3 +465,5 @@ proofs/
 | 2026-12-12 | W1.2b, party 8 of 9. Approved the administrator behaviour at `701ebac`. The administrator may authorize a temporary credential unlock only as permitted by WSCA policy under A1. A3 governs administrator authentication and audit. | Peter |
 | 2026-12-12 | W1.2b, party 9 of 9. Approved the configuration provider behaviour under A3, including consistent authenticated configuration for each context and its per-role suite assignments. | Peter |
 | 2026-12-12 | W1.2b approved in full. GOALS §Honest behaviour at `4ef97d6` covers all nine parties, including A4 on factor entry. | Peter |
+| 2026-12-12 | W1.2a–c. Rename the Administrator role to Credential administrator. Its authority remains limited to authorizing temporary credential unlocks under A1 and A3. | Peter |
+| 2026-12-12 | W1.2c. Model credential administration, server administration and HSM administration as separate capabilities. A single entity may hold any combination of them. | Peter |
