@@ -50,7 +50,7 @@ The P-384 suite is primary, the P-521 suite is optional, and the P-256 suite is 
 
 Peter approved A4 on 2026-12-12 and owns this operational assumption. It separates guessing an undisclosed factor (G5, G6) from learning it through disclosure. The model treats disclosure, including phishing, as a separate factor-leak event. (WORKPLAN W1.2b, W1.2d and W1.2l.)
 
-**Client application.** The client follows the configured protocol variant. It never stores the user's knowledge factor or uses a stored copy. It erases transient secrets at the times specified in §Erasure.
+**Client application.** The client follows the configured protocol variant. It holds the user's knowledge factor only in volatile memory and erases it as soon as the current operation no longer needs it. It never saves or uses a persistent copy, even in encrypted form. It erases other transient secrets as specified in §Erasure.
 
 For each request, the client uses the protection mode required by the service and observes any session and task restrictions. It generates a fresh random nonce with at least 128 bits of entropy and a fresh random 96-bit IV.
 
