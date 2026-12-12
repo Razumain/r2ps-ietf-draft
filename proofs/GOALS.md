@@ -114,7 +114,7 @@ Authority to invoke a cryptographic operation does not imply access to raw key m
 
 **Request freshness.** At server time `t`, a request passes the timestamp check only if `t − W ≤ iat ≤ t + S`. The deployment sets the maximum age `W` and the maximum tolerated future offset `S` in seconds. These limits apply to the signed timestamp. They do not establish when the client actually created the request.
 
-**Replay protection.** Under A2, the server retains an accepted request's nonce in its client and context until the entire acceptance window has closed, including `iat + W`.
+**Replay protection.** Under A2, the server retains the replay entry for `(context, client_id, nonce)` through `iat + W`, inclusive.
 
 **Expiry.** The server checks session validity when accepting a request, FIDO2 challenge token validity when redeeming the token and OPAQUE reservation validity when finalizing the attempt. Each expires at its stated deadline. Earlier invalidation still applies. The server enforces single use of challenge tokens independently of expiry. Expiry of a reservation does not reset either A1 tally.
 
