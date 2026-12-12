@@ -226,7 +226,7 @@ Session binding and response matching remain subject to gaps 1 and 8a. (Draft *D
 
 ### Policy interface
 
-**W1.11 review, PLAN §5.6.** Peter approved PI-1, PI-5 and PI-6 on 2026-12-12 and PI-7, PI-2, PI-3, PI-4, PI-F1, PI-O1 and PI-O2 on 2026-12-13. PI-O3 remains a proposal. The following requirements are candidate specification text. They define one contract for WSCA policy. Each base goal is stated for every policy satisfying the layers used by that goal, subject to its other protocol checks and assumptions. The WSCA operator is responsible for conformance.
+**W1.11 review, PLAN §5.6.** Peter approved PI-1, PI-5 and PI-6 on 2026-12-12 and PI-7, PI-2, PI-3, PI-4, PI-F1, PI-O1, PI-O2 and PI-O3 on 2026-12-13. The separate G3 disclosure condition remains open. The following requirements are candidate specification text. They define one contract for WSCA policy. Each base goal is stated for every policy satisfying the layers used by that goal, subject to its other protocol checks and assumptions. The WSCA operator is responsible for conformance.
 
 #### Candidate normative requirements
 
@@ -318,7 +318,15 @@ A WSCA policy MUST satisfy the core, the module for each enabled authentication 
 
   Revocation MUST NOT install a replacement credential or establish a new client registration. Subsequent enrolment requires a separately authorized registration.
 
-- **PI-O3. Termination of other sessions on admission.** If the WSCA offers this feature, its policy MUST apply those terminations atomically with successful admission. Each displaced session ends under PI-7. The policy MUST NOT transfer a session's bindings or keys to another session.
+- **PI-O3. Termination of other sessions on admission.** Where WSCA policy requires existing sessions to end upon admission of a new session, the WSCA MUST terminate those sessions atomically with successful admission under PI-6.
+
+  Such termination MUST be confined to the same security context and the scope authorized by the applicable policy.
+
+  If authentication, authorization or admission fails, existing sessions MUST remain unaffected by the admission decision.
+
+  Each displaced session MUST terminate in accordance with PI-7.
+
+  The WSCA MUST NOT transfer session bindings or keys from one session to another.
 
 #### Proof scope and dependencies
 
