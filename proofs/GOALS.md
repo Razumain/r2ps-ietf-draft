@@ -155,7 +155,7 @@ Insert the following after the common field list at L263.
 
 ### Erasure
 
-**W1.2g revised proposal for Peter's review.**
+**W1.2g approved by Peter on 2026-12-12.**
 
 **Effective local erasure.** Each erasure event identifies the endpoint, the affected message, run or session, and the secret erased. After the event, subsequent compromise of that endpoint cannot recover the erased secret from retained copies, caches or residual temporary state. This is an operational assumption. The protocol proof cannot establish physical memory sanitization.
 
