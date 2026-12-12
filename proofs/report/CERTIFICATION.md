@@ -1,6 +1,6 @@
 # R2PS certification report
 
-*A living record of every machine-checked result in this repository. New certification batches are added as numbered entries in section 5, and the summary tables in sections 3 and 4 are updated with them. Earlier entries are never rewritten; a correction is recorded as a new entry.*
+*A living record of every machine-checked result in this repository. New certification batches are added as numbered entries in section 5, and the summary tables in sections 3 and 4 are updated with them. Earlier entries are never rewritten; a correction is recorded as a new entry. Paths are relative to `proofs/`.*
 
 **Status, 2026-12-12.** 145 ACL2 books are certified: the cryptographic and encoding building blocks for the S384 and S521 suites. They make up batch 1 (entry 5.1), certified again at its final path as entry 5.2. No protocol-level theorem is certified yet. No Lean result is certified yet.
 
@@ -34,7 +34,7 @@
 
 | Entry | Date | What | Books | Commit | Evidence |
 |-------|------|------|------:|--------|----------|
-| 5.1 | 2026-12-11 | Night-1: crypto and encoding building blocks, by Codex | 145 | `e6587b2` (merged as `890d6b8`) | `reports/2026-12-11-night-1-codex.md`; receipts `acl2/receipts/*-night1-*.log` |
+| 5.1 | 2026-12-11 | Night-1: crypto and encoding building blocks, by Codex | 145 | `e6587b2` (merged as `890d6b8`) | `report/certification/2026-12-11-night-1-codex.md`; receipts `acl2/receipts/*-night1-*.log` |
 | 5.2 | 2026-12-12 | Batch 1 certified again in the main checkout; certificates committed | 145 | `3f69d61` | `acl2/receipts/4300287-9950-certify-main.log`; manifest SHA-256 `0162ae25…8796b` |
 
 ## 4. Certified results by component
@@ -63,7 +63,7 @@ Paths are relative to `proofs/acl2/`. "Work item" refers to `WORKPLAN.md`.
 
 ### 5.1 Night-1 building blocks (2026-12-11)
 
-**Who and where.** Codex ran the batch on the 9950 on branch `codex/night-1`, based on `b1310f7`. It finished at 23:36 UTC on 2026-12-11. The brief is in `~/Documents/r2ps-review/night-1/BATCH.md`. Codex's full report is archived unchanged as `reports/2026-12-11-night-1-codex.md` (SHA-256 `6c913d72…6cb512`).
+**Who and where.** Codex ran the batch on the 9950 on branch `codex/night-1`, based on `b1310f7`. It finished at 23:36 UTC on 2026-12-11. The brief is in `~/Documents/r2ps-review/night-1/BATCH.md`. Codex's full report is archived unchanged as `report/certification/2026-12-11-night-1-codex.md` (SHA-256 `6c913d72…6cb512`).
 
 | Package | Books | Source commit | Longest book | Receipt |
 |---------|------:|---------------|-------------:|---------|
@@ -90,5 +90,5 @@ The `.cert`, `.port` and `.cert.out` files were committed in `3f69d61`. `MANIFES
 1. Certify in the repository checkout against the pinned books install, under `capped`. Keep the receipt in `acl2/receipts/`.
 2. Run the forbidden-forms search and check the 60-second rule against the timings.
 3. Commit the sources, `.cert`, `.port` and `.cert.out` files and the receipt. Update `MANIFEST.sha256`.
-4. Archive the worker's own report, unchanged, under `reports/`.
+4. Archive the worker's own report, unchanged, under `report/certification/`.
 5. Add an entry to section 5. Update sections 3 and 4, and the status line at the top. Never edit an earlier entry.

@@ -11,8 +11,8 @@ This folder holds the R2PS proof sources and the certificates that the provers p
 | `acl2/**/*.cert` | The certificates ACL2 wrote when it certified each book |
 | `acl2/**/*.port` | The portcullis commands that `cert.pl` recorded for each book |
 | `acl2/receipts/` | The receipt of every certification run: commands, per-book times, resources |
-| `CERTIFICATION.md` | The growing certification report: what is certified, with which evidence, batch by batch |
-| `reports/` | Workers' own certification reports, archived unchanged |
+| `report/CERTIFICATION.md` | The growing certification report: what is certified, with which evidence, batch by batch |
+| `report/` | Every report: the certification report, workers' certification reports (archived unchanged, in `certification/`), review rounds (`reviews/`) and reuse reports (`reuse/`) |
 | `acl2/MANIFEST.sha256` | A SHA-256 digest for every source and certificate, with the per-book certification time and the receipt name |
 | `PLAN.md`, `WORKPLAN.md`, `GOALS.md`, `REUSE.md` | The proof plan, the work items and their status, the security goals and assumptions, and the record of what we reused |
 

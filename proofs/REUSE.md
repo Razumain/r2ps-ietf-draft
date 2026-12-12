@@ -14,7 +14,7 @@ Every proof task starts here (PLAN.md section 1, "Reuse first"). Newest entries 
 
 ## 2026-12-11: W1.1, how goals like ours are stated
 
-**Task.** W1.1, the reuse search for goal formulations, done by Codex and self-reviewed. The full report, with its search ledger, adoption summary per goal and candidate W1.3 events, is `proofs/reuse/W1.1-reuse.md` (SHA-256 `9c7897e4…`). Claude reviewed it on 2026-12-11; well-established sources were used as given.
+**Task.** W1.1, the reuse search for goal formulations, done by Codex and self-reviewed. The full report, with its search ledger, adoption summary per goal and candidate W1.3 events, is `proofs/report/reuse/W1.1-reuse.md` (SHA-256 `9c7897e4…`). Claude reviewed it on 2026-12-11; well-established sources were used as given.
 
 **Sources, as pinned in the report:**
 - Cryptis OPAQUE `60d0478`, six games, and arXiv §§VI–VII;
