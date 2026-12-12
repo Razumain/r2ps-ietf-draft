@@ -18,10 +18,10 @@ The tracker for [PLAN.md](PLAN.md), revision 4. Each item has an id, its depende
 |--------------|-------|-------|------|
 | WP0 Setup and review | P0 | 5 | 5 |
 | WP1 Security goals and threat model | P0b | 11 (W1.2 has 13 sub-tasks) | 1 (W1.1; W1.2 doing) |
-| WP2 Gaps, profiles and freeze | P0b–P3 | 7 | 0 |
+| WP2 Gaps, profiles and freeze | P0b–P3 | 8 | 0 |
 | WP3 D-sym spike | P1 | 4 | 0 |
 | WP4 Full symbolic model | P2 | 9 | 0 |
-| WP5 Symbolic proofs and contract | P3 | 9 | 0 |
+| WP5 Symbolic proofs and contract | P3 | 10 | 0 |
 | WP6 Wire format (L2) | P4 | 7 | 0 |
 | WP7 Implementation (L3) | P5 | 6 | 0 |
 | WP8 Lean computational proofs | P6 | 10 | 0 |
@@ -84,29 +84,30 @@ Scope decisions by Peter (2026-12-11):
 
 | ID | Item | Depends | Done when | Owner | Status |
 |----|------|---------|-----------|-------|--------|
-| W2.1 | `GAPS-LEDGER.md`: one current row per gap, with disposition (spec fix, assumption, "proof obligation assigned" or editorial), owner, closure evidence (PLAN §5.5) and goals; history kept separately; gap 8 split into 8a and 8b | W1.5 | Ledger committed and matching the gaps table | Agent | todo |
+| W2.1 | `GAPS-LEDGER.md`: one current row per gap, with disposition (spec fix, assumption, "proof obligation assigned" or editorial), owner, closure evidence (PLAN §5.5) and goals; history kept separately; gap 8 split into 8a and 8b; gap 2 closes through the OPAQUE module of the policy interface (PI-2 to PI-4) | W1.5 | Ledger committed and matching the gaps table | Agent | todo |
 | W2.2 | Fix text for each spec-fix gap, one local commit per gap | W2.1 | Commits on `formal-proof` | Agent | todo |
 | W2.3 | Settle the fixes with Stefan | W2.2 | Ledger dispositions final | Peter, Stefan | todo |
 | W2.4 | Reuse search: ES384 and ES512 support in FIDO2 authenticators; Apple and Google P-384 hardware status (Peter's report) | W0.5 | `REUSE.md` entry | Agent | todo |
 | W2.5 | Gap 10 profile text: per-role suite map, full OPAQUE configuration, 32-byte CEK derivation, FIDO and DE-PWD HKDF inputs, known-answer vectors | W2.4, W2.7 | Spec commit and vectors | Agent, Peter | todo |
-| W2.6 | Freeze: frozen draft revision, approved goal and threat-model hashes, ledger dispositions, suite profile, model and event-interface revision | W1.9, W2.3, W2.5 | Freeze record with hashes; consumers pin it | Peter | todo |
+| W2.6 | Freeze: frozen draft revision, approved goal and threat-model hashes, the policy-interface revision (not the policy values), ledger dispositions, suite profile, model and event-interface revision | W1.9, W2.3, W2.5 | Freeze record with hashes; consumers pin it | Peter | todo |
 | W2.7 | Gap 13 decision: the credential-identifier profile, plus the handling of registration evaluate on active or blocked slots | W2.1 | Decision recorded; spec commit | Peter, Stefan | todo |
+| W2.8 | Policy requirements for the draft: the layered policy interface as normative requirements on WSCA policy ("a WSCA policy MUST …"), and the `WSCA-POLICY.md` recommendations, for *Security Considerations* or an appendix; one local commit | W1.11, W2.1 | Text committed; settled with Stefan in W2.3 | Agent, Peter | todo |
 
 ## WP3 D-sym spike (P1)
 
 | ID | Item | Depends | Done when | Owner | Status |
 |----|------|---------|-----------|-------|--------|
 | W3.1 | Reuse check: reproduce DyLean natively on Lean 4.37-rc1; estimate the LeanDY port; search for Dolev–Yao work in ACL2. Equal budgets fixed for both candidates | W1.9 for G1, G2, G3 | `REUSE.md` entry with budgets | Agent | todo |
-| W3.2 | ACL2 spike. The slice: 1FA and 2FA wrapping, OPAQUE `create_session` over the ideal aPAKE, one 2FA service. Within it:<br>- a deduction relation with a checker proved sound and complete for the slice;<br>- one secrecy invariant;<br>- one correspondence under interleaving;<br>- one handler step on received bytes;<br>- the gap 1 attack | W3.1 | Certifies under the gate, or a documented failure | Agent | todo |
-| W3.3 | The same slice in DyLean (LeanDY as fallback) | W3.1 | Builds with a clean axiom audit, or a documented failure | Agent | todo |
-| W3.4 | Report the metrics for both candidates (port time, proof effort, cold build, memory, assumptions, remaining obligations, uncovered rules) and decide D-sym | W3.2, W3.3 | Decision in PLAN §4.4 | Peter | todo |
+| W3.2 | ACL2 spike. The slice: 1FA and 2FA wrapping, OPAQUE `create_session` over the ideal aPAKE, one 2FA service. Within it:<br>- a deduction relation with a checker proved sound and complete for the slice;<br>- one secrecy invariant;<br>- one correspondence under interleaving;<br>- one handler step on received bytes;<br>- the gap 1 attack;<br>- the policy as a parameter: an `encapsulate` with the core and OPAQUE layers, and the recommended instance by functional instantiation | W3.1 | Certifies under the gate, or a documented failure | Agent | todo |
+| W3.3 | The same slice in DyLean (LeanDY as fallback), with the policy layers as hypothesis structures and the recommended instance | W3.1 | Builds with a clean axiom audit, or a documented failure | Agent | todo |
+| W3.4 | Report the metrics for both candidates (port time, proof effort, cold build, memory, assumptions, remaining obligations, uncovered rules, and how well each handles the policy parameter) and decide D-sym | W3.2, W3.3 | Decision in PLAN §4.4 | Peter | todo |
 
 ## WP4 Full symbolic model (P2)
 
 | ID | Item | Depends | Done when | Owner | Status |
 |----|------|---------|-----------|-------|--------|
 | W4.1 | FIDO `create_session`: distinct key roles, gap 4 variants, relying-party checks; platform and roaming witnesses | W3.4 | Witnesses execute | Agent | todo |
-| W4.2 | G7 transitions and commit rule (enrolment, update, recovery) and administrator unlock, for both mechanisms; tests for a retry and an old finalize in flight | W3.4 | Witnesses and negative tests execute | Agent | todo |
+| W4.2 | G7 transitions and commit rule (enrolment, update, recovery) for both mechanisms, and temporary unlock as optional clause PI-O1; tests for a retry and an old finalize in flight | W3.4 | Witnesses and negative tests execute | Agent | todo |
 | W4.3 | Per-role suites, G9 receiver checks, two contexts sharing identifiers (G8) | W3.4, W2.5 | Witnesses execute | Agent | todo |
 | W4.4 | Attempt accounting against the policy interface (PLAN §5.6), with the recommended policy (reservations, tallies N and K, epochs) as a witness instance, and the registration-evaluate interface (gap 13) | W3.4, W2.7, W4.9 | Invariant checks execute | Agent | todo |
 | W4.5 | Closure evidence per ledger row: attack traces and witnesses | W4.1–W4.4, W4.9, W2.1 | Every open row has its evidence | Agent | todo |
@@ -126,10 +127,11 @@ All depend on W2.6, W4.6 and W4.7.
 | W5.3 | G1 and G4 correspondences, including injectivity and pending-request consumption | Certified | Agent | todo |
 | W5.4 | G2, G8, G9 receiver checks | Certified | Agent | todo |
 | W5.5 | G7 commit rule | Certified | Agent | todo |
-| W5.6 | G5 accounting invariant, covering every evaluation under the active key | Certified | Agent | todo |
+| W5.6 | G5 accounting invariant, covering every evaluation under the active key, generic in the policy budget B(h) | Certified | Agent | todo |
 | W5.7 | G6 under the device-operation interface, with the CAK cross-use lemma (8b) | Certified | Agent | todo |
 | W5.8 | `HANDLER-CONTRACT.md` from the freeze, with its hash pinned | Reviewed against the model | Agent | todo |
 | W5.9 | Trace schema and L1 exporter (independent of L3) | Schema pinned; exporter runs | Agent | todo |
+| W5.10 | The recommended policy (PLAN §7.4) meets the policy interface: discharge the layer constraints for it, and obtain the concrete G5 bound for N, K and H by instantiation. Each W5 theorem cites only the layers it uses | Certified | Agent | todo |
 
 ## WP6 Wire format, L2 (P4)
 
@@ -175,5 +177,5 @@ All depend on W2.6, W4.6 and W4.7.
 |----|------|---------|-----------|-------|--------|
 | W9.1 | D-impl decision; record the chosen PLAN §4.5 row | W3.4 | Recorded | Peter | todo |
 | W9.2 | Install the toolchain on the 9950 | W9.1 | Version recorded | Agent | todo |
-| W9.3 | Protocol core against the handler contract | W9.2, W5.8 | SPARK: GNATprove absence-of-runtime-error proof. Rust: named Kani harnesses with input and loop bounds | Agent | todo |
+| W9.3 | Protocol core against the handler contract, with WSCA policy as a pluggable module checked against the policy interface | W9.2, W5.8 | SPARK: GNATprove absence-of-runtime-error proof. Rust: named Kani harnesses with input and loop bounds | Agent | todo |
 | W9.4 | Conformance: an independent peer each way, cookbook fixtures as extra evidence, expected post-states, differential testing against L3 | W9.3, W7.5 | Passes with expected counts | Agent | todo |
