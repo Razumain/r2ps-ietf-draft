@@ -202,7 +202,7 @@ The FIDO2 key exchange remains subject to gaps 7 and 11. Identification of pendi
 
 **Generation and credential value.** Only an authorized credential change under G7 creates a generation. Every successful installation creates a fresh generation even if the same credential value is used again. The superseded generation and the state invalidated at replacement remain unusable. PI-5 does not decide whether a prior credential value may be reused.
 
-**Authentication state.** The server binds each pending authentication run to the client, context, mechanism, purpose, applicable generation and expiry. It accepts a completion only for the corresponding live run and consumes it atomically. It rejects stale, cancelled, expired and previously consumed runs. A FIDO2 challenge is single-use, with consumption state retained through expiry. Implementation of challenge consumption and identification of a pending OPAQUE run remain open under gaps 6 and 12.
+**Authentication state.** The server binds each pending authentication run to the client, context, mechanism, purpose, applicable generation and expiry. It accepts a completion only for the corresponding live run and consumes it atomically. It rejects stale, cancelled, expired and previously consumed runs. Each FIDO2 authentication challenge has a finite lifetime. The server retains sufficient state to reject consumed and invalidated challenges until expiry (PI-F1). At or after expiry it rejects them under §Clock. Implementation of challenge consumption and identification of a pending OPAQUE run remain open under gaps 6 and 12.
 
 OPAQUE success requires a valid KE3 for the current run and generation. Session admission is a separate decision. Closing a run preserves the accounting history required by A1, independently of erasure of temporary secrets. A request that triggers a charge must first pass signature verification and A2. Charging for registration evaluations remains subject to gap 13.
 
@@ -226,7 +226,7 @@ Session binding and response matching remain subject to gaps 1 and 8a. (Draft *D
 
 ### Policy interface
 
-**W1.11 review, PLAN §5.6.** Peter approved PI-1, PI-5 and PI-6 on 2026-12-12 and PI-7, PI-2, PI-3 and PI-4 on 2026-12-13. The remaining clauses are proposals. The following requirements are candidate specification text. They define one contract for WSCA policy. Each base goal is stated for every policy satisfying the layers used by that goal, subject to its other protocol checks and assumptions. The WSCA operator is responsible for conformance.
+**W1.11 review, PLAN §5.6.** Peter approved PI-1, PI-5 and PI-6 on 2026-12-12 and PI-7, PI-2, PI-3, PI-4 and PI-F1 on 2026-12-13. The remaining clauses are proposals. The following requirements are candidate specification text. They define one contract for WSCA policy. Each base goal is stated for every policy satisfying the layers used by that goal, subject to its other protocol checks and assumptions. The WSCA operator is responsible for conformance.
 
 #### Candidate normative requirements
 
@@ -284,7 +284,17 @@ A WSCA policy MUST satisfy the core, the module for each enabled authentication 
 
 **FIDO2 module for each enabled FIDO2 slot**
 
-- **PI-F1. Single-use challenges.** A WSCA policy MUST preserve atomic single-use consumption of each challenge. It MUST NOT permit reuse before expiry or acceptance at or after expiry. Consumption state MUST remain effective for the challenge's entire validity period.
+- **PI-F1. Single-use challenges.** The WSCA MUST generate a fresh, cryptographically random challenge with a finite lifetime for each FIDO2 authentication ceremony.
+
+  At acceptance, the WSCA MUST atomically verify that the challenge remains valid, unused and bound to the corresponding authentication ceremony, and mark it as consumed.
+
+  A consumed challenge MUST remain consumed irrespective of whether a session is subsequently established.
+
+  If assertion verification fails for an authenticated request bound to a pending authentication ceremony, the WSCA MUST terminate that ceremony and invalidate its challenge.
+
+  The WSCA MUST retain sufficient state to prevent reuse of consumed or invalidated challenges until expiry.
+
+  The WSCA MUST reject expired, cancelled, consumed or otherwise invalidated challenges.
 
 **Optional features**
 
@@ -295,6 +305,8 @@ A WSCA policy MUST satisfy the core, the module for each enabled authentication 
 #### Proof scope and dependencies
 
 The normative proposal above ends before this subsection. PI-6 relies on A7a. PI-7 invokes A6b and leaves the client's independent A6a triggers intact. PI-O1 uses A3. PI-2 and PI-F1 specify obligations whose protocol implementations remain open under gaps 13 and 6 respectively.
+
+**PI-F1 scope.** The WSCA authenticates the outer R2PS `finalize` request, verifies the challenge token and matches the request to a pending ceremony under §State before applying the assertion failure rule. An unmatched request is rejected and does not by itself establish failure of a particular ceremony. A8 covers local user verification retries. G1, G5 and G7 rely on fresh, bound, unexpired challenges and at-most-once acceptance. Invalidation on assertion verification failure is an additional conformance requirement. (Draft *FIDO2 create_session*, L565–569, for the challenge token.)
 
 **PI-2 scope.** Evaluations performed under an OPRF key demonstrably independent of any currently installed credential's OPRF key are outside this accounting requirement.
 

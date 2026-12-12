@@ -22,7 +22,7 @@ An honest client with the wrong PIN can stop after KE2. The server sees an incom
 
 **Active attempts.** Peter, 2026-12-12, W1.2h attempt concurrency and point 2. Serialize attempts against the same OPAQUE tallies. Apply the single-attempt rule to FIDO2 as well. A pending FIDO2 authentication challenge occupies the attempt until completion, failure, cancellation or expiry. Established sessions do not count as attempts.
 
-**Proposal.** Apply this limit separately per slot. This allows one OPAQUE run and one FIDO2 challenge on the same client. Serialize their admission decisions under PI-6. Choose finite reservation and challenge lifetimes using A5. The protocol still has to identify the relevant run and enforce challenge single use (gaps 6 and 12).
+**Proposal.** Apply this limit separately per slot. This allows one OPAQUE run and one FIDO2 challenge on the same client. Serialize their admission decisions under PI-6. Choose finite lifetimes for reservations and challenges under A5 and PI-F1. The protocol still has to identify the relevant run and enforce challenge single use (gaps 6 and 12).
 
 ## Sessions and services
 
@@ -80,7 +80,7 @@ This instance enables both mechanisms and illustrates all three optional feature
 | OPAQUE | PI-2 | Atomically charge the installed credential’s slot and generation before releasing a result under its OPRF key, across all operations and lock states. Withhold the result if the charge cannot be made. |
 | OPAQUE | PI-3 | Keep all charges for released results in their interval. Start the next interval once on valid OPAQUE authentication for that slot and generation, independently of session admission. Preserve the interval and prior charges on reopening. |
 | OPAQUE | PI-4 | Count each evaluation in the interval in which it is charged. Count all reopenings in that interval and enforce the TM-2 bound throughout, including during concurrent operations. |
-| FIDO2 | PI-F1 | Preserve atomic single use, retain consumption state through expiry and reject expired challenges. The mechanism remains open under gap 6. |
+| FIDO2 | PI-F1 | Issue a fresh, cryptographically random challenge with finite expiry. Check and consume it atomically at authentication acceptance, even if session admission later fails. Invalidate it and terminate the ceremony on failed assertion verification for a bound authenticated request. Preserve both outcomes until expiry, then reject by time. Gap 6 remains open. |
 | Optional | PI-O1 | Authenticate and audit temporary unlocks under A3, count every OPAQUE unlock in `h`, preserve the generation and never clear a permanent block. |
 | Optional | PI-O2 | Atomically invalidate all slots, pending attempts, challenges, reservations, sessions and updates of the revoked client registration in that context. Apply PI-7 to each session and permanently reject authentication under that registration. |
 | Optional | PI-O3 | End displaced sessions under PI-7 atomically with successful admission. Never transfer their keys or bindings. |
