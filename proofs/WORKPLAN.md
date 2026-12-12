@@ -67,7 +67,7 @@ Scope decisions by Peter (2026-12-11):
 |----|----------|------------------------|---------|--------|
 | W1.2a | Parties and key inventory: user, client app, device key store, FIDO authenticator, R2PS server (WSCA) per context, HSM backend, out-of-band authority, administrator, configuration provider; keys per party and role (the per-role suite map) | §Parties | none | approved by Peter, 2026-12-12 |
 | W1.2b | Honest behaviour per role: follows the spec variant, never stores the factor, fresh IVs, erasure on time, server checks; the user enters the PIN only into the genuine client | §Honest behaviour | W1.2a | approved by Peter, 2026-12-12 |
-| W1.2c | Network and insider attacker: full Dolev–Yao control, no TLS; insider clients in the same context and attacker-controlled contexts (decisions 1–2) | §Attacker | W1.2a | draft for Peter's review |
+| W1.2c | Network and insider attacker: full Dolev–Yao control, no TLS; insider clients in the same context and attacker-controlled contexts (decisions 1–2) | §Attacker | W1.2a | approved by Peter, 2026-12-12 |
 | W1.2d | Corruption and device events: device extraction, signing access, UV-gated operation, DE-PWD operation, factor leak, database leak, server control, session reveal, out-of-band authority compromise, administrator compromise; for each, what it reveals or grants and which goals it excludes | §Corruption | W1.2a, W1.1 | todo |
 | W1.2e | Timing and adaptivity: static or adaptive; before, during or after a session; compromise after completion for forward secrecy; allowed corruptions per goal (feeds W1.4) | §Timing | W1.2d, W1.1 | todo |
 | W1.2f | Clock model: `iat` windows, skew bound, session, token and reservation expiry; whose clock counts; client clock untrusted | §Clock | W1.2a | todo |

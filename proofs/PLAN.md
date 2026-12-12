@@ -467,3 +467,5 @@ proofs/
 | 2026-12-12 | W1.2b approved in full. GOALS §Honest behaviour at `4ef97d6` covers all nine parties, including A4 on factor entry. | Peter |
 | 2026-12-12 | W1.2a–c. Rename the Administrator role to Credential administrator. Its authority remains limited to authorizing temporary credential unlocks under A1 and A3. | Peter |
 | 2026-12-12 | W1.2c. Model credential administration, server administration and HSM administration as separate capabilities. A single entity may hold any combination of them. | Peter |
+| 2026-12-12 | W1.2c approved in full. Peter approved GOALS §Attacker at `ddcc959` with the clarification on administrative access to HSM operations below. | Peter |
+| 2026-12-12 | W1.2c, remote wallet deployment. The WSCA and HSM administrators can request substantially the same HSM operations. The WSCA administrator may have broader use of keys when the WSCA holds wrapped keys unavailable to the HSM administrator. Model effective access separately from possession of raw key material. | Peter |

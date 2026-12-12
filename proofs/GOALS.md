@@ -84,7 +84,7 @@ These are proposed requirements for the reviewed variant. Session binding depend
 
 ### Attacker
 
-**W1.2c proposal for Peter's review.** Peter approved the network and insider scope on 2026-12-11 and the separation of administrative capabilities on 2026-12-12.
+**W1.2c approved by Peter on 2026-12-12.**
 
 **Network and knowledge.** No security goal relies on TLS or other transport protection. The symbolic model gives the attacker full Dolev–Yao control over R2PS traffic in both directions across concurrent exchanges.
 
@@ -97,6 +97,8 @@ The attacker can combine public information, its own inputs and state, observabl
 - **Credential administration** allows the credential administrator to authorize the WSCA to lift a temporary credential lock under A1 and A3.
 - **Server administration** gives control over server execution, configuration and state to the extent permitted by the privileges held.
 - **HSM administration** allows the administrative operations permitted by the HSM's security policy.
+
+In the remote wallet deployment described by Peter, the WSCA administrator and the HSM administrator can request substantially the same HSM operations. The HSM's policy and the inputs available to each administrator determine which requests it can fulfill. The WSCA administrator may be able to use additional keys when the WSCA holds wrapped keys unavailable to the HSM administrator.
 
 Authority to invoke a cryptographic operation does not imply access to raw key material.
 
