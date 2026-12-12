@@ -190,25 +190,43 @@ The FIDO2 key exchange remains subject to gaps 7 and 11. Identification of pendi
 
 ### State
 
-**W1.2h proposal for Peter's review.**
+**W1.2h revised proposal for Peter's review.**
 
-**A7, state consistency and persistence.** All R2PS server instances act as one logical server. The state store supports atomic updates across related records. Concurrent operations on that state take effect in an order consistent with real time. Committed state remains available until the applicable rules permit replacement, expiry or erasure. Server restart and recovery after restart are outside the model.
+**A7, state integrity and continuity.** The R2PS server operates as one logical server. Its storage system supports atomic operations across related records, ordered consistently with real time. Committed state cannot be silently lost or rolled back during a modelled execution. Server restart and recovery after restart are outside the model.
 
-A7 is an operational assumption owned by the WSCA operator. G1, G5, G7 and G8 rely on consistent state across concurrent exchanges.
+The WSCA operator owns A7. The proofs for G1, G5, G7 and G8 must establish that the protocol uses these storage guarantees correctly.
 
-**Replay protection.** Under A2 the server atomically checks and records `(context, client_id, nonce)` and retains the entry as specified in §Clock. A claim that an external service operation occurs at most once requires a separate guarantee linking request acceptance to the external effect.
+**Credential state.** A credential slot is a stable reference for a principal's credential within a security context. It may be empty, active, temporarily locked or permanently blocked. Each installed version is a credential generation. The authentication mechanism's credential identifier may change between generations. An accounting epoch groups reservations within a generation under A1.
 
-**OPAQUE attempts and reservations.** The server maintains the A1 tallies and current epoch for each credential generation. Before releasing KE2, it atomically reserves an attempt. Repeating the same reservation does not create another charge. Each reservation identifies the context, credential generation, epoch, pending run and expiry. The server charges each attempt at most once per tally.
+**Authentication attempts.** The server atomically admits at most one active authentication attempt per credential slot. It rejects additional attempts until the current attempt completes, fails, expires or is cancelled. Established sessions do not count as active attempts.
 
-Finalization, expiry or cancellation closes the reservation. A closed reservation cannot be reused. The server preserves the accounting and replay state required by A1 and A2. Expiry alone resets neither tally. When the credential administrator authorizes a temporary unlock, the server resets N, preserves K and the credential generation, starts a new epoch and cancels reservations from the previous epoch. §Erasure governs temporary secrets.
+For OPAQUE, the server reserves an attempt under A1 before releasing KE2. It binds the reservation to the slot, generation, epoch, pending run and expiry and charges it at most once per tally. The last permitted attempt may complete while its reservation remains valid. Finalization, expiry or cancellation closes the reservation. The server prevents its reuse and preserves the records required by A1 and A2. Expiry resets neither tally. A temporary unlock resets N, preserves K and the generation, starts a new epoch and cancels any outstanding reservation from the previous epoch.
 
-**Credential changes.** The server tracks whether each credential slot is empty, active, temporarily locked or permanently blocked. First enrolment, update and re-registration after a permanent block each establish a new credential generation.
+**Session scope.** The server binds each established 2FA session to its context, client, credential slot and generation. It enforces expiry and any agreed task restrictions. One session may authorize several exchanges within a service. In the wallet profile, each presentation requires its own 2FA session and a device signature specific to the relying party.
 
-The server checks the slot state, expected generation and required authorization, consumes the applicable authorization, installs the new record and invalidates outstanding logins, challenges, reservations and updates for the previous generation in one logical commit. A failed change preserves the current credential record and generation. Accounting and replay rules still apply. The update response uses the existing protected exchange.
+**Concurrent sessions.** The server determines concurrency from trusted context and task policy. Sessions are exclusive by default. Within a credential slot, the server admits concurrent sessions only if the new session and every active session permit concurrency. A client cannot grant itself this permission. After successful authentication and authorization, the server checks compatibility and applies the admission decision atomically.
 
-**Sessions and challenges.** The server binds each 2FA session to its security context and client and tracks expiry and any task restrictions. It enforces single use of FIDO2 challenge tokens atomically, retaining the state needed to reject reuse until expiry.
+| Active sessions in the slot | Requested session | Decision |
+| --- | --- | --- |
+| None | Any authorized session | Admit |
+| All permit concurrency | Concurrent | Admit alongside existing sessions |
+| All permit concurrency | Ordinary exclusive | Reject unless policy explicitly permits terminating those sessions on successful admission |
+| Exclusive | Any ordinary session | Reject |
+| Any | Credential update | On successful establishment, terminate all other sessions in the slot and make the update exclusive |
 
-The full G7 claim depends on A3. Open specification dependencies concern session binding (gap 1), update scope (gap 3), challenge consumption (gap 6), pending OPAQUE login identification (gap 12) and registration accounting (gap 13). (Draft *Inner JWS object*, L261–262, *create_session*, L386–412 and L565–569, *2fa_registration*, L414–434 and L641–651, *2fa_update*, L443–445, and *OPAQUE protocol*, L469–510. PLAN §§2, 5.4 and 7.4.)
+**Credential updates and recovery.** A PIN change is exclusive from the moment the server successfully establishes the `2fa_update` session. Failed authentication leaves existing sessions intact. Abandoning or failing the update after establishment does not restore terminated sessions. Re-registration following a permanent block uses the 1FA registration procedure with authorization under A3. Its commit is exclusive for the affected slot.
+
+**Credential changes.** First enrolment, update and re-registration each establish a new generation. In one logical commit, the server checks the slot state, expected generation and authorization, records consumption of the applicable grant, installs the new record and invalidates sessions, pending logins, challenges, reservations and updates tied to the superseded generation. External authorization guarantees depend on A3.
+
+After the change, the existing update keys may be used solely to protect and process the final update response under §Erasure. A failed change preserves the current credential record and generation. Accounting and replay rules still apply.
+
+**Request and response state.** The server enforces A2 and retains replay entries as specified in §Clock. It atomically enforces single use of FIDO2 challenge tokens until expiry. At-most-once external effects require a separate guarantee linking acceptance to the external operation.
+
+The client distinguishes pending authentication runs, established sessions and pending service requests. Under G4, it matches each authenticated response to the pending request by peer, context, mode, nonce and applicable session. Acceptance consumes the entry.
+
+**Scope and dependencies.** The concurrency and update rules are Peter's policy decisions in PLAN §15. The draft defines context and task scope but does not yet specify these admission rules. Open dependencies include session binding (gap 1), update scope (gap 3), token consumption (gap 6), response matching (gap 8a), pending login identification (gap 12) and registration accounting (gap 13). Eligibility for lost-factor recovery remains open for W1.4.
+
+(Draft *Definitions*, L135–140, *Bootstrapping the protocol*, L178–182, *Protection modes and sessions*, L195, *Inner JWS object*, L261–263, *Success Response*, L292–296, *Request parameters*, L339–340, *create_session*, L386–412 and L565–569, *2fa_registration*, L414–434 and L641–651, *2fa_update*, L443–445, and *OPAQUE protocol*, L469–510. PLAN §§2, 5.4, 7.4 and 15.)
 
 ### Assumptions
 
