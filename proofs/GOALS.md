@@ -110,15 +110,19 @@ Authority to invoke a cryptographic operation does not imply access to raw key m
 
 **W1.2f proposal for Peter's review.**
 
-**A5, server time.** The R2PS server uses a trusted clock for freshness and expiry decisions. All instances of the logical server share a consistent time base that advances without moving backwards. The server treats the client's clock as untrusted.
+**A5, server time.** All instances of the logical R2PS server use a common, trusted time base for freshness and expiry decisions. Server time advances without moving backwards. The client clock is untrusted.
 
-**Request freshness.** At server time `t`, a request passes the timestamp check only if `t − W ≤ iat ≤ t + S`. The deployment sets the maximum age `W` and the maximum tolerated future offset `S` in seconds. These limits apply to the signed timestamp. They do not establish when the client actually created the request.
+**Request freshness.** Each deployment specifies two finite, non-negative limits in whole seconds. `W` is the maximum request age and `S` is the maximum permitted future offset. At server time `t`, expressed in Unix seconds, the request passes the timestamp check exactly when `t − W ≤ iat ≤ t + S`. The server rejects requests outside this interval. Both bounds are inclusive. Setting `S = 0` excludes all future timestamps.
 
-**Replay protection.** Under A2, the server retains the replay entry for `(context, client_id, nonce)` through `iat + W`, inclusive.
+**Replay protection.** The server checks freshness and atomically checks and records `(context, client_id, nonce)` under A2 at the same logical decision point. It rejects duplicates and retains the entry for as long as the signed request could still pass the timestamp check on any server instance. With fixed limits, the entry must remain through `iat + W`, inclusive. This can be as late as `W + S` seconds after first acceptance.
 
-**Expiry.** The server checks session validity when accepting a request, FIDO2 challenge token validity when redeeming the token and OPAQUE reservation validity when finalizing the attempt. Each expires at its stated deadline. Earlier invalidation still applies. The server enforces single use of challenge tokens independently of expiry. Expiry of a reservation does not reset either A1 tally.
+**Expiry.** A session, FIDO2 challenge token or OPAQUE reservation is valid only while server time is strictly earlier than its expiry. The server checks this at request acceptance, token redemption or attempt finalization, respectively. The allowance `S` never extends these deadlines. Earlier invalidation still applies. Challenge tokens are single-use. Reservation expiry does not reset either A1 tally.
 
-A5 is an operational assumption owned by the WSCA operator. G1, G5 and G7 rely on consistent time for replay protection, session validity and expiry of authentication or registration state. The future offset limit and exact boundary rules are proposals. The token single-use mechanism remains open under gap 6. (Draft *Inner JWS object*, L261–262, *Second factor establishment and session creation*, L321–327, *Response parameters*, L351, *create_session*, L402–412 and L565–569. PLAN §§5.4 and 7.4. GOALS A1–A2.)
+**Basis and scope.** The WSCA operator owns A5. G1, G5 and G7 rely on consistent time to enforce freshness, replay protection and expiry. The timestamp check bounds the signed value without establishing the actual creation time. The server applies it to requests. The client matches responses to pending requests under G4.
+
+**Proposed clarification to the draft.** *Inner JWS object*, L261–262, requires a maximum age but leaves the future offset and exact replay retention boundary unspecified. Proposed replacement for L262 follows. The separate token single-use mechanism remains open under gap 6. (Draft *Second factor establishment and session creation*, L321–327, *Response parameters*, L351, *create_session*, L402–412 and L565–569. PLAN §§5.4 and 7.4. GOALS A1–A2.)
+
+> `iat` (integer) is the message creation time in Unix seconds. The deployment MUST specify a maximum request age `W` and maximum future offset `S`, both finite, non-negative whole numbers of seconds. At server time `t`, the server MUST reject a request if `iat < t − W` or `iat > t + S`. After accepting a request, the server MUST reject reuse of its `nonce` by the same client in the same security context throughout the remaining validity of the signed timestamp, including `iat + W`.
 
 ### Assumptions
 

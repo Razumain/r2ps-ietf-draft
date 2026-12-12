@@ -469,3 +469,4 @@ proofs/
 | 2026-12-12 | W1.2c. Model credential administration, server administration and HSM administration as separate capabilities. A single entity may hold any combination of them. | Peter |
 | 2026-12-12 | W1.2c approved in full. Peter approved GOALS §Attacker at `ddcc959` with the clarification on administrative access to HSM operations below. | Peter |
 | 2026-12-12 | W1.2c, remote wallet deployment. The WSCA and HSM administrators can request substantially the same HSM operations. The WSCA administrator may have broader use of keys when the WSCA holds wrapped keys unavailable to the HSM administrator. Model effective access separately from possession of raw key material. | Peter |
+| 2026-12-12 | W1.2f. Address the unspecified treatment of future request timestamps in the draft at *Inner JWS object*, L262. Make the future offset limit and its effect on A2 replay retention explicit in the clock proposal. | Peter |
