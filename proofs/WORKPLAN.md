@@ -51,7 +51,7 @@ The tracker for [PLAN.md](PLAN.md), revision 4. Each item has an id, its depende
 | W1.8 | Type-check a small statement interface (types only, not a model) and validate the W1.7 witnesses and game setups on it, including the G2 receiver test, and type-check the policy interface with the recommended policy as an instance | W1.7, W1.11 | Interface builds; each witness and setup is checked | Agent | todo |
 | W1.9 | Approval per goal, recording the goal hash and the threat-model hash, which covers the policy interface but not `WSCA-POLICY.md`; reopened when the interface, a profile or a relevant clause changes | W1.5, W1.6, W1.8, W1.11 | Hashes recorded in `GOALS.md` | Peter | todo |
 | W1.10 | Sync the gaps table and the ledger with findings from W1.4–W1.6 | W1.5, W1.6 | Updated | Agent | todo |
-| W1.11 | Policy interface (PLAN §5.6): refine PI-1 to PI-7 in `GOALS.md` §Policy interface; move concrete policy to `proofs/WSCA-POLICY.md` as recommendations; mark each W1.2 statement as interface, protocol state or recommendation | W1.2 | Every goal names the PI items it uses; `WSCA-POLICY.md` holds all concrete policy; the recommended instance is stated as a witness | Agent | draft interface and candidate instance for review with W1.2h |
+| W1.11 | Policy interface (PLAN §5.6). Refine the layered contract and draft candidate normative requirements in `GOALS.md` §Policy interface. Keep concrete recommendations in `proofs/WSCA-POLICY.md` and classify the W1.2 statements. | W1.2 | Every goal names the layers and PI items it uses. The recommended instance is stated as a witness. | Agent | layered draft and candidate instance for review with W1.2h |
 
 
 ### W1.2 sub-tasks

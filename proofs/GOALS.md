@@ -80,7 +80,7 @@ These are proposed requirements for the reviewed variant. Session binding depend
 
 **Out-of-band authority.** The out-of-band authority issues authorization data for the registration of a second factor and arranges its delivery through a mechanism external to R2PS. Issuance, delivery and authorization strength are governed by A3. (Draft *Bootstrapping the protocol*, L184, and *2fa_registration*, L414–434.)
 
-**Credential administrator.** Where applicable, A3 governs authentication of the credential administrator and audit of an authorized temporary unlock. Reopening is subject to PI-3 to PI-5. (PLAN §§5.6 and 15.)
+**Credential administrator.** Where applicable, A3 governs authentication of the credential administrator and audit of an authorized temporary unlock. PI-O1 applies to temporary unlocks. An OPAQUE reopening also falls under PI-3 and PI-4. (PLAN §§5.6 and 15.)
 
 **Configuration provider.** For each security context, the configuration provider supplies the client and server with consistent, authenticated configuration under A3. It binds each peer's registered public keys to the correct identity and key roles and specifies the agreed cryptographic suite for each role. (Draft *Bootstrapping the protocol*, L178–182. PLAN §§2, 7.2 and 15.)
 
@@ -133,7 +133,7 @@ The replay entry remains effective while any instance could still accept the ori
 | OPAQUE pending run | Attempt finalization | Server time |
 | Time-limited out-of-band registration authorization | Redemption as part of the registration commit | Time authority specified under A3 |
 
-FIDO2 challenge tokens remain single-use. Their consumption mechanism is open under gap 6. Expiry never refunds an evaluation charge (PI-3). The full G7 claim for first enrolment and recovery requires expiry and single use under A3.
+FIDO2 challenge tokens remain single-use under PI-F1. Their consumption mechanism is open under gap 6. Expiry never refunds an evaluation charge (PI-3). The full G7 claim for first enrolment and recovery requires expiry and single use under A3.
 
 (Draft *Inner JWS object*, L261–263, *Second factor establishment and session creation*, L321–327, *Response parameters*, L351, *create_session*, L402–412 and L565–569, and *2fa_registration*, L414–434. PLAN §§5.4 and 7.4. GOALS A1–A3.)
 
@@ -224,35 +224,65 @@ Session binding and response matching remain subject to gaps 1 and 8a. (Draft *D
 
 ### Policy interface
 
-**W1.11, proposed refinement of PLAN §5.6.** Each goal ranges over every WSCA policy meeting this interface, under the goal's other assumptions. The WSCA operator is responsible for conformance. The protocol must enforce the interface at each operation that invokes policy. Policy cannot weaken the authenticated context configuration, mode requirements or the external contracts. The recommended instance is separate from the approval hashes.
+**W1.11 proposal for review, PLAN §5.6.** The following requirements are candidate specification text. They define one contract for WSCA policy. Each base goal is stated for every policy satisfying the layers used by that goal, subject to its other protocol checks and assumptions. The WSCA operator is responsible for conformance.
 
-- **PI-1. Filter only.** Policy may refuse, defer, restrict, lock, block or terminate. It cannot confer acceptance, bypass a protocol check, rewrite a binding or synthesize an authenticated event. A deferred action must still pass the checks at acceptance. For confidentiality claims, a policy decision observable outside the trusted boundary can depend only on the claim's permitted disclosures, public inputs and independent randomness. This restriction also covers policy state across calls.
-- **PI-2. Charge before release.** Charge each evaluation under a slot's active OPRF key to that slot and generation before exposing the output. This includes registration and any other evaluation route. A separate interface is exempt only if its evaluation is provably independent of that key. When no charge is available the server must withhold the output.
-- **PI-3. No refund.** Failure, cancellation, expiry and other unsuccessful closures never remove a charge. Only a fresh successful OPAQUE authentication in that slot and generation can start a new accounting interval. The same success cannot reset the interval twice. A reopening under PI-4 preserves earlier charges in that interval.
-- **PI-4. Bounded reopening.** The policy declares a finite bound `B(h)` on all chargeable evaluations in any prefix of an interval, including concurrent runs. An interval starts at installation or immediately after the previous success and counts through the next success, replacement or end of observation. Count every event giving additional capacity within it in `h`. G5 fixes a bound `H` on these events before the experiment. Use `max { B(i) | 0 ≤ i ≤ H }` for that interval, or `B(H)` for a nondecreasing bound. A claim spanning several intervals must account for each.
-- **PI-5. Generation stability.** Only a G7 transition can install or replace a credential or change its generation. Policy actions, including any temporary unlock, cannot change the credential or its generation, or restore an invalidated generation.
-- **PI-6. Atomic application.** Apply each policy decision atomically with the server transition it guards under A7a. Revalidate the applicable state at that transition. Concurrent calls cannot spend the same remaining capacity or act on a superseded authorization.
-- **PI-7. Session end.** Termination or invalidation by policy ends the affected session for request acceptance and §Erasure. Each endpoint follows its own A6 erasure triggers. Server termination alone does not establish client erasure.
+#### Candidate normative requirements
 
-**Policy dependencies by goal.** These are the interface clauses invoked by the goal, in addition to its protocol checks and assumptions. (PLAN §§2 and 5.6.)
+A WSCA policy MUST satisfy the core, the module for each enabled authentication mechanism and the clause for each optional feature it offers. These layers define the conformance boundary for policy. An optional clause applies only when its feature is offered.
 
-| Goal | Clauses | Reason |
-| --- | --- | --- |
-| G1 Server agreement | PI-1, PI-5, PI-6, PI-7 | Acceptance still needs a live matching session and current credential binding. A2 supplies at-most-once acceptance. |
-| G2 Mode enforcement | PI-1 | Trusted service requirements apply to every dispatch. |
-| G3 Confidentiality | PI-1, PI-7 | Policy observations respect the permitted disclosures and termination triggers A6. |
-| G4 Response authentication | PI-1 | A policy outcome cannot replace matching and consumption of the pending request under A7b. |
-| G5 Bounded guessing | PI-1, PI-2, PI-3, PI-4, PI-5, PI-6 | Account for all active-key evaluations without reset by policy or concurrent overspend. Local FIDO2 UV has a separate authenticator contract. |
-| G6 Server compromise | PI-1 | Before compromise, policy supplies no extra disclosure or device operation. The post-disclosure claim relies on the DE-PWD device interface, with no reliance on ongoing WSCA enforcement after takeover. |
-| G7 Credential change | PI-1, PI-5, PI-6, PI-7 | Only the authorized commit changes the credential. An ended session cannot authorize an update. |
-| G8 Context separation | PI-1, PI-5, PI-6 | Policy cannot rebind the client, slot, generation or session across contexts during a transition. |
-| G9 Suite enforcement | PI-1 | Every endpoint still checks the configured per-role suite. |
+**Core for every policy**
 
-**Scope of G5.** The OPAQUE analysis is per slot and generation up to the first unauthorized success or replacement. The bound includes the initial interval and the final incomplete interval. It does not bound guesses made through an independent local verification mechanism or give a total across clients sharing a human secret. W1.4 must state the covered observations, corruption conditions and exposure across intervals.
+- **PI-1. Filter only.** A WSCA policy MAY refuse, defer, restrict, lock, block or terminate. It MUST NOT authorize acceptance on its own, waive a protocol check, rewrite a binding or create an authentication event. A deferred action MUST pass all applicable checks at acceptance. Observable decisions MUST respect the permitted disclosures of the applicable confidentiality claim.
+- **PI-5. Generation stability.** A WSCA policy MUST NOT install or replace credentials, change generations or restore superseded generations. Only authorized protocol transitions under §State may install a credential or change its generation.
+- **PI-6. Atomic application.** A WSCA policy MUST apply each decision atomically with the server transition it guards, using the state current at that transition. Concurrent operations MUST NOT spend the same remaining capacity or act on a superseded authorization.
+- **PI-7. Session end.** A WSCA policy MUST treat termination or invalidation as a session end. The server MUST reject further requests under that session and apply the same server-side key erasure rules as for any other session end.
+
+**OPAQUE module for each enabled OPAQUE slot**
+
+- **PI-2. Charge before release.** A WSCA policy MUST charge each evaluation under an active OPRF key to the corresponding slot and generation before exposing its output. This applies to KE2, registration and every other evaluation route. The server MUST withhold the output if it cannot charge the evaluation. Only evaluations provably independent of that key are outside this requirement.
+- **PI-3. No refund.** A WSCA policy MUST preserve charges after failure, cancellation, expiry or any other unsuccessful closure. Within a generation, only a fresh successful OPAQUE authentication in that slot may start a new accounting interval. The same success MUST NOT reset the interval twice. A reopening MUST preserve earlier charges in the interval.
+- **PI-4. Bounded reopening.** A WSCA policy MUST declare a finite bound `B(h)` and enforce it on the total number of chargeable evaluations in every prefix of each accounting interval, including concurrent runs. The first interval starts at installation. An interval ends with the next successful authentication, including its evaluation, or at replacement or the end of observation if there is no such success. The next interval starts immediately after a success. The policy MUST count in `h` every event granting additional capacity within the interval. This capacity remains subject to `B(h)`.
+
+**FIDO2 module for each enabled FIDO2 slot**
+
+- **PI-F1. Single-use challenges.** A WSCA policy MUST preserve atomic single-use consumption of each challenge. It MUST NOT permit reuse before expiry or acceptance at or after expiry. Consumption state MUST remain effective for the challenge's entire validity period.
+
+**Optional features**
+
+- **PI-O1. Temporary unlock.** If the WSCA offers temporary unlock, its policy MUST require authorization under the external unlock contract and MUST NOT lift a permanent block or change a generation. Each unlock of an OPAQUE slot MUST count as a reopening in that slot's `h` under PI-4.
+- **PI-O2. Client revocation.** If the WSCA offers client revocation, its policy MUST atomically invalidate every slot, pending attempt, challenge, reservation, update and session of the revoked client registration in that context. The WSCA MUST NOT accept any further authentication under the revoked registration. Every invalidated session ends under PI-7. Revocation MUST NOT install a replacement credential.
+- **PI-O3. Termination of other sessions on admission.** If the WSCA offers this feature, its policy MUST apply those terminations atomically with successful admission. Each displaced session ends under PI-7. The policy MUST NOT transfer a session's bindings or keys to another session.
+
+#### Proof scope and dependencies
+
+The normative proposal above ends before this subsection. PI-6 relies on A7a. PI-7 invokes A6b and leaves the client's independent A6a triggers intact. PI-O1 uses A3. PI-2 and PI-F1 specify obligations whose protocol implementations remain open under gaps 13 and 6 respectively.
+
+For confidentiality claims, PI-1 is modelled with a restricted policy input. Observable policy decisions may depend only on the claim's permitted disclosures, public inputs and independent randomness, including through retained policy state. This proposed restriction prevents policy responses from disclosing otherwise protected data.
+
+A deployment profile, including a remote wallet or a high-assurance profile, instantiates this contract with its own parameters. A stronger claim must name any extra policy hypothesis as PI-X1 or a subsequent numbered clause. No base goal depends on a PI-X clause. The concrete instance in [WSCA-POLICY.md](WSCA-POLICY.md) is outside the W1.9 approval hashes.
+
+**Dependencies by goal (PLAN §§2 and 5.6).** The table lists direct proof dependencies. Module entries apply only to the corresponding mechanism. Optional entries apply only to executions using that feature. A dash means no additional policy hypothesis in that column. Conformance still requires every applicable clause.
+
+| Goal | Core | Mechanism module | Optional features | What the proof uses |
+| --- | --- | --- | --- | --- |
+| G1 Server agreement | PI-1, PI-5, PI-6, PI-7 | FIDO2 PI-F1 | PI-O2, PI-O3 | Current binding, completed authentication and a live session at acceptance. A2 supplies at-most-once request acceptance. |
+| G2 Mode enforcement | PI-1 | — | — | Independent mode and dispatch checks. |
+| G3 Confidentiality | PI-1, PI-7 | — | PI-O2, PI-O3 | Permitted disclosures and erasure at policy-triggered session ends. |
+| G4 Response authentication | PI-1 | — | — | Client matching and consumption of pending entries under A7b. |
+| G5 OPAQUE guessing | PI-1, PI-5, PI-6 | OPAQUE PI-2, PI-3, PI-4 | PI-O1 | All relevant releases charged and bounded within the correct generation and interval. |
+| G5 FIDO2 local verification | PI-1, PI-6 | FIDO2 PI-F1 | — | Single-use challenge binding on the server. The local guessing bound comes from the authenticator assumption below. |
+| G6 Server compromise | PI-1 | — | — | No extra policy disclosures before compromise. The post-disclosure claim relies on the DE-PWD device interface, with no reliance on enforcement after takeover. |
+| G7 Credential change | PI-1, PI-5, PI-6, PI-7 | FIDO2 PI-F1 | PI-O1, PI-O2, PI-O3 | Authorized commit, current authentication and invalidation of prior authority. A temporary unlock cannot change a generation. |
+| G8 Context separation | PI-1, PI-5, PI-6 | — | PI-O2, PI-O3 | Context-scoped operations preserve bindings and never transfer session keys. |
+| G9 Suite enforcement | PI-1 | — | — | Independent verification of the configured suite for each key role. |
+
+**G5 scope.** For OPAQUE, fix an upper bound `H` on reopenings before the experiment. Use `max { B(i) | 0 ≤ i ≤ H }` per interval, or `B(H)` if `B` is nondecreasing. Include the initial interval and any unfinished interval, counting each interval once. A claim spanning several intervals must account for each. The analysis is per slot and generation up to the first unauthorized success or replacement. It supplies no total across clients or mechanisms sharing a human secret.
+
+The FIDO2 G5 claim names A8 for the local guessing bound. PI-F1 governs the server's challenge handling and supplies no local retry limit.
 
 ### Assumptions
 
-**A1, online guessing policy (interface).** The WSCA policy meets PI-2 to PI-4. The WSCA operator owns A1. G5 needs the resulting bound on useful evaluations. See the [recommended instance](WSCA-POLICY.md#attempt-accounting) for one implementation.
+**A1, online guessing policy (interface).** For each enabled OPAQUE slot the WSCA policy meets PI-2 to PI-4. The WSCA operator owns A1. OPAQUE G5 needs the resulting bound on useful evaluations. See the [recommended instance](WSCA-POLICY.md#attempt-accounting) for one implementation.
 
 **A2, replay contract.**
 - The server atomically checks and records `(context, client_id, nonce)` as specified in §Clock.
@@ -267,3 +297,5 @@ Session binding and response matching remain subject to gaps 1 and 8a. (Draft *D
   - For time-limited registration authorization, the external contract identifies the time authority used to check expiry at redemption (§Clock).
 - Where temporary unlocks exist, authentication of the credential administrator and audit of the unlock.
 - Bootstrapping of context keys and configuration, including the per-role suite map.
+
+**A8, FIDO2 local verification (proposed external assumption).** The authenticator enforces the local UV retry limits stated in the FIDO2 G5 claim. The authenticator provider owns this guarantee. It bounds local attempts that the WSCA cannot observe or count. The claim must state the covered verification method and any reset conditions.
