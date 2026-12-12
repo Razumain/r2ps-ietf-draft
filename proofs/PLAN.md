@@ -484,3 +484,5 @@ proofs/
 | 2026-12-12 | W1.2g, A6a and A6b. Separate client and server erasure assumptions. Each claim depends only on the relevant endpoint erasure events. | Peter |
 | 2026-12-12 | W1.2g approved in full. GOALS §Erasure at `6e54e96` covers A6a and A6b, transient secrets, OPAQUE state, session termination and the scope of forward secrecy. | Peter |
 | 2026-12-12 | W1.2h, OPAQUE attempt concurrency. The WSCA permits only one active authentication attempt at a time. Concurrent attempts against the same A1 tallies are excluded. | Peter |
+| 2026-12-12 | W1.2h, service scope. A single 2FA session can cover a service's agreed set of exchanges within a security context. Batch document signing, multiple credential issuance and key provisioning can each be bundled as one client-facing service. | Peter |
+| 2026-12-12 | W1.2h, wallet presentations. Each presentation requires its own 2FA session. A device signature for one relying party cannot be reused for another. | Peter |
