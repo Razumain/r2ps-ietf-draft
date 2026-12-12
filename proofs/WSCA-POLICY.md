@@ -74,7 +74,7 @@ This instance enables both mechanisms and illustrates all three optional feature
 | Layer | Clause | How the instance meets the obligation |
 | --- | --- | --- |
 | Core | PI-1 | Apply additional restrictions only within the required protection mode and established bindings. Preserve all protocol checks and confirm continuing validity on deferred acceptance. |
-| Core | PI-5 | Keep generations unchanged on all policy actions, including unlock and block. |
+| Core | PI-5 | Apply policy conditions to G7 transitions. Preserve the generation on lock, unlock or block. Never clear a slot for fresh enrolment or restore invalidated state. |
 | Core | PI-6 | Commit checks and their effects together, including conflicts between simultaneous admissions. |
 | Core | PI-7 | Route all policy terminations through the ordinary session-end and erasure rules. |
 | OPAQUE | PI-2 | Atomically reserve and debit before exposing any covered output. Include all evaluation interfaces under the active key. |

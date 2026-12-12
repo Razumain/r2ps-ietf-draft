@@ -200,6 +200,8 @@ The FIDO2 key exchange remains subject to gaps 7 and 11. Identification of pendi
 
 **Credential identity.** A slot is identified by `(context, client_id, mechanism)`. Each slot is empty or holds one current credential. The same client may have one OPAQUE credential with DE-PWD and one FIDO2 credential in the same context. Each roaming authenticator registers as a separate client. A generation identifies a particular installation and is never reused within its slot. A mechanism's credential identifier may change on replacement. (PLAN §15, W1.2h point 1.)
 
+**Generation and credential value.** Only an authorized credential change under G7 creates a generation. Every successful installation creates a fresh generation even if the same credential value is used again. The superseded generation and the state invalidated at replacement remain unusable. PI-5 does not decide whether a prior credential value may be reused.
+
 **Authentication state.** The server binds each pending authentication run to the client, context, mechanism, purpose, applicable generation and expiry. It accepts a completion only for the corresponding live run and consumes it atomically. It rejects stale, cancelled, expired and previously consumed runs. A FIDO2 challenge is single-use, with consumption state retained through expiry. Implementation of challenge consumption and identification of a pending OPAQUE run remain open under gaps 6 and 12.
 
 OPAQUE success requires a valid KE3 for the current run and generation. Session admission is a separate decision. Closing a run preserves the accounting history required by A1, independently of erasure of temporary secrets. A request that triggers a charge must first pass signature verification and A2. Charging for registration evaluations remains subject to gap 13.
@@ -238,7 +240,12 @@ A WSCA policy MUST satisfy the core, the module for each enabled authentication 
 
   The WSCA MUST ensure that all protocol conditions required to remain valid at the time of acceptance are satisfied, including when acceptance has been deferred.
 
-- **PI-5. Generation stability.** A WSCA policy MUST NOT install or replace credentials, change generations or restore superseded generations. Only authorized protocol transitions under §State may install a credential or change its generation.
+- **PI-5. Generation stability.** A WSCA policy MAY impose additional conditions on the credential changes defined in §State, subject to PI-1.
+
+  A WSCA policy MUST NOT itself install, replace or remove a credential, reset an occupied slot to empty, or change a credential generation.
+
+  A WSCA policy MUST NOT restore a superseded generation or reactivate any state invalidated by its replacement.
+
 - **PI-6. Atomic application.** A WSCA policy MUST apply each decision atomically with the server transition it guards, using the state current at that transition. Concurrent operations MUST NOT spend the same remaining capacity or act on a superseded authorization.
 - **PI-7. Session end.** A WSCA policy MUST treat termination or invalidation as a session end. The server MUST reject further requests under that session and apply the same server-side key erasure rules as for any other session end.
 
@@ -261,6 +268,8 @@ A WSCA policy MUST satisfy the core, the module for each enabled authentication 
 #### Proof scope and dependencies
 
 The normative proposal above ends before this subsection. PI-6 relies on A7a. PI-7 invokes A6b and leaves the client's independent A6a triggers intact. PI-O1 uses A3. PI-2 and PI-F1 specify obligations whose protocol implementations remain open under gaps 13 and 6 respectively.
+
+**PI-5 scope.** PI-5 governs logical credential state. It imposes no storage retention requirement. A temporary unlock under PI-O1 preserves the generation. Revocation under PI-O2 permanently invalidates the client registration and its slots. Neither action makes a previously occupied slot eligible for first enrolment under that registration.
 
 **Open question for G3.** PI-1 restricts acceptance. It does not by itself constrain what an observer can learn from policy decisions. A separate proposal (working label PI-8) would define the observer, permitted disclosures and observable effects of policy, including effects through retained state. Its scope and wording remain open. No confidentiality guarantee is assumed from this proposal.
 
