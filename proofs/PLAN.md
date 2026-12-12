@@ -497,3 +497,5 @@ proofs/
 | 2026-12-12 | W1.2h, review point 6. Reject a second credential-update session while an update session is active for the slot. | Peter |
 | 2026-12-12 | W1.2h, review point 7. A credential-update session has a short, deployment-defined lifetime that cannot be extended. | Peter |
 | 2026-12-12 | W1.2h, review point 8. Loss of the final update response leaves a committed change intact. The client treats the outcome as indeterminate. Recovery is outside this model. Peter suggested delivering the outcome when the client next comes online. | Peter |
+| 2026-12-12 | W1.2h, review point 1. Each client may have a single second-factor credential within a security context. A user may have multiple separately registered clients. | Peter |
+| 2026-12-12 | W1.2h, review point 8 clarification. The resource operator can inform the app by push or another channel. A fresh 1FA exchange may convey the outcome where permitted. Client access to WSCA or WSCD services always requires at least 1FA. | Peter |

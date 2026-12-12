@@ -196,7 +196,9 @@ The FIDO2 key exchange remains subject to gaps 7 and 11. Identification of pendi
 
 The WSCA operator owns A7. The proofs for G1, G5, G7 and G8 must establish that the protocol uses these storage guarantees correctly.
 
-**Credential state.** A credential slot is a stable reference for a principal's credential within a security context. It may be empty, active, temporarily locked or permanently blocked. Each installed version is a credential generation. The authentication mechanism's credential identifier may change between generations. An accounting epoch groups reservations within a generation under A1.
+**Credential state.** Each registered client has one credential slot per security context, identified by `(context, client_id)`. The slot holds at most one current second-factor credential, either OPAQUE or FIDO2. Separately registered clients of the same user have distinct slots.
+
+A slot may be empty, active, temporarily locked or permanently blocked. Each installation creates a new generation within the same slot. The mechanism's credential identifier may change between generations. An accounting epoch groups reservations within an OPAQUE generation under A1.
 
 **Authentication attempts.** The server atomically admits at most one active authentication attempt per credential slot. This rule applies to OPAQUE and FIDO2. An outstanding FIDO2 authentication challenge occupies the slot until the attempt completes, fails, expires or is cancelled. The server rejects additional attempts while one is active. Established sessions do not count as active attempts. The A1 tallies apply only to OPAQUE.
 
@@ -223,13 +225,15 @@ For OPAQUE, the server reserves an attempt under A1 before releasing KE2. It bin
 
 After the change, the existing update keys may be used solely to protect and process the final update response under §Erasure. A failed change preserves the current credential record and generation. Accounting and replay rules still apply.
 
-**Unconfirmed credential update.** Loss of the final credential-update response does not reverse a committed credential change. The client treats the outcome of an unconfirmed update as indeterminate. Recovery from an indeterminate outcome is outside the present security model.
+**Unconfirmed credential update.** Loss of the final response leaves a committed change intact. The client treats the outcome as indeterminate until it receives authenticated confirmation of that update.
+
+In the remote wallet deployment, the resource operator can notify the app by push or another channel. Where service policy permits, the app can obtain confirmation through a fresh 1FA exchange. Client access to WSCA or WSCD services always requires at least 1FA. Notification and recovery are outside this model. An external notification does not satisfy G4 for the original request.
 
 **Request and response state.** The server enforces A2 and retains replay entries as specified in §Clock. It atomically enforces single use of FIDO2 challenge tokens until expiry. At-most-once external effects require a separate guarantee linking acceptance to the external operation.
 
 The client distinguishes pending authentication runs, established sessions and pending service requests. Under G4, it matches each authenticated response to the pending request by peer, context, mode, nonce and applicable session. Acceptance consumes the entry.
 
-**Scope and dependencies.** The concurrency and update rules are Peter's policy decisions in PLAN §15. The draft defines context and task scope but does not yet specify these admission rules. Open dependencies include session binding (gap 1), update scope (gap 3), token consumption (gap 6), response matching (gap 8a), pending login identification (gap 12) and registration accounting (gap 13). Eligibility for lost-factor recovery remains open for W1.4.
+**Scope and dependencies.** The credential limit, concurrency and update rules are Peter's policy decisions in PLAN §15. The draft defines context and task scope but does not yet specify these admission rules. Open dependencies include session binding (gap 1), update scope (gap 3), token consumption (gap 6), response matching (gap 8a), pending login identification (gap 12) and registration accounting (gap 13). Eligibility for lost-factor recovery remains open for W1.4.
 
 (Draft *Definitions*, L135–140, *Bootstrapping the protocol*, L178–182, *Protection modes and sessions*, L195, *Inner JWS object*, L261–263, *Success Response*, L292–296, *Request parameters*, L339–340, *create_session*, L386–412 and L565–569, *2fa_registration*, L414–434 and L641–651, *2fa_update*, L443–445, and *OPAQUE protocol*, L469–510. PLAN §§2, 5.4, 7.4 and 15.)
 
