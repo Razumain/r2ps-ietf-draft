@@ -8,9 +8,29 @@ Status: W1.2 in progress (2026-12-11, revised after review rounds 1 and 2). This
 - witnesses and sanity checks (W1.7);
 - the approval record, with goal and threat-model hashes (W1.8).
 
-So far only the decided points below are in.
+Review status is recorded per sub-task. A1–A3 and TM-1–TM-3 below retain their existing decisions.
 
 ## Threat model
+
+### Parties
+
+**W1.2a proposal for Peter's review.** A security context identifies a service scope and its key bindings. A client is identified by `client_id` within that context. Two contexts may use the same local identifier. The following inventory assigns operations and key material to logical roles. A deployment may place several roles on one device or service. (Draft `fc13cd4`, *Definitions*, L135–142; *Bootstrapping the protocol*, L178–184; *1FA mode*, L218–231. PLAN §2, G8.)
+
+| Party | Key material and authority |
+| --- | --- |
+| User | Supplies the knowledge factor for OPAQUE or satisfies local user verification (UV) at the FIDO authenticator. The user's possession factor is exercised through the registered client context keys. (*Definitions*, L135–142; *FIDO2 Authenticator protocol*, L514–529.) |
+| Client application | Constructs requests, invokes the CSK for signing and verifies responses using the server signing public key. For a 1FA request it uses a fresh sender key pair and the server's static agreement public key. For a 1FA response it invokes its CAK. It holds client-side protocol state and the established 2FA channel key. (*1FA mode*, L218–231; *2FA mode*, L233–245; *Inner JWS object*, L248–256.) |
+| Device key store | Provides operations with the private client signing key (CSK) and client agreement key (CAK) according to the device profile. In the draft DE-PWD profile, the CAK also supplies the private scalar for password hardening. Agreement and DE-PWD are distinct operations even when they use the same key. Gap 8b remains open. (*Purpose and applicability* and *Device-enhanced passwords*, L662–669, L679–694; PLAN §§5.2–5.3.) |
+| FIDO authenticator | Performs local UV and holds the WebAuthn credential private key for assertions. Registration gives the WSCA the credential identifier and public key. In the platform profile the registered platform CSK signs the request JWS. In the roaming profile the authenticator also holds the CSK for the sign extension. The assertion signer and JWS signer are separate roles. Gap 4 records the conflict between the draft's assertion-check instruction and its credential enrolment. (*FIDO2 Authenticator protocol*, L516–529; *2fa_registration*, L646–651.) |
+| R2PS server (WSCA), acting for a context | Uses its server signing key (SSK) for responses and its static agreement private key for incoming 1FA requests. It uses each registered client's public CSK and CAK to verify requests and protect 1FA responses. It holds the server side of sessions. For FIDO it also holds the challenge-token protection key. For OPAQUE its assets include the OPRF seed, credential identifiers and registration records, and the server AKE private key. Gap 13 leaves credential-generation scoping open. (*1FA mode* and *Inner JWS object*, L218–231, L248–256; *OPAQUE protocol*, L469–510; *FIDO2 create_session*, L565–569; PLAN §5.3; [RFC 9807 §§5–6](https://www.rfc-editor.org/rfc/rfc9807.html#section-5).) |
+| HSM backend (remote WSCD in the wallet deployment) | Holds protected service keys and performs operations the WSCA authorizes, such as signing with a wallet key. An inner JWS signed with the SSK authenticates the WSCA response. A signature made with an HSM service key is a service result. The application-specific service defines that operation. (*Applicability under the eIDAS Regulation*, L123–125; *Definition of service types*, L723–727.) |
+| Out-of-band authority | Issues registration authorization evidence for the intended user. A3 governs its issuance, delivery and strength. A one-time password is one supported form. (*Bootstrapping the protocol*, L182–184; *2fa_registration*, L428–434.) |
+| Administrator | Can authorize the short-tally unlock under A1. The lifetime tally survives that unlock. A3 governs authentication and audit of this authority. (GOALS A1 and A3; PLAN §7.4.) |
+| Configuration provider | Supplies trusted bindings between contexts, peers, their public keys and the per-role suite map. A3 covers the bootstrap. The provider's own authentication mechanism is external. (*Bootstrapping the protocol*, L178–182; PLAN §§2, 7.2–7.3.) |
+
+**Transient keys.** In 1FA the sender's ephemeral private key and the derived content-encryption key (CEK) belong to that message. In 2FA the two endpoints hold session key material. The draft uses the session key directly as CEK. For the proposed longer-output OPAQUE profiles, PLAN §7.3 specifies a labelled derivation to a 32-byte CEK and reserves the export key for other use. The FIDO exchange describes separate client and server ephemeral ECDH keys. Its status and transcript binding remain subject to gaps 11 and 7. (Draft *1FA mode* and *2FA mode*, L218–245; *FIDO2 Authenticator protocol* and *create_session*, L536, L571–598.)
+
+**Peter's existing suite decision.** The authenticated context configuration selects a suite for each role: server signing and agreement keys, CSK, CAK, credential signer and ephemeral keys. Mixed suites are permitted. P-384 is primary, P-521 is the high-assurance profile, and P-256 serves legacy and device roles. For an ECDH operation the ephemeral and peer agreement keys must use compatible groups. Gap 10 tracks the draft changes needed to express and enforce the map. (Draft *Inner JWS object*, L254–255; *FIDO2 Authenticator protocol*, L520; *Device enhanced passwords using P-256*, L687–689. PLAN §§2, 7.2–7.3, 15.)
 
 ### Assumptions
 
