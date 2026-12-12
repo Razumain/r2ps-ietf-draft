@@ -58,6 +58,10 @@ Before accepting a service response, including an authenticated error, the clien
 
 The draft requires the server to echo the nonce. The full pending-request checks are proposed for G4 and depend on resolving gap 8a. (Draft *Protection modes and sessions*, L188–195, *1FA mode* and *2FA mode*, L218–245, *Inner JWS object*, L248–263, *Success Response*, L292–296, and *Security Considerations*, L741–749. PLAN §2, G4.)
 
+**Device key store.** The device key store performs an operation only if the caller is authorized to use the selected key for that purpose and any required user verification has been satisfied. It enforces the export policy for each key.
+
+If the same CAK is used for R2PS key agreement and DE-PWD derivation, the implementation keeps the two uses separate and does not expose raw shared secrets. (Draft *Device-enhanced passwords*, L681–685. PLAN §5.2 and §15, W1.2a key custody and device key store decisions.)
+
 ### Assumptions
 
 **A1, online guessing policy.** The guess limit is WSCA policy, not a protocol requirement. These are the recommendations Peter decided on 2026-12-11 (PLAN §7.4):
