@@ -496,3 +496,4 @@ proofs/
 | 2026-12-12 | W1.2h, review point 5. Successful OPAQUE authentication resets both tallies once even if subsequent session admission is refused. | Peter |
 | 2026-12-12 | W1.2h, review point 6. Reject a second credential-update session while an update session is active for the slot. | Peter |
 | 2026-12-12 | W1.2h, review point 7. A credential-update session has a short, deployment-defined lifetime that cannot be extended. | Peter |
+| 2026-12-12 | W1.2h, review point 8. Loss of the final update response leaves a committed change intact. The client treats the outcome as indeterminate. Recovery is outside this model. Peter suggested delivering the outcome when the client next comes online. | Peter |

@@ -223,6 +223,8 @@ For OPAQUE, the server reserves an attempt under A1 before releasing KE2. It bin
 
 After the change, the existing update keys may be used solely to protect and process the final update response under §Erasure. A failed change preserves the current credential record and generation. Accounting and replay rules still apply.
 
+**Unconfirmed credential update.** Loss of the final credential-update response does not reverse a committed credential change. The client treats the outcome of an unconfirmed update as indeterminate. Recovery from an indeterminate outcome is outside the present security model.
+
 **Request and response state.** The server enforces A2 and retains replay entries as specified in §Clock. It atomically enforces single use of FIDO2 challenge tokens until expiry. At-most-once external effects require a separate guarantee linking acceptance to the external operation.
 
 The client distinguishes pending authentication runs, established sessions and pending service requests. Under G4, it matches each authenticated response to the pending request by peer, context, mode, nonce and applicable session. Acceptance consumes the entry.
