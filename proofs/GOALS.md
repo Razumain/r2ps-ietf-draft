@@ -190,9 +190,25 @@ The FIDO2 key exchange remains subject to gaps 7 and 11. Identification of pendi
 
 ### State
 
-**W1.2h partial draft.** Reservation lifecycle moved from §Erasure at Peter's request.
+**W1.2h proposal for Peter's review.**
 
-**Reservation closure.** Under A1 the server closes an OPAQUE reservation on finalization, expiry or cancellation, including invalidation by an epoch or credential generation change. A closed reservation cannot be used again. The server preserves the accounting and replay state required by A1 and A2. Expiry alone resets neither tally. The erasure of temporary cryptographic state is governed by §Erasure. (G5 and G7, PLAN §§5.4 and 7.4.)
+**A7, state consistency and persistence.** All R2PS server instances act as one logical server. The state store supports atomic updates across related records. Concurrent operations on that state take effect in an order consistent with real time. Committed state remains available until the applicable rules permit replacement, expiry or erasure. Server restart and recovery after restart are outside the model.
+
+A7 is an operational assumption owned by the WSCA operator. G1, G5, G7 and G8 rely on consistent state across concurrent exchanges.
+
+**Replay protection.** Under A2 the server atomically checks and records `(context, client_id, nonce)` and retains the entry as specified in §Clock. A claim that an external service operation occurs at most once requires a separate guarantee linking request acceptance to the external effect.
+
+**OPAQUE attempts and reservations.** The server maintains the A1 tallies and current epoch for each credential generation. Before releasing KE2, it atomically reserves an attempt. Repeating the same reservation does not create another charge. Each reservation identifies the context, credential generation, epoch, pending run and expiry. The server charges each attempt at most once per tally.
+
+Finalization, expiry or cancellation closes the reservation. A closed reservation cannot be reused. The server preserves the accounting and replay state required by A1 and A2. Expiry alone resets neither tally. When the credential administrator authorizes a temporary unlock, the server resets N, preserves K and the credential generation, starts a new epoch and cancels reservations from the previous epoch. §Erasure governs temporary secrets.
+
+**Credential changes.** The server tracks whether each credential slot is empty, active, temporarily locked or permanently blocked. First enrolment, update and re-registration after a permanent block each establish a new credential generation.
+
+The server checks the slot state, expected generation and required authorization, consumes the applicable authorization, installs the new record and invalidates outstanding logins, challenges, reservations and updates for the previous generation in one logical commit. A failed change preserves the current credential record and generation. Accounting and replay rules still apply. The update response uses the existing protected exchange.
+
+**Sessions and challenges.** The server binds each 2FA session to its security context and client and tracks expiry and any task restrictions. It enforces single use of FIDO2 challenge tokens atomically, retaining the state needed to reject reuse until expiry.
+
+The full G7 claim depends on A3. Open specification dependencies concern session binding (gap 1), update scope (gap 3), challenge consumption (gap 6), pending OPAQUE login identification (gap 12) and registration accounting (gap 13). (Draft *Inner JWS object*, L261–262, *create_session*, L386–412 and L565–569, *2fa_registration*, L414–434 and L641–651, *2fa_update*, L443–445, and *OPAQUE protocol*, L469–510. PLAN §§2, 5.4 and 7.4.)
 
 ### Assumptions
 
