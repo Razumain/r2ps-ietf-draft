@@ -14,7 +14,7 @@ Review status is recorded per sub-task. A1–A3 and TM-1–TM-3 below retain the
 
 ### Parties
 
-**W1.2a proposal for Peter's review.** A security context identifies a service scope and its key bindings. A client is identified by `client_id` within that context. Two contexts may use the same local identifier. The following inventory assigns operations and key material to logical roles. A deployment may place several roles on one device or service. (Draft `fc13cd4`, *Definitions*, L135–142; *Bootstrapping the protocol*, L178–184; *1FA mode*, L218–231. PLAN §2, G8.)
+**W1.2a approved by Peter on 2026-12-12.** A security context identifies a service scope and its key bindings. A client is identified by `client_id` within that context. Two contexts may use the same local identifier. The following inventory assigns operations and key material to logical roles. A deployment may place several roles on one device or service. (Draft `fc13cd4`, *Definitions*, L135–142; *Bootstrapping the protocol*, L178–184; *1FA mode*, L218–231. PLAN §2, G8.)
 
 **Key custody and use.** For each private or secret key, the model distinguishes the component that holds the key, the party that authorizes its use, and the callers that can invoke specific operations under the applicable conditions. The ability to invoke an operation does not imply access to the raw key material. Key extraction is a separate event in which a party obtains that material outside the boundary protecting the key. (PLAN §5.2.)
 
