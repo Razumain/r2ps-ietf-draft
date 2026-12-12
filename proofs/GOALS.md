@@ -78,6 +78,8 @@ These are proposed requirements for the reviewed variant. Session binding depend
 
 **Out-of-band authority.** The out-of-band authority issues authorization data for the registration of a second factor and arranges its delivery through a mechanism external to R2PS. Issuance, delivery and authorization strength are governed by A3. (Draft *Bootstrapping the protocol*, L184, and *2fa_registration*, L414–434.)
 
+**Administrator.** The administrator may authorize the WSCA to lift a temporary credential lock under A1 only when WSCA policy permits it. Each unlock is subject to the administrator authentication and audit requirements of A3. (PLAN §§7.4 and 15.)
+
 ### Assumptions
 
 **A1, online guessing policy.** The guess limit is WSCA policy, not a protocol requirement. These are the recommendations Peter decided on 2026-12-11 (PLAN §7.4):
