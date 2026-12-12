@@ -441,3 +441,4 @@ proofs/
 | 2026-12-12 | W1.2a, party 4 of 9. Approved the FIDO authenticator description. The client application relays registration to the WSCA. WebAuthn assertion signing and request JWS signing are distinct logical roles in both the platform and roaming profiles. | Peter |
 | 2026-12-12 | W1.2a, all parties. Model access to specific key operations separately from access to raw key material. Treat extraction as an explicit event. | Peter |
 | 2026-12-12 | W1.2a, party 5 of 9. Approved the R2PS server description in GOALS §Parties at `6f45bb5`, with the shared distinction between key custody, operation access and extraction. | Peter |
+| 2026-12-12 | W1.2a, party 6 of 9. Approved the HSM backend description. Depending on the deployment, the HSM may protect both R2PS protocol keys and application-specific service keys. Their logical roles remain distinct. | Peter |
