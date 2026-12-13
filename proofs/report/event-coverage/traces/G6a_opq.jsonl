@@ -1,0 +1,4 @@
+{"schema":"r2ps-trace-1.1","layer":"L1","case":"G6a/opq"}
+{"view":0,"internal":{"at":0,"id":1,"event":"ConfigBound","actor":"server","ctx":"c0","outcome":"ok","reason":null,"fields":{"endpoint":"server0","peer":1,"version":1,"keys":1,"modes":1,"suites":1},"facts":{}}}
+{"view":1,"internal":{"at":1,"id":2,"event":"DBLeak","actor":"server","ctx":"c0","outcome":"ok","reason":null,"fields":{"ctx":"c0","snapshot":null},"facts":{}}}
+{"view":0,"internal":{"at":2,"id":3,"event":"TrustChecked","actor":"server","ctx":"c0","outcome":"ok","reason":null,"fields":{"endpoint":"server0","contract":"scope","target":1,"evidence":1,"ok":true},"facts":{"before":0,"at":0,"after":0,"calls":0,"aliasEqual":true,"extraction":false,"keyKnown":false,"targetKnown":false,"passive":true}}}

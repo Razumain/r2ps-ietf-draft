@@ -1,0 +1,2 @@
+{"schema":"r2ps-trace-1.1","layer":"L1","case":"G5other/opq/independent"}
+{"view":1,"internal":{"at":1,"id":1,"event":"EvaluationReleased","actor":"server","ctx":"c0","outcome":"ok","reason":null,"fields":{"charge":1,"output":null},"facts":{"distinct":true,"next":true,"charged":0}}}
