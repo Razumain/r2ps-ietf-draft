@@ -43,6 +43,12 @@ structure Input where
   revoker : Option Peer := none
   installAuthority : Bool := false
   source : Source := .login
+  changeKind : ChangeKind := .first
+  blockPermit : Bool := false
+  /-- The W5.10a one-step installation control has an external first round. -/
+  externalRound : Bool := false
+  /-- Presentation order only. The frozen W5.10b replay uses its original order. -/
+  aligned : Bool := true
   deriving Inhabited
 
 def reserve : Action := ⟨0⟩
@@ -54,11 +60,20 @@ def revoke : Action := ⟨5⟩
 def install : Action := ⟨6⟩
 def terminate : Action := ⟨7⟩
 def service : Action := ⟨8⟩
+def beginChange : Action := ⟨9⟩
+def cancelChange : Action := ⟨10⟩
+def timeout : Action := ⟨11⟩
+def block : Action := ⟨12⟩
+
+abbrev Offer := ChangeKind × Run × Time × Option Session
 
 structure Work where
   generation : Generation := ⟨0⟩
   pending : Option (Run × Time × Bool) := none
   blocked : Bool := false
+  enrolled : Bool := true
+  offers : List Offer := []
+  seen : List Run := []
   deriving Inhabited
 
 structure Store where
@@ -113,7 +128,7 @@ def authMode (d : At) : Bool :=
     d.x.q.mode == .one && d.x.q.session.isNone
   else true
 
-def adminAction (d : At) := d.x.act == unlock || d.x.act == revoke
+def adminAction (d : At) := d.x.act == unlock || d.x.act == revoke || d.x.act == timeout || d.x.act == block
 
 def replayCheck (d : At) :=
   !d.adminAction && d.x.checks && d.x.q.peer == peer && d.x.q.iat.val ≤ d.now.val &&
@@ -126,7 +141,7 @@ def protocol (d : At) : Bool :=
     (d.x.act != terminate || (d.x.q.mode == .two && d.pre.sid.any (fun (id,b) =>
       d.x.q.session == some id && b.subject == d.s && !d.pre.dead.contains id && d.now < b.expires))))
 
-def usable (d : At) := d.protocol && !d.slot.blocked
+def usable (d : At) := d.protocol && !d.slot.blocked && d.slot.enrolled
 
 def quota (d : At) := d.pre.short < 2 && d.inc.charged ≤ budget d.before.h
 
@@ -149,10 +164,21 @@ def bound (d : At) :=
 
 def success (d : At) := d.bound && d.x.verified
 
-def closed (d : At) :=
-  (d.bound && !d.x.verified) || (d.usable && d.x.act == closeRun && d.matching)
+def sessionTimedOut (d : At) :=
+  d.protocol && d.x.act == timeout && d.pre.sid.any (fun (id,b) =>
+    d.x.q.session == some id && b.subject == d.s && b.expires ≤ d.now)
 
-def blocked (d : At) := d.opaqueSlot && d.closed && d.before.charged ≥ 4
+def timedOut (d : At) :=
+  d.protocol && d.x.act == timeout && !d.sessionTimedOut &&
+    d.slot.pending.any (fun (r,expiry,_) => d.x.run == r && expiry ≤ d.now)
+
+def explicitBlock (d : At) :=
+  d.protocol && d.x.act == block && d.x.blockPermit && !d.opaqueSlot && d.slot.enrolled
+
+def closed (d : At) :=
+  (d.bound && !d.x.verified) || (d.usable && d.x.act == closeRun && d.matching) || d.timedOut
+
+def blocked (d : At) := (d.opaqueSlot && d.closed && d.before.charged ≥ 4) || d.explicitBlock
 
 def freed (d : At) :=
   d.usable && d.opaqueSlot && d.x.act == unlock && d.x.admin == some (d.s, d.before.interval, d.lock) &&
@@ -160,7 +186,45 @@ def freed (d : At) :=
 
 def revoked (d : At) := d.protocol && d.x.act == revoke && d.x.revoker == some peer
 
-def installed (d : At) := d.protocol && d.x.act == install && d.x.installAuthority
+def changeMode (d : At) :=
+  if d.x.changeKind == .update then
+    d.x.q.mode == .two && d.pre.sid.any (fun (id,b) =>
+      d.x.q.session == some id && b.subject == d.s && b.purpose.val == 1 &&
+      !d.pre.dead.contains id && d.now < b.expires)
+  else d.x.q.mode == .one && d.x.q.session.isNone
+
+def changeBranch (d : At) : Bool :=
+  match d.x.changeKind with
+  | .first => !d.slot.enrolled
+  | .update => d.slot.enrolled && !d.slot.blocked
+  | .recovery => d.slot.enrolled && d.slot.blocked
+
+def changeExpiry (d : At) : Time :=
+  ⟨d.now.val + if d.x.changeKind == .update then 5 else 10⟩
+
+def begun (d : At) :=
+  d.protocol && d.x.act == beginChange && d.changeMode && d.changeBranch &&
+    !d.slot.seen.contains d.x.run &&
+    (d.x.changeKind != .update || (d.slot.offers.isEmpty &&
+      d.pre.sid.any (fun (_,b) => d.changeExpiry ≤ b.expires)))
+
+def matchesOffer (d : At) (offer : Offer) :=
+  let (kind,run,_,session) := offer
+  kind == d.x.changeKind && run == d.x.run && session == d.x.q.session
+
+def matchingChange (d : At) :=
+  d.changeMode && d.slot.offers.any d.matchesOffer
+
+def validChange (d : At) :=
+  d.changeMode && d.changeBranch &&
+    d.slot.offers.any (fun offer => d.matchesOffer offer && d.now < offer.2.2.1)
+
+def installed (d : At) := d.protocol && d.x.act == install &&
+  (d.x.installAuthority && (d.validChange || (d.x.externalRound && d.slot.offers.isEmpty)))
+
+def cancelled (d : At) :=
+  d.protocol && d.matchingChange &&
+    (d.x.act == cancelChange || (d.x.act == install && !d.installed))
 
 def old (d : At) := d.pre.sid.map Prod.fst
 
@@ -182,7 +246,7 @@ def binding (d : At) : Binding :=
    ⟨d.now.val + if d.updating then 5 else 40⟩, ⟨d.i⟩, ⟨d.i⟩⟩
 
 def ending (d : At) :=
-  d.revoked || (d.sameSlot && (d.blocked || d.installed)) ||
+  d.revoked || (d.sameSlot && (d.blocked || d.installed || (d.cancelled && d.x.changeKind == .update))) ||
     (d.protocol && d.x.act == terminate && d.sameSlot && d.x.q.session == d.old) || d.admitted ||
     d.pre.sid.any (fun (_, b) => b.expires ≤ d.now)
 
@@ -197,7 +261,8 @@ def served (d : At) :=
   (if d.x.q.mode = .one then d.x.q.session.isNone else d.x.q.session.any d.live)
 
 def ok (d : At) := d.issued || d.admitted || (d.closed && d.x.act == closeRun) || d.freed || d.revoked ||
-  d.installed || d.served || (d.protocol && d.x.act == terminate && d.sameSlot && d.x.q.session == d.old)
+  d.installed || d.served || ((d.protocol && d.x.act == terminate && d.sameSlot && d.x.q.session == d.old) ||
+  d.begun || d.explicitBlock || d.timedOut || d.sessionTimedOut)
 
 def rotate (d : At) := d.opaqueSlot && (d.installed || d.success)
 def release (d : At) := d.opaqueSlot && d.issued
@@ -208,17 +273,31 @@ def nextCount (d : At) :=
 
 def updateWork (d : At) (m : Mechanism) : Work :=
   let w := work d.pre m
-  if d.revoked then { w with pending := none }
+  if d.revoked then { w with pending := none, offers := [], seen := [] }
   else if m ≠ d.x.mech then w
   else if d.installed then { generation := ⟨w.generation.val + 1⟩ }
   else if d.issued then { w with pending := some (d.fresh, d.exp, d.x.update) }
-  else if d.success || d.closed || d.freed then
-    { w with pending := none, blocked := w.blocked || d.blocked }
+  else if d.success || d.closed || d.freed || d.explicitBlock then
+    { w with pending := none, blocked := w.blocked || d.blocked,
+             offers := if d.blocked then [] else w.offers }
+  else if d.begun then
+    { w with offers := (d.x.changeKind,d.x.run,d.changeExpiry,d.x.q.session) :: w.offers,
+             seen := d.x.run :: w.seen }
+  else if d.cancelled then { w with offers := w.offers.filter (!d.matchesOffer ·) }
+  else if d.sessionTimedOut || (d.x.act == terminate && d.ending && d.protocol) then
+    { w with offers := [] }
   else w
 
 def nextSession (d : At) : Option (Session × Binding) :=
   if d.admitted then some (d.newId, d.binding)
   else if d.ending then none else d.pre.sid
+
+/-- As in w5f-step, invalidation retires the stored run even when the
+local command has no run number or targets the other slot on revocation. -/
+def retiredRuns (d : At) : List Challenge :=
+  if d.revoked || d.explicitBlock || (!d.opaqueSlot && d.installed) then
+    d.pre.fido.pending.toList.map (fun p => ⟨p.1.val⟩)
+  else []
 
 def post (d : At) : Store :=
   { config := d.pre.config, now := d.now, opq := d.updateWork .opq, fido := d.updateWork .fido,
@@ -226,12 +305,12 @@ def post (d : At) : Store :=
       else if d.release then some d.charge else d.pre.held,
     count := d.nextCount,
     short := if d.rotate || d.freed then 0 else if d.release then d.pre.short + 1 else d.pre.short,
-    epoch := if d.freed then d.pre.epoch + 1 else d.pre.epoch,
+    epoch := if d.freed then d.pre.epoch + 1 else if d.opaqueSlot && d.installed then 0 else d.pre.epoch,
     uses := if d.ending then 0 else if d.served && d.x.q.session.isSome then d.pre.uses + 1 else d.pre.uses,
     sid := d.nextSession, revoked := d.pre.revoked || d.revoked,
     replay := if d.replayCheck then d.x.q.nonce :: d.pre.replay else d.pre.replay,
     dead := d.affected ++ d.pre.dead,
-    spent := if !d.opaqueSlot && (d.success || d.closed) then d.ch :: d.pre.spent else d.pre.spent }
+    spent := if !d.opaqueSlot && (d.success || d.closed) then d.ch :: d.pre.spent else d.retiredRuns ++ d.pre.spent }
 
 end At
 
@@ -259,36 +338,67 @@ def frame (d : At) : Term := ⟨d.ok.toNat⟩
 The server checks the target registration and, for unlock, the slot and
 generation. Evidence i identifies the same input as authorization i. -/
 def authorityTarget (d : At) : Target :=
-  if d.x.act == unlock then
+  if d.x.act == unlock || d.x.act == block || d.x.act == timeout then
     ⟨peer.ctx,some peer.client,some peer.reg,⟨1⟩,some d.s.slot,some d.s.generation,⟨d.lock.val⟩⟩
   else ⟨peer.ctx,some peer.client,some peer.reg,⟨2⟩,none,none,⟨peer.reg.val⟩⟩
 
 def authorityChecked (d : At) :=
   d.x.checks && (if d.x.act == unlock then
     d.x.expected == d.slot.generation && d.x.admin == some (d.s,d.before.interval,d.lock)
+    else if d.x.act == block then d.x.expected == d.slot.generation && d.x.blockPermit
+    else if d.x.act == timeout then d.x.expected == d.slot.generation
     else d.x.act == revoke && d.x.revoker == some peer)
+
+/-- Reorder independent occurrences without changing their identifiers or membership. -/
+def layout (aligned : Bool) (a b : List (Nat × Event)) :=
+  if aligned then b ++ a else a ++ b
+
+@[simp]
+theorem mem_layout {x aligned a b} : x ∈ layout aligned a b ↔ x ∈ a ∨ x ∈ b := by
+  cases aligned <;> simp [layout, or_comm]
+
+def previous (d : At) := if d.slot.enrolled then some d.s.generation else none
+def closeOutcome (d : At) : Outcome :=
+  if d.timedOut then .expiry else if d.x.act == closeRun then .cancel else .failure
+
+def lockReached (d : At) := d.release && d.post.short == 2 && !d.post.opq.blocked
 
 def events (d : At) : List (Nat × Event) :=
   emit (!d.adminAction) 0 (.RequestReceived peer.server default default) ++
   emit d.adminAction 0 (.TrustChecked ⟨1⟩ ⟨3⟩ d.authorityTarget ⟨d.i⟩ d.authorityChecked) ++
   emit true 1 (.PolicyApplied peer d.x.act d.oid d.ok d.displaced) ++
   emit d.replayCheck 2 (.ReplayRecorded d.oid peer.ctx peer.client d.x.q.nonce d.x.q.iat d.now) ++
+  layout d.x.aligned (
   emit d.release 3 (.AttemptReserved d.charge d.before d.inc) ++
   emit d.release 4 (.EvaluationReleased d.charge ⟨d.i⟩) ++
-  emit (d.opaqueSlot && d.closed) 5 (.AttemptSettled d.prior .failure d.before d.before) ++
+  emit (d.opaqueSlot && d.closed) 5 (.AttemptSettled d.prior d.closeOutcome d.before d.before) ++
+  emit (d.opaqueSlot && d.success) 21 (.KE3Checked d.s d.x.run true) ++
   emit (d.opaqueSlot && d.success) 6 (.AttemptSettled d.prior .success d.before d.nextCount) ++
+  layout d.x.aligned (
   emit d.success 7 (.FactorCompleted d.s d.x.run ⟨d.i⟩ ⟨d.i⟩) ++
-  emit (!d.opaqueSlot && d.issued) 8 (.ChallengeIssued d.s d.fresh ⟨d.i⟩ ⟨d.i⟩ d.exp) ++
+  emit (!d.opaqueSlot && d.issued) 8 (.ChallengeIssued d.s d.fresh ⟨d.i⟩ ⟨d.i⟩ d.exp)) (
   emit (!d.opaqueSlot && d.success) 9 (.AssertionAccepted d.oid d.s d.x.run d.ch d.key
-    default default true true) ++
+    default default true true)) ++
   emit d.invalid 10 (.ChallengeInvalidated d.ch default) ++
+  -- Both rows carry the same atomic pre- and post-counts.
+  emit (d.x.aligned && d.freed && d.pre.held.isSome) 20
+    (.AttemptSettled d.prior .cancel d.before d.lifted) ++
   emit d.freed 11 (.AdminUnlock d.s d.lock d.auth) ++
   emit d.freed 12 (.BudgetReopened d.s default d.before d.lifted) ++
   emit d.revoked 13 (.ClientRevoked peer d.auth) ++
+  emit d.begun 22 (.ChangeStarted peer d.s.slot d.x.run d.x.changeKind d.previous
+    (d.x.q.session.map Authority.session)) ++
+  emit d.cancelled 23 (.ChangeClosed peer d.s.slot d.x.run d.x.changeKind .cancel) ++
+  emit d.installed 24 (.GenerationChange peer d.s.slot d.x.run d.x.changeKind d.previous
+    ⟨d.s.generation.val+1⟩ ⟨d.i⟩ (if let some sid := d.x.q.session then .session sid
+      else .grant ⟨d.x.run.val⟩)) ++
+  emit (d.blocked && !d.slot.blocked) 25 (.Block d.s default) ++
+  emit d.lockReached 26 (.Lock d.s d.lock none))
+  (layout d.x.aligned (
   -- Same server endpoint and session material class as Transport.Example.finalReply.
   emit (d.ending && d.old.isSome) 14 (.Erase ⟨1⟩ ⟨(d.old.getD default).id⟩ ⟨1⟩
-    (some ⟨(d.old.getD default).id⟩)) ++
-  emit (d.ending && d.old.isSome) 15 (.SessionEnded (d.old.getD default) default d.now) ++
+    (some ⟨(d.old.getD default).id⟩))) (
+  emit (d.ending && d.old.isSome) 15 (.SessionEnded (d.old.getD default) default d.now))) ++
   emit d.admitted 16 (.SessionCreated d.newId d.binding) ++
   emit d.served 17 (.ServiceAccepted d.oid d.x.q none d.now) ++
   emit true 18 (.Observation default d.oid d.frame) ++
@@ -495,7 +605,7 @@ theorem checked (d : At) (h : d.ok = true) : d.protocol = true := by
   cases ht : d.protocol
   case true => rfl
   simp [At.ok, At.admitted, At.success, At.closed, At.bound, At.freed, At.installed,
-    At.revoked, At.served, At.issued, At.usable, ht] at h
+    At.revoked, At.served, At.issued, At.usable, At.begun, At.timedOut, At.explicitBlock, At.sessionTimedOut, ht] at h
 
 theorem remembered (d : At) : recorded d := by
   intro h
@@ -619,6 +729,36 @@ theorem reopens {p n} {i : Index} (h : applies i.val n) (hf : (step p i.val).fre
   refine row.mpr ⟨h.1,h.2,12,?_,rfl⟩
   simp [At.events,emitted,hf]
 
+theorem held_owner (p : Nat → Input) (i : Nat) (c : Charge)
+    (h : (state p i).held = some c) : c.subject = subj (state p i) .opq := by
+  induction i with
+  | zero => simp [state] at h
+  | succ i ih =>
+    let d := step p (i+1)
+    change d.post.held = some c at h
+    change c.subject = subj d.post .opq
+    simp only [At.post] at h
+    split at h
+    · contradiction
+    rename_i hn
+    simp [At.rotate] at hn
+    have same : subj d.post .opq = subj d.pre .opq := by
+      by_cases hm : d.x.mech = .opq
+      · have hi : d.installed = false := by
+          have ho : d.opaqueSlot := by simp [At.opaqueSlot,hm]
+          exact (hn.1.1.2 ho).1
+        simp [subj,work,At.post,At.updateWork,hm,hi,hn.1.1.1]
+        repeat' split
+        all_goals rfl
+      · simp [subj,work,At.post,At.updateWork,Ne.symm hm,hn.1.1.1]
+    rw [same]
+    split at h
+    · rename_i hr
+      have hm : d.x.mech = .opq := by simpa [At.opaqueSlot] using (Bool.and_eq_true_iff.mp hr).1
+      cases h
+      simp [At.charge,At.s,hm]
+    exact ih h
+
 theorem accounting (ext p n s) (enabled : (candidate ext p n).opaqueEnabled s = true) :
     Policy.Opaque (candidate ext p n) (history p n) s where
   pi2 := by
@@ -663,11 +803,25 @@ theorem accounting (ext p n s) (enabled : (candidate ext p n).opaqueEnabled s = 
     rw [show (32*i.val+12)/32 = i.val by omega]
     exact ⟨rfl,of_decide_eq_true (Bool.and_eq_true_iff.mp hf).2⟩
   pi4_close := by
-    intro i o c result a b h _ hn _
-    obtain ⟨_,_,k,hh,_⟩ := row.mp h
+    intro i o c result a b h hc hn nr
+    obtain ⟨pos,le,k,hh,_⟩ := row.mp h
     simp [At.events,emitted,hn] at hh
-    rcases hh with ⟨_,_,_,_,rfl,rfl⟩
-    rfl
+    rcases hh with ⟨_,_,_,_,rfl,rfl⟩ | ⟨⟨⟨_,hf⟩,held⟩,_,rfl,_,_,_⟩
+    · rfl
+    let d := step p i.val
+    have hm : d.x.mech = .opq := by
+      have ho := hf
+      simp [At.freed,At.opaqueSlot] at ho
+      exact ho.1.1.1.1.1.2
+    have owner : d.prior.subject = d.s := by
+      change d.pre.held.isSome = true at held
+      cases hq : d.pre.held with
+      | none => simp [hq] at held
+      | some q =>
+        simp [At.prior,hq,At.s,hm]
+        exact held_owner p (i.val-1) q hq
+    rw [← hc,owner] at nr
+    exact False.elim (nr ⟨_,_,_,_,reopens (i:=i) ⟨pos,le⟩ hf⟩)
   pi4_charge := by
     intro i o c a b h _
     obtain ⟨_,_,k,hh,_⟩ := row.mp h
@@ -781,9 +935,11 @@ theorem unlocks (ext p n) : Policy.Unlock (candidate ext p n) (history p n) wher
           simp [At.freed] at hf
           exact hf.1.1.1.1.2
         have nc : (step p i.val).closed = false := by
-          simp [At.closed,At.bound,At.finalizing,hact,unlock,closeRun,finish,decline]
+          simp [At.closed,At.bound,At.finalizing,hact,unlock,closeRun,finish,decline,At.timedOut,timeout]
+        have noBlock : (step p i.val).explicitBlock = false := by
+          simp [At.explicitBlock,hact,show unlock ≠ block by decide]
         simp [intact,At.post,At.updateWork,At.revoked,At.installed,At.blocked,nc,
-          hact,unlock,revoke,install,work]
+          hact,unlock,revoke,install,work,noBlock]
         repeat' split
         all_goals exact ⟨rfl,rfl⟩
       intro o' reason a' b' hh
@@ -827,7 +983,9 @@ theorem admissionFrame (d : At) (h : d.x.act = finish ∨ d.x.act = decline) (ho
   have hi := ho.1.1.2
   have he : (d.x.act == terminate) = false := by
     rcases h with h | h <;> simp [h,finish,decline,terminate]
-  simp [At.post,At.nextSession,At.ending,ha,hr,hi,he]
+  have hc : d.cancelled = false := by
+    rcases h with h | h <;> simp [At.cancelled,h,finish,decline,cancelChange,install]
+  simp [At.post,At.nextSession,At.ending,ha,hr,hi,he,hc]
 
 theorem displacement (ext p n) : Policy.Displacement (candidate ext p n) (history p n) where
   piO3 := by
@@ -877,7 +1035,8 @@ theorem confidential (ext p n) : Policy.Confidential (candidate ext p n) (histor
 open Transport.Example (req ans pending reply notConsumed)
 
 def sample (act : Action) (nonce : Nat) (run : Nat := 0) : Input :=
-  { act, mech := .opq, q := req .one nonce, run := ⟨run⟩ }
+  -- W5.10a/b control inputs retain the original renderer.
+  { act, mech := .opq, q := req .one nonce, run := ⟨run⟩, aligned := false }
 
 def publicCall (config : ModeMap) : At :=
   ⟨{ config }, sample service 1, 1⟩
@@ -951,7 +1110,7 @@ theorem release_commit (d : At) (hr : d.release = true) :
   have hs : d.success = false := by
     simp [At.success,At.bound,At.finalizing,ha,reserve,finish,decline]
   have hc : d.closed = false := by
-    simp [At.closed,At.bound,At.finalizing,ha,reserve,finish,decline,closeRun]
+    simp [At.closed,At.bound,At.finalizing,ha,reserve,finish,decline,closeRun,At.timedOut,timeout]
   have ht : d.rotate = false := by simp [At.rotate,hs,At.installed,ha,reserve,install]
   have hu : d.freed = false := by simp [At.freed,ha,reserve,unlock]
   have hv : d.revoked = false := by simp [At.revoked,ha,reserve,revoke]
@@ -1074,8 +1233,9 @@ theorem single (d : At) (u : Index) :
         (observe u) = if b then (observe u ⟨⟨d.i⟩, idAt d.i k, e⟩).toList else [] := by
     cases b <;> simp [emit]
     cases h : observe u ⟨⟨d.i⟩, idAt d.i k, e⟩ <;> simp [List.filterMap,h]
-  simp only [rows,At.events,List.map_append,List.filterMap_append,hide]
-  by_cases hu : (⟨d.i⟩ : Index) ≤ u <;> simp [observe,hu]
+  cases ha : d.x.aligned <;>
+    simp only [rows,At.events,At.layout,ha,Bool.false_eq_true,ite_true,ite_false,List.map_append,List.filterMap_append,hide] <;>
+    by_cases hu : (⟨d.i⟩ : Index) ≤ u <;> simp [observe,hu]
 
 theorem ordered (init p n u) :
     view init default (history p n) u = init ++ stream p n u := by
@@ -1244,9 +1404,10 @@ theorem chunk_from_events (p i wire u) :
         (piece p wire u) = if b then piece p wire u ⟨⟨d.i⟩, idAt d.i k, e⟩ else [] := by
     cases b <;> simp [emit]
   change (rows d).flatMap (piece p wire u) = if (⟨d.i⟩ : Index) ≤ u then chunk d wire else []
-  simp only [rows,At.events,List.map_append,List.flatMap_append,one]
   have tm : (step p d.i).now = d.now := rfl
-  by_cases hu : (⟨d.i⟩ : Index) ≤ u <;>
+  cases hl : d.x.aligned <;>
+    simp only [rows,At.events,At.layout,hl,Bool.false_eq_true,ite_true,ite_false,List.map_append,List.flatMap_append,one] <;>
+    by_cases hu : (⟨d.i⟩ : Index) ≤ u <;>
     cases ha : d.adminAction <;>
       simp [piece,Privacy.P4.copied,sources,PackageC.sourceTerms,metadata,hu,tm,ha,chunk]
 
@@ -1292,12 +1453,12 @@ theorem applied_admin_check (d : At) (h : d.freed ∨ d.revoked) :
     have ha := hu.1.1.1.1.2
     have hp := hu.1.1.1.1.1.1.1
     have hc := hu.1.1.1.2
-    simp [At.protocol,At.adminAction,ha,unlock,revoke] at hp
+    simp [At.protocol,At.adminAction,ha,unlock,revoke,timeout,block] at hp
     simp [At.adminAction,At.authorityChecked,ha,hc,hp]
   · simp [At.revoked] at hr
     obtain ⟨⟨hp,ha⟩,hc⟩ := hr
-    simp [At.protocol,At.adminAction,ha,revoke,unlock] at hp
-    simp [At.adminAction,At.authorityChecked,ha,hc,revoke,unlock,hp]
+    simp [At.protocol,At.adminAction,ha,revoke,unlock,timeout,block] at hp
+    simp [At.adminAction,At.authorityChecked,ha,hc,revoke,unlock,timeout,block,hp]
 
 /-- Short executions of the actual transition, using fresh nonces.
 Establishment and installation still use their external verifiers. -/
@@ -1323,7 +1484,7 @@ def fidoRun (verified : Bool) : Nat → Input
 
 def rotateRun : Nat → Input
   | 0 => sample reserve 1
-  | 1 => {sample install 2 with installAuthority := true}
+  | 1 => {sample install 2 with installAuthority := true, externalRound := true}
   | _ => sample finish 3 1
 
 theorem unlock_run :
@@ -1357,3 +1518,57 @@ theorem install_run :
     (step rotateRun 3).success = false := by decide +kernel
 
 end Statements.Joint.P4
+
+namespace Statements.Joint
+
+/-- A timeout settles the outstanding OPAQUE reservation without a refund,
+a new interval, a new lift or a change to the lock epoch. -/
+theorem timeout_accounting (d : At) (ho : d.opaqueSlot) (ht : d.timedOut) :
+    d.post.held = none ∧ d.post.opq.pending = none ∧ d.post.count = d.before ∧
+    d.post.epoch = d.pre.epoch ∧ d.post.short = d.pre.short ∧
+    (5,.AttemptSettled d.prior .expiry d.before d.before) ∈ d.events := by
+  have ha := ht
+  simp [At.timedOut] at ha
+  have act := ha.1.1.2
+  have hm : d.x.mech = .opq := by simpa [At.opaqueSlot] using ho
+  have hc : d.closed := by simp [At.closed,ht]
+  have hi : d.issued = false := by simp [At.issued,act,timeout,reserve]
+  have hn : d.installed = false := by simp [At.installed,act,timeout,install]
+  have hu : d.freed = false := by simp [At.freed,act,timeout,unlock]
+  have hs : d.success = false := by
+    simp [At.success,At.bound,At.finalizing,act,timeout,finish,decline]
+  have hr : d.revoked = false := by simp [At.revoked,act,timeout,revoke]
+  simp [At.events,emitted,At.closeOutcome,ht,At.post,At.updateWork,At.nextCount,
+        At.release,At.rotate,hi,hu,hs,hr,hn,hc,ho,hm]
+
+/-- A local block retires a pending FIDO run even when the command carries
+no challenge. No OPAQUE charge or lift can be consumed by this action. -/
+theorem fido_block (d : At) (hb : d.explicitBlock) :
+    d.post.fido.blocked ∧ d.post.fido.pending = none ∧ d.post.fido.offers = [] ∧
+    d.post.opq = d.pre.opq ∧ d.post.count = d.before ∧
+    (d.sameSlot → d.post.sid = none) ∧
+    (∀ r t u, d.pre.fido.pending = some (r,t,u) → (⟨r.val⟩ : Challenge) ∈ d.post.spent) := by
+  have ha := hb
+  simp [At.explicitBlock] at ha
+  have act := ha.1.1.1.2
+  have ho := ha.1.2
+  have hm : d.x.mech = .fido := by
+    cases he : d.x.mech <;> simp [At.opaqueSlot,he] at ho ⊢
+  have hi : d.issued = false := by simp [At.issued,act,block,reserve]
+  have hn : d.installed = false := by simp [At.installed,act,block,install]
+  have hu : d.freed = false := by simp [At.freed,ho]
+  have hs : d.success = false := by
+    simp [At.success,At.bound,At.finalizing,act,block,finish,decline]
+  have hc : d.closed = false := by
+    simp [At.closed,At.bound,At.finalizing,At.timedOut,act,block,finish,decline,closeRun,timeout]
+  have hr : d.revoked = false := by simp [At.revoked,act,block,revoke]
+  have no : d.admitted = false := by simp [At.admitted,hs]
+  simp [At.post,At.updateWork,At.nextCount,At.nextSession,At.ending,At.blocked,At.retiredRuns,
+        At.release,At.rotate,work,hi,hu,hs,hr,hn,hc,ho,hm,hb,no]
+  constructor
+  · intro yes never
+    simp [yes] at never
+  intro r t
+  constructor <;> intro h <;> simp [h]
+
+end Statements.Joint

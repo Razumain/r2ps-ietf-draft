@@ -375,3 +375,8 @@ import Statements
 #print axioms Statements.W510c.Auth.pairAnte
 #print axioms Statements.W510c.Auth.pairCases
 #print axioms Statements.W510c.Auth.origin
+
+#print axioms Statements.Joint.At.mem_layout
+#print axioms Statements.Joint.held_owner
+#print axioms Statements.Joint.timeout_accounting
+#print axioms Statements.Joint.fido_block

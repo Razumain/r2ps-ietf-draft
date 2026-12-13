@@ -312,3 +312,8 @@ Search before new proofs on `1e20007` for policy variants, decision logs and sta
 - Searched DyLean Trace and TraceRuntime and LeanDY SimpleAuth and TraceOperations. Reused the repository's typed histories and replay12 source binding since they already represent the W1.9 predicates and the exact exports.
 - Searched Community Books projects and Kestrel alists-light for lookup and replay results. Used the certified Package B cache and first-completion lemmas for the actual scoped receiver. Used the existing G9 public framing fixtures with a separate provider schedule.
 - Inspected Phase 4 P at 08e399f for cp-history, cp-linked-accept, cp-consumed-once and cp-local-disposition. Transfer of the continuous client history remains an explicit dependency. No Phase 4 files changed.
+
+## 2026-12-13 · W5.10d · Joint lifecycle and replay
+
+- Searched the [VCVio audit](report/reuse/W8.1-vcvio-audit.md), [LeanDY and DyLean review](report/reuse/W3.1-dsym-reuse.md), [DyLean spike](report/reuse/2026-12-13-w3.3-dylean-spike.md) and [protocol models](report/reuse/W1.1-reuse.md) for change, expiry and lifecycle transition support. These sources do not implement this registration state or replay schedule.
+- Checked Kestrel and Community Books reuse notes for list and event-order facts. Use Lean Std lists with the existing Joint membership and ordered-observer lemmas. Reuse W5.10a decisions, W5.10b fixed accounting evidence, and trace 1.2 readers. The ACL2 handler projections in C2 are a comparison boundary, external to this base.
