@@ -90,8 +90,10 @@ structure CredentialView where
   grantBinding : Grant → Principal × Ctx × Registration
   concludingReceipt : Occurrence → Occurrence
   validatedBytes : Occurrence → RecordId → Bytes
+  priorBytes : Index → Slot → Bytes
   storedBytes : Index → Slot → Bytes
   validatedCredentialId : Occurrence → ObjectRef
+  priorCredentialId : Index → Slot → ObjectRef
   installedCredentialId : Index → Slot → ObjectRef
   validRegistration : Index → Peer → Prop
   seenGeneration : Index → Slot → Generation → Prop
@@ -406,7 +408,13 @@ def G7optional :=
     ¬ v.change.replacementPower id ∧
     match l with
     | .revoke peer _ => ∀ j, i ≤ j → ¬ v.change.eligibleAfter j peer
-    | _ => (v.change.after i s).map Prod.fst = (v.change.before i s).map Prod.fst
+    | _ =>
+      (v.change.otherCause i s ∧ v.change.otherAuthorized i s ∧
+        ∃ w x, w ≠ id ∧ v.change.writeAt i w x ∧ x.slot = s ∧ v.change.authorizedAtCommit i x.auth) ∨
+      (v.change.after i s = v.change.before i s ∧
+        (∀ g r, v.change.before i s = some (g, r) →
+          v.change.storedBytes i s = v.change.priorBytes i s ∧
+          v.change.installedCredentialId i s = v.change.priorCredentialId i s))
 
 /-- The receiving context is supplied independently of the payload peer. -/
 def boundPeer : Event → Option Peer
@@ -694,8 +702,10 @@ def credential (f : Factor) (k : ChangeKind) (commit : Bool) : CredentialView wh
   grantBinding _ := (⟨0⟩, ⟨0⟩, ⟨0⟩)
   concludingReceipt _ := ⟨4⟩
   validatedBytes _ _ := ⟨[9]⟩
+  priorBytes _ _ := ⟨[9]⟩
   storedBytes _ _ := ⟨[9]⟩
   validatedCredentialId _ := ⟨12⟩
+  priorCredentialId _ _ := ⟨12⟩
   installedCredentialId _ _ := ⟨12⟩
   permanentBlock _ sub := k = .recovery ∧ sub = subject f
   seenGeneration _ s g := s = slot f ∧ old k = some g

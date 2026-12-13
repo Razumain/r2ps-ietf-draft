@@ -2,6 +2,7 @@ import Statements.TransportCases
 import Statements.Privacy
 import Statements.G5
 import Statements.Change
+import Statements.Unlock
 
 /-! Common quantifiers, GOALS L658. This is a signature for the future
     model adapter. In particular no default choice of reachable histories
@@ -328,4 +329,56 @@ theorem twoFAControls :
     contradiction
 
 end BindingWitness
+namespace CredentialControls
+open W789 W789.Witness UnlockWitness
+
+/-- Only the unlock is a lifecycle event in the atomic PI-O1 example.
+The credential-store log is independent of that event. -/
+def observed (bytes : Bytes) (writer : Option Occurrence) : W789.View :=
+  let v := view .opq .update false
+  {v with change := {v.change with
+    storedBytes := fun _ _ => bytes
+    otherCause := fun _ _ => writer.isSome = true
+    otherAuthorized := fun _ _ => writer.isSome = true
+    writeAt := fun i w x => i = ⟨1⟩ ∧ writer = some w ∧ x = target .opq .update
+    authorizedAtCommit := fun i auth => i = ⟨1⟩ ∧ auth = authority .update }}
+
+theorem unlockOnly (bytes writer i id p s l)
+    (h : LifeAt (observed bytes writer) atomic i id p s l) :
+    i = ⟨1⟩ ∧ id = ⟨1⟩ ∧ s = slot .opq ∧ l = lift .opq := by
+  obtain ⟨_,_,hs,evt⟩ := h
+  change s = slot .opq at hs
+  cases l <;> simp [Has,atomic,lockOpq,reopen,lift,Life.event] at evt
+  obtain ⟨rfl,rfl,rfl,rfl,rfl⟩ := evt
+  exact ⟨rfl,rfl,hs,rfl⟩
+
+theorem pureUnlock (ext : PolicyFacts) :
+    Policy.Unlock (adminPolicy ext) atomic ∧ G7optional (observed ⟨[9]⟩ none) atomic := by
+  refine ⟨(atomicUnlock ext).2,?_⟩
+  intro i id p s l h
+  obtain ⟨rfl,rfl,rfl,rfl⟩ := unlockOnly _ _ _ _ _ _ _ h
+  exact ⟨fun h => h,.inr ⟨rfl,fun _ _ _ => ⟨rfl,rfl⟩⟩⟩
+
+theorem changedBytesIff (writer : Option Occurrence) :
+    G7optional (observed ⟨[10]⟩ writer) atomic ↔
+      ∃ w, writer = some w ∧ w ≠ ⟨1⟩ := by
+  constructor
+  · intro h
+    have result := (h ⟨1⟩ ⟨1⟩ (peer 0) (slot .opq) (lift .opq)
+      ⟨rfl,trivial,rfl,by decide +kernel⟩).2
+    rcases result with ⟨_,_,w,x,ne,⟨_,hw,_⟩,_⟩ | ⟨_,keep⟩
+    · exact ⟨w,hw,ne⟩
+    · exact ((by decide : (⟨[10]⟩ : Bytes) ≠ ⟨[9]⟩) (keep ⟨0⟩ ⟨8⟩ rfl).1).elim
+  · rintro ⟨w,rfl,ne⟩ i id p s l h
+    obtain ⟨rfl,rfl,rfl,rfl⟩ := unlockOnly _ _ _ _ _ _ _ h
+    exact ⟨fun h => h,.inl ⟨rfl,rfl,w,target .opq .update,ne,⟨rfl,rfl,rfl⟩,rfl,rfl,rfl⟩⟩
+
+theorem unlockControls :
+    (¬ G7optional (observed ⟨[10]⟩ none) atomic) ∧
+    G7optional (observed ⟨[10]⟩ (some ⟨3⟩)) atomic ∧
+    ¬ G7optional (observed ⟨[10]⟩ (some ⟨1⟩)) atomic := by
+  simp [changedBytesIff]
+
+end CredentialControls
+
 end Statements

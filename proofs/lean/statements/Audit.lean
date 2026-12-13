@@ -114,6 +114,10 @@ import Statements
 #print axioms Statements.BindingWitness.changedInterpretation
 #print axioms Statements.BindingWitness.twoFAFresh
 #print axioms Statements.BindingWitness.twoFAControls
+#print axioms Statements.CredentialControls.unlockOnly
+#print axioms Statements.CredentialControls.pureUnlock
+#print axioms Statements.CredentialControls.changedBytesIff
+#print axioms Statements.CredentialControls.unlockControls
 #print axioms Statements.Goals
 #print axioms Statements.TraceClaims
 #print axioms Statements.GameClaims
