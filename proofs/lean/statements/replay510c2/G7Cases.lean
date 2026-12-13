@@ -30,21 +30,21 @@ def cases : List Case := [
     ⟨1, .opq, "begin", 1, "enrol", 100, "begin", 0, 0, 0, 0, false, false, 0, 0, 1, 1, 1, 1, false, false, false, true, false, true, false, false, true, true⟩,
     ⟨2, .opq, "finalize", 1, "enrol", 100, "install", 0, 0, 1, 2, false, false, 0, 0, 1, 1, 1, 1, false, false, true, true, false, true, true, true, false, true⟩
    ],
-   [⟨⟨2⟩, ⟨24⟩, .GenerationChange home (localSlot .opq) ⟨5⟩ .first none ⟨5⟩ ⟨7⟩ (.grant ⟨5⟩)⟩], []⟩,
+   [⟨⟨2⟩, ⟨23⟩, .GenerationChange home (localSlot .opq) ⟨5⟩ .first none ⟨5⟩ ⟨7⟩ (.grant ⟨5⟩)⟩], []⟩,
   ⟨"G7first/platform", .commit,
    (include_str "../replay510/data/G7first_platform.jsonl"), (include_str "data/G7first_platform.psv"),
    [
     ⟨1, .fido, "begin", 1, "enrol", 100, "begin", 0, 0, 0, 0, false, false, 0, 0, 1, 1, 1, 1, false, false, false, true, false, true, false, false, true, true⟩,
     ⟨2, .fido, "finalize", 1, "enrol", 100, "install", 0, 0, 1, 2, false, false, 0, 0, 1, 1, 1, 1, false, false, true, true, false, true, true, true, false, true⟩
    ],
-   [⟨⟨2⟩, ⟨24⟩, .GenerationChange home (localSlot .fido) ⟨5⟩ .first none ⟨5⟩ ⟨7⟩ (.grant ⟨5⟩)⟩], []⟩,
+   [⟨⟨2⟩, ⟨23⟩, .GenerationChange home (localSlot .fido) ⟨5⟩ .first none ⟨5⟩ ⟨7⟩ (.grant ⟨5⟩)⟩], []⟩,
   ⟨"G7first/managed", .commit,
    (include_str "../replay510/data/G7first_managed.jsonl"), (include_str "data/G7first_managed.psv"),
    [
     ⟨1, .fido, "begin", 1, "enrol", 100, "begin", 0, 0, 0, 0, false, false, 0, 0, 1, 1, 1, 1, false, false, false, true, false, true, false, false, true, true⟩,
     ⟨2, .fido, "finalize", 1, "enrol", 100, "install", 0, 0, 1, 2, false, false, 0, 0, 1, 1, 1, 1, false, false, true, true, false, true, true, true, false, true⟩
    ],
-   [⟨⟨2⟩, ⟨24⟩, .GenerationChange home (localSlot .fido) ⟨5⟩ .first none ⟨5⟩ ⟨7⟩ (.grant ⟨5⟩)⟩], []⟩,
+   [⟨⟨2⟩, ⟨23⟩, .GenerationChange home (localSlot .fido) ⟨5⟩ .first none ⟨5⟩ ⟨7⟩ (.grant ⟨5⟩)⟩], []⟩,
   ⟨"G7update/opq", .commit,
    (include_str "../replay510/data/G7update_opq.jsonl"), (include_str "data/G7update_opq.psv"),
    [
@@ -53,7 +53,7 @@ def cases : List Case := [
     ⟨3, .opq, "begin", 2, "update", 100, "begin", 1, 1, 1, 1, false, false, 1, 1, 1, 1, 1, 1, false, false, false, true, false, true, false, false, true, true⟩,
     ⟨4, .opq, "finalize", 2, "update", 100, "install", 1, 1, 2, 2, false, false, 1, 0, 1, 1, 1, 1, false, false, true, true, true, false, true, true, false, true⟩
    ],
-   [⟨⟨4⟩, ⟨60⟩, .GenerationChange home (localSlot .opq) ⟨7⟩ .update (some ⟨5⟩) ⟨7⟩ ⟨11⟩ (.session ⟨home.ctx, 5⟩)⟩], []⟩,
+   [⟨⟨4⟩, ⟨57⟩, .GenerationChange home (localSlot .opq) ⟨7⟩ .update (some ⟨5⟩) ⟨7⟩ ⟨11⟩ (.session ⟨home.ctx, 5⟩)⟩], []⟩,
   ⟨"G7update/platform", .commit,
    (include_str "../replay510/data/G7update_platform.jsonl"), (include_str "data/G7update_platform.psv"),
    [
@@ -62,7 +62,7 @@ def cases : List Case := [
     ⟨3, .fido, "begin", 2, "update", 100, "begin", 1, 1, 1, 1, false, false, 1, 1, 1, 1, 1, 1, false, false, false, true, false, true, false, false, true, true⟩,
     ⟨4, .fido, "finalize", 2, "update", 100, "install", 1, 1, 2, 2, false, false, 1, 0, 1, 1, 1, 1, false, false, true, true, true, true, true, true, false, true⟩
    ],
-   [⟨⟨4⟩, ⟨58⟩, .GenerationChange home (localSlot .fido) ⟨7⟩ .update (some ⟨5⟩) ⟨7⟩ ⟨11⟩ (.session ⟨home.ctx, 5⟩)⟩], []⟩,
+   [⟨⟨4⟩, ⟨55⟩, .GenerationChange home (localSlot .fido) ⟨7⟩ .update (some ⟨5⟩) ⟨7⟩ ⟨11⟩ (.session ⟨home.ctx, 5⟩)⟩], []⟩,
   ⟨"G7update/managed", .commit,
    (include_str "../replay510/data/G7update_managed.jsonl"), (include_str "data/G7update_managed.psv"),
    [
@@ -71,7 +71,7 @@ def cases : List Case := [
     ⟨3, .fido, "begin", 2, "update", 100, "begin", 1, 1, 1, 1, false, false, 1, 1, 1, 1, 1, 1, false, false, false, true, false, true, false, false, true, true⟩,
     ⟨4, .fido, "finalize", 2, "update", 100, "install", 1, 1, 2, 2, false, false, 1, 0, 1, 1, 1, 1, false, false, true, true, true, true, true, true, false, true⟩
    ],
-   [⟨⟨4⟩, ⟨58⟩, .GenerationChange home (localSlot .fido) ⟨7⟩ .update (some ⟨5⟩) ⟨7⟩ ⟨11⟩ (.session ⟨home.ctx, 5⟩)⟩], []⟩,
+   [⟨⟨4⟩, ⟨55⟩, .GenerationChange home (localSlot .fido) ⟨7⟩ .update (some ⟨5⟩) ⟨7⟩ ⟨11⟩ (.session ⟨home.ctx, 5⟩)⟩], []⟩,
   ⟨"G7recover/opq", .commit,
    (include_str "../replay510/data/G7recover_opq.jsonl"), (include_str "data/G7recover_opq.psv"),
    [
@@ -87,7 +87,7 @@ def cases : List Case := [
     ⟨10, .opq, "begin", 5, "recover", 110, "begin", 1, 1, 1, 1, false, false, 0, 0, 1, 1, 1, 1, false, false, false, true, false, true, false, false, true, true⟩,
     ⟨11, .opq, "finalize", 5, "recover", 110, "install", 1, 1, 2, 2, false, false, 0, 0, 1, 1, 1, 1, false, false, true, true, false, false, true, true, false, true⟩
    ],
-   [⟨⟨5⟩, ⟨64⟩, .AdminUnlock ⟨home, (localSlot .opq), ⟨5⟩⟩ ⟨5⟩ ⟨13⟩⟩, ⟨⟨11⟩, ⟨141⟩, .GenerationChange home (localSlot .opq) ⟨13⟩ .recovery (some ⟨5⟩) ⟨7⟩ ⟨25⟩ (.grant ⟨13⟩)⟩], []⟩,
+   [⟨⟨5⟩, ⟨60⟩, .AdminUnlock ⟨home, (localSlot .opq), ⟨5⟩⟩ ⟨5⟩ ⟨13⟩⟩, ⟨⟨11⟩, ⟨133⟩, .GenerationChange home (localSlot .opq) ⟨13⟩ .recovery (some ⟨5⟩) ⟨7⟩ ⟨25⟩ (.grant ⟨13⟩)⟩], []⟩,
   ⟨"G7recover/platform", .commit,
    (include_str "../replay510/data/G7recover_platform.jsonl"), (include_str "data/G7recover_platform.psv"),
    [
@@ -95,7 +95,7 @@ def cases : List Case := [
     ⟨2, .fido, "begin", 1, "recover", 100, "begin", 1, 1, 1, 1, false, false, 0, 0, 1, 1, 1, 1, false, false, false, true, false, true, false, false, true, true⟩,
     ⟨3, .fido, "finalize", 1, "recover", 100, "install", 1, 1, 2, 2, false, false, 0, 0, 1, 1, 1, 1, false, false, true, true, false, true, true, true, false, true⟩
    ],
-   [⟨⟨3⟩, ⟨26⟩, .GenerationChange home (localSlot .fido) ⟨5⟩ .recovery (some ⟨5⟩) ⟨7⟩ ⟨9⟩ (.grant ⟨5⟩)⟩], []⟩,
+   [⟨⟨3⟩, ⟨25⟩, .GenerationChange home (localSlot .fido) ⟨5⟩ .recovery (some ⟨5⟩) ⟨7⟩ ⟨9⟩ (.grant ⟨5⟩)⟩], []⟩,
   ⟨"G7recover/managed", .commit,
    (include_str "../replay510/data/G7recover_managed.jsonl"), (include_str "data/G7recover_managed.psv"),
    [
@@ -103,14 +103,14 @@ def cases : List Case := [
     ⟨2, .fido, "begin", 1, "recover", 100, "begin", 1, 1, 1, 1, false, false, 0, 0, 1, 1, 1, 1, false, false, false, true, false, true, false, false, true, true⟩,
     ⟨3, .fido, "finalize", 1, "recover", 100, "install", 1, 1, 2, 2, false, false, 0, 0, 1, 1, 1, 1, false, false, true, true, false, true, true, true, false, true⟩
    ],
-   [⟨⟨3⟩, ⟨26⟩, .GenerationChange home (localSlot .fido) ⟨5⟩ .recovery (some ⟨5⟩) ⟨7⟩ ⟨9⟩ (.grant ⟨5⟩)⟩], []⟩,
+   [⟨⟨3⟩, ⟨25⟩, .GenerationChange home (localSlot .fido) ⟨5⟩ .recovery (some ⟨5⟩) ⟨7⟩ ⟨9⟩ (.grant ⟨5⟩)⟩], []⟩,
   ⟨"G7fail/opq/first", .failed,
    (include_str "../replay510/data/G7fail_opq_first.jsonl"), (include_str "data/G7fail_opq_first.psv"),
    [
     ⟨1, .opq, "begin", 1, "enrol", 100, "begin", 0, 0, 0, 0, false, false, 0, 0, 1, 1, 1, 1, false, false, false, true, false, true, false, false, true, true⟩,
     ⟨2, .opq, "cancel", 1, "enrol", 100, "abort", 0, 0, 0, 0, false, false, 0, 0, 1, 1, 1, 1, false, false, false, true, false, true, false, true, true, true⟩
    ],
-   [⟨⟨2⟩, ⟨24⟩, .ChangeClosed home (localSlot .opq) ⟨5⟩ .first .cancel⟩], []⟩,
+   [⟨⟨2⟩, ⟨23⟩, .ChangeClosed home (localSlot .opq) ⟨5⟩ .first .cancel⟩], []⟩,
   ⟨"G7fail/opq/update", .failed,
    (include_str "../replay510/data/G7fail_opq_update.jsonl"), (include_str "data/G7fail_opq_update.psv"),
    [
@@ -119,7 +119,7 @@ def cases : List Case := [
     ⟨3, .opq, "begin", 2, "update", 100, "begin", 1, 1, 1, 1, false, false, 1, 1, 1, 1, 1, 1, false, false, false, true, false, true, false, false, true, true⟩,
     ⟨4, .opq, "cancel", 2, "update", 100, "abort", 1, 1, 1, 1, false, false, 1, 0, 1, 1, 1, 1, false, false, false, true, true, true, false, true, true, true⟩
    ],
-   [⟨⟨4⟩, ⟨60⟩, .ChangeClosed home (localSlot .opq) ⟨7⟩ .update .cancel⟩], []⟩,
+   [⟨⟨4⟩, ⟨57⟩, .ChangeClosed home (localSlot .opq) ⟨7⟩ .update .cancel⟩], []⟩,
   ⟨"G7fail/opq/recovery", .failed,
    (include_str "../replay510/data/G7fail_opq_recovery.jsonl"), (include_str "data/G7fail_opq_recovery.psv"),
    [
@@ -135,14 +135,14 @@ def cases : List Case := [
     ⟨10, .opq, "begin", 5, "recover", 110, "begin", 1, 1, 1, 1, false, false, 0, 0, 1, 1, 1, 1, false, false, false, true, false, true, false, false, true, true⟩,
     ⟨11, .opq, "cancel", 5, "recover", 110, "abort", 1, 1, 1, 1, false, false, 0, 0, 1, 1, 1, 1, false, false, false, true, false, true, false, true, true, true⟩
    ],
-   [⟨⟨5⟩, ⟨64⟩, .AdminUnlock ⟨home, (localSlot .opq), ⟨5⟩⟩ ⟨5⟩ ⟨13⟩⟩, ⟨⟨11⟩, ⟨141⟩, .ChangeClosed home (localSlot .opq) ⟨13⟩ .recovery .cancel⟩], []⟩,
+   [⟨⟨5⟩, ⟨60⟩, .AdminUnlock ⟨home, (localSlot .opq), ⟨5⟩⟩ ⟨5⟩ ⟨13⟩⟩, ⟨⟨11⟩, ⟨133⟩, .ChangeClosed home (localSlot .opq) ⟨13⟩ .recovery .cancel⟩], []⟩,
   ⟨"G7fail/platform/first", .failed,
    (include_str "../replay510/data/G7fail_platform_first.jsonl"), (include_str "data/G7fail_platform_first.psv"),
    [
     ⟨1, .fido, "begin", 1, "enrol", 100, "begin", 0, 0, 0, 0, false, false, 0, 0, 1, 1, 1, 1, false, false, false, true, false, true, false, false, true, true⟩,
     ⟨2, .fido, "cancel", 1, "enrol", 100, "abort", 0, 0, 0, 0, false, false, 0, 0, 1, 1, 1, 1, false, false, false, true, false, true, false, true, true, true⟩
    ],
-   [⟨⟨2⟩, ⟨24⟩, .ChangeClosed home (localSlot .fido) ⟨5⟩ .first .cancel⟩], []⟩,
+   [⟨⟨2⟩, ⟨23⟩, .ChangeClosed home (localSlot .fido) ⟨5⟩ .first .cancel⟩], []⟩,
   ⟨"G7fail/platform/update", .failed,
    (include_str "../replay510/data/G7fail_platform_update.jsonl"), (include_str "data/G7fail_platform_update.psv"),
    [
@@ -151,7 +151,7 @@ def cases : List Case := [
     ⟨3, .fido, "begin", 2, "update", 100, "begin", 1, 1, 1, 1, false, false, 1, 1, 1, 1, 1, 1, false, false, false, true, false, true, false, false, true, true⟩,
     ⟨4, .fido, "cancel", 2, "update", 100, "abort", 1, 1, 1, 1, false, false, 1, 0, 1, 1, 1, 1, false, false, false, true, true, true, false, true, true, true⟩
    ],
-   [⟨⟨4⟩, ⟨58⟩, .ChangeClosed home (localSlot .fido) ⟨7⟩ .update .cancel⟩], []⟩,
+   [⟨⟨4⟩, ⟨55⟩, .ChangeClosed home (localSlot .fido) ⟨7⟩ .update .cancel⟩], []⟩,
   ⟨"G7fail/platform/recovery", .failed,
    (include_str "../replay510/data/G7fail_platform_recovery.jsonl"), (include_str "data/G7fail_platform_recovery.psv"),
    [
@@ -159,14 +159,14 @@ def cases : List Case := [
     ⟨2, .fido, "begin", 1, "recover", 100, "begin", 1, 1, 1, 1, false, false, 0, 0, 1, 1, 1, 1, false, false, false, true, false, true, false, false, true, true⟩,
     ⟨3, .fido, "cancel", 1, "recover", 100, "abort", 1, 1, 1, 1, false, false, 0, 0, 1, 1, 1, 1, false, false, false, true, false, true, false, true, true, true⟩
    ],
-   [⟨⟨3⟩, ⟨26⟩, .ChangeClosed home (localSlot .fido) ⟨5⟩ .recovery .cancel⟩], []⟩,
+   [⟨⟨3⟩, ⟨25⟩, .ChangeClosed home (localSlot .fido) ⟨5⟩ .recovery .cancel⟩], []⟩,
   ⟨"G7fail/managed/first", .failed,
    (include_str "../replay510/data/G7fail_managed_first.jsonl"), (include_str "data/G7fail_managed_first.psv"),
    [
     ⟨1, .fido, "begin", 1, "enrol", 100, "begin", 0, 0, 0, 0, false, false, 0, 0, 1, 1, 1, 1, false, false, false, true, false, true, false, false, true, true⟩,
     ⟨2, .fido, "cancel", 1, "enrol", 100, "abort", 0, 0, 0, 0, false, false, 0, 0, 1, 1, 1, 1, false, false, false, true, false, true, false, true, true, true⟩
    ],
-   [⟨⟨2⟩, ⟨24⟩, .ChangeClosed home (localSlot .fido) ⟨5⟩ .first .cancel⟩], []⟩,
+   [⟨⟨2⟩, ⟨23⟩, .ChangeClosed home (localSlot .fido) ⟨5⟩ .first .cancel⟩], []⟩,
   ⟨"G7fail/managed/update", .failed,
    (include_str "../replay510/data/G7fail_managed_update.jsonl"), (include_str "data/G7fail_managed_update.psv"),
    [
@@ -175,7 +175,7 @@ def cases : List Case := [
     ⟨3, .fido, "begin", 2, "update", 100, "begin", 1, 1, 1, 1, false, false, 1, 1, 1, 1, 1, 1, false, false, false, true, false, true, false, false, true, true⟩,
     ⟨4, .fido, "cancel", 2, "update", 100, "abort", 1, 1, 1, 1, false, false, 1, 0, 1, 1, 1, 1, false, false, false, true, true, true, false, true, true, true⟩
    ],
-   [⟨⟨4⟩, ⟨58⟩, .ChangeClosed home (localSlot .fido) ⟨7⟩ .update .cancel⟩], []⟩,
+   [⟨⟨4⟩, ⟨55⟩, .ChangeClosed home (localSlot .fido) ⟨7⟩ .update .cancel⟩], []⟩,
   ⟨"G7fail/managed/recovery", .failed,
    (include_str "../replay510/data/G7fail_managed_recovery.jsonl"), (include_str "data/G7fail_managed_recovery.psv"),
    [
@@ -183,7 +183,7 @@ def cases : List Case := [
     ⟨2, .fido, "begin", 1, "recover", 100, "begin", 1, 1, 1, 1, false, false, 0, 0, 1, 1, 1, 1, false, false, false, true, false, true, false, false, true, true⟩,
     ⟨3, .fido, "cancel", 1, "recover", 100, "abort", 1, 1, 1, 1, false, false, 0, 0, 1, 1, 1, 1, false, false, false, true, false, true, false, true, true, true⟩
    ],
-   [⟨⟨3⟩, ⟨26⟩, .ChangeClosed home (localSlot .fido) ⟨5⟩ .recovery .cancel⟩], []⟩,
+   [⟨⟨3⟩, ⟨25⟩, .ChangeClosed home (localSlot .fido) ⟨5⟩ .recovery .cancel⟩], []⟩,
   ⟨"G7unlock/opq", .unlock,
    (include_str "../replay510/data/G7unlock_opq.jsonl"), (include_str "data/G7unlock_opq.psv"),
    [
@@ -193,7 +193,7 @@ def cases : List Case := [
     ⟨4, .opq, "close", 2, "nil", 100, "close", 1, 1, 1, 1, false, false, 0, 0, 1, 1, 1, 1, false, false, false, true, false, false, false, true, true, true⟩,
     ⟨5, .opq, "unlock", 2, "nil", 100, "unlock", 1, 1, 1, 1, false, false, 0, 0, 1, 1, 1, 1, true, false, false, false, false, false, false, true, true, true⟩
    ],
-   [⟨⟨5⟩, ⟨64⟩, .AdminUnlock ⟨home, (localSlot .opq), ⟨5⟩⟩ ⟨5⟩ ⟨13⟩⟩], []⟩,
+   [⟨⟨5⟩, ⟨60⟩, .AdminUnlock ⟨home, (localSlot .opq), ⟨5⟩⟩ ⟨5⟩ ⟨13⟩⟩], []⟩,
   ⟨"G7revoke/opq", .revoke,
    (include_str "../replay510/data/G7revoke_opq.jsonl"), (include_str "data/G7revoke_opq.psv"),
    [
@@ -201,7 +201,7 @@ def cases : List Case := [
     ⟨2, .opq, "open", 1, "nil", 100, "open", 1, 1, 1, 1, false, false, 0, 1, 1, 1, 1, 1, false, false, false, true, false, false, false, true, true, true⟩,
     ⟨3, .opq, "revoke", 1, "nil", 100, "revoke", 1, 1, 1, 1, false, true, 1, 0, 1, 1, 1, 1, true, false, false, false, true, false, false, true, true, true⟩
    ],
-   [⟨⟨3⟩, ⟨37⟩, .ClientRevoked home ⟨9⟩⟩], []⟩,
+   [⟨⟨3⟩, ⟨35⟩, .ClientRevoked home ⟨9⟩⟩], []⟩,
   ⟨"G7revoke/platform", .revoke,
    (include_str "../replay510/data/G7revoke_platform.jsonl"), (include_str "data/G7revoke_platform.psv"),
    [
@@ -209,7 +209,7 @@ def cases : List Case := [
     ⟨2, .fido, "open", 1, "nil", 100, "f-open", 1, 1, 1, 1, false, false, 0, 1, 1, 1, 1, 1, false, false, false, true, false, true, false, true, true, true⟩,
     ⟨3, .fido, "revoke", 1, "nil", 100, "revoke", 1, 1, 1, 1, false, true, 1, 0, 1, 1, 1, 1, true, false, false, false, true, true, false, true, true, true⟩
    ],
-   [⟨⟨3⟩, ⟨35⟩, .ClientRevoked home ⟨9⟩⟩], []⟩,
+   [⟨⟨3⟩, ⟨33⟩, .ClientRevoked home ⟨9⟩⟩], []⟩,
   ⟨"G7revoke/managed", .revoke,
    (include_str "../replay510/data/G7revoke_managed.jsonl"), (include_str "data/G7revoke_managed.psv"),
    [
@@ -217,7 +217,7 @@ def cases : List Case := [
     ⟨2, .fido, "open", 1, "nil", 100, "f-open", 1, 1, 1, 1, false, false, 0, 1, 1, 1, 1, 1, false, false, false, true, false, true, false, true, true, true⟩,
     ⟨3, .fido, "revoke", 1, "nil", 100, "revoke", 1, 1, 1, 1, false, true, 1, 0, 1, 1, 1, 1, true, false, false, false, true, true, false, true, true, true⟩
    ],
-   [⟨⟨3⟩, ⟨35⟩, .ClientRevoked home ⟨9⟩⟩], []⟩,
+   [⟨⟨3⟩, ⟨33⟩, .ClientRevoked home ⟨9⟩⟩], []⟩,
   ⟨"G7displace/opq", .displace,
    (include_str "../replay510/data/G7displace_opq.jsonl"), (include_str "data/G7displace_opq.psv"),
    [
@@ -226,7 +226,7 @@ def cases : List Case := [
     ⟨3, .opq, "reserve", 2, "nil", 100, "reserve", 1, 1, 1, 1, false, false, 1, 1, 1, 1, 1, 1, false, false, false, true, false, false, false, true, true, true⟩,
     ⟨4, .opq, "replace", 2, "nil", 100, "open", 1, 1, 1, 1, false, false, 1, 2, 1, 1, 1, 1, false, true, false, true, true, false, false, true, true, true⟩
    ],
-   [⟨⟨4⟩, ⟨74⟩, .PolicyApplied home ⟨1⟩ ⟨54⟩ true ⟨[⟨home.ctx, 5⟩]⟩⟩], [(⟨54⟩, (localSlot .opq))]⟩,
+   [⟨⟨4⟩, ⟨70⟩, .PolicyApplied home ⟨1⟩ ⟨51⟩ true ⟨[⟨home.ctx, 5⟩]⟩⟩], [(⟨51⟩, (localSlot .opq))]⟩,
   ⟨"G7displace/platform", .displace,
    (include_str "../replay510/data/G7displace_platform.jsonl"), (include_str "data/G7displace_platform.psv"),
    [
@@ -235,7 +235,7 @@ def cases : List Case := [
     ⟨3, .fido, "reserve", 2, "nil", 100, "issue", 1, 1, 1, 1, false, false, 1, 1, 1, 1, 1, 1, false, false, false, true, false, true, false, true, true, true⟩,
     ⟨4, .fido, "replace", 2, "nil", 100, "f-open", 1, 1, 1, 1, false, false, 1, 2, 1, 1, 1, 1, false, true, false, true, true, true, false, true, true, true⟩
    ],
-   [⟨⟨4⟩, ⟨70⟩, .PolicyApplied home ⟨1⟩ ⟨51⟩ true ⟨[⟨home.ctx, 5⟩]⟩⟩], [(⟨51⟩, (localSlot .fido))]⟩,
+   [⟨⟨4⟩, ⟨66⟩, .PolicyApplied home ⟨1⟩ ⟨48⟩ true ⟨[⟨home.ctx, 5⟩]⟩⟩], [(⟨48⟩, (localSlot .fido))]⟩,
   ⟨"G7displace/managed", .displace,
    (include_str "../replay510/data/G7displace_managed.jsonl"), (include_str "data/G7displace_managed.psv"),
    [
@@ -244,7 +244,7 @@ def cases : List Case := [
     ⟨3, .fido, "reserve", 2, "nil", 100, "issue", 1, 1, 1, 1, false, false, 1, 1, 1, 1, 1, 1, false, false, false, true, false, true, false, true, true, true⟩,
     ⟨4, .fido, "replace", 2, "nil", 100, "f-open", 1, 1, 1, 1, false, false, 1, 2, 1, 1, 1, 1, false, true, false, true, true, true, false, true, true, true⟩
    ],
-   [⟨⟨4⟩, ⟨70⟩, .PolicyApplied home ⟨1⟩ ⟨51⟩ true ⟨[⟨home.ctx, 5⟩]⟩⟩], [(⟨51⟩, (localSlot .fido))]⟩
+   [⟨⟨4⟩, ⟨66⟩, .PolicyApplied home ⟨1⟩ ⟨48⟩ true ⟨[⟨home.ctx, 5⟩]⟩⟩], [(⟨48⟩, (localSlot .fido))]⟩
 ]
 
 theorem casesChecked : cases.all (fun c => c.branch.test c.literal) = true := by

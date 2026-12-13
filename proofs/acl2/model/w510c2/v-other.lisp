@@ -160,12 +160,15 @@
                             (w (g7-work (j-s (j-at q db)))) (r (cadddr (car x))))
                  (:instance v-other-charged-gate (candidate :other-charged)))
            :in-theory (e/d (j-old j-session)
-                           (v-other-tag v-other-gate v-work v-refuse
+                           (j-pair v-other-tag v-other-gate v-work v-refuse
                             j-reg j-s j-fs j-at j-gen j-key j-replay j5-ok w5f-aligned
                             g7-work g7-budget g7-current g7-g g7-record g7-blocked g7-can-reserve
                             j5-payment j5-paid g7-reserve g7-close-attempt g7-opaque
                             oa-key oa-reg-eval oa-ticket oa-subject
                             po-c po-h po-i nk-phase v-other-subject)))
           (and stable-under-simplificationp
-               '(:in-theory (enable j-at j-row v-refuse))))
+               ; Only unfold the remaining read projections. The frame
+               ; lemmas already account for the replay-cache write.
+               '(:in-theory (union-theories '(j-gen j-at j-row v-refuse-frame car-cons cdr-cons)
+                                            (theory 'minimal-theory)))))
   :rule-classes nil)
