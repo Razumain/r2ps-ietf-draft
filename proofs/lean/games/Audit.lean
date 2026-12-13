@@ -31,5 +31,8 @@ import Games
 #print axioms R2PS.APAKE.login_charge
 #print axioms R2PS.APAKE.registration_charge
 #print axioms R2PS.APAKE.registration_hit
+#print axioms R2PS.APAKE.separated_of_ne
 #print axioms R2PS.APAKE.separated
+#print axioms R2PS.APAKE.other_run
+#print axioms R2PS.APAKE.installed_run
 #print axioms R2PS.APAKE.shared

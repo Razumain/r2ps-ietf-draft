@@ -23,6 +23,9 @@
 'R2PS.APAKE.login_charge' depends on axioms: [propext]
 'R2PS.APAKE.registration_charge' depends on axioms: [propext]
 'R2PS.APAKE.registration_hit' depends on axioms: [propext]
+'R2PS.APAKE.separated_of_ne' depends on axioms: [propext]
 'R2PS.APAKE.separated' depends on axioms: [propext]
+'R2PS.APAKE.other_run' depends on axioms: [propext]
+'R2PS.APAKE.installed_run' depends on axioms: [propext, Quot.sound]
 'R2PS.APAKE.shared' depends on axioms: [propext, Quot.sound]
-PASS: 27 theorems, all within the axiom allowlist
+PASS: 30 theorems, all within the axiom allowlist

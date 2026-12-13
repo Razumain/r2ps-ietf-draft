@@ -18,9 +18,13 @@ namespace R2PS.APAKE
 structure Scope where
   credential : ℕ
   generation : ℕ
+  run : ℕ
   deriving DecidableEq
 
 def next (s : Scope) : Scope := {s with generation := s.generation + 1}
+
+/-- The selected run identifier stays with the credential on installation. -/
+def candidate (s : Scope) (r : ℕ) : Scope := {next s with run := r}
 
 inductive Call (W : Type) where
   | login (guess : W)
@@ -132,21 +136,60 @@ theorem registration_hit (t : Ledger) (h : t.exposed = false) (w : W) :
 def registrations (t : Ledger) (ws : List W) : Ledger :=
   ws.foldl (fun u w => step db active reg u (.registration w)) t
 
-theorem separated (ws : List W) (t : Ledger) :
-    charges active (registrations db active (next active) t ws) = charges active t ∧
-    (hit active (registrations db active (next active) t ws) ↔ hit active t) := by
+theorem separated_of_ne (hn : reg ≠ active) (ws : List W) (t : Ledger) :
+    charges active (registrations db active reg t ws) = charges active t ∧
+    (hit active (registrations db active reg t ws) ↔ hit active t) := by
   induction ws generalizing t with
   | nil => simp [registrations]
   | cons w ws ih =>
-    let u := step db active (next active) t (.registration w)
-    change charges active (registrations db active (next active) u ws) = _ ∧
-      (hit active (registrations db active (next active) u ws) ↔ _)
+    let u := step db active reg t (.registration w)
+    change charges active (registrations db active reg u ws) = _ ∧
+      (hit active (registrations db active reg u ws) ↔ _)
     rw [(ih u).1, (ih u).2]
-    have hn : next active ≠ active := by
-      intro he
-      exact Nat.succ_ne_self _ (congrArg Scope.generation he)
     cases h : t.exposed <;>
       simp [u, step, record, charges, hit, h, hn, Ne.symm hn]
+
+theorem separated (ws : List W) (t : Ledger) :
+    charges active (registrations db active (next active) t ws) = charges active t ∧
+    (hit active (registrations db active (next active) t ws) ↔ hit active t) := by
+  apply separated_of_ne
+  intro he
+  exact Nat.succ_ne_self _ (congrArg Scope.generation he)
+
+theorem other_run (r r' : ℕ) (hne : r' ≠ r) (ws : List W) (t : Ledger) :
+    let s := candidate active r
+    let u := registrations db s (candidate active r') t ws
+    charges s u = charges s t ∧ (hit s u ↔ hit s t) := by
+  exact separated_of_ne db _ _ (fun he => hne (congrArg Scope.run he)) ws t
+
+/-- Registration calls for the same next generation, in chronological order.
+Installation selects a scope in the existing ledger, without resetting it. -/
+def interleaved (t : Ledger) (xs : List (ℕ × W)) : Ledger :=
+  xs.foldl (fun u x => step db active (candidate active x.1) u (.registration x.2)) t
+
+/-- Before exposure, installing run r adds exactly its own trials to its prior
+record. Starting from the empty ledger, only r's guesses can cause a hit. -/
+theorem installed_run (r : ℕ) (xs : List (ℕ × W)) (t : Ledger) (h : t.exposed = false) :
+    let s := candidate active r
+    let u := interleaved db active t xs
+    charges s u = charges s t + (xs.map Prod.fst).count r ∧
+      (hit s u ↔ hit s t ∨ (r, db s) ∈ xs) := by
+  induction xs generalizing t with
+  | nil => simp [interleaved]
+  | cons x xs ih =>
+    obtain ⟨j, w⟩ := x
+    let u := step db active (candidate active j) t (.registration w)
+    have hu : u.exposed = false := by simp [u, step, record, h]
+    specialize ih u hu
+    dsimp only [interleaved, List.foldl] at ih ⊢
+    rw [ih.1, ih.2]
+    by_cases hj : j = r
+    · subst j
+      simp [u, step, record, charges, hit, h, or_assoc, or_left_comm, eq_comm]
+      omega
+    · have ne : candidate active j ≠ candidate active r :=
+        fun he => hj (congrArg Scope.run he)
+      simp [u, step, record, charges, hit, h, ne, Ne.symm ne, hj, Ne.symm hj]
 
 theorem shared (ws : List W) (t : Ledger) (h : t.exposed = false) :
     charges active (registrations db active active t ws) = charges active t + ws.length := by
