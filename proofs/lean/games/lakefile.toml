@@ -1,0 +1,13 @@
+# Copyright (c) 2026 The SIROS Foundation
+# SPDX-License-Identifier: Apache-2.0
+name = "r2psGames"
+version = "0.1.0"
+defaultTargets = ["Games"]
+
+[[require]]
+name = "VCVio"
+git = "https://github.com/Verified-zkEVM/VCVio"
+rev = "1527575657c5805f3cbe75c5ebd9e177825f90bb"
+
+[[lean_lib]]
+name = "Games"
