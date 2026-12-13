@@ -147,3 +147,14 @@ Peter answered "21a 30a". This concludes his symbolic choices.
 | 30 (deployment) | **A, serialization only.** Attempts are serialized per credential slot (context, client, mechanism). Client-wide serialization is not required. No other deployment decisions are taken. |
 
 **Next step.** Prepare the W1.9 revised goals and threat model. They must include the 8A scope note, the 17 generic G6 contract with dedicated keys as the reference profile, and all decisions in this record. Peter's approval of the exact text, the freeze and any merges remain separate.
+
+## W1.2e · G1a exposure cutoff and G5 disclosure timing (relayed by `codex-p-verify-work`, 13 December 2026)
+
+Peter answered "B, C".
+
+| Item | Decision |
+|---|---|
+| G1a cutoff | **B.** The target client's signing key must stay protected from attacker signing access and extraction through server acceptance. The premise covers the whole key, as in the current proof (`sp-target` / `sp-protected`). Per-input scoping is a possible later refinement. G1b has no exposure cutoff; it rests on server integrity (A3a), A2, A5 and A7a. |
+| G5 disclosure timing | **C**, Claude's option (iii) in its conservative form. G5p ends at factor disclosure, disclosure of the OPRF seed or key, any uncharged evaluation under the installed key, or server control. For now G5p also ends at records-only disclosure. Continuing after records-only disclosure is deferred until the separate contract C5r and its proof exist. Disclosure of the server AKE key, or loss of the DE-PWD key alone, does not end G5p. G5o attempt accounting is separate and holds while server integrity holds. |
+
+Approval of the exact text remains separate.
