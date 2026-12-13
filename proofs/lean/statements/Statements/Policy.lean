@@ -171,6 +171,7 @@ structure Unlock (p : Policy) (t : History) : Prop where
 
 structure Revocation (p : Policy) (t : History) : Prop where
   piO2 : ∀ i o peer auth, Has t i o (.ClientRevoked peer auth) →
+    p.revoke = true ∧
     p.obs.revocationAuthorized t i peer auth ∧
     p.obs.entireRegistrationInvalidated t i peer ∧
     p.obs.unrelatedRegistrationsPreserved t i peer ∧
@@ -181,7 +182,8 @@ structure Displacement (p : Policy) (t : History) : Prop where
   piO3 : ∀ i o peer act src ok affected, Has t i o (.PolicyApplied peer act src ok affected) →
     p.obs.admissionAction act → p.obs.noTransfer t i ∧
     (ok = false → p.obs.failedAdmissionPreservesSessions t i) ∧
-    (ok = true → ∀ sid ∈ affected.items, p.obs.authorizedDisplacement t i peer sid ∧
+    (ok = true → ∀ sid ∈ affected.items, p.displace = true ∧
+      p.obs.authorizedDisplacement t i peer sid ∧
       ∃ r reason now, Has t i r (.SessionEnded sid reason now))
 
 /-- PI-8 is a separate G3 hypothesis. The adapter must include subsequent
@@ -199,8 +201,10 @@ structure Conforms (p : Policy) (t : History) : Prop where
   -- not offered fails admin or timed, covering expiry-only policies and
   -- policies offering neither form.
   unlockLayer : Unlock p t
-  revocationLayer : p.revoke = true → Revocation p t
-  displacementLayer : p.displace = true → Displacement p t
+  -- An observed revocation or displacement must itself be enabled.
+  -- Disabled features cannot hide their effects by dropping the whole layer.
+  revocationLayer : Revocation p t
+  displacementLayer : Displacement p t
 
 /-- Each slot's positive limits are inputs. Arithmetic does not establish
     operational conformance. -/
@@ -242,18 +246,5 @@ def recommended (obs : PolicyFacts) : Policy where
   revoke := true
   displace := true
   recommendedLimits := some (2, 4)
-
-/-- Exactly the obligations left for the recommended implementation. This
-    theorem wires the layers together, with no premise discharged implicitly. -/
-theorem recommended_conformance (obs : PolicyFacts) (t : History)
-    (c : Policy.Core (recommended obs) t)
-    (o : ∀ s, (recommended obs).opaqueEnabled s = true → Policy.Opaque (recommended obs) t s)
-    (f : ∀ s, (recommended obs).fidoEnabled s = true → Policy.Fido (recommended obs) t s)
-    (u : Policy.Unlock (recommended obs) t)
-    (r : Policy.Revocation (recommended obs) t)
-    (d : Policy.Displacement (recommended obs) t)
-    (g : Policy.Confidential (recommended obs) t) :
-    (recommended obs).Conforms t ∧ (recommended obs).Confidential t :=
-  ⟨⟨c, o, f, u, fun _ => r, fun _ => d⟩, g⟩
 
 end Statements

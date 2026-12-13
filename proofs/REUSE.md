@@ -226,3 +226,12 @@ Search before new proofs at `382b7e1`. Scope is single-subject interval ownershi
 - Searched Community Books filenames for OPAQUE, credentials, ledgers and intervals and inspected Kestrel `lists-light`, maps and alists. The interval library concerns numeric domains. Reuse ACL2 list recursion and existing certified dependencies instead of a new collection library.
 - Compared [LeanDY](https://github.com/SecPriv/leandy), [DyLean](https://github.com/BobDyLean/dylean/tree/066c6f9) and the [pinned trace-library inventory](report/reuse/W3.1-dsym-reuse.md). Searched published symbolic protocol models for OPAQUE and credential changes and consulted the [Cryptis OPAQUE inventory](report/reuse/W1.1-reuse.md). Compromise and trace reasoning are relevant, but the inspected results do not give R2PS charging intervals or the installation transition.
 - Reuse the local `opa-*` ledger, `oa-g5o-at`, `wc-correspondence`, `wc-reopened`, `g7-*` and `g7gen` transition families, plus Lean `G5.activeBefore`, `owned` and `Budgeted`. Keep the actual release and installation observations separate from policy premises. No imported result establishes cross-language correspondence by itself.
+
+## 2026-12-13 · W5.10a · Joint policy
+
+Searched before proving the joint step at `4d910aa`.
+
+- Searched VCVio for WSCA, OPRF, WebAuthn, reopening, rate limits, termination and query bounds. Example query bounds do not supply a serialized installation, release or unlock rule.
+- The same policy terms in LeanDY and DyLean produced no matching Lean source. The [symbolic inventory](report/reuse/W3.1-dsym-reuse.md) and [published-model survey](report/reuse/W1.1-reuse.md) cover Cryptis OPAQUE and WebAuthn. Neither surveyed result combines both credentials with R2PS admission and revocation.
+- Searched Kestrel and Community Books filenames for credentials, OPAQUE, WebAuthn, revocation and update-nth. The list update libraries do not provide this cross-slot transition. Keep the existing G7 accessors and ACL2 list operations.
+- Reuse the checked substitutions in `w510-layers`, pkg9 and pkg10, the FIDO log, G7 and Package A's run table, and the Package C response fixture. Keep provider approval, sampling and erasure contracts separate.
