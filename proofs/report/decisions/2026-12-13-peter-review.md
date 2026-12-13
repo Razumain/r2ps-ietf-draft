@@ -109,3 +109,12 @@ Peter answered "13a 14a 15a". These cover symbolic accounting only. No probabili
 | 13 (G5, gap 2) | Count distinct charge and output pairs within their charging interval. A retransmission counts once. Each charge has at most one distinct output. |
 | 14 (P1) | Check the resulting charged total against B(h+1) before committing any reopening, administrative or automatic. Already enforced by `po-admission` and `nk-permits`. |
 | 15 (P4) | Increment h once per applied unlock. Ordinary attempt closure without new budget does not increment it (`oa-step-counts`). |
+
+## A4 · HANDOVER 19 and 20 (relayed by `codex-p-verify-work`, 13 December 2026)
+
+| # | Decision |
+|---|---|
+| 19 (I1, A3) | **A.** Authenticated authority inputs (configuration, administrator, compliance) wherever they are used. For full G7, a single-use grant bound to the intended principal, context and registration. |
+| 20 (G7, gap 3) | **A.** One authorization covers a complete multi-round update on the same slot. The installed record must match the verified record. Recovery only after permanent blocking. |
+
+HANDOVER 17 (G6, gap 8b) is open. Peter is leaning towards 17B.
