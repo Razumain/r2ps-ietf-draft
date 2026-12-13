@@ -255,3 +255,9 @@ Searched before proving the joint step at `4d910aa`.
 - The same policy terms in LeanDY and DyLean produced no matching Lean source. The [symbolic inventory](report/reuse/W3.1-dsym-reuse.md) and [published-model survey](report/reuse/W1.1-reuse.md) cover Cryptis OPAQUE and WebAuthn. Neither surveyed result combines both credentials with R2PS admission and revocation.
 - Searched Kestrel and Community Books filenames for credentials, OPAQUE, WebAuthn, revocation and update-nth. The list update libraries do not provide this cross-slot transition. Keep the existing G7 accessors and ACL2 list operations.
 - Reuse the checked substitutions in `w510-layers`, pkg9 and pkg10, the FIDO log, G7 and Package A's run table, and the Package C response fixture. Keep provider approval, sampling and erasure contracts separate.
+
+## 2026-12-13 · DyLean W1.9 cross-check
+
+- Searched the local VCVio audit tree and LeanDY and DyLean sources for replay, erasure, key compromise, mode enforcement and attacker knowledge. LeanDY has another attacker representation. DyLean supplies the byte knowledge and trace machinery already instantiated by the spike. The computational audit does not supply a WSCA receipt rule.
+- Searched Kestrel and Community Books for replay and suffix support. The JVM and utility facts do not represent the receiver. Use Lean core lists and arithmetic.
+- Reviewed the [published model survey](report/reuse/W1.1-reuse.md), [symbolic inventory](report/reuse/W3.1-dsym-reuse.md) and [V1 report](report/reuse/2026-12-13-w3.3-dylean-spike.md). Use the pinned spike terms, packet origin and knowledge proofs. Compare the receiver and observer to Packages B and C without importing their conclusions.
