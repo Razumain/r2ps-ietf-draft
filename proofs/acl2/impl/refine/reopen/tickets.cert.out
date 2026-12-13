@@ -1,0 +1,488 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/w74c-codex/final/stage/proofs/acl2/impl/refine/reopen
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
+ACL2=/home/peter/receipts/w74c-codex/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "simulation.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "tickets" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/impl/refine/reopen/tickets
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/std/typed-lists/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/w66-codex/vectors-test/books/cowles/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/aes/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/aes/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/data-structures/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/w66-codex/vectors-test/books/centaur/fty/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/sha-2/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/padding/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/ecurve/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/hmac/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/hmac/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/omaps/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/std/omaps/portcullis.lisp"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "simulation" ...)
+Rules: NIL
+Time:  1.11 seconds (prove: 0.00, print: 0.00, other: 1.11)
+"/home/peter/receipts/w74c-codex/final/stage/proofs/acl2/impl/refine/reopen/simulation.lisp"
+
+Summary
+Form:  ( DEFUN WC-TICKETS ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+WC-TICKETS
+
+Summary
+Form:  ( DEFUN WC-USE ...)
+Rules: ((:TYPE-PRESCRIPTION RC-RELEASE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+WC-USE
+
+Summary
+Form:  ( DEFUN WC-RECEIPTS ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+WC-RECEIPTS
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM WC-LENGTH ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION LEN)
+        (:DEFINITION NOT)
+        (:DEFINITION RC-EVENTS)
+        (:DEFINITION WC-RECEIPTS)
+        (:DEFINITION WC-USE)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART LEN)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION WC-RECEIPTS)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION RC-EVENTS)
+        (:TYPE-PRESCRIPTION RC-RELEASE)
+        (:TYPE-PRESCRIPTION WC-RECEIPTS))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  1598
+WC-LENGTH
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2''
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM WC-PAID ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION EQ)
+        (:DEFINITION NOT)
+        (:DEFINITION R-INITIAL)
+        (:DEFINITION RC-EVENTS)
+        (:DEFINITION RC-PAID)
+        (:DEFINITION WC-CONCRETE)
+        (:DEFINITION WC-L3-STEP)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART RC-EVENTS)
+        (:EXECUTABLE-COUNTERPART RC-PAID)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION RC-EVENTS)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION R-REAL)
+        (:TYPE-PRESCRIPTION R5-EVALUATION)
+        (:TYPE-PRESCRIPTION RC-EVENTS)
+        (:TYPE-PRESCRIPTION RC-PAID)
+        (:TYPE-PRESCRIPTION RC-PAYMENT)
+        (:TYPE-PRESCRIPTION RC-RELEASE))
+Hint-events: ((:USE RC-ACCOUNTED))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  3096
+WC-PAID
+Goal'
+
+Summary
+Form:  ( DEFTHM WC-USE-IFF ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION IFF)
+        (:DEFINITION RC-RELEASE)
+        (:DEFINITION WC-DOMAIN)
+        (:DEFINITION WC-KIND)
+        (:DEFINITION WC-L3-STEP)
+        (:DEFINITION WC-POST)
+        (:DEFINITION WC-RX-KIND)
+        (:DEFINITION WC-SCOPE)
+        (:DEFINITION WC-USE)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION H-FINAL)
+        (:TYPE-PRESCRIPTION H-LOGIN)
+        (:TYPE-PRESCRIPTION H-OPAQUE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  996
+WC-USE-IFF
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 13897)
+Goal'
+Subgoal 12
+Subgoal 12'
+Subgoal 11
+Subgoal 10
+Subgoal 10'
+Subgoal 9
+Subgoal 9'
+Subgoal 8
+Subgoal 8'
+Subgoal 7
+Subgoal 7'
+Subgoal 6
+Subgoal 6'
+Subgoal 5
+Subgoal 4
+Subgoal 4'
+Subgoal 3
+Subgoal 3'
+Subgoal 2
+Subgoal 2'
+Subgoal 1
+Subgoal 1'
+
+Summary
+Form:  ( DEFTHM WC-TAG-STEP ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION MEMBER-EQ-EXEC$GUARD-CHECK)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION RETURN-LAST)
+        (:DEFINITION SP-ACTION)
+        (:DEFINITION WC-CHUNK)
+        (:DEFINITION WC-TICKETS)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE APPEND-OF-CONS-ARG1)
+        (:REWRITE APPEND-OF-NIL-ARG1)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE NTH-0-CONS)
+        (:REWRITE NTH-ADD1))
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Prover steps counted:  8684
+WC-TAG-STEP
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM WC-TIME ...)
+Rules: ((:DEFINITION NOT)
+        (:DEFINITION UL-SYNC)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION WC-ORDER))
+Hint-events: ((:USE WC-SERVICE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  212
+WC-TIME
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2''
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM WC-IMAGE ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION EQ)
+        (:DEFINITION IFF)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION R-INITIAL)
+        (:DEFINITION WC-ALPHA)
+        (:DEFINITION WC-CONCRETE)
+        (:DEFINITION WC-HISTORY)
+        (:DEFINITION WC-ORDER)
+        (:DEFINITION WC-RECEIPTS)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQ)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART SUBSETP-EQUAL)
+        (:EXECUTABLE-COUNTERPART WC-TICKETS)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION WC-ALPHA)
+        (:REWRITE CONS-CAR-CDR)
+        (:REWRITE OA-MEMBER-SUBSET)
+        (:REWRITE WC-TAG-STEP)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL)
+        (:TYPE-PRESCRIPTION WC-DOMAIN)
+        (:TYPE-PRESCRIPTION WC-ORDER)
+        (:TYPE-PRESCRIPTION WC-USE))
+Hint-events: ((:USE WC-DOMAIN-HEAD)
+              (:USE WC-TIME)
+              (:USE WC-USE-IFF))
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Prover steps counted:  13148
+WC-IMAGE
+Goal'
+Goal''
+Goal'''
+
+Summary
+Form:  ( DEFTHM WC-SIZE-STEP ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION LEN)
+        (:DEFINITION NOT)
+        (:DEFINITION WC-CHUNK)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART LEN)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:FAKE-RUNE-FOR-LINEAR-EQUALITIES NIL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CDR-CONS)
+        (:REWRITE LEN-OF-APPEND)
+        (:REWRITE UNICITY-OF-0)
+        (:TYPE-PRESCRIPTION LEN))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  480
+WC-SIZE-STEP
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2''
+Subgoal *1/2.4
+Subgoal *1/2.3
+Subgoal *1/2.3'
+Subgoal *1/2.3''
+Subgoal *1/2.2
+Subgoal *1/2.1
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM WC-SERIAL-BOUND ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION EQ)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION WC-ALPHA)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART WC-TICKETS)
+        (:FAKE-RUNE-FOR-LINEAR NIL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION WC-ALPHA)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE COMMUTATIVITY-OF-+)
+        (:REWRITE LEN-OF-APPEND)
+        (:REWRITE WC-TAG-STEP)
+        (:TYPE-PRESCRIPTION LEN)
+        (:TYPE-PRESCRIPTION WC-TICKETS))
+Hint-events: ((:USE WC-SIZE-STEP))
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Prover steps counted:  12631
+WC-SERIAL-BOUND
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2''
+Subgoal *1/2.2
+Subgoal *1/2.1
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM WC-UNIQUE ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION EQ)
+        (:DEFINITION NO-DUPLICATESP-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION WC-ALPHA)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NO-DUPLICATESP-EQUAL)
+        (:EXECUTABLE-COUNTERPART WC-TICKETS)
+        (:FAKE-RUNE-FOR-LINEAR NIL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION WC-ALPHA)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE WC-TAG-STEP)
+        (:TYPE-PRESCRIPTION LEN)
+        (:TYPE-PRESCRIPTION NO-DUPLICATESP-EQUAL)
+        (:TYPE-PRESCRIPTION WC-TICKETS))
+Hint-events: ((:USE WC-SERIAL-BOUND))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  3395
+WC-UNIQUE
+
+Summary
+Form:  ( INCLUDE-BOOK "tickets" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "tickets" ...)
+Rules: NIL
+Time:  1.22 seconds (prove: 0.09, print: 0.00, other: 1.13)
+Prover steps counted:  44240
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 1.22 seconds realtime, 1.22 seconds runtime
+; (635,589,712 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 112480 Dec 13 05:14 tickets.cert

@@ -1,0 +1,2163 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/w74c-codex/final/stage/proofs/acl2/impl/refine/reopen
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
+ACL2=/home/peter/receipts/w74c-codex/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "simulation.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "snapshot" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/impl/refine/reopen/snapshot
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/std/typed-lists/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/w66-codex/vectors-test/books/cowles/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/aes/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/aes/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/data-structures/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/w66-codex/vectors-test/books/centaur/fty/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/sha-2/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/padding/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/ecurve/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/hmac/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/hmac/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/omaps/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/std/omaps/portcullis.lisp"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "simulation" ...)
+Rules: NIL
+Time:  1.10 seconds (prove: 0.00, print: 0.00, other: 1.10)
+"/home/peter/receipts/w74c-codex/final/stage/proofs/acl2/impl/refine/reopen/simulation.lisp"
+
+Summary
+Form:  ( DEFUN WC-RUN ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+WC-RUN
+
+Summary
+Form:  ( DEFUN WC-HELD ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+WC-HELD
+Goal'
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM WC-PLANNED ...)
+Rules: ((:DEFINITION H-DECIDE)
+        (:DEFINITION H-DENY)
+        (:DEFINITION H-EXCHANGE)
+        (:DEFINITION H-FINAL)
+        (:DEFINITION H-LOGIN)
+        (:DEFINITION H-OPAQUE)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART H-GET)
+        (:EXECUTABLE-COUNTERPART H-REFUSE)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE H-OP-OF-PLAN)
+        (:TYPE-PRESCRIPTION H-ALLOWED)
+        (:TYPE-PRESCRIPTION H-AUTHORITY-ERROR))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  532
+WC-PLANNED
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 13900)
+Goal'
+
+Summary
+Form:  ( DEFTHM WC-SLOT ...)
+Rules: ((:DEFINITION H-CURRENT-ID)
+        (:DEFINITION H-LEDGER)
+        (:DEFINITION H-LOGIN)
+        (:DEFINITION H-OPAQUE)
+        (:DEFINITION H-PENDING)
+        (:DEFINITION H-RUN-ID)
+        (:DEFINITION H-RUN-KEY)
+        (:DEFINITION H-SLOT-ID)
+        (:DEFINITION WC-BOOK)
+        (:DEFINITION WC-RUN)
+        (:DEFINITION WC-SCOPE)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  224
+WC-SLOT
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM WC-CREATED ...)
+Rules: ((:DEFINITION NOT)
+        (:DEFINITION R5-EVALUATION)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Hint-events: ((:USE H-KE2-COMMITS-CHARGE)
+              (:USE R-REAL-COMMIT)
+              (:USE R-REAL-PROJECTIONS)
+              (:USE WC-PLANNED))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  5055
+WC-CREATED
+Goal'
+Goal''
+Subgoal 2
+Subgoal 2.20
+Subgoal 2.20'
+Subgoal 2.20''
+Subgoal 2.20'''
+Subgoal 2.20'4'
+Subgoal 2.20'5'
+Subgoal 2.20'6'
+Subgoal 2.20'7'
+Subgoal 2.19
+Subgoal 2.19'
+Subgoal 2.19''
+Subgoal 2.19'''
+Subgoal 2.19'4'
+Subgoal 2.19'5'
+Subgoal 2.19'6'
+Subgoal 2.19'7'
+Subgoal 2.19'8'
+Subgoal 2.19'9'
+Subgoal 2.18
+Subgoal 2.18'
+Subgoal 2.18.3
+Subgoal 2.18.2
+Subgoal 2.18.2'
+Subgoal 2.18.2''
+Subgoal 2.18.2'''
+Subgoal 2.18.2'4'
+Subgoal 2.18.2'5'
+Subgoal 2.18.2'6'
+Subgoal 2.18.2'7'
+Subgoal 2.18.2'8'
+Subgoal 2.18.1
+Subgoal 2.18.1'
+Subgoal 2.18.1''
+Subgoal 2.18.1'''
+Subgoal 2.18.1'4'
+Subgoal 2.18.1'5'
+Subgoal 2.18.1'6'
+Subgoal 2.18.1'7'
+Subgoal 2.18.1'8'
+Subgoal 2.17
+Subgoal 2.17'
+Subgoal 2.17.2
+Subgoal 2.17.2.2
+Subgoal 2.17.2.2'
+Subgoal 2.17.2.2''
+Subgoal 2.17.2.2'''
+Subgoal 2.17.2.2'4'
+Subgoal 2.17.2.2'5'
+Subgoal 2.17.2.2'6'
+Subgoal 2.17.2.2'7'
+Subgoal 2.17.2.1
+Subgoal 2.17.2.1'
+Subgoal 2.17.2.1''
+Subgoal 2.17.2.1'''
+Subgoal 2.17.2.1'4'
+Subgoal 2.17.2.1'5'
+Subgoal 2.17.2.1'6'
+Subgoal 2.17.2.1'7'
+Subgoal 2.17.1
+Subgoal 2.16
+Subgoal 2.16'
+Subgoal 2.16.2
+Subgoal 2.16.2.2
+Subgoal 2.16.2.2'
+Subgoal 2.16.2.2''
+Subgoal 2.16.2.2'''
+Subgoal 2.16.2.2'4'
+Subgoal 2.16.2.2'5'
+Subgoal 2.16.2.2'6'
+Subgoal 2.16.2.2'7'
+Subgoal 2.16.2.1
+Subgoal 2.16.2.1'
+Subgoal 2.16.2.1''
+Subgoal 2.16.2.1'''
+Subgoal 2.16.2.1'4'
+Subgoal 2.16.2.1'5'
+Subgoal 2.16.2.1'6'
+Subgoal 2.16.2.1'7'
+Subgoal 2.16.1
+Subgoal 2.15
+Subgoal 2.15'
+Subgoal 2.15.6
+Subgoal 2.15.6'
+Subgoal 2.15.6.2
+Subgoal 2.15.6.2'
+Subgoal 2.15.6.2''
+Subgoal 2.15.6.2'''
+Subgoal 2.15.6.2'4'
+Subgoal 2.15.6.2'5'
+Subgoal 2.15.6.2'6'
+Subgoal 2.15.6.2'7'
+Subgoal 2.15.6.1
+Subgoal 2.15.6.1'
+Subgoal 2.15.6.1''
+Subgoal 2.15.6.1'''
+Subgoal 2.15.6.1'4'
+Subgoal 2.15.6.1'5'
+Subgoal 2.15.6.1'6'
+Subgoal 2.15.6.1'7'
+Subgoal 2.15.5
+Subgoal 2.15.5'
+Subgoal 2.15.5.2
+Subgoal 2.15.5.2'
+Subgoal 2.15.5.2''
+Subgoal 2.15.5.2'''
+Subgoal 2.15.5.2'4'
+Subgoal 2.15.5.2'5'
+Subgoal 2.15.5.2'6'
+Subgoal 2.15.5.2'7'
+Subgoal 2.15.5.1
+Subgoal 2.15.5.1'
+Subgoal 2.15.5.1''
+Subgoal 2.15.5.1'''
+Subgoal 2.15.5.1'4'
+Subgoal 2.15.5.1'5'
+Subgoal 2.15.5.1'6'
+Subgoal 2.15.5.1'7'
+Subgoal 2.15.4
+Subgoal 2.15.4'
+Subgoal 2.15.4.2
+Subgoal 2.15.4.2'
+Subgoal 2.15.4.2''
+Subgoal 2.15.4.2'''
+Subgoal 2.15.4.2'4'
+Subgoal 2.15.4.2'5'
+Subgoal 2.15.4.2'6'
+Subgoal 2.15.4.2'7'
+Subgoal 2.15.4.1
+Subgoal 2.15.4.1'
+Subgoal 2.15.4.1''
+Subgoal 2.15.4.1'''
+Subgoal 2.15.4.1'4'
+Subgoal 2.15.4.1'5'
+Subgoal 2.15.4.1'6'
+Subgoal 2.15.4.1'7'
+Subgoal 2.15.3
+Subgoal 2.15.3'
+Subgoal 2.15.3.2
+Subgoal 2.15.3.2'
+Subgoal 2.15.3.2''
+Subgoal 2.15.3.2'''
+Subgoal 2.15.3.2'4'
+Subgoal 2.15.3.2'5'
+Subgoal 2.15.3.2'6'
+Subgoal 2.15.3.2'7'
+Subgoal 2.15.3.1
+Subgoal 2.15.3.1'
+Subgoal 2.15.3.1''
+Subgoal 2.15.3.1'''
+Subgoal 2.15.3.1'4'
+Subgoal 2.15.3.1'5'
+Subgoal 2.15.3.1'6'
+Subgoal 2.15.3.1'7'
+Subgoal 2.15.2
+Subgoal 2.15.2'
+Subgoal 2.15.2.2
+Subgoal 2.15.2.2'
+Subgoal 2.15.2.2''
+Subgoal 2.15.2.2'''
+Subgoal 2.15.2.2'4'
+Subgoal 2.15.2.2'5'
+Subgoal 2.15.2.2'6'
+Subgoal 2.15.2.2'7'
+Subgoal 2.15.2.1
+Subgoal 2.15.2.1'
+Subgoal 2.15.2.1''
+Subgoal 2.15.2.1'''
+Subgoal 2.15.2.1'4'
+Subgoal 2.15.2.1'5'
+Subgoal 2.15.2.1'6'
+Subgoal 2.15.2.1'7'
+Subgoal 2.15.1
+Subgoal 2.15.1'
+Subgoal 2.15.1.2
+Subgoal 2.15.1.2'
+Subgoal 2.15.1.2''
+Subgoal 2.15.1.2'''
+Subgoal 2.15.1.2'4'
+Subgoal 2.15.1.2'5'
+Subgoal 2.15.1.2'6'
+Subgoal 2.15.1.2'7'
+Subgoal 2.15.1.1
+Subgoal 2.15.1.1'
+Subgoal 2.15.1.1''
+Subgoal 2.15.1.1'''
+Subgoal 2.15.1.1'4'
+Subgoal 2.15.1.1'5'
+Subgoal 2.15.1.1'6'
+Subgoal 2.15.1.1'7'
+Subgoal 2.14
+Subgoal 2.14'
+Subgoal 2.14.2
+Subgoal 2.14.2.6
+Subgoal 2.14.2.6'
+Subgoal 2.14.2.6.2
+Subgoal 2.14.2.6.2'
+Subgoal 2.14.2.6.2''
+Subgoal 2.14.2.6.2'''
+Subgoal 2.14.2.6.2'4'
+Subgoal 2.14.2.6.2'5'
+Subgoal 2.14.2.6.2'6'
+Subgoal 2.14.2.6.2'7'
+Subgoal 2.14.2.6.1
+Subgoal 2.14.2.6.1'
+Subgoal 2.14.2.6.1''
+Subgoal 2.14.2.6.1'''
+Subgoal 2.14.2.6.1'4'
+Subgoal 2.14.2.6.1'5'
+Subgoal 2.14.2.6.1'6'
+Subgoal 2.14.2.6.1'7'
+Subgoal 2.14.2.5
+Subgoal 2.14.2.5'
+Subgoal 2.14.2.5.2
+Subgoal 2.14.2.5.2'
+Subgoal 2.14.2.5.2''
+Subgoal 2.14.2.5.2'''
+Subgoal 2.14.2.5.2'4'
+Subgoal 2.14.2.5.2'5'
+Subgoal 2.14.2.5.2'6'
+Subgoal 2.14.2.5.2'7'
+Subgoal 2.14.2.5.1
+Subgoal 2.14.2.5.1'
+Subgoal 2.14.2.5.1''
+Subgoal 2.14.2.5.1'''
+Subgoal 2.14.2.5.1'4'
+Subgoal 2.14.2.5.1'5'
+Subgoal 2.14.2.5.1'6'
+Subgoal 2.14.2.5.1'7'
+Subgoal 2.14.2.4
+Subgoal 2.14.2.4'
+Subgoal 2.14.2.4.2
+Subgoal 2.14.2.4.2'
+Subgoal 2.14.2.4.2''
+Subgoal 2.14.2.4.2'''
+Subgoal 2.14.2.4.2'4'
+Subgoal 2.14.2.4.2'5'
+Subgoal 2.14.2.4.2'6'
+Subgoal 2.14.2.4.2'7'
+Subgoal 2.14.2.4.1
+Subgoal 2.14.2.4.1'
+Subgoal 2.14.2.4.1''
+Subgoal 2.14.2.4.1'''
+Subgoal 2.14.2.4.1'4'
+Subgoal 2.14.2.4.1'5'
+Subgoal 2.14.2.4.1'6'
+Subgoal 2.14.2.4.1'7'
+Subgoal 2.14.2.3
+Subgoal 2.14.2.3'
+Subgoal 2.14.2.3.2
+Subgoal 2.14.2.3.2'
+Subgoal 2.14.2.3.2''
+Subgoal 2.14.2.3.2'''
+Subgoal 2.14.2.3.2'4'
+Subgoal 2.14.2.3.2'5'
+Subgoal 2.14.2.3.2'6'
+Subgoal 2.14.2.3.2'7'
+Subgoal 2.14.2.3.1
+Subgoal 2.14.2.3.1'
+Subgoal 2.14.2.3.1''
+Subgoal 2.14.2.3.1'''
+Subgoal 2.14.2.3.1'4'
+Subgoal 2.14.2.3.1'5'
+Subgoal 2.14.2.3.1'6'
+Subgoal 2.14.2.3.1'7'
+Subgoal 2.14.2.2
+Subgoal 2.14.2.2'
+Subgoal 2.14.2.2.2
+Subgoal 2.14.2.2.2'
+Subgoal 2.14.2.2.2''
+Subgoal 2.14.2.2.2'''
+Subgoal 2.14.2.2.2'4'
+Subgoal 2.14.2.2.2'5'
+Subgoal 2.14.2.2.2'6'
+Subgoal 2.14.2.2.2'7'
+Subgoal 2.14.2.2.1
+Subgoal 2.14.2.2.1'
+Subgoal 2.14.2.2.1''
+Subgoal 2.14.2.2.1'''
+Subgoal 2.14.2.2.1'4'
+Subgoal 2.14.2.2.1'5'
+Subgoal 2.14.2.2.1'6'
+Subgoal 2.14.2.2.1'7'
+Subgoal 2.14.2.1
+Subgoal 2.14.2.1'
+Subgoal 2.14.2.1.2
+Subgoal 2.14.2.1.2'
+Subgoal 2.14.2.1.2''
+Subgoal 2.14.2.1.2'''
+Subgoal 2.14.2.1.2'4'
+Subgoal 2.14.2.1.2'5'
+Subgoal 2.14.2.1.2'6'
+Subgoal 2.14.2.1.2'7'
+Subgoal 2.14.2.1.1
+Subgoal 2.14.2.1.1'
+Subgoal 2.14.2.1.1''
+Subgoal 2.14.2.1.1'''
+Subgoal 2.14.2.1.1'4'
+Subgoal 2.14.2.1.1'5'
+Subgoal 2.14.2.1.1'6'
+Subgoal 2.14.2.1.1'7'
+Subgoal 2.14.1
+Subgoal 2.14.1.6
+Subgoal 2.14.1.6'
+Subgoal 2.14.1.6.2
+Subgoal 2.14.1.6.2'
+Subgoal 2.14.1.6.2''
+Subgoal 2.14.1.6.2'''
+Subgoal 2.14.1.6.2'4'
+Subgoal 2.14.1.6.2'5'
+Subgoal 2.14.1.6.2'6'
+Subgoal 2.14.1.6.2'7'
+Subgoal 2.14.1.6.1
+Subgoal 2.14.1.6.1'
+Subgoal 2.14.1.6.1''
+Subgoal 2.14.1.6.1'''
+Subgoal 2.14.1.6.1'4'
+Subgoal 2.14.1.6.1'5'
+Subgoal 2.14.1.6.1'6'
+Subgoal 2.14.1.6.1'7'
+Subgoal 2.14.1.5
+Subgoal 2.14.1.5'
+Subgoal 2.14.1.5.2
+Subgoal 2.14.1.5.2'
+Subgoal 2.14.1.5.2''
+Subgoal 2.14.1.5.2'''
+Subgoal 2.14.1.5.2'4'
+Subgoal 2.14.1.5.2'5'
+Subgoal 2.14.1.5.2'6'
+Subgoal 2.14.1.5.2'7'
+Subgoal 2.14.1.5.1
+Subgoal 2.14.1.5.1'
+Subgoal 2.14.1.5.1''
+Subgoal 2.14.1.5.1'''
+Subgoal 2.14.1.5.1'4'
+Subgoal 2.14.1.5.1'5'
+Subgoal 2.14.1.5.1'6'
+Subgoal 2.14.1.5.1'7'
+Subgoal 2.14.1.4
+Subgoal 2.14.1.4'
+Subgoal 2.14.1.4.2
+Subgoal 2.14.1.4.2'
+Subgoal 2.14.1.4.2''
+Subgoal 2.14.1.4.2'''
+Subgoal 2.14.1.4.2'4'
+Subgoal 2.14.1.4.2'5'
+Subgoal 2.14.1.4.2'6'
+Subgoal 2.14.1.4.2'7'
+Subgoal 2.14.1.4.1
+Subgoal 2.14.1.4.1'
+Subgoal 2.14.1.4.1''
+Subgoal 2.14.1.4.1'''
+Subgoal 2.14.1.4.1'4'
+Subgoal 2.14.1.4.1'5'
+Subgoal 2.14.1.4.1'6'
+Subgoal 2.14.1.4.1'7'
+Subgoal 2.14.1.3
+Subgoal 2.14.1.3'
+Subgoal 2.14.1.3.2
+Subgoal 2.14.1.3.2'
+Subgoal 2.14.1.3.2''
+Subgoal 2.14.1.3.2'''
+Subgoal 2.14.1.3.2'4'
+Subgoal 2.14.1.3.2'5'
+Subgoal 2.14.1.3.2'6'
+Subgoal 2.14.1.3.2'7'
+Subgoal 2.14.1.3.1
+Subgoal 2.14.1.3.1'
+Subgoal 2.14.1.3.1''
+Subgoal 2.14.1.3.1'''
+Subgoal 2.14.1.3.1'4'
+Subgoal 2.14.1.3.1'5'
+Subgoal 2.14.1.3.1'6'
+Subgoal 2.14.1.3.1'7'
+Subgoal 2.14.1.2
+Subgoal 2.14.1.2'
+Subgoal 2.14.1.2.2
+Subgoal 2.14.1.2.2'
+Subgoal 2.14.1.2.2''
+Subgoal 2.14.1.2.2'''
+Subgoal 2.14.1.2.2'4'
+Subgoal 2.14.1.2.2'5'
+Subgoal 2.14.1.2.2'6'
+Subgoal 2.14.1.2.2'7'
+Subgoal 2.14.1.2.1
+Subgoal 2.14.1.2.1'
+Subgoal 2.14.1.2.1''
+Subgoal 2.14.1.2.1'''
+Subgoal 2.14.1.2.1'4'
+Subgoal 2.14.1.2.1'5'
+Subgoal 2.14.1.2.1'6'
+Subgoal 2.14.1.2.1'7'
+Subgoal 2.14.1.1
+Subgoal 2.14.1.1'
+Subgoal 2.14.1.1.2
+Subgoal 2.14.1.1.2'
+Subgoal 2.14.1.1.2''
+Subgoal 2.14.1.1.2'''
+Subgoal 2.14.1.1.2'4'
+Subgoal 2.14.1.1.2'5'
+Subgoal 2.14.1.1.2'6'
+Subgoal 2.14.1.1.2'7'
+Subgoal 2.14.1.1.1
+Subgoal 2.14.1.1.1'
+Subgoal 2.14.1.1.1''
+Subgoal 2.14.1.1.1'''
+Subgoal 2.14.1.1.1'4'
+Subgoal 2.14.1.1.1'5'
+Subgoal 2.14.1.1.1'6'
+Subgoal 2.14.1.1.1'7'
+Subgoal 2.13
+Subgoal 2.13'
+Subgoal 2.12
+Subgoal 2.12'
+Subgoal 2.12.4
+Subgoal 2.12.4'
+Subgoal 2.12.4''
+Subgoal 2.12.4'''
+Subgoal 2.12.4'4'
+Subgoal 2.12.4'5'
+Subgoal 2.12.4'6'
+Subgoal 2.12.4'7'
+Subgoal 2.12.4'8'
+Subgoal 2.12.4'9'
+Subgoal 2.12.4'10'
+Subgoal 2.12.4'11'
+Subgoal 2.12.4'12'
+Subgoal 2.12.4'13'
+Subgoal 2.12.4'14'
+Subgoal 2.12.4'15'
+Subgoal 2.12.3
+Subgoal 2.12.3'
+Subgoal 2.12.3.2
+Subgoal 2.12.3.2'
+Subgoal 2.12.3.2''
+Subgoal 2.12.3.2'''
+Subgoal 2.12.3.2'4'
+Subgoal 2.12.3.2'5'
+Subgoal 2.12.3.2'6'
+Subgoal 2.12.3.2'7'
+Subgoal 2.12.3.2'8'
+Subgoal 2.12.3.2'9'
+Subgoal 2.12.3.2'10'
+Subgoal 2.12.3.2'11'
+Subgoal 2.12.3.2'12'
+Subgoal 2.12.3.2'13'
+Subgoal 2.12.3.2'14'
+Subgoal 2.12.3.2'15'
+Subgoal 2.12.3.1
+Subgoal 2.12.3.1'
+Subgoal 2.12.3.1''
+Subgoal 2.12.3.1'''
+Subgoal 2.12.3.1'4'
+Subgoal 2.12.3.1'5'
+Subgoal 2.12.3.1'6'
+Subgoal 2.12.3.1'7'
+Subgoal 2.12.3.1'8'
+Subgoal 2.12.3.1'9'
+Subgoal 2.12.3.1'10'
+Subgoal 2.12.3.1'11'
+Subgoal 2.12.3.1'12'
+Subgoal 2.12.3.1'13'
+Subgoal 2.12.3.1'14'
+Subgoal 2.12.3.1'15'
+Subgoal 2.12.2
+Subgoal 2.12.2'
+Subgoal 2.12.2.2
+Subgoal 2.12.2.2'
+Subgoal 2.12.2.2''
+Subgoal 2.12.2.2'''
+Subgoal 2.12.2.2'4'
+Subgoal 2.12.2.2'5'
+Subgoal 2.12.2.2'6'
+Subgoal 2.12.2.2'7'
+Subgoal 2.12.2.2'8'
+Subgoal 2.12.2.2'9'
+Subgoal 2.12.2.2'10'
+Subgoal 2.12.2.2'11'
+Subgoal 2.12.2.2'12'
+Subgoal 2.12.2.2'13'
+Subgoal 2.12.2.2'14'
+Subgoal 2.12.2.2'15'
+Subgoal 2.12.2.1
+Subgoal 2.12.2.1'
+Subgoal 2.12.2.1''
+Subgoal 2.12.2.1'''
+Subgoal 2.12.2.1'4'
+Subgoal 2.12.2.1'5'
+Subgoal 2.12.2.1'6'
+Subgoal 2.12.2.1'7'
+Subgoal 2.12.2.1'8'
+Subgoal 2.12.2.1'9'
+Subgoal 2.12.2.1'10'
+Subgoal 2.12.2.1'11'
+Subgoal 2.12.2.1'12'
+Subgoal 2.12.2.1'13'
+Subgoal 2.12.2.1'14'
+Subgoal 2.12.2.1'15'
+Subgoal 2.12.1
+Subgoal 2.12.1'
+Subgoal 2.12.1.2
+Subgoal 2.12.1.2'
+Subgoal 2.12.1.2''
+Subgoal 2.12.1.2'''
+Subgoal 2.12.1.2'4'
+Subgoal 2.12.1.2'5'
+Subgoal 2.12.1.2'6'
+Subgoal 2.12.1.2'7'
+Subgoal 2.12.1.2'8'
+Subgoal 2.12.1.2'9'
+Subgoal 2.12.1.2'10'
+Subgoal 2.12.1.2'11'
+Subgoal 2.12.1.2'12'
+Subgoal 2.12.1.2'13'
+Subgoal 2.12.1.2'14'
+Subgoal 2.12.1.2'15'
+Subgoal 2.12.1.1
+Subgoal 2.12.1.1'
+Subgoal 2.12.1.1''
+Subgoal 2.12.1.1'''
+Subgoal 2.12.1.1'4'
+Subgoal 2.12.1.1'5'
+Subgoal 2.12.1.1'6'
+Subgoal 2.12.1.1'7'
+Subgoal 2.12.1.1'8'
+Subgoal 2.12.1.1'9'
+Subgoal 2.12.1.1'10'
+Subgoal 2.12.1.1'11'
+Subgoal 2.12.1.1'12'
+Subgoal 2.12.1.1'13'
+Subgoal 2.12.1.1'14'
+Subgoal 2.12.1.1'15'
+Subgoal 2.11
+Subgoal 2.11'
+Subgoal 2.11''
+Subgoal 2.11'''
+Subgoal 2.11'4'
+Subgoal 2.11'5'
+Subgoal 2.11'6'
+Subgoal 2.11'7'
+Subgoal 2.11'8'
+Subgoal 2.11'9'
+Subgoal 2.11'10'
+Subgoal 2.11'11'
+Subgoal 2.11'12'
+Subgoal 2.11'13'
+Subgoal 2.11'14'
+Subgoal 2.11'15'
+Subgoal 2.11'16'
+Subgoal 2.11'17'
+Subgoal 2.11'18'
+Subgoal 2.10
+Subgoal 2.10'
+Subgoal 2.10.4
+Subgoal 2.10.4'
+Subgoal 2.10.4''
+Subgoal 2.10.4'''
+Subgoal 2.10.4'4'
+Subgoal 2.10.4'5'
+Subgoal 2.10.4'6'
+Subgoal 2.10.4'7'
+Subgoal 2.10.4'8'
+Subgoal 2.10.4'9'
+Subgoal 2.10.4'10'
+Subgoal 2.10.4'11'
+Subgoal 2.10.4'12'
+Subgoal 2.10.4'13'
+Subgoal 2.10.4'14'
+Subgoal 2.10.4'15'
+Subgoal 2.10.4'16'
+Subgoal 2.10.4'17'
+Subgoal 2.10.3
+Subgoal 2.10.3'
+Subgoal 2.10.3.2
+Subgoal 2.10.3.2'
+Subgoal 2.10.3.2''
+Subgoal 2.10.3.2'''
+Subgoal 2.10.3.2'4'
+Subgoal 2.10.3.2'5'
+Subgoal 2.10.3.2'6'
+Subgoal 2.10.3.2'7'
+Subgoal 2.10.3.2'8'
+Subgoal 2.10.3.2'9'
+Subgoal 2.10.3.2'10'
+Subgoal 2.10.3.2'11'
+Subgoal 2.10.3.2'12'
+Subgoal 2.10.3.2'13'
+Subgoal 2.10.3.2'14'
+Subgoal 2.10.3.2'15'
+Subgoal 2.10.3.2'16'
+Subgoal 2.10.3.2'17'
+Subgoal 2.10.3.1
+Subgoal 2.10.3.1'
+Subgoal 2.10.3.1''
+Subgoal 2.10.3.1'''
+Subgoal 2.10.3.1'4'
+Subgoal 2.10.3.1'5'
+Subgoal 2.10.3.1'6'
+Subgoal 2.10.3.1'7'
+Subgoal 2.10.3.1'8'
+Subgoal 2.10.3.1'9'
+Subgoal 2.10.3.1'10'
+Subgoal 2.10.3.1'11'
+Subgoal 2.10.3.1'12'
+Subgoal 2.10.3.1'13'
+Subgoal 2.10.3.1'14'
+Subgoal 2.10.3.1'15'
+Subgoal 2.10.3.1'16'
+Subgoal 2.10.3.1'17'
+Subgoal 2.10.2
+Subgoal 2.10.2'
+Subgoal 2.10.2.2
+Subgoal 2.10.2.2'
+Subgoal 2.10.2.2''
+Subgoal 2.10.2.2'''
+Subgoal 2.10.2.2'4'
+Subgoal 2.10.2.2'5'
+Subgoal 2.10.2.2'6'
+Subgoal 2.10.2.2'7'
+Subgoal 2.10.2.2'8'
+Subgoal 2.10.2.2'9'
+Subgoal 2.10.2.2'10'
+Subgoal 2.10.2.2'11'
+Subgoal 2.10.2.2'12'
+Subgoal 2.10.2.2'13'
+Subgoal 2.10.2.2'14'
+Subgoal 2.10.2.2'15'
+Subgoal 2.10.2.2'16'
+Subgoal 2.10.2.2'17'
+Subgoal 2.10.2.1
+Subgoal 2.10.2.1'
+Subgoal 2.10.2.1''
+Subgoal 2.10.2.1'''
+Subgoal 2.10.2.1'4'
+Subgoal 2.10.2.1'5'
+Subgoal 2.10.2.1'6'
+Subgoal 2.10.2.1'7'
+Subgoal 2.10.2.1'8'
+Subgoal 2.10.2.1'9'
+Subgoal 2.10.2.1'10'
+Subgoal 2.10.2.1'11'
+Subgoal 2.10.2.1'12'
+Subgoal 2.10.2.1'13'
+Subgoal 2.10.2.1'14'
+Subgoal 2.10.2.1'15'
+Subgoal 2.10.2.1'16'
+Subgoal 2.10.2.1'17'
+Subgoal 2.10.1
+Subgoal 2.10.1'
+Subgoal 2.10.1.2
+Subgoal 2.10.1.2'
+Subgoal 2.10.1.2''
+Subgoal 2.10.1.2'''
+Subgoal 2.10.1.2'4'
+Subgoal 2.10.1.2'5'
+Subgoal 2.10.1.2'6'
+Subgoal 2.10.1.2'7'
+Subgoal 2.10.1.2'8'
+Subgoal 2.10.1.2'9'
+Subgoal 2.10.1.2'10'
+Subgoal 2.10.1.2'11'
+Subgoal 2.10.1.2'12'
+Subgoal 2.10.1.2'13'
+Subgoal 2.10.1.2'14'
+Subgoal 2.10.1.2'15'
+Subgoal 2.10.1.2'16'
+Subgoal 2.10.1.2'17'
+Subgoal 2.10.1.1
+Subgoal 2.10.1.1'
+Subgoal 2.10.1.1''
+Subgoal 2.10.1.1'''
+Subgoal 2.10.1.1'4'
+Subgoal 2.10.1.1'5'
+Subgoal 2.10.1.1'6'
+Subgoal 2.10.1.1'7'
+Subgoal 2.10.1.1'8'
+Subgoal 2.10.1.1'9'
+Subgoal 2.10.1.1'10'
+Subgoal 2.10.1.1'11'
+Subgoal 2.10.1.1'12'
+Subgoal 2.10.1.1'13'
+Subgoal 2.10.1.1'14'
+Subgoal 2.10.1.1'15'
+Subgoal 2.10.1.1'16'
+Subgoal 2.10.1.1'17'
+Subgoal 2.9
+Subgoal 2.9'
+Subgoal 2.9''
+Subgoal 2.9'''
+Subgoal 2.9'4'
+Subgoal 2.9'5'
+Subgoal 2.9'6'
+Subgoal 2.9'7'
+Subgoal 2.9'8'
+Subgoal 2.9'9'
+Subgoal 2.9'10'
+Subgoal 2.9'11'
+Subgoal 2.9'12'
+Subgoal 2.9'13'
+Subgoal 2.9'14'
+Subgoal 2.9'15'
+Subgoal 2.9'16'
+Subgoal 2.9'17'
+Subgoal 2.9'18'
+Subgoal 2.9'19'
+Subgoal 2.9'20'
+Subgoal 2.8
+Subgoal 2.8'
+Subgoal 2.7
+Subgoal 2.7'
+Subgoal 2.7.6
+Subgoal 2.7.6'
+Subgoal 2.7.6.2
+Subgoal 2.7.6.2'
+Subgoal 2.7.6.2''
+Subgoal 2.7.6.2'''
+Subgoal 2.7.6.2'4'
+Subgoal 2.7.6.2'5'
+Subgoal 2.7.6.2'6'
+Subgoal 2.7.6.2'7'
+Subgoal 2.7.6.1
+Subgoal 2.7.6.1'
+Subgoal 2.7.6.1''
+Subgoal 2.7.6.1'''
+Subgoal 2.7.6.1'4'
+Subgoal 2.7.6.1'5'
+Subgoal 2.7.6.1'6'
+Subgoal 2.7.6.1'7'
+Subgoal 2.7.5
+Subgoal 2.7.5'
+Subgoal 2.7.5.2
+Subgoal 2.7.5.2'
+Subgoal 2.7.5.2''
+Subgoal 2.7.5.2'''
+Subgoal 2.7.5.2'4'
+Subgoal 2.7.5.2'5'
+Subgoal 2.7.5.2'6'
+Subgoal 2.7.5.2'7'
+Subgoal 2.7.5.1
+Subgoal 2.7.5.1'
+Subgoal 2.7.5.1''
+Subgoal 2.7.5.1'''
+Subgoal 2.7.5.1'4'
+Subgoal 2.7.5.1'5'
+Subgoal 2.7.5.1'6'
+Subgoal 2.7.5.1'7'
+Subgoal 2.7.4
+Subgoal 2.7.4'
+Subgoal 2.7.4.2
+Subgoal 2.7.4.2'
+Subgoal 2.7.4.2''
+Subgoal 2.7.4.2'''
+Subgoal 2.7.4.2'4'
+Subgoal 2.7.4.2'5'
+Subgoal 2.7.4.2'6'
+Subgoal 2.7.4.2'7'
+Subgoal 2.7.4.1
+Subgoal 2.7.4.1'
+Subgoal 2.7.4.1''
+Subgoal 2.7.4.1'''
+Subgoal 2.7.4.1'4'
+Subgoal 2.7.4.1'5'
+Subgoal 2.7.4.1'6'
+Subgoal 2.7.4.1'7'
+Subgoal 2.7.3
+Subgoal 2.7.3'
+Subgoal 2.7.3.2
+Subgoal 2.7.3.2'
+Subgoal 2.7.3.2''
+Subgoal 2.7.3.2'''
+Subgoal 2.7.3.2'4'
+Subgoal 2.7.3.2'5'
+Subgoal 2.7.3.2'6'
+Subgoal 2.7.3.2'7'
+Subgoal 2.7.3.1
+Subgoal 2.7.3.1'
+Subgoal 2.7.3.1''
+Subgoal 2.7.3.1'''
+Subgoal 2.7.3.1'4'
+Subgoal 2.7.3.1'5'
+Subgoal 2.7.3.1'6'
+Subgoal 2.7.3.1'7'
+Subgoal 2.7.2
+Subgoal 2.7.2'
+Subgoal 2.7.2.2
+Subgoal 2.7.2.2'
+Subgoal 2.7.2.2''
+Subgoal 2.7.2.2'''
+Subgoal 2.7.2.2'4'
+Subgoal 2.7.2.2'5'
+Subgoal 2.7.2.2'6'
+Subgoal 2.7.2.2'7'
+Subgoal 2.7.2.1
+Subgoal 2.7.2.1'
+Subgoal 2.7.2.1''
+Subgoal 2.7.2.1'''
+Subgoal 2.7.2.1'4'
+Subgoal 2.7.2.1'5'
+Subgoal 2.7.2.1'6'
+Subgoal 2.7.2.1'7'
+Subgoal 2.7.1
+Subgoal 2.7.1'
+Subgoal 2.7.1.2
+Subgoal 2.7.1.2'
+Subgoal 2.7.1.2''
+Subgoal 2.7.1.2'''
+Subgoal 2.7.1.2'4'
+Subgoal 2.7.1.2'5'
+Subgoal 2.7.1.2'6'
+Subgoal 2.7.1.2'7'
+Subgoal 2.7.1.1
+Subgoal 2.7.1.1'
+Subgoal 2.7.1.1''
+Subgoal 2.7.1.1'''
+Subgoal 2.7.1.1'4'
+Subgoal 2.7.1.1'5'
+Subgoal 2.7.1.1'6'
+Subgoal 2.7.1.1'7'
+Subgoal 2.6
+Subgoal 2.6'
+Subgoal 2.5
+Subgoal 2.5'
+Subgoal 2.4
+Subgoal 2.4'
+Subgoal 2.3
+Subgoal 2.3'
+Subgoal 2.2
+Subgoal 2.2'
+Subgoal 2.1
+Subgoal 2.1'
+Subgoal 2.1''
+Subgoal 2.1'''
+Subgoal 2.1'4'
+Subgoal 2.1'5'
+Subgoal 2.1'6'
+Subgoal 2.1'7'
+Subgoal 2.1'8'
+Subgoal 2.1'9'
+Subgoal 2.1'10'
+Subgoal 1
+Subgoal 1.20
+Subgoal 1.20'
+Subgoal 1.20''
+Subgoal 1.20'''
+Subgoal 1.20'4'
+Subgoal 1.20'5'
+Subgoal 1.20'6'
+Subgoal 1.20'7'
+Subgoal 1.19
+Subgoal 1.19'
+Subgoal 1.19''
+Subgoal 1.19'''
+Subgoal 1.19'4'
+Subgoal 1.19'5'
+Subgoal 1.19'6'
+Subgoal 1.19'7'
+Subgoal 1.19'8'
+Subgoal 1.19'9'
+Subgoal 1.18
+Subgoal 1.18'
+Subgoal 1.18.3
+Subgoal 1.18.2
+Subgoal 1.18.2'
+Subgoal 1.18.2''
+Subgoal 1.18.2'''
+Subgoal 1.18.2'4'
+Subgoal 1.18.2'5'
+Subgoal 1.18.2'6'
+Subgoal 1.18.2'7'
+Subgoal 1.18.2'8'
+Subgoal 1.18.1
+Subgoal 1.18.1'
+Subgoal 1.18.1''
+Subgoal 1.18.1'''
+Subgoal 1.18.1'4'
+Subgoal 1.18.1'5'
+Subgoal 1.18.1'6'
+Subgoal 1.18.1'7'
+Subgoal 1.18.1'8'
+Subgoal 1.17
+Subgoal 1.17'
+Subgoal 1.17.2
+Subgoal 1.17.2.2
+Subgoal 1.17.2.2'
+Subgoal 1.17.2.2''
+Subgoal 1.17.2.2'''
+Subgoal 1.17.2.2'4'
+Subgoal 1.17.2.2'5'
+Subgoal 1.17.2.2'6'
+Subgoal 1.17.2.2'7'
+Subgoal 1.17.2.1
+Subgoal 1.17.2.1'
+Subgoal 1.17.2.1''
+Subgoal 1.17.2.1'''
+Subgoal 1.17.2.1'4'
+Subgoal 1.17.2.1'5'
+Subgoal 1.17.2.1'6'
+Subgoal 1.17.2.1'7'
+Subgoal 1.17.1
+Subgoal 1.16
+Subgoal 1.16'
+Subgoal 1.16.2
+Subgoal 1.16.2.2
+Subgoal 1.16.2.2'
+Subgoal 1.16.2.2''
+Subgoal 1.16.2.2'''
+Subgoal 1.16.2.2'4'
+Subgoal 1.16.2.2'5'
+Subgoal 1.16.2.2'6'
+Subgoal 1.16.2.2'7'
+Subgoal 1.16.2.1
+Subgoal 1.16.2.1'
+Subgoal 1.16.2.1''
+Subgoal 1.16.2.1'''
+Subgoal 1.16.2.1'4'
+Subgoal 1.16.2.1'5'
+Subgoal 1.16.2.1'6'
+Subgoal 1.16.2.1'7'
+Subgoal 1.16.1
+Subgoal 1.15
+Subgoal 1.15'
+Subgoal 1.15.6
+Subgoal 1.15.6'
+Subgoal 1.15.6.2
+Subgoal 1.15.6.2'
+Subgoal 1.15.6.2''
+Subgoal 1.15.6.2'''
+Subgoal 1.15.6.2'4'
+Subgoal 1.15.6.2'5'
+Subgoal 1.15.6.2'6'
+Subgoal 1.15.6.2'7'
+Subgoal 1.15.6.1
+Subgoal 1.15.6.1'
+Subgoal 1.15.6.1''
+Subgoal 1.15.6.1'''
+Subgoal 1.15.6.1'4'
+Subgoal 1.15.6.1'5'
+Subgoal 1.15.6.1'6'
+Subgoal 1.15.6.1'7'
+Subgoal 1.15.5
+Subgoal 1.15.5'
+Subgoal 1.15.5.2
+Subgoal 1.15.5.2'
+Subgoal 1.15.5.2''
+Subgoal 1.15.5.2'''
+Subgoal 1.15.5.2'4'
+Subgoal 1.15.5.2'5'
+Subgoal 1.15.5.2'6'
+Subgoal 1.15.5.2'7'
+Subgoal 1.15.5.1
+Subgoal 1.15.5.1'
+Subgoal 1.15.5.1''
+Subgoal 1.15.5.1'''
+Subgoal 1.15.5.1'4'
+Subgoal 1.15.5.1'5'
+Subgoal 1.15.5.1'6'
+Subgoal 1.15.5.1'7'
+Subgoal 1.15.4
+Subgoal 1.15.4'
+Subgoal 1.15.4.2
+Subgoal 1.15.4.2'
+Subgoal 1.15.4.2''
+Subgoal 1.15.4.2'''
+Subgoal 1.15.4.2'4'
+Subgoal 1.15.4.2'5'
+Subgoal 1.15.4.2'6'
+Subgoal 1.15.4.2'7'
+Subgoal 1.15.4.1
+Subgoal 1.15.4.1'
+Subgoal 1.15.4.1''
+Subgoal 1.15.4.1'''
+Subgoal 1.15.4.1'4'
+Subgoal 1.15.4.1'5'
+Subgoal 1.15.4.1'6'
+Subgoal 1.15.4.1'7'
+Subgoal 1.15.3
+Subgoal 1.15.3'
+Subgoal 1.15.3.2
+Subgoal 1.15.3.2'
+Subgoal 1.15.3.2''
+Subgoal 1.15.3.2'''
+Subgoal 1.15.3.2'4'
+Subgoal 1.15.3.2'5'
+Subgoal 1.15.3.2'6'
+Subgoal 1.15.3.2'7'
+Subgoal 1.15.3.1
+Subgoal 1.15.3.1'
+Subgoal 1.15.3.1''
+Subgoal 1.15.3.1'''
+Subgoal 1.15.3.1'4'
+Subgoal 1.15.3.1'5'
+Subgoal 1.15.3.1'6'
+Subgoal 1.15.3.1'7'
+Subgoal 1.15.2
+Subgoal 1.15.2'
+Subgoal 1.15.2.2
+Subgoal 1.15.2.2'
+Subgoal 1.15.2.2''
+Subgoal 1.15.2.2'''
+Subgoal 1.15.2.2'4'
+Subgoal 1.15.2.2'5'
+Subgoal 1.15.2.2'6'
+Subgoal 1.15.2.2'7'
+Subgoal 1.15.2.1
+Subgoal 1.15.2.1'
+Subgoal 1.15.2.1''
+Subgoal 1.15.2.1'''
+Subgoal 1.15.2.1'4'
+Subgoal 1.15.2.1'5'
+Subgoal 1.15.2.1'6'
+Subgoal 1.15.2.1'7'
+Subgoal 1.15.1
+Subgoal 1.15.1'
+Subgoal 1.15.1.2
+Subgoal 1.15.1.2'
+Subgoal 1.15.1.2''
+Subgoal 1.15.1.2'''
+Subgoal 1.15.1.2'4'
+Subgoal 1.15.1.2'5'
+Subgoal 1.15.1.2'6'
+Subgoal 1.15.1.2'7'
+Subgoal 1.15.1.1
+Subgoal 1.15.1.1'
+Subgoal 1.15.1.1''
+Subgoal 1.15.1.1'''
+Subgoal 1.15.1.1'4'
+Subgoal 1.15.1.1'5'
+Subgoal 1.15.1.1'6'
+Subgoal 1.15.1.1'7'
+Subgoal 1.14
+Subgoal 1.14'
+Subgoal 1.14.2
+Subgoal 1.14.2.6
+Subgoal 1.14.2.6'
+Subgoal 1.14.2.6.2
+Subgoal 1.14.2.6.2'
+Subgoal 1.14.2.6.2''
+Subgoal 1.14.2.6.2'''
+Subgoal 1.14.2.6.2'4'
+Subgoal 1.14.2.6.2'5'
+Subgoal 1.14.2.6.2'6'
+Subgoal 1.14.2.6.2'7'
+Subgoal 1.14.2.6.1
+Subgoal 1.14.2.6.1'
+Subgoal 1.14.2.6.1''
+Subgoal 1.14.2.6.1'''
+Subgoal 1.14.2.6.1'4'
+Subgoal 1.14.2.6.1'5'
+Subgoal 1.14.2.6.1'6'
+Subgoal 1.14.2.6.1'7'
+Subgoal 1.14.2.5
+Subgoal 1.14.2.5'
+Subgoal 1.14.2.5.2
+Subgoal 1.14.2.5.2'
+Subgoal 1.14.2.5.2''
+Subgoal 1.14.2.5.2'''
+Subgoal 1.14.2.5.2'4'
+Subgoal 1.14.2.5.2'5'
+Subgoal 1.14.2.5.2'6'
+Subgoal 1.14.2.5.2'7'
+Subgoal 1.14.2.5.1
+Subgoal 1.14.2.5.1'
+Subgoal 1.14.2.5.1''
+Subgoal 1.14.2.5.1'''
+Subgoal 1.14.2.5.1'4'
+Subgoal 1.14.2.5.1'5'
+Subgoal 1.14.2.5.1'6'
+Subgoal 1.14.2.5.1'7'
+Subgoal 1.14.2.4
+Subgoal 1.14.2.4'
+Subgoal 1.14.2.4.2
+Subgoal 1.14.2.4.2'
+Subgoal 1.14.2.4.2''
+Subgoal 1.14.2.4.2'''
+Subgoal 1.14.2.4.2'4'
+Subgoal 1.14.2.4.2'5'
+Subgoal 1.14.2.4.2'6'
+Subgoal 1.14.2.4.2'7'
+Subgoal 1.14.2.4.1
+Subgoal 1.14.2.4.1'
+Subgoal 1.14.2.4.1''
+Subgoal 1.14.2.4.1'''
+Subgoal 1.14.2.4.1'4'
+Subgoal 1.14.2.4.1'5'
+Subgoal 1.14.2.4.1'6'
+Subgoal 1.14.2.4.1'7'
+Subgoal 1.14.2.3
+Subgoal 1.14.2.3'
+Subgoal 1.14.2.3.2
+Subgoal 1.14.2.3.2'
+Subgoal 1.14.2.3.2''
+Subgoal 1.14.2.3.2'''
+Subgoal 1.14.2.3.2'4'
+Subgoal 1.14.2.3.2'5'
+Subgoal 1.14.2.3.2'6'
+Subgoal 1.14.2.3.2'7'
+Subgoal 1.14.2.3.1
+Subgoal 1.14.2.3.1'
+Subgoal 1.14.2.3.1''
+Subgoal 1.14.2.3.1'''
+Subgoal 1.14.2.3.1'4'
+Subgoal 1.14.2.3.1'5'
+Subgoal 1.14.2.3.1'6'
+Subgoal 1.14.2.3.1'7'
+Subgoal 1.14.2.2
+Subgoal 1.14.2.2'
+Subgoal 1.14.2.2.2
+Subgoal 1.14.2.2.2'
+Subgoal 1.14.2.2.2''
+Subgoal 1.14.2.2.2'''
+Subgoal 1.14.2.2.2'4'
+Subgoal 1.14.2.2.2'5'
+Subgoal 1.14.2.2.2'6'
+Subgoal 1.14.2.2.2'7'
+Subgoal 1.14.2.2.1
+Subgoal 1.14.2.2.1'
+Subgoal 1.14.2.2.1''
+Subgoal 1.14.2.2.1'''
+Subgoal 1.14.2.2.1'4'
+Subgoal 1.14.2.2.1'5'
+Subgoal 1.14.2.2.1'6'
+Subgoal 1.14.2.2.1'7'
+Subgoal 1.14.2.1
+Subgoal 1.14.2.1'
+Subgoal 1.14.2.1.2
+Subgoal 1.14.2.1.2'
+Subgoal 1.14.2.1.2''
+Subgoal 1.14.2.1.2'''
+Subgoal 1.14.2.1.2'4'
+Subgoal 1.14.2.1.2'5'
+Subgoal 1.14.2.1.2'6'
+Subgoal 1.14.2.1.2'7'
+Subgoal 1.14.2.1.1
+Subgoal 1.14.2.1.1'
+Subgoal 1.14.2.1.1''
+Subgoal 1.14.2.1.1'''
+Subgoal 1.14.2.1.1'4'
+Subgoal 1.14.2.1.1'5'
+Subgoal 1.14.2.1.1'6'
+Subgoal 1.14.2.1.1'7'
+Subgoal 1.14.1
+Subgoal 1.14.1.6
+Subgoal 1.14.1.6'
+Subgoal 1.14.1.6.2
+Subgoal 1.14.1.6.2'
+Subgoal 1.14.1.6.2''
+Subgoal 1.14.1.6.2'''
+Subgoal 1.14.1.6.2'4'
+Subgoal 1.14.1.6.2'5'
+Subgoal 1.14.1.6.2'6'
+Subgoal 1.14.1.6.2'7'
+Subgoal 1.14.1.6.1
+Subgoal 1.14.1.6.1'
+Subgoal 1.14.1.6.1''
+Subgoal 1.14.1.6.1'''
+Subgoal 1.14.1.6.1'4'
+Subgoal 1.14.1.6.1'5'
+Subgoal 1.14.1.6.1'6'
+Subgoal 1.14.1.6.1'7'
+Subgoal 1.14.1.5
+Subgoal 1.14.1.5'
+Subgoal 1.14.1.5.2
+Subgoal 1.14.1.5.2'
+Subgoal 1.14.1.5.2''
+Subgoal 1.14.1.5.2'''
+Subgoal 1.14.1.5.2'4'
+Subgoal 1.14.1.5.2'5'
+Subgoal 1.14.1.5.2'6'
+Subgoal 1.14.1.5.2'7'
+Subgoal 1.14.1.5.1
+Subgoal 1.14.1.5.1'
+Subgoal 1.14.1.5.1''
+Subgoal 1.14.1.5.1'''
+Subgoal 1.14.1.5.1'4'
+Subgoal 1.14.1.5.1'5'
+Subgoal 1.14.1.5.1'6'
+Subgoal 1.14.1.5.1'7'
+Subgoal 1.14.1.4
+Subgoal 1.14.1.4'
+Subgoal 1.14.1.4.2
+Subgoal 1.14.1.4.2'
+Subgoal 1.14.1.4.2''
+Subgoal 1.14.1.4.2'''
+Subgoal 1.14.1.4.2'4'
+Subgoal 1.14.1.4.2'5'
+Subgoal 1.14.1.4.2'6'
+Subgoal 1.14.1.4.2'7'
+Subgoal 1.14.1.4.1
+Subgoal 1.14.1.4.1'
+Subgoal 1.14.1.4.1''
+Subgoal 1.14.1.4.1'''
+Subgoal 1.14.1.4.1'4'
+Subgoal 1.14.1.4.1'5'
+Subgoal 1.14.1.4.1'6'
+Subgoal 1.14.1.4.1'7'
+Subgoal 1.14.1.3
+Subgoal 1.14.1.3'
+Subgoal 1.14.1.3.2
+Subgoal 1.14.1.3.2'
+Subgoal 1.14.1.3.2''
+Subgoal 1.14.1.3.2'''
+Subgoal 1.14.1.3.2'4'
+Subgoal 1.14.1.3.2'5'
+Subgoal 1.14.1.3.2'6'
+Subgoal 1.14.1.3.2'7'
+Subgoal 1.14.1.3.1
+Subgoal 1.14.1.3.1'
+Subgoal 1.14.1.3.1''
+Subgoal 1.14.1.3.1'''
+Subgoal 1.14.1.3.1'4'
+Subgoal 1.14.1.3.1'5'
+Subgoal 1.14.1.3.1'6'
+Subgoal 1.14.1.3.1'7'
+Subgoal 1.14.1.2
+Subgoal 1.14.1.2'
+Subgoal 1.14.1.2.2
+Subgoal 1.14.1.2.2'
+Subgoal 1.14.1.2.2''
+Subgoal 1.14.1.2.2'''
+Subgoal 1.14.1.2.2'4'
+Subgoal 1.14.1.2.2'5'
+Subgoal 1.14.1.2.2'6'
+Subgoal 1.14.1.2.2'7'
+Subgoal 1.14.1.2.1
+Subgoal 1.14.1.2.1'
+Subgoal 1.14.1.2.1''
+Subgoal 1.14.1.2.1'''
+Subgoal 1.14.1.2.1'4'
+Subgoal 1.14.1.2.1'5'
+Subgoal 1.14.1.2.1'6'
+Subgoal 1.14.1.2.1'7'
+Subgoal 1.14.1.1
+Subgoal 1.14.1.1'
+Subgoal 1.14.1.1.2
+Subgoal 1.14.1.1.2'
+Subgoal 1.14.1.1.2''
+Subgoal 1.14.1.1.2'''
+Subgoal 1.14.1.1.2'4'
+Subgoal 1.14.1.1.2'5'
+Subgoal 1.14.1.1.2'6'
+Subgoal 1.14.1.1.2'7'
+Subgoal 1.14.1.1.1
+Subgoal 1.14.1.1.1'
+Subgoal 1.14.1.1.1''
+Subgoal 1.14.1.1.1'''
+Subgoal 1.14.1.1.1'4'
+Subgoal 1.14.1.1.1'5'
+Subgoal 1.14.1.1.1'6'
+Subgoal 1.14.1.1.1'7'
+Subgoal 1.13
+Subgoal 1.13'
+Subgoal 1.12
+Subgoal 1.12'
+Subgoal 1.12.4
+Subgoal 1.12.4'
+Subgoal 1.12.4''
+Subgoal 1.12.4'''
+Subgoal 1.12.4'4'
+Subgoal 1.12.4'5'
+Subgoal 1.12.4'6'
+Subgoal 1.12.4'7'
+Subgoal 1.12.4'8'
+Subgoal 1.12.4'9'
+Subgoal 1.12.4'10'
+Subgoal 1.12.4'11'
+Subgoal 1.12.4'12'
+Subgoal 1.12.4'13'
+Subgoal 1.12.4'14'
+Subgoal 1.12.4'15'
+Subgoal 1.12.3
+Subgoal 1.12.3'
+Subgoal 1.12.3.2
+Subgoal 1.12.3.2'
+Subgoal 1.12.3.2''
+Subgoal 1.12.3.2'''
+Subgoal 1.12.3.2'4'
+Subgoal 1.12.3.2'5'
+Subgoal 1.12.3.2'6'
+Subgoal 1.12.3.2'7'
+Subgoal 1.12.3.2'8'
+Subgoal 1.12.3.2'9'
+Subgoal 1.12.3.2'10'
+Subgoal 1.12.3.2'11'
+Subgoal 1.12.3.2'12'
+Subgoal 1.12.3.2'13'
+Subgoal 1.12.3.2'14'
+Subgoal 1.12.3.2'15'
+Subgoal 1.12.3.1
+Subgoal 1.12.3.1'
+Subgoal 1.12.3.1''
+Subgoal 1.12.3.1'''
+Subgoal 1.12.3.1'4'
+Subgoal 1.12.3.1'5'
+Subgoal 1.12.3.1'6'
+Subgoal 1.12.3.1'7'
+Subgoal 1.12.3.1'8'
+Subgoal 1.12.3.1'9'
+Subgoal 1.12.3.1'10'
+Subgoal 1.12.3.1'11'
+Subgoal 1.12.3.1'12'
+Subgoal 1.12.3.1'13'
+Subgoal 1.12.3.1'14'
+Subgoal 1.12.3.1'15'
+Subgoal 1.12.2
+Subgoal 1.12.2'
+Subgoal 1.12.2.2
+Subgoal 1.12.2.2'
+Subgoal 1.12.2.2''
+Subgoal 1.12.2.2'''
+Subgoal 1.12.2.2'4'
+Subgoal 1.12.2.2'5'
+Subgoal 1.12.2.2'6'
+Subgoal 1.12.2.2'7'
+Subgoal 1.12.2.2'8'
+Subgoal 1.12.2.2'9'
+Subgoal 1.12.2.2'10'
+Subgoal 1.12.2.2'11'
+Subgoal 1.12.2.2'12'
+Subgoal 1.12.2.2'13'
+Subgoal 1.12.2.2'14'
+Subgoal 1.12.2.2'15'
+Subgoal 1.12.2.1
+Subgoal 1.12.2.1'
+Subgoal 1.12.2.1''
+Subgoal 1.12.2.1'''
+Subgoal 1.12.2.1'4'
+Subgoal 1.12.2.1'5'
+Subgoal 1.12.2.1'6'
+Subgoal 1.12.2.1'7'
+Subgoal 1.12.2.1'8'
+Subgoal 1.12.2.1'9'
+Subgoal 1.12.2.1'10'
+Subgoal 1.12.2.1'11'
+Subgoal 1.12.2.1'12'
+Subgoal 1.12.2.1'13'
+Subgoal 1.12.2.1'14'
+Subgoal 1.12.2.1'15'
+Subgoal 1.12.1
+Subgoal 1.12.1'
+Subgoal 1.12.1.2
+Subgoal 1.12.1.2'
+Subgoal 1.12.1.2''
+Subgoal 1.12.1.2'''
+Subgoal 1.12.1.2'4'
+Subgoal 1.12.1.2'5'
+Subgoal 1.12.1.2'6'
+Subgoal 1.12.1.2'7'
+Subgoal 1.12.1.2'8'
+Subgoal 1.12.1.2'9'
+Subgoal 1.12.1.2'10'
+Subgoal 1.12.1.2'11'
+Subgoal 1.12.1.2'12'
+Subgoal 1.12.1.2'13'
+Subgoal 1.12.1.2'14'
+Subgoal 1.12.1.2'15'
+Subgoal 1.12.1.1
+Subgoal 1.12.1.1'
+Subgoal 1.12.1.1''
+Subgoal 1.12.1.1'''
+Subgoal 1.12.1.1'4'
+Subgoal 1.12.1.1'5'
+Subgoal 1.12.1.1'6'
+Subgoal 1.12.1.1'7'
+Subgoal 1.12.1.1'8'
+Subgoal 1.12.1.1'9'
+Subgoal 1.12.1.1'10'
+Subgoal 1.12.1.1'11'
+Subgoal 1.12.1.1'12'
+Subgoal 1.12.1.1'13'
+Subgoal 1.12.1.1'14'
+Subgoal 1.12.1.1'15'
+Subgoal 1.11
+Subgoal 1.11'
+Subgoal 1.11''
+Subgoal 1.11'''
+Subgoal 1.11'4'
+Subgoal 1.11'5'
+Subgoal 1.11'6'
+Subgoal 1.11'7'
+Subgoal 1.11'8'
+Subgoal 1.11'9'
+Subgoal 1.11'10'
+Subgoal 1.11'11'
+Subgoal 1.11'12'
+Subgoal 1.11'13'
+Subgoal 1.11'14'
+Subgoal 1.11'15'
+Subgoal 1.11'16'
+Subgoal 1.11'17'
+Subgoal 1.11'18'
+Subgoal 1.10
+Subgoal 1.10'
+Subgoal 1.10.4
+Subgoal 1.10.4'
+Subgoal 1.10.4''
+Subgoal 1.10.4'''
+Subgoal 1.10.4'4'
+Subgoal 1.10.4'5'
+Subgoal 1.10.4'6'
+Subgoal 1.10.4'7'
+Subgoal 1.10.4'8'
+Subgoal 1.10.4'9'
+Subgoal 1.10.4'10'
+Subgoal 1.10.4'11'
+Subgoal 1.10.4'12'
+Subgoal 1.10.4'13'
+Subgoal 1.10.4'14'
+Subgoal 1.10.4'15'
+Subgoal 1.10.4'16'
+Subgoal 1.10.4'17'
+Subgoal 1.10.3
+Subgoal 1.10.3'
+Subgoal 1.10.3.2
+Subgoal 1.10.3.2'
+Subgoal 1.10.3.2''
+Subgoal 1.10.3.2'''
+Subgoal 1.10.3.2'4'
+Subgoal 1.10.3.2'5'
+Subgoal 1.10.3.2'6'
+Subgoal 1.10.3.2'7'
+Subgoal 1.10.3.2'8'
+Subgoal 1.10.3.2'9'
+Subgoal 1.10.3.2'10'
+Subgoal 1.10.3.2'11'
+Subgoal 1.10.3.2'12'
+Subgoal 1.10.3.2'13'
+Subgoal 1.10.3.2'14'
+Subgoal 1.10.3.2'15'
+Subgoal 1.10.3.2'16'
+Subgoal 1.10.3.2'17'
+Subgoal 1.10.3.1
+Subgoal 1.10.3.1'
+Subgoal 1.10.3.1''
+Subgoal 1.10.3.1'''
+Subgoal 1.10.3.1'4'
+Subgoal 1.10.3.1'5'
+Subgoal 1.10.3.1'6'
+Subgoal 1.10.3.1'7'
+Subgoal 1.10.3.1'8'
+Subgoal 1.10.3.1'9'
+Subgoal 1.10.3.1'10'
+Subgoal 1.10.3.1'11'
+Subgoal 1.10.3.1'12'
+Subgoal 1.10.3.1'13'
+Subgoal 1.10.3.1'14'
+Subgoal 1.10.3.1'15'
+Subgoal 1.10.3.1'16'
+Subgoal 1.10.3.1'17'
+Subgoal 1.10.2
+Subgoal 1.10.2'
+Subgoal 1.10.2.2
+Subgoal 1.10.2.2'
+Subgoal 1.10.2.2''
+Subgoal 1.10.2.2'''
+Subgoal 1.10.2.2'4'
+Subgoal 1.10.2.2'5'
+Subgoal 1.10.2.2'6'
+Subgoal 1.10.2.2'7'
+Subgoal 1.10.2.2'8'
+Subgoal 1.10.2.2'9'
+Subgoal 1.10.2.2'10'
+Subgoal 1.10.2.2'11'
+Subgoal 1.10.2.2'12'
+Subgoal 1.10.2.2'13'
+Subgoal 1.10.2.2'14'
+Subgoal 1.10.2.2'15'
+Subgoal 1.10.2.2'16'
+Subgoal 1.10.2.2'17'
+Subgoal 1.10.2.1
+Subgoal 1.10.2.1'
+Subgoal 1.10.2.1''
+Subgoal 1.10.2.1'''
+Subgoal 1.10.2.1'4'
+Subgoal 1.10.2.1'5'
+Subgoal 1.10.2.1'6'
+Subgoal 1.10.2.1'7'
+Subgoal 1.10.2.1'8'
+Subgoal 1.10.2.1'9'
+Subgoal 1.10.2.1'10'
+Subgoal 1.10.2.1'11'
+Subgoal 1.10.2.1'12'
+Subgoal 1.10.2.1'13'
+Subgoal 1.10.2.1'14'
+Subgoal 1.10.2.1'15'
+Subgoal 1.10.2.1'16'
+Subgoal 1.10.2.1'17'
+Subgoal 1.10.1
+Subgoal 1.10.1'
+Subgoal 1.10.1.2
+Subgoal 1.10.1.2'
+Subgoal 1.10.1.2''
+Subgoal 1.10.1.2'''
+Subgoal 1.10.1.2'4'
+Subgoal 1.10.1.2'5'
+Subgoal 1.10.1.2'6'
+Subgoal 1.10.1.2'7'
+Subgoal 1.10.1.2'8'
+Subgoal 1.10.1.2'9'
+Subgoal 1.10.1.2'10'
+Subgoal 1.10.1.2'11'
+Subgoal 1.10.1.2'12'
+Subgoal 1.10.1.2'13'
+Subgoal 1.10.1.2'14'
+Subgoal 1.10.1.2'15'
+Subgoal 1.10.1.2'16'
+Subgoal 1.10.1.2'17'
+Subgoal 1.10.1.1
+Subgoal 1.10.1.1'
+Subgoal 1.10.1.1''
+Subgoal 1.10.1.1'''
+Subgoal 1.10.1.1'4'
+Subgoal 1.10.1.1'5'
+Subgoal 1.10.1.1'6'
+Subgoal 1.10.1.1'7'
+Subgoal 1.10.1.1'8'
+Subgoal 1.10.1.1'9'
+Subgoal 1.10.1.1'10'
+Subgoal 1.10.1.1'11'
+Subgoal 1.10.1.1'12'
+Subgoal 1.10.1.1'13'
+Subgoal 1.10.1.1'14'
+Subgoal 1.10.1.1'15'
+Subgoal 1.10.1.1'16'
+Subgoal 1.10.1.1'17'
+Subgoal 1.9
+Subgoal 1.9'
+Subgoal 1.9''
+Subgoal 1.9'''
+Subgoal 1.9'4'
+Subgoal 1.9'5'
+Subgoal 1.9'6'
+Subgoal 1.9'7'
+Subgoal 1.9'8'
+Subgoal 1.9'9'
+Subgoal 1.9'10'
+Subgoal 1.9'11'
+Subgoal 1.9'12'
+Subgoal 1.9'13'
+Subgoal 1.9'14'
+Subgoal 1.9'15'
+Subgoal 1.9'16'
+Subgoal 1.9'17'
+Subgoal 1.9'18'
+Subgoal 1.9'19'
+Subgoal 1.9'20'
+Subgoal 1.8
+Subgoal 1.8'
+Subgoal 1.7
+Subgoal 1.7'
+Subgoal 1.7.6
+Subgoal 1.7.6'
+Subgoal 1.7.6.2
+Subgoal 1.7.6.2'
+Subgoal 1.7.6.2''
+Subgoal 1.7.6.2'''
+Subgoal 1.7.6.2'4'
+Subgoal 1.7.6.2'5'
+Subgoal 1.7.6.2'6'
+Subgoal 1.7.6.2'7'
+Subgoal 1.7.6.1
+Subgoal 1.7.6.1'
+Subgoal 1.7.6.1''
+Subgoal 1.7.6.1'''
+Subgoal 1.7.6.1'4'
+Subgoal 1.7.6.1'5'
+Subgoal 1.7.6.1'6'
+Subgoal 1.7.6.1'7'
+Subgoal 1.7.5
+Subgoal 1.7.5'
+Subgoal 1.7.5.2
+Subgoal 1.7.5.2'
+Subgoal 1.7.5.2''
+Subgoal 1.7.5.2'''
+Subgoal 1.7.5.2'4'
+Subgoal 1.7.5.2'5'
+Subgoal 1.7.5.2'6'
+Subgoal 1.7.5.2'7'
+Subgoal 1.7.5.1
+Subgoal 1.7.5.1'
+Subgoal 1.7.5.1''
+Subgoal 1.7.5.1'''
+Subgoal 1.7.5.1'4'
+Subgoal 1.7.5.1'5'
+Subgoal 1.7.5.1'6'
+Subgoal 1.7.5.1'7'
+Subgoal 1.7.4
+Subgoal 1.7.4'
+Subgoal 1.7.4.2
+Subgoal 1.7.4.2'
+Subgoal 1.7.4.2''
+Subgoal 1.7.4.2'''
+Subgoal 1.7.4.2'4'
+Subgoal 1.7.4.2'5'
+Subgoal 1.7.4.2'6'
+Subgoal 1.7.4.2'7'
+Subgoal 1.7.4.1
+Subgoal 1.7.4.1'
+Subgoal 1.7.4.1''
+Subgoal 1.7.4.1'''
+Subgoal 1.7.4.1'4'
+Subgoal 1.7.4.1'5'
+Subgoal 1.7.4.1'6'
+Subgoal 1.7.4.1'7'
+Subgoal 1.7.3
+Subgoal 1.7.3'
+Subgoal 1.7.3.2
+Subgoal 1.7.3.2'
+Subgoal 1.7.3.2''
+Subgoal 1.7.3.2'''
+Subgoal 1.7.3.2'4'
+Subgoal 1.7.3.2'5'
+Subgoal 1.7.3.2'6'
+Subgoal 1.7.3.2'7'
+Subgoal 1.7.3.1
+Subgoal 1.7.3.1'
+Subgoal 1.7.3.1''
+Subgoal 1.7.3.1'''
+Subgoal 1.7.3.1'4'
+Subgoal 1.7.3.1'5'
+Subgoal 1.7.3.1'6'
+Subgoal 1.7.3.1'7'
+Subgoal 1.7.2
+Subgoal 1.7.2'
+Subgoal 1.7.2.2
+Subgoal 1.7.2.2'
+Subgoal 1.7.2.2''
+Subgoal 1.7.2.2'''
+Subgoal 1.7.2.2'4'
+Subgoal 1.7.2.2'5'
+Subgoal 1.7.2.2'6'
+Subgoal 1.7.2.2'7'
+Subgoal 1.7.2.1
+Subgoal 1.7.2.1'
+Subgoal 1.7.2.1''
+Subgoal 1.7.2.1'''
+Subgoal 1.7.2.1'4'
+Subgoal 1.7.2.1'5'
+Subgoal 1.7.2.1'6'
+Subgoal 1.7.2.1'7'
+Subgoal 1.7.1
+Subgoal 1.7.1'
+Subgoal 1.7.1.2
+Subgoal 1.7.1.2'
+Subgoal 1.7.1.2''
+Subgoal 1.7.1.2'''
+Subgoal 1.7.1.2'4'
+Subgoal 1.7.1.2'5'
+Subgoal 1.7.1.2'6'
+Subgoal 1.7.1.2'7'
+Subgoal 1.7.1.1
+Subgoal 1.7.1.1'
+Subgoal 1.7.1.1''
+Subgoal 1.7.1.1'''
+Subgoal 1.7.1.1'4'
+Subgoal 1.7.1.1'5'
+Subgoal 1.7.1.1'6'
+Subgoal 1.7.1.1'7'
+Subgoal 1.6
+Subgoal 1.6'
+Subgoal 1.5
+Subgoal 1.5'
+Subgoal 1.4
+Subgoal 1.4'
+Subgoal 1.3
+Subgoal 1.3'
+Subgoal 1.2
+Subgoal 1.2'
+Subgoal 1.1
+Subgoal 1.1'
+Subgoal 1.1''
+Subgoal 1.1'''
+Subgoal 1.1'4'
+Subgoal 1.1'5'
+Subgoal 1.1'6'
+Subgoal 1.1'7'
+Subgoal 1.1'8'
+Subgoal 1.1'9'
+Subgoal 1.1'10'
+
+Summary
+Form:  ( DEFTHM WC-EARLY-SAME ...)
+Rules: ((:COMPOUND-RECOGNIZER BOOLEANP-COMPOUND-RECOGNIZER)
+        (:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:CONGRUENCE STR::CHARLISTEQV-IMPLIES-CHARLISTEQV-APPEND-2)
+        (:CONGRUENCE STR::CHARLISTEQV-IMPLIES-CHARLISTEQV-CONS-2)
+        (:DEFINITION CHARACTER-LISTP)
+        (:DEFINITION EQ)
+        (:DEFINITION H-ADMISSION)
+        (:DEFINITION H-ASSERTION)
+        (:DEFINITION H-B64)
+        (:DEFINITION H-DECIDE)
+        (:DEFINITION H-DENY)
+        (:DEFINITION H-EXCHANGE)
+        (:DEFINITION H-EXPLICIT-BOOL)
+        (:DEFINITION H-INSTALLATION)
+        (:DEFINITION H-KE3)
+        (:DEFINITION H-PDATA)
+        (:DEFINITION H-QUOTED-B64)
+        (:DEFINITION H-SIGN)
+        (:DEFINITION H-START)
+        (:DEFINITION H-STOP)
+        (:DEFINITION H-UPDATE)
+        (:DEFINITION HIDE)
+        (:DEFINITION NATP)
+        (:DEFINITION NFIX)
+        (:DEFINITION NOT)
+        (:DEFINITION R-ENTER)
+        (:DEFINITION R2PS-BASE64-ENCODE)
+        (:DEFINITION RR-ENTER)
+        (:DEFINITION STRING-APPEND)
+        (:DEFINITION STRING-APPEND-LST)
+        (:EXECUTABLE-COUNTERPART BINARY-APPEND)
+        (:EXECUTABLE-COUNTERPART BOOLEANP)
+        (:EXECUTABLE-COUNTERPART CHARACTER-LISTP)
+        (:EXECUTABLE-COUNTERPART CHARACTERP)
+        (:EXECUTABLE-COUNTERPART COERCE)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART EXPLODE$INLINE)
+        (:EXECUTABLE-COUNTERPART H-GET)
+        (:EXECUTABLE-COUNTERPART H-QUOTE)
+        (:EXECUTABLE-COUNTERPART H-REFUSE)
+        (:EXECUTABLE-COUNTERPART H-STOP)
+        (:EXECUTABLE-COUNTERPART IMPLODE$INLINE)
+        (:EXECUTABLE-COUNTERPART STR::NAT-TO-DEC-STRING$INLINE)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART STRING-APPEND-LST)
+        (:EXECUTABLE-COUNTERPART STRINGP)
+        (:EXECUTABLE-COUNTERPART TRUE-LISTP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE APPEND-ASSOCIATIVE)
+        (:REWRITE APPEND-OF-CONS-ARG1)
+        (:REWRITE APPEND-OF-NIL-ARG1)
+        (:REWRITE APPEND-WHEN-NOT-CONSP-ARG1-CHEAP)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE CHARACTER-LISTP-APPEND)
+        (:REWRITE CHARACTER-LISTP-OF-EXPLODE)
+        (:REWRITE STR::COERCE-TO-LIST-REMOVAL)
+        (:REWRITE STR::COERCE-TO-STRING-REMOVAL)
+        (:REWRITE STR::EXPLODE-OF-IMPLODE)
+        (:REWRITE H-OP-OF-PLAN)
+        (:REWRITE STR::IMPLODE-OF-EXPLODE)
+        (:REWRITE STR::MAKE-CHARACTER-LIST-IS-IDENTITY-UNDER-CHARLISTEQV)
+        (:REWRITE STR::MAKE-CHARACTER-LIST-WHEN-CHARACTER-LISTP)
+        (:TYPE-PRESCRIPTION BINARY-APPEND)
+        (:TYPE-PRESCRIPTION H-FIRST-OK)
+        (:TYPE-PRESCRIPTION H-LIVE-CEREMONY)
+        (:TYPE-PRESCRIPTION H-OPAQUE)
+        (:TYPE-PRESCRIPTION H-RECORD-MATCH)
+        (:TYPE-PRESCRIPTION H-REPLAY-ERROR)
+        (:TYPE-PRESCRIPTION H-STATE-P)
+        (:TYPE-PRESCRIPTION R-REAL)
+        (:TYPE-PRESCRIPTION STRING-APPEND-LST)
+        (:TYPE-PRESCRIPTION STRINGP-OF-IMPLODE)
+        (:TYPE-PRESCRIPTION TRUE-LISTP-APPEND)
+        (:TYPE-PRESCRIPTION STR::TRUE-LISTP-OF-EXPLODE))
+Hint-events: ((:USE R-REAL-PROJECTIONS)
+              (:USE RE-EARLY))
+Time:  8.74 seconds (prove: 8.72, print: 0.02, other: 0.00)
+Prover steps counted:  4770213
+WC-EARLY-SAME
+Goal'
+Goal''
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 3'
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM WC-RX-SAVED ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION R5-EVALUATION)
+        (:DEFINITION WC-RX-KIND)
+        (:DEFINITION WC-SCOPE)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE WC-EARLY-SAME)
+        (:TYPE-PRESCRIPTION H-FINAL)
+        (:TYPE-PRESCRIPTION H-LOGIN)
+        (:TYPE-PRESCRIPTION H-OPAQUE)
+        (:TYPE-PRESCRIPTION R-REAL)
+        (:TYPE-PRESCRIPTION UL-LAPSE))
+Hint-events: ((:USE RE-DENY)
+              (:USE WC-BEFORE)
+              (:USE WC-CREATED)
+              (:USE WC-SLOT))
+Time:  0.04 seconds (prove: 0.04, print: 0.00, other: 0.00)
+Prover steps counted:  28938
+WC-RX-SAVED
+Goal'
+Goal''
+Subgoal 29
+Subgoal 29'
+Subgoal 28
+Subgoal 27
+Subgoal 26
+Subgoal 25
+Subgoal 24
+Subgoal 24'
+Subgoal 23
+Subgoal 22
+Subgoal 21
+Subgoal 20
+Subgoal 19
+Subgoal 18
+Subgoal 17
+Subgoal 16
+Subgoal 15
+Subgoal 14
+Subgoal 13
+Subgoal 12
+Subgoal 11
+Subgoal 10
+Subgoal 9
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM WC-HELD-STEP ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION MEMBER-EQ-EXEC$GUARD-CHECK)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION RETURN-LAST)
+        (:DEFINITION UL-AT)
+        (:DEFINITION UL-NEXT)
+        (:DEFINITION UL-STATE)
+        (:DEFINITION WC-DOMAIN)
+        (:DEFINITION WC-HELD)
+        (:DEFINITION WC-KIND)
+        (:DEFINITION WC-L3-STEP)
+        (:DEFINITION WC-NEXT)
+        (:DEFINITION WC-POST)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:TYPE-PRESCRIPTION R-REAL)
+        (:TYPE-PRESCRIPTION WC-RX-KIND))
+Hint-events: ((:USE WC-PHYSICAL-STEP)
+              (:USE WC-RX-SAVED))
+Time:  0.03 seconds (prove: 0.03, print: 0.00, other: 0.00)
+Prover steps counted:  20190
+WC-HELD-STEP
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2''
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM WC-SNAPSHOT ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION NOT)
+        (:DEFINITION R-INITIAL)
+        (:DEFINITION UL-AT)
+        (:DEFINITION WC-CONCRETE)
+        (:DEFINITION WC-FOLD)
+        (:DEFINITION WC-HELD)
+        (:DEFINITION WC-HISTORY)
+        (:DEFINITION WC-LAST)
+        (:DEFINITION WC-ORDER)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART UL-ZERO)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION WC-LAST)
+        (:REWRITE CONS-CAR-CDR)
+        (:TYPE-PRESCRIPTION WC-DOMAIN)
+        (:TYPE-PRESCRIPTION WC-HELD))
+Hint-events: ((:USE WC-DOMAIN-HEAD)
+              (:USE WC-HELD-STEP))
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Prover steps counted:  8882
+WC-SNAPSHOT
+
+Summary
+Form:  ( INCLUDE-BOOK "snapshot" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "snapshot" ...)
+Rules: NIL
+Time:  9.96 seconds (prove: 8.81, print: 0.02, other: 1.12)
+Prover steps counted:  4834034
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 9.96 seconds realtime, 9.96 seconds runtime
+; (3,412,916,608 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 112111 Dec 13 05:14 snapshot.cert
