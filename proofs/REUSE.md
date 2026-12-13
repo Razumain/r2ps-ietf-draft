@@ -2,6 +2,16 @@
 
 Every proof task starts here (PLAN.md section 1, "Reuse first"). Newest entries first. Each entry records the task, where we searched, what was found and not found, and the decision.
 
+## 2026-12-13 · R2PS primitive games on VCVio
+
+**Task.** Define single-key nonce-respecting AEAD, Gap-CDH and the ideal online part of aPAKE. See the [game report](report/games/2026-12-13-games.md) for definitions, tests and open assumptions.
+
+**Local search.** Started from [W8.1](report/reuse/W8.1-vcvio-audit.md) and its 300-declaration audit. Searched tracked Lean sources at [VCVio 1527575](https://github.com/Verified-zkEVM/VCVio/tree/1527575657c5805f3cbe75c5ebd9e177825f90bb), [Mathlib fc4f59e](https://github.com/leanprover-community/mathlib4/tree/fc4f59e), [LeanDY e070598](https://github.com/SecPriv/leandy/tree/e070598) and [DyLean 066c6f9](https://github.com/BobDyLean/dylean/tree/066c6f9) for AEAD, INT-CTXT, Gap-CDH and PAKE variants. DyLean's `DY/ALaCarte/Basic.lean` illustrates a symbolic AEAD constructor. No directly reusable instance of these three experiments surfaced.
+
+**Published formalizations.** Searched for Lean, Rocq/Coq, EasyCrypt and CryptHOL games. [EasyCrypt's encryption tutorial](https://easycrypt.gitlab.io/easycrypt-web/docs/tutorials/encryption-from-prf/proof/), [SSProve](https://github.com/SSProve/ssprove) and [CryptHOL's hashed ElGamal example](https://www.isa-afp.org/browser_info/current/AFP/Game_Based_Crypto/outline.pdf#page=55) provide game and reduction patterns. The latter uses CDH with a random oracle. [Cryptis OPAQUE](https://github.com/arthuraa/cryptis/tree/60d04787d78f6d6295a61c884eb3ad15f428930d/examples/opaque) provides symbolic compromise and guessing scenarios, inventoried in [W1.1](report/reuse/W1.1-reuse.md). None supplied a drop-in Lean experiment with the required interfaces. This search is bounded by the pins and examples examined.
+
+**Adopted.** Use VCVio's `LeftOrRight.oracle`, the state pattern of `SymmEncAlg.IND_CCA_impl`, `Measure.boolDist`, `DiffieHellman.cdhExperiment`, `SampleableType.prEvent_uniformSample_eq_singleton`, `simulateQ` and `IsQueryBoundP`. Mathlib supplies `ZMod`, its field instance and cardinality. Use the registration namespace and exposure convention of [opa-domain](acl2/model/opa-domain.lisp). Keep both registration policies expressible. The ideal online experiment omits the simulator and exposure semantics needed for full UC.
+
 ## 2026-12-12: night-1 ACL2 building blocks merged
 
 **Task.** Night-1 batch (packages 1–5), done by Codex, merged into `formal-proof` as `890d6b8`. Codex's own search ledger is the section "Night 1 implementation searches" at the end of this file.
