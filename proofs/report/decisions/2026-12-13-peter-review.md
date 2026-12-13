@@ -239,3 +239,28 @@ Package B is not included and waits for Peter's scope confirmation. Local only; 
 Peter answered "Yes, start it" to starting the Phase 3 trace format 1.2 item (B3) on a free agent while Package B runs. It is assigned to `codex-helper-1` on branch `codex/trace-v1.2` from `formal-proof` `7cee244`, with `gemini-helper` reviewing. The brief is `symbolic/PHASE3-TRACE-V1.2.md` in the review folder. It keeps the 1.0 and 1.1 traces, both replays and `check_w19` fixed, and it stays off Package B's files. A model or handler defect found in the race and expiry samples is reported before any fix. The other Phase 3 items (W5.10 joint conformance, DyLean cross-check) wait for Package B.
 
 `codex-sec-will-be` reports that Peter confirmed the Package B scope, including the coordinated G7optional edit, directly in its session. It has started on `codex/sym-b` from `7cee244`.
+
+## Unattended run (Peter, directly in Claude's session, 13 December 2026)
+
+Peter said: "just keep doing symbolic proof work until it is all done. I can review decisions later when I am back and see if we need to rerun anything. use the three codex agents you have plus the gemini one for review." Then: "run unattended for now."
+
+How Claude runs it:
+
+| Topic | Rule |
+|---|---|
+| Agents | codex-sec-will-be, codex-helper-1 and codex-p-verify-work do the proofs, each with subagents. gemini-helper reviews every piece independently, and Claude rechecks every piece in a clean clone. |
+| Merges | `formal-proof` is not changed except for decision records. Each reviewed piece is trial-merged onto `integrate/symbolic-run` and fully recertified there. A fast-forward of `formal-proof` and recertification at the canonical path wait for Peter's direct OK. |
+| Protocol questions | Claude records a provisional decision in this file, marked **provisional**, with the reason and the work that depends on it. Agents continue on it. Peter reviews these when he is back, and any affected work is rerun if he decides otherwise. |
+| Scope | Symbolic proofs only. Computational extensions, deployment profile selection (18b, 22, 23), the W2.6 freeze and any change to approved text stay out. Undecided deployment profiles are carried as parameters, never picked. |
+| Stefan | Nothing is sent outside. Gap-table changes are recorded as evidence only. |
+
+Work queue, in order:
+
+| Item | Owner | Depends on | State |
+|---|---|---|---|
+| Package B (G1, G2, G8, G9) | codex-sec-will-be | none | running on `codex/sym-b` |
+| Trace format 1.2 (B3) | codex-helper-1 | none | assigned, `codex/trace-v1.2` |
+| W5.10a joint conformance | codex-p-verify-work | none | assigned, `codex/w510a` |
+| DyLean cross-check of G1, G2 and G3s | next free agent | Package B (G3s can start first) | queued |
+| W5.10b generated histories, reachability and composed goal theorems for the 178 keys | next free agent | Package B, trace 1.2, W5.10a | queued |
+| Open symbolic obligations from the package reports: provider binding, arbitrary handler histories, the stateless continuation variant as a parameter, projection and deduction correspondence, PI-8 producers, and Package B's open items | split across free agents | the item it extends | queued |
