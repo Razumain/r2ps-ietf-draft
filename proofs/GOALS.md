@@ -108,6 +108,49 @@ Authority to invoke a cryptographic operation does not imply access to raw key m
 
 (Draft *Definitions*, L135–142, *Bootstrapping the protocol*, L178–182, and *1FA mode*, L218–229. WORKPLAN W1.2 scope decisions 1–2. PLAN §2, G8, and §§4.1, 5.1–5.2, 15.)
 
+### Corruption
+
+**W1.2d · Draft for Peter’s review.** Each occurrence records its trace position, affected party, context, registration, role and object, with slot, generation, endpoint and validity interval where relevant. A slot here always uses §State’s `(context, client_id, mechanism)`. The target of a disclosure is the actual key or record, including all its aliases. Unrelated instances keep their guarantees. Combine capabilities by their actual effects. A compromise is never a blanket exception for an entire trace.
+
+The right column lists the affected parts of claims. Read each row with §Timing. A local validation obligation at an honest receiver remains even if the corresponding origin guarantee is unavailable. Access to an operation covers its specified outputs and grants no implicit key extraction.
+
+| Event | Information or authority granted | Goal boundary for the affected object |
+| --- | --- | --- |
+| `extract-device(C, role, key)` | The named private key material, for the key’s uses wherever shared. No other device key or user secret is included. | CSK origin in G1, confidentiality for the relevant agreement key in G3, authenticator origin in G5 or the protected CAK premise in G6, according to role. Reassess G7 authority relying on that key. |
+| `sign-access(C, role, scope)` | Unrestricted signing within the specified key and input scope while access lasts. Record access separately from an actual operation. | Excludes honest-send attribution for covered CSK inputs in G1. An assertion key affects the trusted assertion premise of FIDO2 G5. Neither grants the other role by default. |
+| `uv-op(C, authenticator, scope, result)` | One operation under the configured local verification gate. Record gate outcome, permissions, credential and any valid authorization lifetime. | G5 uses A8 for local attempts. A successful operation alone supplies no user-intent claim. If it permits independent signing of the target input, apply the corresponding G1 origin restriction. |
+| `depwd-op(C, key, inputRef, resultClass)` | The output allowed by the declared DE-PWD device interface, with input and result references in the model. | G6 counts effective input information before and after disclosure. G5 concerns WSCA releases only. G3 requires separation from agreement uses under gap 8b. |
+| `leak-factor(C, kind, scope)` | The specified human secret, including any explicitly shared uses. An OPAQUE input and a local authenticator PIN are separate unless equated. | Ends the undisclosed-factor branch of G5 for that secret. G6 still distinguishes knowledge of the raw factor from an effective input. Reassess G7’s factor premise. |
+| `db-leak(ctx, snapshot)` | A passive snapshot of OPAQUE records, identifiers and OPRF seed or specified evaluation keys at that point. List shared seed scope. No AKE private key, session state, future snapshots or control implied. | G6 starts here. G5’s WSCA accounting survives, its probability conclusion alone no longer covers all information. G3 requires a branch admitting the snapshot. |
+| `server-control(ctx, scope)` | Control of execution and access to retained data and callable services for all affected contexts. Protected operations follow the actual HSM and wrapped-key permissions. | Ends honest-server premises of G1–G2, G4 provenance, G5 enforcement and G7–G9 there. G3 uses its timed exposure rule. G6’s passive case alone gives no active-control claim. |
+| `reveal-session(session, endpoint)` | The named endpoint’s available session secrets, including the CEK where held. No erased secret is restored. | G3 excludes the test session and both matching endpoints. G1 and G4 still require independent signature checks. A revealed key is not a signature. |
+| `oob-compromise(authority, scope, power)` | Name the affected issuance, delivery, validation or time guarantee. Distinguish reading one grant from authority to issue grants. | Remove just that A3 premise for G7 enrolment or recovery and any dependent origin claim. Unaffected grants remain subject to normal checks. |
+| `admin-compromise(role, scope)` | Credential, server or HSM administrator permissions as in §Attacker, including the actual accessible key operations. | Credential authority affects A3 assurance for PI-O1, while G5 still counts each applied unlock. Record any resulting signing, disclosure or server-control capability separately. No automatic G7 installation authority. |
+| `client-control(C, scope)` | Control of the named client process, including available plaintext, retained state and permitted device calls. Local gates remain unless separately lost. | Excludes honest origin or local processing there for G1, G3, G4 and dependent G7 claims. The server’s G2, G5 accounting, G8 and G9 checks remain. |
+| `trust-loss(ctx, component, scope)` | The named A3 configuration or external input ceases to be trustworthy. Identify the changed binding or assertion. | Qualifies G1–G4 and G7–G9 where that binding is needed. A check against supplied configuration alone cannot establish its provenance. |
+
+**D1 · Proposed scope.** Use explicit client control and loss of trust as events for initially honest instances. Alternative: classify those instances as untrusted from setup, giving up claims about their honest prefix. The cryptographic-operation scope includes authorized use of a protected key without supposing access to its bytes. Retained outputs and knowledge survive loss of access.
+
+### Timing
+
+**W1.2e · Draft for Peter’s review. E1.** Recommend adaptive events on a totally ordered trace of logical commits, including interleaved runs. Choose initially controlled roles at setup. A later event takes effect at its own position. An operation and its atomic state change cannot straddle a corruption in this order. A grant may expire, but learned information remains known. Count events that occurred before the test began. Alternative: a static-only first proof, labelled with its weaker scope.
+
+Define an honest prefix through event `i` by absence of the relevant control or equivalent capability up to and including `i`. Conditions on actual access to an object apply across roles and contexts. An initially dishonest role elsewhere remains permitted. Subsequent control does not alter earlier trace events. Freshness for secrecy is checked over the entire observation horizon, including later reveals. Matching endpoints refer to opposite roles in the same authenticated key establishment with the same context, registration, run, mechanism and key lineage. Equality of an identifier alone is insufficient.
+
+| Goal | Admissibility and cutoff |
+| --- | --- |
+| G1 | Honest target WSCA, client send path, CSK origin and binding through acceptance. Require the selected factor evidence at establishment. Later compromise leaves that correspondence intact. |
+| G2 | Honest receiver and trusted mode map through dispatch. Permit hostile senders, disclosed factors and keys. |
+| G3 | Both endpoints honest through the protected exchange. No reveal of the test key or matching session at any time. Later compromise only under the branch and erasure conditions in §G3. Permit unrelated reveals. |
+| G4 | Honest client and pending state through acceptance. Trusted server origin and response signing authority through acceptance for the peer-send claim. |
+| G5 | Preserve accounting integrity through each measured interval. Permit signing access. Stop the guessing claim at first unauthorized success, replacement or loss of the relevant secret or oracle premise. Local UV needs the relevant gate throughout. |
+| G6 | Honest target generation until the named passive disclosure. Include all relevant device results and key uses through observation. Separate extraction, equivalent access and active control. |
+| G7 | Require the applicable grant, current credential authority, authenticated configuration and honest commit through installation. A later disclosure cannot supply earlier authority. |
+| G8 | Honest receiver and authenticated local namespace through acceptance, including when a different context is controlled from setup. |
+| G9 | Honest receiver and authenticated role map through validation and acceptance. A compromised peer may propose any input. |
+
+Source boundaries: PLAN §§2, 5.1–5.4 and 15, [W1.1 reuse report](report/reuse/W1.1-reuse.md) §§1–5 and candidate events. Cryptis motivates the establishment cutoff, Lowe the distinction between peer origin and acceptance, and Jacomme–Kremer the interface-specific capabilities. These are statement patterns only. The profile’s own factor and registration assumptions still need proof or explicit trust.
+
 ### Clock
 
 **W1.2f approved by Peter on 2026-12-12.**
