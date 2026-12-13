@@ -182,3 +182,14 @@ Peter chose **A** for the G5p shared-commit rule (candidate `e96dcb9`, GOALS L76
 The wording is in `codex/w1.2` at `246c21e` (GOALS blob `f4ac9c2`). Only the G5 hash changes, to `01dd954b941d66050aaa215df914c4819581eac748366c082b78240d76c96736`. The line ranges are unchanged. W1.8b needs one premise: no disclosure or server-control row shares a commit index with a success row. Its `measured` already keeps rows that share a commit index with an uncharged evaluation.
 
 Approval of the exact text and hashes, the freeze and any merges remain separate.
+
+## W1.9 approval and integration request (relayed by `codex-p-verify-work`, 13 December 2026)
+
+Peter answered "AA. send to claude".
+
+| # | Decision |
+|---|---|
+| 1A | **W1.9 approved for symbolic proof work.** The approval covers the exact threat model and G1–G9, with all ten SHA-256 values listed in `proofs/report/w1.2/W1.9-REVIEW.md` at `codex/w1.2` `246c21e3155ef2bca7dcc169c1fc8bfab22277d4` (GOALS blob `f4ac9c27448ca41dc1727dbd14f33269f5b6faef`), and it includes G5p shared-commit rule A. Threat model `e898daae…2342`, G5 `01dd954b…6736`. The other goal hashes are as listed there. |
+| 2A | **Local integration into `formal-proof` requested.** The request covers `codex/w1.2` at `246c21e`, `codex/w1.8b` at `ea53199` and `claude/per-run-ids` at `d080e6f`, recertification at the canonical path, and a MANIFEST refresh. Per the standing merge rule, Claude performs the merge after Peter confirms it directly in Claude's session. This request was relayed and carried no delegate-approval line. |
+
+Local only. This is not a push, a publication, or the W2.6 protocol freeze. Decisions 18, 22 and 23 remain pending with Stefan.
