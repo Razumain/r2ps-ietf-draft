@@ -1,0 +1,18 @@
+'R2PS.AEAD.honest_accepts' does not depend on any axioms
+'R2PS.AEAD.constant_adv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R2PS.AEAD.repeat_rejected' depends on axioms: [propext, Quot.sound]
+'R2PS.AEAD.length_rejected' depends on axioms: [propext, Quot.sound]
+'R2PS.AEAD.fresh_reply' depends on axioms: [propext, Quot.sound]
+'R2PS.AEAD.repeat_encrypt_rejected' depends on axioms: [propext, Quot.sound]
+'R2PS.AEAD.verify_records_success' depends on axioms: [propext, Quot.sound]
+'R2PS.AEAD.copy_safe' depends on axioms: [propext, Quot.sound]
+'R2PS.AEAD.accepted_fresh' does not depend on any axioms
+'R2PS.AEAD.later_issue_cannot_repair' does not depend on any axioms
+'R2PS.AEAD.changed_ad' depends on axioms: [propext]
+'R2PS.AEAD.idle_integrity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R2PS.AEAD.failure_le_integrity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R2PS.GapCDH.related_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R2PS.GapCDH.ddh_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R2PS.GapCDH.without_ddh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R2PS.GapCDH.guess_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 17 theorems, all within the axiom allowlist
