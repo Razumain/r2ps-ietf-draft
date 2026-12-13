@@ -30,6 +30,8 @@ Snapshot before this plan commit. Every active topic below has merge base `bc958
 
 Two older refs need no action. `main` at `fc13cd4` is the upstream draft baseline. `codex/night-1` at `e6587b2` started at `b1310f7` and supplied 152 paths covering early ACL2 attachments, wire books and manifest evidence. Both are ancestors of the target. Both simulations return the unchanged target tree. The target already includes the 145-book final-path baseline. Keep its receipts.
 
+**Post-snapshot check at `2814620`.** The plan itself is the eighth W1.2 path. All direct and pairwise checks remained clean. A new `codex/w6.6` ref was created at `e0e5861`, identical to night 2. Its base and tip coincide, with zero new files. It has the same clean target result, dependencies and final-path requirements as step 1. No separate merge or W6.6 completion follows from the alias. Check any future independent changes separately.
+
 ## What Git checked
 
 On Git 2.53.0, all 11 requested topics passed against the target and all 55 pairs passed against each other. Including night 1 and the newly active W8.9, all 78 pairs of local `codex/*` tips passed. For each pair, the two sets of changed paths relative to their own common ancestor had empty intersection. The large shared model file lists are inherited history. A clean tree says nothing about agreement between the models.
