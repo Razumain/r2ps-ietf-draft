@@ -35,6 +35,8 @@
 'Statements.G5.Sample.G5expired' depends on axioms: [propext]
 'Statements.G5.Sample.local_without_request' depends on axioms: [propext]
 'Statements.G5.Sample.disclosureClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Statements.G5.Sample.sharedUncharged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Statements.G5.Sample.separatedDisclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Statements.G5.Sample.unchargedCut' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Statements.G5.Sample.h_le_lifts' depends on axioms: [propext]
 'Statements.G5.Sample.G5o_antecedent' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -87,6 +89,8 @@
 'Statements.Transport.G4a' does not depend on any axioms
 'Statements.Transport.G4b' does not depend on any axioms
 'Statements.G5.accounting' depends on axioms: [propext]
+'Statements.G5.completion' depends on axioms: [propext]
+'Statements.G5.separated' depends on axioms: [propext]
 'Statements.G5.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Statements.G5.localVerification' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Statements.G5.windowComposition' depends on axioms: [propext, Classical.choice, Quot.sound]

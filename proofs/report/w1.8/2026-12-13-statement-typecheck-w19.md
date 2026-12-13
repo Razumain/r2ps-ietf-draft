@@ -116,3 +116,32 @@ Reference success checks the replay's existing projection. In particular `Permit
 - **Timing at a shared commit (L763–767).** The existing prefix convention includes the stopping index and excludes later indices. Success must be counted at its cutoff. If an unrelated premise loss and a success can share one logical commit, the text gives no finer ordering. Peter should confirm the treatment of such ties before using a numerical bound. No claim is made for a post-loss continuation.
 - **Evidence boundaries (L620–624, 816, 824).** The authenticated-change adapter receives both predecessor and new generation. Which bytes authenticate each applicable value is profile-dependent. Keep credential identifier, record bytes, role aliases and actual write provenance distinct. Resolve 18, 22 and 23 with Stefan before selecting a deployment. No complete implementation witness exists for these projections.
 - **B3 and W5.10.** v1.1 omits `IndependentEvaluation`, `Lock`, `AdminUnlock`, `LockExpired`, `Block` and `ClientRevoked`. Reconcile the two cancellation/finish race cases and both expiry cases with the extra receipt and rejection observations in the separate v1.2 work. Preserve independent actual causes and the full provider history. The joint twelve-clause instance, active-state construction, reachability, primitive contracts and A10 transfer remain open.
+
+## Addendum · G5p shared-commit rule A (13 December 2026)
+
+Peter chose A for the timing question at a shared commit (decision record `6381d41`). The text is at `246c21e:proofs/GOALS.md`, blob `f4ac9c27448ca41dc1727dbd14f33269f5b6faef`, L767. Only the G5 hash changed, to `01dd954b941d66050aaa215df914c4819581eac748366c082b78240d76c96736`. The checker now reads that blob. Lines 568–648 and 1272–1323 are unchanged.
+
+| Text at L767 | Lean |
+|---|---|
+| Record each disclosure and server control as a logical commit separate from *any* success. | `completion s` covers every `FactorCompleted` of the subject, authorized or not. This is broader than `success`, which covers unauthorized completions only. `separated p s t` requires that no row with `disclosure p s` true shares an `idx` with a completion row. `conditional` now requires `separated p s x.path = true` for every path in the law, next to `Budgeted`. |
+| A success sharing a commit with an uncharged evaluation under the installed key is in the probability target. | No change: `measured` stops only at rows with a strictly larger `idx`. `separated` does not constrain `unchargedInstalled`. |
+| Coverage still requires proof. G5o still requires the charge. | No change. `c5Coverage` remains an input, and `Associated` still forbids any uncharged installed-key release. |
+
+**New checks.**
+- `sharedUncharged`: an unauthorized success in the same commit as an uncharged evaluation stays in `measured`, and the path is `separated`.
+- `separatedDisclosure`, server control or factor disclosure in the same commit as a completion fails `separated`:
+  - with an unauthorized completion;
+  - with an authorized completion;
+  - with factor disclosure in place of server control.
+- `separatedDisclosure`, the control in its own earlier commit: the path is `separated` and the success leaves `measured`.
+- `separatedDisclosure`, the shared commit: shows the success that the new premise excludes.
+- `G5p_antecedent` now also witnesses `separated` on all 16 paths of `law16`.
+
+**Results.**
+- Lake built 24 jobs.
+- The [audit](2026-12-13-w19-axioms.log) has **79 theorems and 46 definitions**, all using only `propext`, `Classical.choice` and `Quot.sound`. Its SHA-256 is `4b88f6466cef2e9201117fd399a16a87ce49075b65d48243a91b4a0c8bf4cd64`. Compared with the previous audit, the only differences are four added lines: `sharedUncharged`, `separatedDisclosure`, `completion` and `separated`.
+- The manifest listing and the index are unchanged (`1ccec355…6d108`, `0b535fa9…67429`), with 178 keys.
+- Both replay clients produced results and audit logs byte-identical to the certification files:
+  - v1.1: 103/0/0, with branches 7/84/12;
+  - v1: 62/40/1.
+- `G5p/opq` remains incomplete.

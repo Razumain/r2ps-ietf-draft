@@ -38,6 +38,8 @@ import Statements
 #print axioms Statements.G5.Sample.G5expired
 #print axioms Statements.G5.Sample.local_without_request
 #print axioms Statements.G5.Sample.disclosureClasses
+#print axioms Statements.G5.Sample.sharedUncharged
+#print axioms Statements.G5.Sample.separatedDisclosure
 #print axioms Statements.G5.Sample.unchargedCut
 #print axioms Statements.G5.Sample.h_le_lifts
 #print axioms Statements.G5.Sample.G5o_antecedent
@@ -90,6 +92,8 @@ import Statements
 #print axioms Statements.Transport.G4a
 #print axioms Statements.Transport.G4b
 #print axioms Statements.G5.accounting
+#print axioms Statements.G5.completion
+#print axioms Statements.G5.separated
 #print axioms Statements.G5.conditional
 #print axioms Statements.G5.localVerification
 #print axioms Statements.G5.windowComposition

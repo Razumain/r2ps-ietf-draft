@@ -15,7 +15,7 @@ def require(condition, label):
     if not condition:
         raise SystemExit(f"FAILED {label}")
 
-raw = read("git", "cat-file", "blob", "33155bb89b87dcad7ef66b1208493f3a553cf6db")
+raw = read("git", "cat-file", "blob", "f4ac9c27448ca41dc1727dbd14f33269f5b6faef")
 spec = raw.splitlines()
 base = Path("Statements/Base.lean").read_text()
 def typ(t):

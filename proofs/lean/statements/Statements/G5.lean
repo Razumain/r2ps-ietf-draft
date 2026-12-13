@@ -1,6 +1,6 @@
 import Statements.Policy
 
-/-! W1.8 G5 statements and typed witnesses. GOALS e96dcb9:753–777, 1343–1355.
+/-! W1.8 G5 statements and typed witnesses. GOALS 246c21e:753–778, 1343–1355.
     History validity, context, variant and adversary quantification are supplied
     by the common wrapper. No transition relation or probability proof here. -/
 namespace Statements.G5
@@ -132,6 +132,19 @@ def stops (p : Policy) (t : History) (s : Subject) (row : Row) : Bool :=
       peer == s.peer && sl == s.slot && old == some s.generation
     | _ => false
 
+/-- L767, rule A. For commit separation every completion of the subject is a
+    success, authorized or not. No disclosure or server control shares a commit
+    with one. An uncharged evaluation may share a commit with a success, and
+    `measured` then keeps that success, since it stops only at later commits. -/
+def completion (s : Subject) (row : Row) : Bool :=
+  match row.event with
+  | .FactorCompleted who _ _ _ => who == s
+  | _ => false
+
+def separated (p : Policy) (s : Subject) (t : History) : Bool :=
+  t.rows.all fun row => !disclosure p s row.event ||
+    t.rows.all fun other => !completion s other || other.idx != row.idx
+
 def measured (p : Policy) (s : Subject) (t : History) (horizon : Index) : History :=
   ⟨t.rows.filter fun row => decide (row.idx ≤ horizon) &&
     !(t.rows.any fun other => decide (other.idx < row.idx) && stops p t s other)⟩
@@ -155,6 +168,7 @@ def conditional (p : Policy) (t : History) : Prop :=
   ∀ H J horizon xs ε, Law xs → 0 ≤ ε →
     p.obs.c5Coverage t s H J horizon xs ε →
     (∀ x ∈ xs, Budgeted p s (measured p s x.path horizon) H J) →
+    (∀ x ∈ xs, separated p s x.path = true) →
     let q := J * Q (p.B s) H
     probability xs (fun x => (measured p s x.path horizon).rows.any (success p s))
       ≤ min 1 (expectedMass xs q + ε)
@@ -574,9 +588,10 @@ theorem G5p_antecedent (ext : PolicyFacts) :
     Law law16 ∧ (0 : Rat) ≤ 0 ∧
     p.obs.c5Coverage (commits account) opq 1 2 ⟨12⟩ law16 0 ∧
     (∀ x ∈ law16, Budgeted p opq (measured p opq x.path ⟨12⟩) 1 2) ∧
+    (∀ x ∈ law16, separated p opq x.path = true) ∧
     expectedMass law16 (2 * Q (p.B opq) 1) = (1 : Rat) / 2 := by
   refine ⟨rfl, rfl, ⟨?_, G5p.1⟩, by decide +kernel,
-          ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩, ?_, G5p.2.2.2.2.2.2⟩
+          ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩, ?_, ?_, G5p.2.2.2.2.2.2⟩
   · intro x hx
     obtain ⟨_, _, rfl⟩ := List.mem_map.mp hx
     exact (by decide +kernel : (0 : Rat) ≤ 1 / 16)
@@ -586,6 +601,9 @@ theorem G5p_antecedent (ext : PolicyFacts) :
     · intro a
       exact Nat.le_trans (h_le_lifts _ _ _) (Nat.le_refl 1)
     · exact Nat.le_refl 2
+  · intro x hx
+    obtain ⟨_, _, rfl⟩ := List.mem_map.mp hx
+    rfl
 
 theorem G5f_antecedent (ext : PolicyFacts) (a : ProfileChoice) (reuse : Bool) :
     let p := inputs ext
@@ -607,6 +625,35 @@ theorem G5f_antecedent (ext : PolicyFacts) (a : ProfileChoice) (reuse : Bool) :
         ⟨rfl, rfl, by decide⟩, (by decide : 100 < 105), by decide,
         by cases a <;> decide +kernel, rfl, rfl⟩
     · cases a <;> decide +kernel
+
+/-- L767 rule A, first case. An unauthorized success in the same commit as an
+    uncharged evaluation under the installed key stays in the measured history. -/
+theorem sharedUncharged (ext : PolicyFacts) :
+    let p := inputs ext
+    let o := {p.obs with authorized := fun _ _ => false}
+    let bad := {p with obs := {o with unchargedInstalled := fun _ _ row => row.id == ⟨0⟩}}
+    let t := commits [[.EvaluationReleased (charge 0 0 0) ⟨0⟩,
+      .FactorCompleted opq ⟨0⟩ ⟨0⟩ ⟨0⟩]]
+    separated bad opq t = true ∧
+    (measured bad opq t ⟨0⟩).rows.any (success bad opq) = true := by
+  exact ⟨rfl, rfl⟩
+
+/-- L767 rule A, second case. Server control and factor disclosure never share a
+    commit with a completion, authorized or not. In an earlier commit of its own,
+    server control ends the measured history before the success. -/
+theorem separatedDisclosure (ext : PolicyFacts) :
+    let p := inputs ext
+    let bad := {p with obs := {p.obs with authorized := fun _ _ => false}}
+    let done : Event := .FactorCompleted opq ⟨0⟩ ⟨0⟩ ⟨0⟩
+    let ctl : Event := .ServerControl peer.ctx default
+    let leak : Event := .LeakFactor default default
+    separated bad opq (commits [[ctl, done]]) = false ∧
+    separated p opq (commits [[ctl, done]]) = false ∧
+    separated bad opq (commits [[leak, done]]) = false ∧
+    separated bad opq (commits [[ctl], [done]]) = true ∧
+    (measured bad opq (commits [[ctl], [done]]) ⟨1⟩).rows.any (success bad opq) = false ∧
+    (measured bad opq (commits [[ctl, done]]) ⟨0⟩).rows.any (success bad opq) = true := by
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 end Sample
 end Statements.G5
