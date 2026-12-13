@@ -1,0 +1,1819 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/w66-codex/final/stage/proofs/acl2/wire/pkg12
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/night2-dev/books
+ACL2=/home/peter/receipts/w66-codex/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "parser.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "receive" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/wire/pkg12/receive
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/night2-dev/books/std/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/night2-dev/books/cowles/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/night2-dev/books/data-structures/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/night2-dev/books/centaur/fty/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/night2-dev/books/kestrel/crypto/sha-2/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/night2-dev/books/kestrel/crypto/padding/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/night2-dev/books/std/typed-lists/portcullis.lisp"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "parser" ...)
+Rules: NIL
+Time:  0.27 seconds (prove: 0.00, print: 0.00, other: 0.27)
+"/home/peter/receipts/w66-codex/final/stage/proofs/acl2/wire/pkg12/parser.lisp"
+
+Summary
+Form:  ( DEFUN WP-OPENED ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND WP-OPENED)
+
+Summary
+Form:  ( DEFUN WP-SIGNED ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND WP-SIGNED)
+
+Summary
+Form:  ( DEFUN WP-CEREMONY ...)
+Rules: ((:EXECUTABLE-COUNTERPART NATP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND WP-CEREMONY)
+
+Summary
+Form:  ( DEFUN WP-VERIFIER-INPUT ...)
+Rules: ((:EXECUTABLE-COUNTERPART EQLABLEP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND WP-VERIFIER-INPUT)
+
+Summary
+Form:  ( DEFUN WP-VERIFIED ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND WP-VERIFIED)
+
+Summary
+Form:  ( DEFUN WP-RECEIPT-ERROR ...)
+Rules: ((:EXECUTABLE-COUNTERPART NATP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION WP-DATA-ERROR)
+        (:TYPE-PRESCRIPTION WP-ENVELOPE-ERROR)
+        (:TYPE-PRESCRIPTION WP-SIGNATURE-ERROR))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND WP-RECEIPT-ERROR)
+Goal'
+Subgoal 101
+Subgoal 100
+Subgoal 100.2
+Subgoal 100.1
+Subgoal 99
+Subgoal 99.3
+Subgoal 99.2
+Subgoal 99.1
+Subgoal 98
+Subgoal 98.8
+Subgoal 98.7
+Subgoal 98.6
+Subgoal 98.5
+Subgoal 98.4
+Subgoal 98.3
+Subgoal 98.2
+Subgoal 98.1
+Subgoal 97
+Subgoal 97.4
+Subgoal 97.3
+Subgoal 97.2
+Subgoal 97.1
+Subgoal 96
+Subgoal 96.5
+Subgoal 96.4
+Subgoal 96.3
+Subgoal 96.2
+Subgoal 96.1
+Subgoal 95
+Subgoal 95.10
+Subgoal 95.9
+Subgoal 95.8
+Subgoal 95.7
+Subgoal 95.6
+Subgoal 95.5
+Subgoal 95.4
+Subgoal 95.3
+Subgoal 95.2
+Subgoal 95.1
+Subgoal 94
+Subgoal 94.9
+Subgoal 94.8
+Subgoal 94.7
+Subgoal 94.6
+Subgoal 94.5
+Subgoal 94.4
+Subgoal 94.3
+Subgoal 94.2
+Subgoal 94.1
+Subgoal 93
+Subgoal 93.4
+Subgoal 93.3
+Subgoal 93.2
+Subgoal 93.1
+Subgoal 92
+Subgoal 92.10
+Subgoal 92.9
+Subgoal 92.8
+Subgoal 92.7
+Subgoal 92.6
+Subgoal 92.5
+Subgoal 92.4
+Subgoal 92.3
+Subgoal 92.2
+Subgoal 92.1
+Subgoal 91
+Subgoal 91.6
+Subgoal 91.5
+Subgoal 91.4
+Subgoal 91.3
+Subgoal 91.2
+Subgoal 91.1
+Subgoal 90
+Subgoal 90.7
+Subgoal 90.6
+Subgoal 90.5
+Subgoal 90.4
+Subgoal 90.3
+Subgoal 90.2
+Subgoal 90.1
+Subgoal 89
+Subgoal 89.12
+Subgoal 89.11
+Subgoal 89.10
+Subgoal 89.9
+Subgoal 89.8
+Subgoal 89.7
+Subgoal 89.6
+Subgoal 89.5
+Subgoal 89.4
+Subgoal 89.3
+Subgoal 89.2
+Subgoal 89.1
+Subgoal 88
+Subgoal 88.13
+Subgoal 88.12
+Subgoal 88.11
+Subgoal 88.10
+Subgoal 88.9
+Subgoal 88.8
+Subgoal 88.7
+Subgoal 88.6
+Subgoal 88.5
+Subgoal 88.4
+Subgoal 88.3
+Subgoal 88.2
+Subgoal 88.1
+Subgoal 87
+Subgoal 87.12
+Subgoal 87.11
+Subgoal 87.10
+Subgoal 87.9
+Subgoal 87.8
+Subgoal 87.7
+Subgoal 87.6
+Subgoal 87.5
+Subgoal 87.4
+Subgoal 87.3
+Subgoal 87.2
+Subgoal 87.1
+Subgoal 86
+Subgoal 86.14
+Subgoal 86.13
+Subgoal 86.12
+Subgoal 86.11
+Subgoal 86.10
+Subgoal 86.9
+Subgoal 86.8
+Subgoal 86.7
+Subgoal 86.6
+Subgoal 86.5
+Subgoal 86.4
+Subgoal 86.3
+Subgoal 86.2
+Subgoal 86.1
+Subgoal 85
+Subgoal 85.17
+Subgoal 85.16
+Subgoal 85.15
+Subgoal 85.14
+Subgoal 85.13
+Subgoal 85.12
+Subgoal 85.11
+Subgoal 85.10
+Subgoal 85.9
+Subgoal 85.8
+Subgoal 85.7
+Subgoal 85.6
+Subgoal 85.5
+Subgoal 85.4
+Subgoal 85.3
+Subgoal 85.2
+Subgoal 85.1
+Subgoal 84
+Subgoal 84.12
+Subgoal 84.11
+Subgoal 84.10
+Subgoal 84.9
+Subgoal 84.8
+Subgoal 84.7
+Subgoal 84.6
+Subgoal 84.5
+Subgoal 84.4
+Subgoal 84.3
+Subgoal 84.2
+Subgoal 84.1
+Subgoal 83
+Subgoal 83.20
+Subgoal 83.19
+Subgoal 83.18
+Subgoal 83.17
+Subgoal 83.16
+Subgoal 83.15
+Subgoal 83.14
+Subgoal 83.13
+Subgoal 83.12
+Subgoal 83.11
+Subgoal 83.10
+Subgoal 83.9
+Subgoal 83.8
+Subgoal 83.7
+Subgoal 83.6
+Subgoal 83.5
+Subgoal 83.4
+Subgoal 83.3
+Subgoal 83.2
+Subgoal 83.1
+Subgoal 82
+Subgoal 82.13
+Subgoal 82.12
+Subgoal 82.11
+Subgoal 82.10
+Subgoal 82.9
+Subgoal 82.8
+Subgoal 82.7
+Subgoal 82.6
+Subgoal 82.5
+Subgoal 82.4
+Subgoal 82.3
+Subgoal 82.2
+Subgoal 82.1
+Subgoal 81
+Subgoal 81.19
+Subgoal 81.18
+Subgoal 81.17
+Subgoal 81.16
+Subgoal 81.15
+Subgoal 81.14
+Subgoal 81.13
+Subgoal 81.12
+Subgoal 81.11
+Subgoal 81.10
+Subgoal 81.9
+Subgoal 81.8
+Subgoal 81.7
+Subgoal 81.6
+Subgoal 81.5
+Subgoal 81.4
+Subgoal 81.3
+Subgoal 81.2
+Subgoal 81.1
+Subgoal 80
+Subgoal 80.22
+Subgoal 80.21
+Subgoal 80.20
+Subgoal 80.19
+Subgoal 80.18
+Subgoal 80.17
+Subgoal 80.16
+Subgoal 80.15
+Subgoal 80.14
+Subgoal 80.13
+Subgoal 80.12
+Subgoal 80.11
+Subgoal 80.10
+Subgoal 80.9
+Subgoal 80.8
+Subgoal 80.7
+Subgoal 80.6
+Subgoal 80.5
+Subgoal 80.4
+Subgoal 80.3
+Subgoal 80.2
+Subgoal 80.1
+Subgoal 79
+Subgoal 79.16
+Subgoal 79.15
+Subgoal 79.14
+Subgoal 79.13
+Subgoal 79.12
+Subgoal 79.11
+Subgoal 79.10
+Subgoal 79.9
+Subgoal 79.8
+Subgoal 79.7
+Subgoal 79.6
+Subgoal 79.5
+Subgoal 79.4
+Subgoal 79.3
+Subgoal 79.2
+Subgoal 79.1
+Subgoal 78
+Subgoal 78.14
+Subgoal 78.13
+Subgoal 78.12
+Subgoal 78.11
+Subgoal 78.10
+Subgoal 78.9
+Subgoal 78.8
+Subgoal 78.7
+Subgoal 78.6
+Subgoal 78.5
+Subgoal 78.4
+Subgoal 78.3
+Subgoal 78.2
+Subgoal 78.1
+Subgoal 77
+Subgoal 77.18
+Subgoal 77.17
+Subgoal 77.16
+Subgoal 77.15
+Subgoal 77.14
+Subgoal 77.13
+Subgoal 77.12
+Subgoal 77.11
+Subgoal 77.10
+Subgoal 77.9
+Subgoal 77.8
+Subgoal 77.7
+Subgoal 77.6
+Subgoal 77.5
+Subgoal 77.4
+Subgoal 77.3
+Subgoal 77.2
+Subgoal 77.1
+Subgoal 76
+Subgoal 76.15
+Subgoal 76.14
+Subgoal 76.13
+Subgoal 76.12
+Subgoal 76.11
+Subgoal 76.10
+Subgoal 76.9
+Subgoal 76.8
+Subgoal 76.7
+Subgoal 76.6
+Subgoal 76.5
+Subgoal 76.4
+Subgoal 76.3
+Subgoal 76.2
+Subgoal 76.1
+Subgoal 75
+Subgoal 75.21
+Subgoal 75.20
+Subgoal 75.19
+Subgoal 75.18
+Subgoal 75.17
+Subgoal 75.16
+Subgoal 75.15
+Subgoal 75.14
+Subgoal 75.13
+Subgoal 75.12
+Subgoal 75.11
+Subgoal 75.10
+Subgoal 75.9
+Subgoal 75.8
+Subgoal 75.7
+Subgoal 75.6
+Subgoal 75.5
+Subgoal 75.4
+Subgoal 75.3
+Subgoal 75.2
+Subgoal 75.1
+Subgoal 74
+Subgoal 74.6
+Subgoal 74.5
+Subgoal 74.4
+Subgoal 74.3
+Subgoal 74.2
+Subgoal 74.1
+Subgoal 73
+Subgoal 73.10
+Subgoal 73.9
+Subgoal 73.8
+Subgoal 73.7
+Subgoal 73.6
+Subgoal 73.5
+Subgoal 73.4
+Subgoal 73.3
+Subgoal 73.2
+Subgoal 73.1
+Subgoal 72
+Subgoal 72.10
+Subgoal 72.9
+Subgoal 72.8
+Subgoal 72.7
+Subgoal 72.6
+Subgoal 72.5
+Subgoal 72.4
+Subgoal 72.3
+Subgoal 72.2
+Subgoal 72.1
+Subgoal 71
+Subgoal 71.4
+Subgoal 71.3
+Subgoal 71.2
+Subgoal 71.1
+Subgoal 70
+Subgoal 70.7
+Subgoal 70.6
+Subgoal 70.5
+Subgoal 70.4
+Subgoal 70.3
+Subgoal 70.2
+Subgoal 70.1
+Subgoal 69
+Subgoal 69.9
+Subgoal 69.8
+Subgoal 69.7
+Subgoal 69.6
+Subgoal 69.5
+Subgoal 69.4
+Subgoal 69.3
+Subgoal 69.2
+Subgoal 69.1
+Subgoal 68
+Subgoal 68.8
+Subgoal 68.7
+Subgoal 68.6
+Subgoal 68.5
+Subgoal 68.4
+Subgoal 68.3
+Subgoal 68.2
+Subgoal 68.1
+Subgoal 67
+Subgoal 67.5
+Subgoal 67.4
+Subgoal 67.3
+Subgoal 67.2
+Subgoal 67.1
+Subgoal 66
+Subgoal 66.19
+Subgoal 66.18
+Subgoal 66.17
+Subgoal 66.16
+Subgoal 66.15
+Subgoal 66.14
+Subgoal 66.13
+Subgoal 66.12
+Subgoal 66.11
+Subgoal 66.10
+Subgoal 66.9
+Subgoal 66.8
+Subgoal 66.7
+Subgoal 66.6
+Subgoal 66.5
+Subgoal 66.4
+Subgoal 66.3
+Subgoal 66.2
+Subgoal 66.1
+Subgoal 65
+Subgoal 65.18
+Subgoal 65.17
+Subgoal 65.16
+Subgoal 65.15
+Subgoal 65.14
+Subgoal 65.13
+Subgoal 65.12
+Subgoal 65.11
+Subgoal 65.10
+Subgoal 65.9
+Subgoal 65.8
+Subgoal 65.7
+Subgoal 65.6
+Subgoal 65.5
+Subgoal 65.4
+Subgoal 65.3
+Subgoal 65.2
+Subgoal 65.1
+Subgoal 64
+Subgoal 64.21
+Subgoal 64.20
+Subgoal 64.19
+Subgoal 64.18
+Subgoal 64.17
+Subgoal 64.16
+Subgoal 64.15
+Subgoal 64.14
+Subgoal 64.13
+Subgoal 64.12
+Subgoal 64.11
+Subgoal 64.10
+Subgoal 64.9
+Subgoal 64.8
+Subgoal 64.7
+Subgoal 64.6
+Subgoal 64.5
+Subgoal 64.4
+Subgoal 64.3
+Subgoal 64.2
+Subgoal 64.1
+Subgoal 63
+Subgoal 63.17
+Subgoal 63.16
+Subgoal 63.15
+Subgoal 63.14
+Subgoal 63.13
+Subgoal 63.12
+Subgoal 63.11
+Subgoal 63.10
+Subgoal 63.9
+Subgoal 63.8
+Subgoal 63.7
+Subgoal 63.6
+Subgoal 63.5
+Subgoal 63.4
+Subgoal 63.3
+Subgoal 63.2
+Subgoal 63.1
+Subgoal 62
+Subgoal 62.22
+Subgoal 62.21
+Subgoal 62.20
+Subgoal 62.19
+Subgoal 62.18
+Subgoal 62.17
+Subgoal 62.16
+Subgoal 62.15
+Subgoal 62.14
+Subgoal 62.13
+Subgoal 62.12
+Subgoal 62.11
+Subgoal 62.10
+Subgoal 62.9
+Subgoal 62.8
+Subgoal 62.7
+Subgoal 62.6
+Subgoal 62.5
+Subgoal 62.4
+Subgoal 62.3
+Subgoal 62.2
+Subgoal 62.1
+Subgoal 61
+Subgoal 61.15
+Subgoal 61.14
+Subgoal 61.13
+Subgoal 61.12
+Subgoal 61.11
+Subgoal 61.10
+Subgoal 61.9
+Subgoal 61.8
+Subgoal 61.7
+Subgoal 61.6
+Subgoal 61.5
+Subgoal 61.4
+Subgoal 61.3
+Subgoal 61.2
+Subgoal 61.1
+Subgoal 60
+Subgoal 60.13
+Subgoal 60.12
+Subgoal 60.11
+Subgoal 60.10
+Subgoal 60.9
+Subgoal 60.8
+Subgoal 60.7
+Subgoal 60.6
+Subgoal 60.5
+Subgoal 60.4
+Subgoal 60.3
+Subgoal 60.2
+Subgoal 60.1
+Subgoal 59
+Subgoal 59.14
+Subgoal 59.13
+Subgoal 59.12
+Subgoal 59.11
+Subgoal 59.10
+Subgoal 59.9
+Subgoal 59.8
+Subgoal 59.7
+Subgoal 59.6
+Subgoal 59.5
+Subgoal 59.4
+Subgoal 59.3
+Subgoal 59.2
+Subgoal 59.1
+Subgoal 58
+Subgoal 58.12
+Subgoal 58.11
+Subgoal 58.10
+Subgoal 58.9
+Subgoal 58.8
+Subgoal 58.7
+Subgoal 58.6
+Subgoal 58.5
+Subgoal 58.4
+Subgoal 58.3
+Subgoal 58.2
+Subgoal 58.1
+Subgoal 57
+Subgoal 57.12
+Subgoal 57.11
+Subgoal 57.10
+Subgoal 57.9
+Subgoal 57.8
+Subgoal 57.7
+Subgoal 57.6
+Subgoal 57.5
+Subgoal 57.4
+Subgoal 57.3
+Subgoal 57.2
+Subgoal 57.1
+Subgoal 56
+Subgoal 56.20
+Subgoal 56.19
+Subgoal 56.18
+Subgoal 56.17
+Subgoal 56.16
+Subgoal 56.15
+Subgoal 56.14
+Subgoal 56.13
+Subgoal 56.12
+Subgoal 56.11
+Subgoal 56.10
+Subgoal 56.9
+Subgoal 56.8
+Subgoal 56.7
+Subgoal 56.6
+Subgoal 56.5
+Subgoal 56.4
+Subgoal 56.3
+Subgoal 56.2
+Subgoal 56.1
+Subgoal 55
+Subgoal 54
+Subgoal 53
+Subgoal 52
+Subgoal 51
+Subgoal 50
+Subgoal 49
+Subgoal 48
+Subgoal 47
+Subgoal 46
+Subgoal 45
+Subgoal 44
+Subgoal 43
+Subgoal 42
+Subgoal 41
+Subgoal 40
+Subgoal 39
+Subgoal 38
+Subgoal 37
+Subgoal 36
+Subgoal 35
+Subgoal 34
+Subgoal 33
+Subgoal 32
+Subgoal 31
+Subgoal 30
+Subgoal 29
+Subgoal 28
+Subgoal 27
+Subgoal 26
+Subgoal 25
+Subgoal 24
+Subgoal 23
+Subgoal 22
+Subgoal 21
+Subgoal 20
+Subgoal 19
+Subgoal 18
+Subgoal 17
+Subgoal 16
+Subgoal 15
+Subgoal 14
+Subgoal 13
+Subgoal 12
+Subgoal 11
+Subgoal 10
+Subgoal 9
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM WP-ENVELOPE-REASON ...)
+Rules: ((:DEFINITION WP-ENVELOPE-ERROR)
+        (:DEFINITION WP-H-AGREEMENT-ERROR)
+        (:DEFINITION WP-H-DIRECT-ERROR)
+        (:DEFINITION WP-H-EPK-ERROR)
+        (:DEFINITION WP-OUTER-ERROR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART KEYWORDP)
+        (:TYPE-PRESCRIPTION KEYWORDP)
+        (:TYPE-PRESCRIPTION R2PS-COMPACT-PARSE)
+        (:TYPE-PRESCRIPTION R2PS-OPEN-COMPACT))
+Time:  0.03 seconds (prove: 0.03, print: 0.00, other: 0.00)
+Prover steps counted:  68492
+WP-ENVELOPE-REASON
+Goal'
+Subgoal 105
+Subgoal 104
+Subgoal 104.2
+Subgoal 104.1
+Subgoal 103
+Subgoal 102
+Subgoal 101
+Subgoal 100
+Subgoal 99
+Subgoal 98
+Subgoal 97
+Subgoal 96
+Subgoal 95
+Subgoal 94
+Subgoal 93
+Subgoal 92
+Subgoal 91
+Subgoal 90
+Subgoal 89
+Subgoal 88
+Subgoal 87
+Subgoal 86
+Subgoal 85
+Subgoal 84
+Subgoal 83
+Subgoal 82
+Subgoal 81
+Subgoal 80
+Subgoal 79
+Subgoal 78
+Subgoal 77
+Subgoal 76
+Subgoal 75
+Subgoal 74
+Subgoal 73
+Subgoal 72
+Subgoal 71
+Subgoal 70
+Subgoal 69
+Subgoal 68
+Subgoal 67
+Subgoal 66
+Subgoal 65
+Subgoal 64
+Subgoal 63
+Subgoal 62
+Subgoal 61
+Subgoal 60
+Subgoal 59
+Subgoal 58
+Subgoal 57
+Subgoal 56
+Subgoal 55
+Subgoal 54
+Subgoal 53
+Subgoal 52
+Subgoal 51
+Subgoal 50
+Subgoal 49
+Subgoal 48
+Subgoal 47
+Subgoal 46
+Subgoal 45
+Subgoal 44
+Subgoal 43
+Subgoal 42
+Subgoal 41
+Subgoal 40
+Subgoal 39
+Subgoal 38
+Subgoal 37
+Subgoal 36
+Subgoal 35
+Subgoal 34
+Subgoal 33
+Subgoal 32
+Subgoal 31
+Subgoal 30
+Subgoal 29
+Subgoal 28
+Subgoal 27
+Subgoal 26
+Subgoal 25
+Subgoal 24
+Subgoal 23
+Subgoal 22
+Subgoal 21
+Subgoal 20
+Subgoal 19
+Subgoal 18
+Subgoal 17
+Subgoal 16
+Subgoal 15
+Subgoal 14
+Subgoal 13
+Subgoal 12
+Subgoal 11
+Subgoal 10
+Subgoal 9
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM WP-SIGNATURE-REASON ...)
+Rules: ((:DEFINITION WP-INNER-ERROR)
+        (:DEFINITION WP-SIGNATURE-ERROR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART KEYWORDP)
+        (:TYPE-PRESCRIPTION KEYWORDP)
+        (:TYPE-PRESCRIPTION R2PS-COMPACT-PARSE)
+        (:TYPE-PRESCRIPTION R2PS-OPEN-COMPACT))
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  6928
+WP-SIGNATURE-REASON
+Goal'
+Subgoal 105
+Subgoal 104
+Subgoal 103
+Subgoal 103.7
+Subgoal 103.6
+Subgoal 103.5
+Subgoal 103.4
+Subgoal 103.3
+Subgoal 103.2
+Subgoal 103.1
+Subgoal 102
+Subgoal 102.7
+Subgoal 102.6
+Subgoal 102.5
+Subgoal 102.4
+Subgoal 102.3
+Subgoal 102.2
+Subgoal 102.1
+Subgoal 101
+Subgoal 101.3
+Subgoal 101.2
+Subgoal 101.1
+Subgoal 100
+Subgoal 100.6
+Subgoal 100.5
+Subgoal 100.4
+Subgoal 100.3
+Subgoal 100.2
+Subgoal 100.1
+Subgoal 99
+Subgoal 99.5
+Subgoal 99.4
+Subgoal 99.3
+Subgoal 99.2
+Subgoal 99.1
+Subgoal 98
+Subgoal 97
+Subgoal 96
+Subgoal 95
+Subgoal 94
+Subgoal 93
+Subgoal 92
+Subgoal 91
+Subgoal 90
+Subgoal 89
+Subgoal 88
+Subgoal 87
+Subgoal 86
+Subgoal 85
+Subgoal 84
+Subgoal 83
+Subgoal 82
+Subgoal 81
+Subgoal 80
+Subgoal 79
+Subgoal 78
+Subgoal 77
+Subgoal 76
+Subgoal 75
+Subgoal 74
+Subgoal 73
+Subgoal 72
+Subgoal 71
+Subgoal 70
+Subgoal 69
+Subgoal 68
+Subgoal 67
+Subgoal 66
+Subgoal 65
+Subgoal 64
+Subgoal 63
+Subgoal 62
+Subgoal 61
+Subgoal 60
+Subgoal 59
+Subgoal 58
+Subgoal 57
+Subgoal 56
+Subgoal 55
+Subgoal 54
+Subgoal 53
+Subgoal 52
+Subgoal 51
+Subgoal 50
+Subgoal 49
+Subgoal 48
+Subgoal 47
+Subgoal 46
+Subgoal 45
+Subgoal 44
+Subgoal 43
+Subgoal 42
+Subgoal 41
+Subgoal 40
+Subgoal 39
+Subgoal 38
+Subgoal 37
+Subgoal 36
+Subgoal 35
+Subgoal 34
+Subgoal 33
+Subgoal 32
+Subgoal 31
+Subgoal 30
+Subgoal 29
+Subgoal 28
+Subgoal 27
+Subgoal 26
+Subgoal 25
+Subgoal 24
+Subgoal 23
+Subgoal 22
+Subgoal 21
+Subgoal 20
+Subgoal 19
+Subgoal 18
+Subgoal 17
+Subgoal 16
+Subgoal 15
+Subgoal 14
+Subgoal 13
+Subgoal 12
+Subgoal 11
+Subgoal 10
+Subgoal 9
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM WP-COMMON-REASON ...)
+Rules: ((:DEFINITION WP-COMMON-ERROR)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART KEYWORDP)
+        (:TYPE-PRESCRIPTION KEYWORDP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  6553
+WP-COMMON-REASON
+Goal'
+Subgoal 29
+Subgoal 28
+Subgoal 27
+Subgoal 26
+Subgoal 25
+Subgoal 24
+Subgoal 23
+Subgoal 22
+Subgoal 21
+Subgoal 20
+Subgoal 19
+Subgoal 18
+Subgoal 17
+Subgoal 16
+Subgoal 15
+Subgoal 14
+Subgoal 13
+Subgoal 12
+Subgoal 11
+Subgoal 10
+Subgoal 9
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM WP-PARAMETER-REASON ...)
+Rules: ((:DEFINITION WP-PARAMETERS-ERROR)
+        (:DEFINITION WP-REGISTRATION-ERROR)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART KEYWORDP)
+        (:TYPE-PRESCRIPTION KEYWORDP)
+        (:TYPE-PRESCRIPTION WP-P-OCTETS))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1658
+WP-PARAMETER-REASON
+Goal'
+Goal''
+Subgoal 102
+Subgoal 102.103
+Subgoal 102.102
+Subgoal 102.102.2
+Subgoal 102.102.1
+Subgoal 102.101
+Subgoal 102.101.2
+Subgoal 102.101.1
+Subgoal 102.100
+Subgoal 102.100.4
+Subgoal 102.100.3
+Subgoal 102.100.2
+Subgoal 102.100.1
+Subgoal 102.99
+Subgoal 102.99.4
+Subgoal 102.99.3
+Subgoal 102.99.2
+Subgoal 102.99.1
+Subgoal 102.98
+Subgoal 102.98.4
+Subgoal 102.98.3
+Subgoal 102.98.2
+Subgoal 102.98.1
+Subgoal 102.97
+Subgoal 102.96
+Subgoal 102.95
+Subgoal 102.94
+Subgoal 102.93
+Subgoal 102.93.4
+Subgoal 102.93.3
+Subgoal 102.93.2
+Subgoal 102.93.1
+Subgoal 102.92
+Subgoal 102.92.4
+Subgoal 102.92.3
+Subgoal 102.92.2
+Subgoal 102.92.1
+Subgoal 102.91
+Subgoal 102.91.4
+Subgoal 102.91.3
+Subgoal 102.91.2
+Subgoal 102.91.1
+Subgoal 102.90
+Subgoal 102.90.4
+Subgoal 102.90.3
+Subgoal 102.90.2
+Subgoal 102.90.1
+Subgoal 102.89
+Subgoal 102.89.5
+Subgoal 102.89.4
+Subgoal 102.89.3
+Subgoal 102.89.2
+Subgoal 102.89.1
+Subgoal 102.88
+Subgoal 102.88.10
+Subgoal 102.88.9
+Subgoal 102.88.8
+Subgoal 102.88.7
+Subgoal 102.88.6
+Subgoal 102.88.5
+Subgoal 102.88.4
+Subgoal 102.88.3
+Subgoal 102.88.2
+Subgoal 102.88.1
+Subgoal 102.87
+Subgoal 102.87.12
+Subgoal 102.87.11
+Subgoal 102.87.10
+Subgoal 102.87.9
+Subgoal 102.87.8
+Subgoal 102.87.7
+Subgoal 102.87.6
+Subgoal 102.87.5
+Subgoal 102.87.4
+Subgoal 102.87.3
+Subgoal 102.87.2
+Subgoal 102.87.1
+Subgoal 102.86
+Subgoal 102.86.5
+Subgoal 102.86.4
+Subgoal 102.86.3
+Subgoal 102.86.2
+Subgoal 102.86.1
+Subgoal 102.85
+Subgoal 102.85.6
+Subgoal 102.85.5
+Subgoal 102.85.4
+Subgoal 102.85.3
+Subgoal 102.85.2
+Subgoal 102.85.1
+Subgoal 102.84
+Subgoal 102.84.6
+Subgoal 102.84.5
+Subgoal 102.84.4
+Subgoal 102.84.3
+Subgoal 102.84.2
+Subgoal 102.84.1
+Subgoal 102.83
+Subgoal 102.82
+Subgoal 102.81
+Subgoal 102.80
+Subgoal 102.79
+Subgoal 102.78
+Subgoal 102.77
+Subgoal 102.76
+Subgoal 102.75
+Subgoal 102.74
+Subgoal 102.73
+Subgoal 102.72
+Subgoal 102.71
+Subgoal 102.70
+Subgoal 102.69
+Subgoal 102.68
+Subgoal 102.67
+Subgoal 102.66
+Subgoal 102.65
+Subgoal 102.64
+Subgoal 102.63
+Subgoal 102.62
+Subgoal 102.61
+Subgoal 102.60
+Subgoal 102.59
+Subgoal 102.58
+Subgoal 102.57
+Subgoal 102.56
+Subgoal 102.55
+Subgoal 102.54
+Subgoal 102.53
+Subgoal 102.52
+Subgoal 102.51
+Subgoal 102.50
+Subgoal 102.49
+Subgoal 102.48
+Subgoal 102.47
+Subgoal 102.46
+Subgoal 102.45
+Subgoal 102.44
+Subgoal 102.43
+Subgoal 102.42
+Subgoal 102.41
+Subgoal 102.40
+Subgoal 102.39
+Subgoal 102.38
+Subgoal 102.37
+Subgoal 102.36
+Subgoal 102.35
+Subgoal 102.34
+Subgoal 102.33
+Subgoal 102.32
+Subgoal 102.31
+Subgoal 102.30
+Subgoal 102.29
+Subgoal 102.28
+Subgoal 102.27
+Subgoal 102.26
+Subgoal 102.25
+Subgoal 102.24
+Subgoal 102.23
+Subgoal 102.22
+Subgoal 102.21
+Subgoal 102.20
+Subgoal 102.19
+Subgoal 102.18
+Subgoal 102.17
+Subgoal 102.16
+Subgoal 102.15
+Subgoal 102.14
+Subgoal 102.13
+Subgoal 102.12
+Subgoal 102.11
+Subgoal 102.10
+Subgoal 102.9
+Subgoal 102.8
+Subgoal 102.7
+Subgoal 102.6
+Subgoal 102.5
+Subgoal 102.4
+Subgoal 102.3
+Subgoal 102.2
+Subgoal 102.1
+Subgoal 101
+Subgoal 100
+Subgoal 100.2
+Subgoal 100.1
+Subgoal 99
+Subgoal 99.2
+Subgoal 99.1
+Subgoal 98
+Subgoal 98.4
+Subgoal 98.3
+Subgoal 98.2
+Subgoal 98.1
+Subgoal 97
+Subgoal 97.4
+Subgoal 97.3
+Subgoal 97.2
+Subgoal 97.1
+Subgoal 96
+Subgoal 96.4
+Subgoal 96.3
+Subgoal 96.2
+Subgoal 96.1
+Subgoal 95
+Subgoal 95.4
+Subgoal 95.3
+Subgoal 95.2
+Subgoal 95.1
+Subgoal 94
+Subgoal 94.4
+Subgoal 94.3
+Subgoal 94.2
+Subgoal 94.1
+Subgoal 93
+Subgoal 93.4
+Subgoal 93.3
+Subgoal 93.2
+Subgoal 93.1
+Subgoal 92
+Subgoal 92.4
+Subgoal 92.3
+Subgoal 92.2
+Subgoal 92.1
+Subgoal 91
+Subgoal 91.4
+Subgoal 91.3
+Subgoal 91.2
+Subgoal 91.1
+Subgoal 90
+Subgoal 90.4
+Subgoal 90.3
+Subgoal 90.2
+Subgoal 90.1
+Subgoal 89
+Subgoal 89.4
+Subgoal 89.3
+Subgoal 89.2
+Subgoal 89.1
+Subgoal 88
+Subgoal 88.5
+Subgoal 88.4
+Subgoal 88.3
+Subgoal 88.2
+Subgoal 88.1
+Subgoal 87
+Subgoal 87.5
+Subgoal 87.4
+Subgoal 87.3
+Subgoal 87.2
+Subgoal 87.1
+Subgoal 86
+Subgoal 86.5
+Subgoal 86.4
+Subgoal 86.3
+Subgoal 86.2
+Subgoal 86.1
+Subgoal 85
+Subgoal 85.6
+Subgoal 85.5
+Subgoal 85.4
+Subgoal 85.3
+Subgoal 85.2
+Subgoal 85.1
+Subgoal 84
+Subgoal 84.7
+Subgoal 84.6
+Subgoal 84.5
+Subgoal 84.4
+Subgoal 84.3
+Subgoal 84.2
+Subgoal 84.1
+Subgoal 83
+Subgoal 83.6
+Subgoal 83.5
+Subgoal 83.4
+Subgoal 83.3
+Subgoal 83.2
+Subgoal 83.1
+Subgoal 82
+Subgoal 82.6
+Subgoal 82.5
+Subgoal 82.4
+Subgoal 82.3
+Subgoal 82.2
+Subgoal 82.1
+Subgoal 81
+Subgoal 81.8
+Subgoal 81.7
+Subgoal 81.6
+Subgoal 81.5
+Subgoal 81.4
+Subgoal 81.3
+Subgoal 81.2
+Subgoal 81.1
+Subgoal 80
+Subgoal 80.10
+Subgoal 80.9
+Subgoal 80.8
+Subgoal 80.7
+Subgoal 80.6
+Subgoal 80.5
+Subgoal 80.4
+Subgoal 80.3
+Subgoal 80.2
+Subgoal 80.1
+Subgoal 79
+Subgoal 79.6
+Subgoal 79.5
+Subgoal 79.4
+Subgoal 79.3
+Subgoal 79.2
+Subgoal 79.1
+Subgoal 78
+Subgoal 78.7
+Subgoal 78.6
+Subgoal 78.5
+Subgoal 78.4
+Subgoal 78.3
+Subgoal 78.2
+Subgoal 78.1
+Subgoal 77
+Subgoal 77.6
+Subgoal 77.5
+Subgoal 77.4
+Subgoal 77.3
+Subgoal 77.2
+Subgoal 77.1
+Subgoal 76
+Subgoal 76.4
+Subgoal 76.3
+Subgoal 76.2
+Subgoal 76.1
+Subgoal 75
+Subgoal 75.5
+Subgoal 75.4
+Subgoal 75.3
+Subgoal 75.2
+Subgoal 75.1
+Subgoal 74
+Subgoal 74.5
+Subgoal 74.4
+Subgoal 74.3
+Subgoal 74.2
+Subgoal 74.1
+Subgoal 73
+Subgoal 73.5
+Subgoal 73.4
+Subgoal 73.3
+Subgoal 73.2
+Subgoal 73.1
+Subgoal 72
+Subgoal 72.8
+Subgoal 72.7
+Subgoal 72.6
+Subgoal 72.5
+Subgoal 72.4
+Subgoal 72.3
+Subgoal 72.2
+Subgoal 72.1
+Subgoal 71
+Subgoal 71.10
+Subgoal 71.9
+Subgoal 71.8
+Subgoal 71.7
+Subgoal 71.6
+Subgoal 71.5
+Subgoal 71.4
+Subgoal 71.3
+Subgoal 71.2
+Subgoal 71.1
+Subgoal 70
+Subgoal 70.6
+Subgoal 70.5
+Subgoal 70.4
+Subgoal 70.3
+Subgoal 70.2
+Subgoal 70.1
+Subgoal 69
+Subgoal 68
+Subgoal 67
+Subgoal 66
+Subgoal 65
+Subgoal 64
+Subgoal 63
+Subgoal 62
+Subgoal 61
+Subgoal 60
+Subgoal 59
+Subgoal 58
+Subgoal 57
+Subgoal 56
+Subgoal 55
+Subgoal 54
+Subgoal 53
+Subgoal 52
+Subgoal 51
+Subgoal 50
+Subgoal 49
+Subgoal 48
+Subgoal 47
+Subgoal 46
+Subgoal 45
+Subgoal 44
+Subgoal 43
+Subgoal 42
+Subgoal 41
+Subgoal 40
+Subgoal 39
+Subgoal 38
+Subgoal 37
+Subgoal 36
+Subgoal 35
+Subgoal 34
+Subgoal 33
+Subgoal 32
+Subgoal 31
+Subgoal 30
+Subgoal 29
+Subgoal 28
+Subgoal 27
+Subgoal 26
+Subgoal 25
+Subgoal 24
+Subgoal 23
+Subgoal 22
+Subgoal 21
+Subgoal 20
+Subgoal 19
+Subgoal 18
+Subgoal 17
+Subgoal 16
+Subgoal 15
+Subgoal 14
+Subgoal 13
+Subgoal 12
+Subgoal 11
+Subgoal 10
+Subgoal 9
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM WP-SERVICE-REASON ...)
+Rules: ((:DEFINITION NOT)
+        (:DEFINITION WP-PRIVATE-ERROR)
+        (:DEFINITION WP-SERVICE-ERROR)
+        (:DEFINITION WP-SESSION-ERROR)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART KEYWORDP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE WP-PARAMETER-REASON)
+        (:TYPE-PRESCRIPTION KEYWORDP)
+        (:TYPE-PRESCRIPTION WP-ONLY)
+        (:TYPE-PRESCRIPTION WP-PARAMETERS-ERROR))
+Hint-events: ((:USE WP-P-REJECTION-KEYWORD))
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Prover steps counted:  35389
+WP-SERVICE-REASON
+Goal'
+Subgoal 35
+Subgoal 34
+Subgoal 33
+Subgoal 32
+Subgoal 31
+Subgoal 30
+Subgoal 29
+Subgoal 28
+Subgoal 27
+Subgoal 26
+Subgoal 25
+Subgoal 24
+Subgoal 23
+Subgoal 22
+Subgoal 21
+Subgoal 20
+Subgoal 19
+Subgoal 18
+Subgoal 17
+Subgoal 16
+Subgoal 15
+Subgoal 14
+Subgoal 13
+Subgoal 12
+Subgoal 11
+Subgoal 10
+Subgoal 9
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM WP-RECEIPT-REASON ...)
+Rules: ((:DEFINITION WP-DATA-ERROR)
+        (:DEFINITION WP-RECEIPT-ERROR)
+        (:EXECUTABLE-COUNTERPART KEYWORDP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE WP-COMMON-REASON)
+        (:REWRITE WP-ENVELOPE-REASON)
+        (:REWRITE WP-SERVICE-REASON)
+        (:REWRITE WP-SIGNATURE-REASON)
+        (:TYPE-PRESCRIPTION WP-CEREMONY)
+        (:TYPE-PRESCRIPTION WP-COMMON-ERROR)
+        (:TYPE-PRESCRIPTION WP-ENVELOPE-ERROR)
+        (:TYPE-PRESCRIPTION WP-SERVICE-ERROR)
+        (:TYPE-PRESCRIPTION WP-SIGNATURE-ERROR))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  3814
+WP-RECEIPT-REASON
+
+Summary
+Form:  ( DEFUN WP-RECEIVE ...)
+Rules: ((:EXECUTABLE-COUNTERPART NATP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND WP-RECEIVE)
+Goal'
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM WP-RECEIPT-OBLIGATIONS ...)
+Rules: ((:DEFINITION NOT)
+        (:DEFINITION WP-ALPHA)
+        (:DEFINITION WP-ERROR)
+        (:DEFINITION WP-RECEIPT-ERROR)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  624
+WP-RECEIPT-OBLIGATIONS
+Goal'
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM WP-TOTAL-POST-STATE ...)
+Rules: ((:DEFINITION KEYWORDP)
+        (:DEFINITION LEN)
+        (:DEFINITION NOT)
+        (:DEFINITION WP-RECEIVE)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART LEN)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART SYMBOL-PACKAGE-NAME)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION WP-ALPHA)
+        (:TYPE-PRESCRIPTION WP-MESSAGE-P)
+        (:TYPE-PRESCRIPTION WP-RECEIPT-ERROR))
+Hint-events: ((:USE WP-ALPHA-TYPED)
+              (:USE WP-GAMMA-ALPHA)
+              (:USE WP-RECEIPT-OBLIGATIONS)
+              (:USE WP-RECEIPT-REASON))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  3406
+WP-TOTAL-POST-STATE
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM WP-RECEIVE-INJECTIVE-ON-WIRE ...)
+Rules: ((:DEFINITION LEN)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:TYPE-PRESCRIPTION WP-RECEIVE))
+Hint-events: ((:USE WP-TOTAL-POST-STATE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1727
+WP-RECEIVE-INJECTIVE-ON-WIRE
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM WP-NO-UNVERIFIED-CEREMONY ...)
+Rules: ((:CONGRUENCE IFF-IMPLIES-EQUAL-NOT)
+        (:DEFINITION NOT)
+        (:DEFINITION WP-RECEIVE)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:TYPE-PRESCRIPTION WP-CEREMONY)
+        (:TYPE-PRESCRIPTION WP-RECEIPT-ERROR))
+Hint-events: ((:USE WP-RECEIPT-OBLIGATIONS))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  420
+WP-NO-UNVERIFIED-CEREMONY
+
+Summary
+Form:  ( DEFTHM WP-MESSAGE-IS-RECORD ...)
+Rules: ((:DEFINITION WP-MESSAGE-P)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  95
+WP-MESSAGE-IS-RECORD
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM WP-RECEIVE-PRINTED ...)
+Rules: ((:DEFINITION NOT)
+        (:DEFINITION WP-ALPHA)
+        (:DEFINITION WP-AT)
+        (:DEFINITION WP-ERROR)
+        (:DEFINITION WP-OPENED)
+        (:DEFINITION WP-RECEIPT-ERROR)
+        (:DEFINITION WP-RECEIVE)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART WP-GAMMA)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE NTH-0-CONS)
+        (:REWRITE NTH-ADD1)
+        (:TYPE-PRESCRIPTION WP-MESSAGE-P))
+Hint-events: ((:USE WP-ALPHA-GAMMA)
+              (:USE WP-MESSAGE-IS-RECORD))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  576
+WP-RECEIVE-PRINTED
+
+Summary
+Form:  ( INCLUDE-BOOK "receive" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "receive" ...)
+Rules: NIL
+Time:  0.37 seconds (prove: 0.08, print: 0.00, other: 0.30)
+Prover steps counted:  129682
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.37 seconds realtime, 0.37 seconds runtime
+; (222,633,360 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 46190 Dec 13 03:05 receive.cert
