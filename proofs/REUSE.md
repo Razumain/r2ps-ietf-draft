@@ -317,3 +317,10 @@ Search before new proofs on `1e20007` for policy variants, decision logs and sta
 
 - Searched the [VCVio audit](report/reuse/W8.1-vcvio-audit.md), [LeanDY and DyLean review](report/reuse/W3.1-dsym-reuse.md), [DyLean spike](report/reuse/2026-12-13-w3.3-dylean-spike.md) and [protocol models](report/reuse/W1.1-reuse.md) for change, expiry and lifecycle transition support. These sources do not implement this registration state or replay schedule.
 - Checked Kestrel and Community Books reuse notes for list and event-order facts. Use Lean Std lists with the existing Joint membership and ordered-observer lemmas. Reuse W5.10a decisions, W5.10b fixed accounting evidence, and trace 1.2 readers. The ACL2 handler projections in C2 are a comparison boundary, external to this base.
+
+## 2026-12-13 · W5.10e final protected reply
+
+- Searched local VCVio, LeanDY and DyLean sources for last use, erasure, session end and final reply. VCVio's game and representation lemmas do not order these handler events. No matching LeanDY or DyLean lemma surfaced.
+- Searched the Kestrel and Community Books project trees for the same terms. The memoization and PLTPA matches do not bind a session key to a published packet. Use ACL2 list operations and the existing CX, J, WB and EC12 definitions.
+- Checked the [W1.1 survey](report/reuse/W1.1-reuse.md) and [symbolic inventory](report/reuse/W3.1-dsym-reuse.md) for related protocol models and erasure. Their PAKE and FIDO results do not supply this projection or a client disposal event.
+- Reused the typed TransportCases finalReply example, Transport.Receipt and LocalAnte, the trace 1.2 reader and the W5.10b exact-input proof pattern. The new comparison uses positions within a commit.

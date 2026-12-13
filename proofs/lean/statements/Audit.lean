@@ -380,3 +380,6 @@ import Statements
 #print axioms Statements.Joint.held_owner
 #print axioms Statements.Joint.timeout_accounting
 #print axioms Statements.Joint.fido_block
+
+#print axioms Statements.W510e.fixtureOrder
+#print axioms Statements.W510e.localAnteOfOrder
