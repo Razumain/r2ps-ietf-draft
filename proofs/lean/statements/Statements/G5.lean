@@ -108,6 +108,139 @@ def ownedRow (t : History) (s : Subject) (r : Row) : Bool :=
 
 def owned (t : History) (s : Subject) : Bool := t.rows.all (ownedRow t s)
 
+
+/-- One completion row per subject and commit. Per-slot serialization and
+    observation completeness have to justify this condition in an adapter. -/
+def UniqueCompletion (t : History) (s : Subject) : Prop :=
+  ((t.rows.filter (closesRow s)).map (·.idx)).Nodup
+
+theorem eraseDups_of_nodup [BEq α] [LawfulBEq α] {xs : List α} (distinct : xs.Nodup) :
+    xs.eraseDups = xs := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    obtain ⟨absent, tail⟩ := List.nodup_cons.mp distinct
+    have unchanged : xs.filter (fun y => !(y == x)) = xs := by
+      apply List.filter_eq_self.mpr
+      intro y hy
+      have ne : y ≠ x := fun eq => absent (eq ▸ hy)
+      simp [ne]
+    rw [List.eraseDups_cons, unchanged, ih tail]
+
+theorem activeBefore_count (t : History) (s : Subject) (i : Index)
+    (serialized : UniqueCompletion t s) :
+    (activeBefore t s i).val = (t.rows.filter (fun row =>
+      decide (row.idx < i) && closesRow s row)).length := by
+  have filtered : (((t.rows.filter (closesRow s)).filter
+      (fun row => decide (row.idx < i))).map (·.idx)).Nodup := by
+    have nd := (List.filter_sublist (p := fun j : Index => decide (j < i))).nodup serialized
+    simpa [List.filter_map, Function.comp_def] using nd
+  unfold activeBefore
+  rw [← List.filter_filter, eraseDups_of_nodup filtered, List.length_map]
+
+theorem activeAfter_count (t : History) (s : Subject) (i : Index)
+    (serialized : UniqueCompletion t s) :
+    (activeAfter t s i).val = (t.rows.filter (fun row =>
+      decide (row.idx ≤ i) && closesRow s row)).length := by
+  have filtered : (((t.rows.filter (closesRow s)).filter
+      (fun row => decide (row.idx ≤ i))).map (·.idx)).Nodup := by
+    have nd := (List.filter_sublist (p := fun j : Index => decide (j ≤ i))).nodup serialized
+    simpa [List.filter_map, Function.comp_def] using nd
+  unfold activeAfter
+  rw [← List.filter_filter, eraseDups_of_nodup filtered, List.length_map]
+
+theorem owned_reservation {t : History} {s : Subject} {i : Index} {o : Occurrence}
+    {ch : Charge} {a b : Count} (valid : owned t s = true)
+    (row : Has t i o (.AttemptReserved ch a b)) (subjectEq : ch.subject = s) :
+    ch.interval = activeBefore t s i ∧ a.interval = ch.interval ∧ closesAt t s i = false := by
+  have observed := List.all_eq_true.mp valid _ row
+  simpa [ownedRow, subjectEq, Bool.and_assoc, beq_iff_eq] using observed
+
+theorem owned_reopening {t : History} {s : Subject} {i : Index} {o : Occurrence}
+    {reason : Reason} {a b : Count} (valid : owned t s = true)
+    (row : Has t i o (.BudgetReopened s reason a b)) :
+    a.interval = activeBefore t s i ∧ b.interval = a.interval ∧ closesAt t s i = false := by
+  have observed := List.all_eq_true.mp valid _ row
+  simpa [ownedRow, Bool.and_assoc, beq_iff_eq] using observed
+
+theorem owned_successful_settlement {t : History} {s : Subject} {i : Index} {o : Occurrence}
+    {ch : Charge} {a b : Count} (valid : owned t s = true)
+    (row : Has t i o (.AttemptSettled ch .success a b)) (subjectEq : ch.subject = s) :
+    a.interval = ch.interval ∧ ch.interval = activeBefore t s i ∧
+      b.interval = activeAfter t s i ∧ completedRun t s i ch.run = true := by
+  have observed := List.all_eq_true.mp valid _ row
+  simpa [ownedRow, subjectEq, Bool.and_assoc, beq_iff_eq] using observed
+
+theorem release_owned_reservation {p : Policy} {t : History} {s : Subject}
+    {i : Index} {o : Occurrence} {ch : Charge} {out : Term}
+    (assoc : Associated p t s) (valid : owned t s = true)
+    (row : Has t i o (.EvaluationReleased ch out)) (subjectEq : ch.subject = s) :
+    ∃ j oid a b, j ≤ i ∧ Has t j oid (.AttemptReserved ch a b) ∧
+      ch.interval = activeBefore t s j := by
+  obtain ⟨j, oid, a, b, order, reservation⟩ := (assoc.2.1 i o ch out row subjectEq).2.1
+  exact ⟨j, oid, a, b, order, reservation, (owned_reservation valid reservation subjectEq).1⟩
+
+/-- Count actual scoped reopenings by the derived interval of their commit.
+    This is the unlock component of the prefix projection. -/
+def derivedReopenings (t : History) (s : Subject) (a : Interval) : List Row :=
+  t.rows.filter fun row => match row.event with
+    | .BudgetReopened who _ _ _ => who == s && activeBefore t s row.idx == a
+    | _ => false
+
+theorem h_eq_derived (t : History) (s : Subject) (a : Interval) (valid : owned t s = true) :
+    h t s a = (derivedReopenings t s a).length := by
+  unfold h derivedReopenings
+  congr 1
+  apply List.filter_congr
+  intro row mem
+  obtain ⟨idx, id, event⟩ := row
+  cases event <;> try rfl
+  rename_i who reason before after
+  by_cases subject : who = s
+  · subst who
+    have eq := (owned_reopening valid (show Has t idx id (.BudgetReopened s reason before after)
+      from mem)).1
+    simp [eq]
+  · have other : (who == s) = false := by simp [subject]
+    simp [other]
+
+/-- Count actual scoped reservations by the derived interval of their commit,
+    deduplicating charge identities exactly as the accounting statement does. -/
+def derivedReservations (t : History) (s : Subject) (a : Interval) : List Charge :=
+  (t.rows.filterMap fun row => match row.event with
+    | .AttemptReserved ch _ _ =>
+      if ch.subject == s && activeBefore t s row.idx == a then some ch else none
+    | _ => none).eraseDups
+
+theorem reserved_eq_derived (t : History) (s : Subject) (a : Interval)
+    (valid : owned t s = true) : reserved t s a = derivedReservations t s a := by
+  unfold reserved derivedReservations
+  congr 1
+  suffices congrOn : ∀ (xs : List Row), (∀ row ∈ xs, row ∈ t.rows) →
+      (xs.filterMap fun row => match row.event with
+        | .AttemptReserved ch _ _ => if ch.subject == s && ch.interval == a then some ch else none
+        | _ => none) =
+      (xs.filterMap fun row => match row.event with
+        | .AttemptReserved ch _ _ =>
+          if ch.subject == s && activeBefore t s row.idx == a then some ch else none
+        | _ => none) from congrOn _ (fun _ mem => mem)
+  intro xs
+  induction xs with
+  | nil => intro _; rfl
+  | cons row xs ih =>
+    intro included
+    simp only [List.filterMap_cons]
+    rw [ih (fun r mem => included r (List.mem_cons_of_mem _ mem))]
+    have head : row ∈ t.rows := included row (by simp)
+    obtain ⟨idx, id, event⟩ := row
+    cases event <;> try rfl
+    rename_i ch before after
+    by_cases subject : ch.subject = s
+    · have eq := (owned_reservation valid (show Has t idx id (.AttemptReserved ch before after)
+        from head) subject).1
+      simp [eq]
+    · simp [beq_iff_eq, subject]
+
 /-- G5o: accounting is not stopped at an unauthorized authentication or a
     factor disclosure. The adapter supplies the scope of honest enforcement.
     Counts by charge label are meaningful only together with `owned`. -/
@@ -197,13 +330,188 @@ def measured (p : Policy) (s : Subject) (t : History) (horizon : Index) : Histor
   ⟨t.rows.filter fun row => decide (row.idx ≤ horizon) &&
     !(t.rows.any fun other => decide (other.idx < row.idx) && stops p t s other)⟩
 
+
+theorem db_disclosure_of_class {p : Policy} {s : Subject} {ctx : Ctx} {snapshot : Finset Term}
+    {kind : SnapshotClass} (affected : p.obs.exposure s ctx snapshot = some kind) :
+    disclosure p s (.DBLeak ctx snapshot) = true := by
+  simp [disclosure, affected]
+
+/-- A cutoff commit is retained and excludes all strictly later commits.
+    Requiring no earlier cutoff gives a statement about the first cutoff. -/
+theorem measured_cutoff {p : Policy} {s : Subject} {t : History} {horizon : Index}
+    {cut row : Row} (present : cut ∈ t.rows) (stopping : stops p t s cut = true)
+    (first : ∀ r ∈ t.rows, r.idx < cut.idx → stops p t s r = false) :
+    row ∈ (measured p s t horizon).rows ↔
+      row ∈ t.rows ∧ row.idx ≤ horizon ∧ row.idx ≤ cut.idx := by
+  simp only [measured, List.mem_filter, Bool.and_eq_true, decide_eq_true_eq, Bool.not_eq_true',
+    List.any_eq_false]
+  constructor
+  · rintro ⟨mem, horizonOrder, earlier⟩
+    refine ⟨mem, horizonOrder, ?_⟩
+    have notSooner : ¬ cut.idx < row.idx := fun lt =>
+      earlier cut present (by simp [lt, stopping])
+    exact Nat.le_of_not_gt notSooner
+  · rintro ⟨mem, horizonOrder, cutoffOrder⟩
+    refine ⟨mem, horizonOrder, ?_⟩
+    intro r rmem both
+    obtain ⟨lt, stop⟩ := both
+    have ltCut : r.idx < cut.idx := Nat.lt_of_lt_of_le lt cutoffOrder
+    rw [first r rmem ltCut] at stop
+    contradiction
+
+theorem db_disclosure_stops {p : Policy} {s : Subject} {t : History} {row : Row}
+    {ctx : Ctx} {snapshot : Finset Term} {kind : SnapshotClass}
+    (observed : row.event = .DBLeak ctx snapshot)
+    (affected : p.obs.exposure s ctx snapshot = some kind) :
+    stops p t s row = true := by
+  simp [stops, observed, db_disclosure_of_class affected]
+
+theorem uncharged_stops {p : Policy} {t : History} {s : Subject} {row : Row}
+    (uncharged : p.obs.unchargedInstalled t s row = true) :
+    stops p t s row = true := by
+  simp [stops, uncharged]
+
+theorem uncharged_violates_accounting {p : Policy} {t : History} {s : Subject}
+    {u : Index} {row : Row} (isOpaque : s.slot.mechanism = .opq)
+    (enabled : p.opaqueEnabled s = true) (integrity : p.obs.serverIntegrity (through t u) s)
+    (observed : row ∈ (through t u).rows)
+    (uncharged : p.obs.unchargedInstalled (through t u) s row = true) :
+    ¬ accounting p t := by
+  intro holds
+  have charged := (holds s isOpaque enabled u integrity).1.1 row observed
+  rw [uncharged] at charged
+  contradiction
+
+
+def authorizedCompletion (p : Policy) (s : Subject) (row : Row) : Bool :=
+  match row.event with
+  | .FactorCompleted who run _ _ => who == s && p.obs.authorized s run
+  | _ => false
+
+theorem completion_split (p : Policy) (s : Subject) (row : Row) :
+    closesRow s row = (authorizedCompletion p s row || success p s row) ∧
+    (authorizedCompletion p s row && success p s row) = false := by
+  obtain ⟨idx, id, event⟩ := row
+  cases event <;> try exact ⟨rfl, rfl⟩
+  rename_i who run task tr
+  change (who == s) = (((who == s) && p.obs.authorized s run) ||
+    ((who == s) && !p.obs.authorized s run)) ∧
+    (((who == s) && p.obs.authorized s run) && ((who == s) && !p.obs.authorized s run)) = false
+  cases (who == s) <;> cases (p.obs.authorized s run) <;> decide
+
+theorem uniqueCompletion_rows {t : History} {s : Subject} {left right : Row}
+    (serialized : UniqueCompletion t s)
+    (leftMem : left ∈ t.rows) (leftCloses : closesRow s left = true)
+    (rightMem : right ∈ t.rows) (rightCloses : closesRow s right = true)
+    (same : left.idx = right.idx) : left = right := by
+  have pairwise : (t.rows.filter (closesRow s)).Pairwise (fun a b => a.idx ≠ b.idx) :=
+    List.pairwise_map.mp serialized
+  let rel := fun (a b : Row) => a.idx = b.idx → a = b
+  have forward : (t.rows.filter (closesRow s)).Pairwise rel :=
+    pairwise.imp (fun ne eq => False.elim (ne eq))
+  have backward : (t.rows.filter (closesRow s)).Pairwise (flip rel) :=
+    pairwise.imp (fun ne eq => False.elim (ne eq.symm))
+  exact forward.forall_of_forall_of_flip (fun _ _ _ => rfl) backward
+    (List.mem_filter.mpr ⟨leftMem, leftCloses⟩)
+    (List.mem_filter.mpr ⟨rightMem, rightCloses⟩) same
+
+theorem measured_mem {p : Policy} {s : Subject} {t : History} {horizon : Index} {row : Row}
+    (measuredRow : row ∈ (measured p s t horizon).rows) :
+    row ∈ t.rows ∧ row.idx ≤ horizon ∧
+      ∀ r ∈ t.rows, r.idx < row.idx → stops p t s r = false := by
+  simpa only [measured, List.mem_filter, Bool.and_eq_true, decide_eq_true_eq,
+    Bool.not_eq_true', List.any_eq_false, not_and, Bool.not_eq_true] using measuredRow
+
+theorem measured_uniqueCompletion {p : Policy} {s : Subject} {t : History} {horizon : Index}
+    (serialized : UniqueCompletion t s) : UniqueCompletion (measured p s t horizon) s := by
+  unfold UniqueCompletion at *
+  apply List.Sublist.nodup _ serialized
+  apply List.Sublist.map
+  let inWindow := fun row : Row => decide (row.idx ≤ horizon) &&
+    !(t.rows.any fun other => decide (other.idx < row.idx) && stops p t s other)
+  change ((t.rows.filter inWindow).filter (closesRow s)).Sublist _
+  have commute : (t.rows.filter inWindow).filter (closesRow s) =
+      (t.rows.filter (closesRow s)).filter inWindow := by
+    simp only [List.filter_filter, Bool.and_comm]
+  rw [commute]
+  exact List.filter_sublist
+
+theorem authorized_count_without_success {p : Policy} {s : Subject} {t : History}
+    {horizon : Index} (serialized : UniqueCompletion t s)
+    (noSuccess : ∀ row ∈ (measured p s t horizon).rows, success p s row = false) :
+    ((measured p s t horizon).rows.filter (authorizedCompletion p s)).length =
+      (activeAfter (measured p s t horizon) s horizon).val := by
+  rw [activeAfter_count _ _ _ (measured_uniqueCompletion serialized)]
+  congr 1
+  apply List.filter_congr
+  intro row mem
+  have within := (measured_mem mem).2.1
+  rw [(completion_split p s row).1, noSuccess row mem]
+  simp [within]
+
+/-- At the first unauthorized completion, the measured history still contains
+    the closing commit. The interval after that completion is outside the game. -/
+theorem authorized_count_at_success {p : Policy} {s : Subject} {t : History}
+    {horizon : Index} {cut : Row} (serialized : UniqueCompletion t s)
+    (present : cut ∈ (measured p s t horizon).rows) (unauthorized : success p s cut = true) :
+    ((measured p s t horizon).rows.filter (authorizedCompletion p s)).length =
+      (activeBefore (measured p s t horizon) s cut.idx).val := by
+  rw [activeBefore_count _ _ _ (measured_uniqueCompletion serialized)]
+  congr 1
+  apply List.filter_congr
+  intro row mem
+  have stop : stops p t s cut = true := by simp [stops, unauthorized]
+  have cutoff := measured_cutoff (horizon := horizon) (row := row)
+    (measured_mem present).1 stop (measured_mem present).2.2
+  have beforeOrEqual : row.idx ≤ cut.idx := (cutoff.mp mem).2.2
+  by_cases earlier : row.idx < cut.idx
+  · have noStop := (measured_mem present).2.2 row (measured_mem mem).1 earlier
+    have noSuccess : success p s row = false := by
+      by_cases yes : success p s row = true
+      · simp [stops, yes] at noStop
+      · exact Bool.eq_false_iff.mpr yes
+    rw [(completion_split p s row).1, noSuccess]
+    simp [earlier]
+  · have same : row.idx = cut.idx := by
+      have vals : row.idx.val = cut.idx.val := Nat.le_antisymm beforeOrEqual (Nat.le_of_not_gt earlier)
+      exact congrArg Index.mk vals
+    have cutCloses : closesRow s cut = true := by
+      simp [(completion_split p s cut).1, unauthorized]
+    have noAuthorized : authorizedCompletion p s row = false := by
+      by_cases yes : authorizedCompletion p s row = true
+      · have rowCloses : closesRow s row = true := by simp [(completion_split p s row).1, yes]
+        have sameRow := uniqueCompletion_rows serialized (measured_mem mem).1 rowCloses
+          (measured_mem present).1 cutCloses same
+        have exclusive := (completion_split p s row).2
+        rw [yes, sameRow, unauthorized] at exclusive
+        contradiction
+      · exact Bool.eq_false_iff.mpr yes
+    simp [earlier, noAuthorized]
+
 /-- This branch requires the predeclared reopening limit. An experiment
     exceeding H needs a separate crossing term and is not admitted here. -/
 def Budgeted (p : Policy) (s : Subject) (t : History) (H J : Nat) : Prop :=
   (∀ a, h t s a ≤ H) ∧
-  1 + (t.rows.filter fun row => match row.event with
-    | .FactorCompleted who run _ _ => who == s && p.obs.authorized s run
-    | _ => false).length ≤ J
+  1 + (t.rows.filter (authorizedCompletion p s)).length ≤ J
+
+
+theorem budgeted_without_success {p : Policy} {s : Subject} {t : History}
+    {horizon : Index} {H J : Nat} (serialized : UniqueCompletion t s)
+    (noSuccess : ∀ row ∈ (measured p s t horizon).rows, success p s row = false) :
+    Budgeted p s (measured p s t horizon) H J ↔
+      (∀ a, h (measured p s t horizon) s a ≤ H) ∧
+        1 + (activeAfter (measured p s t horizon) s horizon).val ≤ J := by
+  unfold Budgeted
+  rw [authorized_count_without_success serialized noSuccess]
+
+theorem budgeted_at_success {p : Policy} {s : Subject} {t : History}
+    {horizon : Index} {H J : Nat} {cut : Row} (serialized : UniqueCompletion t s)
+    (present : cut ∈ (measured p s t horizon).rows) (unauthorized : success p s cut = true) :
+    Budgeted p s (measured p s t horizon) H J ↔
+      (∀ a, h (measured p s t horizon) s a ≤ H) ∧
+        1 + (activeBefore (measured p s t horizon) s cut.idx).val ≤ J := by
+  unfold Budgeted
+  rw [authorized_count_at_success serialized present unauthorized]
 
 /-- G5p. The adapter must supply the law of the specified game, initial
     information completeness, one effective test per covered evaluation,

@@ -155,6 +155,35 @@ import Statements
 #print axioms Statements.G5.stops
 #print axioms Statements.G5.measured
 #print axioms Statements.G5.LocalEvidence
+
+-- Package A: derived intervals, ownership and cutoff evidence.
+#print axioms Statements.G5.UniqueCompletion
+#print axioms Statements.G5.eraseDups_of_nodup
+#print axioms Statements.G5.activeBefore_count
+#print axioms Statements.G5.activeAfter_count
+#print axioms Statements.G5.owned_reservation
+#print axioms Statements.G5.owned_reopening
+#print axioms Statements.G5.owned_successful_settlement
+#print axioms Statements.G5.release_owned_reservation
+#print axioms Statements.G5.derivedReopenings
+#print axioms Statements.G5.h_eq_derived
+#print axioms Statements.G5.derivedReservations
+#print axioms Statements.G5.reserved_eq_derived
+#print axioms Statements.G5.db_disclosure_of_class
+#print axioms Statements.G5.measured_cutoff
+#print axioms Statements.G5.db_disclosure_stops
+#print axioms Statements.G5.uncharged_stops
+#print axioms Statements.G5.uncharged_violates_accounting
+#print axioms Statements.G5.authorizedCompletion
+#print axioms Statements.G5.completion_split
+#print axioms Statements.G5.uniqueCompletion_rows
+#print axioms Statements.G5.measured_mem
+#print axioms Statements.G5.measured_uniqueCompletion
+#print axioms Statements.G5.authorized_count_without_success
+#print axioms Statements.G5.authorized_count_at_success
+#print axioms Statements.G5.budgeted_without_success
+#print axioms Statements.G5.budgeted_at_success
+
 #print axioms Statements.W789.BoundContinuation
 #print axioms Statements.W789.IdentifierPolicy
 #print axioms Statements.W789.InstallationEvidence
