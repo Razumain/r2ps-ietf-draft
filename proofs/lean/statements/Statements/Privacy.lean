@@ -1,4 +1,5 @@
 import Statements.Transport
+import Statements.TransportCases
 
 /-!
 W1.8 • G3 and G6. Typed statements over external executions, views,
@@ -1366,3 +1367,349 @@ theorem incomplete_shared_inventory :
 end Privacy.PackageC
 
 end Statements
+
+/- Phase 4 P. L741–751. Project one trace continuously by local owner.
+For unscoped receipt rows the client process identity is supplied by the
+execution, not inferred from a route. Keep the same transport View and
+global commit and occurrence identifiers at every prefix. -/
+namespace Statements.Privacy.P4Client
+open Statements.Transport
+
+def actor (v : View) (rxOwner : Occurrence → Endpoint) (id : Occurrence) :
+    Event → Option Endpoint
+  | .ClientSend q .. => some (v.localClient q.peer)
+  | .PendingCreated p => some (v.localClient p.peer)
+  | .ResponseReceived .. => some (rxOwner id)
+  | .EnvelopeChecked rx .. | .SigVerified rx .. | .Rejected rx .. => some (rxOwner rx)
+  | .ResponseAcceptedAndConsumed _ _ a _ => some (v.localClient a.peer)
+  | .Erase ep .. => some ep
+  | _ => none
+
+def project (v : View) (rxOwner : Occurrence → Endpoint) (ep : Endpoint) (h : History) :
+    History :=
+  ⟨h.rows.filter fun r => decide (actor v rxOwner r.id r.event = some ep)⟩
+
+theorem at_owner (v rxOwner ep h i id e) :
+    Has (project v rxOwner ep h) i id e ↔ Has h i id e ∧ actor v rxOwner id e = some ep := by
+  simp [Has,project]
+
+theorem continuous (v rxOwner ep left right) :
+    (project v rxOwner ep ⟨left ++ right⟩).rows =
+    (project v rxOwner ep ⟨left⟩).rows ++ (project v rxOwner ep ⟨right⟩).rows := by
+  simp [project]
+
+theorem ordered (v rxOwner ep h) (wf : Trace.WellFormed h) :
+    Trace.WellFormed (project v rxOwner ep h) := by
+  have sub : (project v rxOwner ep h).rows.Sublist h.rows := List.filter_sublist
+  exact ⟨wf.1.sublist (sub.map _),wf.2.sublist sub⟩
+
+theorem same_commit (v rxOwner h i q hdr wire) (p : Pending) (pendingId : Occurrence)
+    (send : Has h i p.sent (.ClientSend q hdr wire))
+    (created : Has h i pendingId (.PendingCreated p)) (peer : q.peer = p.peer) :
+    let localH := project v rxOwner (v.localClient p.peer) h
+    Has localH i p.sent (.ClientSend q hdr wire) ∧ Has localH i pendingId (.PendingCreated p) :=
+  ⟨(at_owner ..).mpr ⟨send,by simp [actor,peer]⟩, (at_owner ..).mpr ⟨created,rfl⟩⟩
+
+theorem local_ante (v rxOwner ep h x) :
+    LocalAnte v (project v rxOwner ep h) x ↔
+      LocalAnte v h x ∧ v.localClient x.a.peer = ep := by
+  simp only [LocalAnte,at_owner,actor,Option.some.injEq]
+  exact ⟨fun ⟨⟨a,b⟩,c⟩ => ⟨⟨a,c⟩,b⟩,fun ⟨⟨a,c⟩,b⟩ => ⟨⟨a,b⟩,c⟩⟩
+
+theorem eligible (v : View) (rxOwner h) (x : Consumption) (p : Pending) :
+    Eligible v (project v rxOwner (v.localClient x.a.peer) h) x p ↔ Eligible v h x p := by
+  unfold Eligible
+  constructor
+  · rintro ⟨a,b,c,d,e,f,g,j,i,id,k,q,hdr,w,lt,hp,le,hq,rest⟩
+    exact ⟨a,b,c,d,e,f,g,j,i,id,k,q,hdr,w,lt,((at_owner ..).mp hp).1,
+      le,((at_owner ..).mp hq).1,rest⟩
+  · rintro ⟨a,b,c,d,e,f,g,j,i,id,k,q,hdr,w,lt,hp,le,hq,rest⟩
+    exact ⟨a,b,c,d,e,f,g,j,i,id,k,q,hdr,w,lt,(at_owner ..).mpr ⟨hp,by simp [actor,b]⟩,
+      le,(at_owner ..).mpr ⟨hq,by simp [actor,rest.1,b]⟩,rest⟩
+
+/-- The same owner of the actual receipt determines inclusion of the
+envelope and signature checks. A failed delivery never implies acceptance. -/
+theorem local_checks (v : View) (rxOwner : Occurrence → Endpoint) (ep h) (x : Consumption)
+    (own : rxOwner x.rx = ep) (hdr : Bytes) :
+    let localH := project v rxOwner ep h
+    let env := Event.EnvelopeChecked x.rx (v.config x.idx x.a.peer.ctx)
+      (some x.a.peer) (some x.a.mode) x.a.session hdr true
+    let sig := Event.SigVerified x.rx x.a.peer (v.signerRole .response)
+      x.a.ssk x.a.signingInput true
+    (AtOrBefore localH x.idx env ↔ AtOrBefore h x.idx env) ∧
+    (AtOrBefore localH x.idx sig ↔ AtOrBefore h x.idx sig) := by
+  simp [AtOrBefore,at_owner,actor,own]
+
+/-- Receipt provenance is a separate premise, so client selection never
+uses untrusted delivery metadata. No change of owner can fabricate G4a. -/
+theorem preserve (v rxOwner h ep) (g : G4a v h)
+    (origin : ∀ x, LocalAnte v h x → rxOwner x.rx = v.localClient x.a.peer) :
+    G4a v (project v rxOwner ep h) := by
+  intro x hx
+  obtain ⟨real,rfl⟩ := (local_ante ..).mp hx
+  obtain ⟨⟨i,route,w,le,hr⟩,⟨p,hp,eq,unique⟩,reg,⟨hdr,env,auth⟩,sig,used,once⟩ := g x real
+  have own := origin x real
+  have ck := local_checks v rxOwner _ h x own hdr
+  refine ⟨⟨i,route,w,le,(at_owner ..).mpr ⟨hr,by simp [actor,own]⟩⟩,
+    ⟨p,(eligible ..).mpr hp,eq,fun q hq => unique q ((eligible ..).mp hq)⟩,reg,
+    ⟨hdr,ck.1.mpr env,auth⟩,ck.2.mpr sig,used,?_⟩
+  exact fun y hy => once y ((local_ante ..).mp hy).1
+
+open Statements.Transport.Example (view req pending consume reply loss timeout notConsumed bytes peer)
+
+theorem reply_projection (m cl) :
+    let v := Statements.Transport.Example.view (req m 1)
+    let h := project v (fun _ => ⟨0⟩) ⟨0⟩ (fixture (reply m cl))
+    LocalAnte v h (consume m cl) ∧ Eligible v h (consume m cl) (pending m) := by
+  let a := Statements.Transport.Example.replyAnte m cl
+  exact ⟨(local_ante ..).mpr ⟨a.1.1,rfl⟩,(eligible ..).mpr a.2.1⟩
+
+theorem dispositions (m : Mode) :
+    let v := Statements.Transport.Example.view (req m 1)
+    let log := project v (fun _ => ⟨0⟩) ⟨0⟩
+    loss.transportFailed ∧ notConsumed (log loss.trace) ∧
+    (pending m).expires = some (timeout m).localTime ∧
+    Has (log (timeout m).trace) ⟨4⟩ ⟨4⟩ (.ResponseReceived peer.client default (bytes 32)) ∧
+    Has (log (timeout m).trace) ⟨5⟩ ⟨5⟩ (.Rejected ⟨4⟩ default default) ∧
+    notConsumed (log (timeout m).trace) := by cases m <;> decide
+
+end Statements.Privacy.P4Client
+
+/- Phase 4 P. L709–713 and L733. Add the publications of actual
+producers in place, keeping original observations as well. The model
+adapter supplies the wire interpretation, acquisitions and additional
+role outputs. None are filtered by a safety or admissibility test. -/
+namespace Statements.Privacy.P4
+open PackageC
+
+def copied (o : Observer) (cut : Index) (r : Row) : Option Term :=
+  match r.event with
+  | .Observation who _ value => if who = o ∧ r.idx ≤ cut then some value else none
+  | _ => none
+
+def annotations (o : Observer) (r : Row) (start : Nat) : List Term → List Row
+  | [] => []
+  | v :: vs => ⟨r.idx,⟨start⟩,.Observation o r.id v⟩ :: annotations o r (start+1) vs
+
+def instrument (o : Observer) (actual : Row → List Term) : Nat → List Row → List Row
+  | _, [] => []
+  | k, r :: rs => r :: (annotations o r k (actual r) ++
+      instrument o actual (k + (actual r).length) rs)
+
+def fresh (rs : List Row) := (rs.map (·.id.val)).foldr Nat.max 0 + 1
+
+def publish (o : Observer) (actual : Row → List Term) (h : History) : History :=
+  ⟨instrument o actual (fresh h.rows) h.rows⟩
+
+/-- Independently read a producer stream. Each occurrence may already
+publish an observation. Then include its additional terms in their
+declared order, even when two terms or two releases coincide. -/
+def stream (o : Observer) (actual : Row → List Term) (h : History) (cut : Index) :=
+  h.rows.flatMap fun r =>
+    (copied o cut r).toList ++ if r.idx ≤ cut then actual r else []
+
+theorem observed (o r k vs cut) :
+    (annotations o r k vs).filterMap (copied o cut) =
+      if r.idx ≤ cut then vs else [] := by
+  induction vs generalizing k with
+  | nil => simp [annotations]
+  | cons v vs ih =>
+    by_cases h : r.idx ≤ cut <;> simp [annotations,copied,h,ih]
+
+theorem ordered (init o actual h cut) :
+    view init o (publish o actual h) cut = init ++ stream o actual h cut := by
+  change init ++ (instrument o actual (fresh h.rows) h.rows).filterMap (copied o cut) = _
+  unfold stream
+  congr 1
+  generalize fresh h.rows = k
+  induction h.rows generalizing k with
+  | nil => rfl
+  | cons r rs ih =>
+    simp only [instrument,List.flatMap_cons,List.filterMap_cons,List.filterMap_append,
+               observed,ih,List.append_assoc]
+    cases copied o cut r <;> simp
+
+theorem tagged (o r k vs v) (hv : v ∈ vs) :
+    ∃ id, (⟨r.idx,id,.Observation o r.id v⟩ : Row) ∈ annotations o r k vs := by
+  induction vs generalizing k with
+  | nil => contradiction
+  | cons w ws ih =>
+    rcases List.mem_cons.mp hv with rfl | hv
+    · exact ⟨⟨k⟩,List.mem_cons_self ..⟩
+    obtain ⟨id,m⟩ := ih (k+1) hv
+    exact ⟨id,List.mem_cons_of_mem _ m⟩
+
+theorem at_source (o actual h r) (hr : r ∈ h.rows) :
+    r ∈ (publish o actual h).rows ∧
+      ∀ v ∈ actual r, ∃ id, Has (publish o actual h) r.idx id (.Observation o r.id v) := by
+  unfold Has publish
+  generalize fresh h.rows = k
+  generalize h.rows = hist at *
+  induction hist generalizing k with
+  | nil => contradiction
+  | cons a rs ih =>
+    rcases List.mem_cons.mp hr with rfl | hr
+    · refine ⟨List.mem_cons_self ..,?_⟩
+      intro v hv
+      obtain ⟨id,m⟩ := tagged o r k (actual r) v hv
+      exact ⟨id,List.mem_cons_of_mem _ (List.mem_append_left _ m)⟩
+    obtain ⟨m,hv⟩ := ih (k + (actual a).length) hr
+    refine ⟨List.mem_cons_of_mem _ (List.mem_append_right _ m),?_⟩
+    intro v heard
+    obtain ⟨id,m'⟩ := hv v heard
+    exact ⟨id,List.mem_cons_of_mem _ (List.mem_append_right _ m')⟩
+
+theorem deduction (s : Symbolic) (o actual h cut v) :
+    s.derives (view (s.initial o) o (publish o actual h) cut) v ↔
+      s.derives (s.initial o ++ stream o actual h cut) v := by
+  rw [ordered]
+
+/-- Every checked OPAQUE wrap in the existing statement fixture has a
+real send row at the selected occurrence. Later loss of signing
+authority is irrelevant to the operation. Wrapping key choice remains
+the symbolic profile of Witness.symbolic. -/
+theorem wrapping (x : Channel) (h : History) (used sess exported derived)
+    (honest : Witness.symbolic.honestWrapAt x h)
+    (wrapped : Witness.symbolic.opaqueWrap x h used sess exported derived) :
+    wrapOK used sess exported derived ∧
+    ∃ i, (∃ q hdr wire, x.kind = .request ∧
+            Has h i x.send (.ClientSend q hdr wire) ∧ q.peer = x.peer ∧ q.session = x.session) ∨
+         (∃ k a hdr wire, x.kind = .response k ∧
+            Has h i x.send (.ServerResponseSent x.request a hdr wire) ∧
+            a.peer = x.peer ∧ a.class = k ∧ a.session = x.session) := by
+  obtain ⟨_,rfl,rfl,rfl,rfl⟩ := wrapped
+  refine ⟨by unfold wrapOK; decide,?_⟩
+  obtain ⟨⟨i,id,e⟩,mem,t⟩ := List.any_eq_true.mp honest.1
+  simp only [Bool.and_eq_true,beq_iff_eq] at t
+  obtain ⟨idEq,t⟩ := t
+  subst id
+  refine ⟨i,?_⟩
+  cases k : x.kind <;> cases e <;> simp [k] at t
+  · exact .inl ⟨_,_,_,rfl,mem,t⟩
+  · obtain ⟨⟨⟨eq,a⟩,b⟩,c⟩ := t
+    rw [eq]
+    exact .inr ⟨_,_,_,_,rfl,mem,a,b,c⟩
+
+end Statements.Privacy.P4
+
+namespace Statements.Privacy.P4
+
+/-- Fixture vocabulary only. Reuse its complete outer token numbering.
+Acquire all snapshots in the exposure fixtures. There are no additional
+role outputs in this channel example. -/
+def wire (w : Bytes) : Term := ⟨200 + (w.val.headD 0).toNat⟩
+def sources := PackageC.sourceTerms wire (fun _ => true) (fun _ => [])
+
+def labels (r : Row) : List Term :=
+  match r.event with
+  | .Observation _ _ v => [v]
+  | _ => []
+
+theorem observed_label (r o i v) (hv : v ∈ (copied o i r).toList) :
+    v ∈ labels r := by
+  cases r with
+  | mk j id e =>
+    cases e <;> simp [copied,labels] at hv ⊢
+    exact hv.2.symm
+
+/-- Check the finite event and release vocabulary by kernel reduction.
+Wire values start at 200, disclosure and snapshot labels at 70. This
+uses no premise about a successful observer or derivability. -/
+theorem fixture_labels (t : Witness.Transport) (d : Direction) (late : Bool) :
+    let k := if d = .request then Class.request else .response .success
+    let h := if late then Witness.lateFlow t k else Witness.flow t k
+    h.rows.all (fun r => (labels r ++ sources r).all (fun v => 70 ≤ v.val)) = true := by
+  cases t <;> cases d <;> cases late <;> decide +kernel
+
+/-- Plain membership is exactly the deduction parameter of the existing
+Lean witness. This theorem concerns its finite vocabulary only. ACL2
+supplies the separate constructor/destructor deduction proofs. -/
+theorem fixture_g3s (t : Witness.Transport) (d : Direction) (late : Bool) :
+    let k := if d = .request then Class.request else .response .success
+    let h := if late then Witness.lateFlow t k else Witness.flow t k
+    G3s Witness.symbolic (publish Witness.obs sources h) := by
+  intro k h
+  constructor
+  · intro x used sess exported derived _ honest op
+    exact (wrapping x _ _ _ _ _ honest op).1
+  intro x cleanup kind v birth eligible i _ _ hv
+  obtain ⟨_,_,_,freshTerm,absent,_⟩ := eligible
+  have bound : v.val < 70 := by
+    rw [freshTerm.1]
+    cases kind <;> decide
+  change v ∈ view _ _ _ _ at hv
+  by_cases same : x.observer = Witness.obs
+  · rw [same,ordered] at hv
+    rcases List.mem_append.mp hv with prior | output
+    · exact absent (by rw [same]; exact prior)
+    obtain ⟨r,mem,values⟩ := List.mem_flatMap.mp output
+    have facts : (labels r ++ sources r).all (fun w => 70 ≤ w.val) = true :=
+      List.all_eq_true.mp (fixture_labels t d late) r mem
+    have low : v ∈ labels r ++ sources r := by
+      rcases List.mem_append.mp values with val | val
+      · exact List.mem_append_left _ (observed_label _ _ _ _ val)
+      · split at val
+        · exact List.mem_append_right _ val
+        contradiction
+    exact (Nat.not_le_of_lt bound) (of_decide_eq_true (List.all_eq_true.mp facts _ low))
+  · have other (r : Row) (j vs) :
+        (annotations Witness.obs r j vs).filterMap (copied x.observer i) = [] := by
+      induction vs generalizing j with
+      | nil => rfl
+      | cons w ws ih => simp [annotations,copied,Ne.symm same,ih]
+    have unchanged (rs j) :
+        (instrument Witness.obs sources j rs).filterMap (copied x.observer i) =
+        rs.filterMap (copied x.observer i) := by
+      induction rs generalizing j with
+      | nil => rfl
+      | cons r rs ih => simp only [instrument,List.filterMap_cons,List.filterMap_append,
+          other,List.nil_append,ih]
+    unfold view publish at hv
+    rcases List.mem_append.mp hv with prior | out
+    · exact absent prior
+    change v ∈ (instrument Witness.obs sources (fresh h.rows) h.rows).filterMap
+      (copied x.observer i) at out
+    rw [unchanged] at out
+    obtain ⟨r,mem,seen⟩ := List.mem_filterMap.mp out
+    have facts : (labels r ++ sources r).all (fun w => 70 ≤ w.val) = true :=
+      List.all_eq_true.mp (fixture_labels t d late) r mem
+    have inLabels := observed_label r x.observer i v (by simp [seen])
+    exact (Nat.not_le_of_lt bound) (of_decide_eq_true
+      (List.all_eq_true.mp facts _ (List.mem_append_left _ inLabels)))
+
+end Statements.Privacy.P4
+
+namespace Statements.Privacy.P4Client
+open Statements.Transport.Example (finalReply bind req pending ans sid bytes)
+
+/-- Actual fixed final-response fixture. The server still needs the old
+key after retiring authority. The client keeps its own copy until the
+authenticated disposition. A6a and A6b concern effective destruction. -/
+theorem final_use (m : Mechanism) :
+    let h := finalReply m
+    let a := ans .two .success
+    let key := (bind m).key
+    Has h ⟨6⟩ ⟨7⟩ (.SessionEnded sid ⟨0⟩ ⟨100⟩) ∧
+    Has h ⟨8⟩ ⟨8⟩ (.ServerResponseSent ⟨4⟩ a (bytes 9) (bytes 32)) ∧
+    Has h ⟨9⟩ ⟨9⟩ (.Erase ⟨1⟩ ⟨sid.id⟩ ⟨1⟩ (some key)) ∧
+    Has h ⟨13⟩ ⟨13⟩ (.ResponseAcceptedAndConsumed ⟨10⟩ ⟨1⟩ a ⟨100⟩) ∧
+    Has h ⟨14⟩ ⟨14⟩ (.Erase ⟨0⟩ ⟨sid.id⟩ ⟨1⟩ (some key)) ∧
+    (h.rows.drop 9).all (fun r => match r.event with
+      | .ServerResponseSent .. | .SessionCreated .. | .ServiceAccepted .. => false
+      | _ => true) ∧ (h.rows.drop 15).isEmpty := by
+  cases m <;> decide +kernel
+
+/-- An unrelated owner cannot see or consume this entry. Both identities
+survive when the send and creation share one logical commit. -/
+theorem simultaneous (ep : Endpoint) :
+    let v := Statements.Transport.Example.view (req .two 1)
+    let h : History := ⟨[⟨⟨0⟩,⟨0⟩,.ClientSend (req .two 1) (bytes 7) (bytes 31)⟩,
+                          ⟨⟨0⟩,⟨1⟩,.PendingCreated (pending .two)⟩]⟩
+    let localH := project v (fun _ => ⟨0⟩) ep h
+    localH.rows = if ep = ⟨0⟩ then h.rows else [] := by
+  by_cases e : ep = ⟨0⟩
+  · subst ep
+    decide
+  · simp [project,actor,Statements.Transport.Example.view,e,Ne.symm e]
+
+end Statements.Privacy.P4Client

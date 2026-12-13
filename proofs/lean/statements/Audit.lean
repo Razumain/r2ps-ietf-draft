@@ -296,3 +296,47 @@ import Statements
 #print axioms Statements.W510b.localProjection
 #print axioms Statements.W510b.racePrefixes
 #print axioms Statements.W510b.preserveAliases
+
+
+-- Phase 4 P · privacy producers and observer refinement
+#print axioms Statements.Privacy.P4Client.at_owner
+#print axioms Statements.Privacy.P4Client.continuous
+#print axioms Statements.Privacy.P4Client.ordered
+#print axioms Statements.Privacy.P4Client.same_commit
+#print axioms Statements.Privacy.P4Client.local_ante
+#print axioms Statements.Privacy.P4Client.eligible
+#print axioms Statements.Privacy.P4Client.local_checks
+#print axioms Statements.Privacy.P4Client.preserve
+#print axioms Statements.Privacy.P4Client.reply_projection
+#print axioms Statements.Privacy.P4Client.dispositions
+#print axioms Statements.Privacy.P4.observed
+#print axioms Statements.Privacy.P4.ordered
+#print axioms Statements.Privacy.P4.tagged
+#print axioms Statements.Privacy.P4.at_source
+#print axioms Statements.Privacy.P4.deduction
+#print axioms Statements.Privacy.P4.wrapping
+#print axioms Statements.Privacy.P4.observed_label
+#print axioms Statements.Privacy.P4.fixture_labels
+#print axioms Statements.Privacy.P4.fixture_g3s
+#print axioms Statements.Privacy.P4Client.final_use
+#print axioms Statements.Privacy.P4Client.simultaneous
+#print axioms Statements.Joint.P4.complete
+#print axioms Statements.Joint.P4.sourced
+#print axioms Statements.Joint.P4.exact_frame
+#print axioms Statements.Joint.P4.single
+#print axioms Statements.Joint.P4.ordered
+#print axioms Statements.Joint.P4.retained
+#print axioms Statements.Joint.P4.public_at
+#print axioms Statements.Joint.P4.paired
+#print axioms Statements.Joint.P4.handle
+#print axioms Statements.Joint.P4.replaces
+#print axioms Statements.Joint.P4.end_label
+#print axioms Statements.Joint.P4.chunk_from_events
+#print axioms Statements.Joint.P4.public_order
+#print axioms Statements.Joint.P4.public_equivalence
+#print axioms Statements.Joint.P4.local_authority
+#print axioms Statements.Joint.P4.applied_admin_check
+#print axioms Statements.Joint.P4.unlock_run
+#print axioms Statements.Joint.P4.switch_run
+#print axioms Statements.Joint.P4.fido_run
+#print axioms Statements.Joint.P4.install_run

@@ -1,4 +1,5 @@
 import Statements.Policy
+import Statements.Privacy
 import Statements.TransportCases
 
 /-!
@@ -11,6 +12,7 @@ from real handlers and the full history renderer are separate obligations.
 namespace Statements
 namespace Joint
 
+set_option maxHeartbeats 1800000
 open Transport.Example (peer)
 
 def H : Nat := 1 -- experiment parameter, outside the admission guard
@@ -253,8 +255,22 @@ def prior (d : At) : Charge :=
   d.pre.held.getD d.charge
 def oid (d : At) : Occurrence := idAt d.i 0
 def frame (d : At) : Term := ⟨d.ok.toNat⟩
+/-- Local A3 evidence at the commit, separate from the admission decision.
+The server checks the target registration and, for unlock, the slot and
+generation. Evidence i identifies the same input as authorization i. -/
+def authorityTarget (d : At) : Target :=
+  if d.x.act == unlock then
+    ⟨peer.ctx,some peer.client,some peer.reg,⟨1⟩,some d.s.slot,some d.s.generation,⟨d.lock.val⟩⟩
+  else ⟨peer.ctx,some peer.client,some peer.reg,⟨2⟩,none,none,⟨peer.reg.val⟩⟩
+
+def authorityChecked (d : At) :=
+  d.x.checks && (if d.x.act == unlock then
+    d.x.expected == d.slot.generation && d.x.admin == some (d.s,d.before.interval,d.lock)
+    else d.x.act == revoke && d.x.revoker == some peer)
+
 def events (d : At) : List (Nat × Event) :=
-  emit true 0 (.RequestReceived peer.server default default) ++
+  emit (!d.adminAction) 0 (.RequestReceived peer.server default default) ++
+  emit d.adminAction 0 (.TrustChecked ⟨1⟩ ⟨3⟩ d.authorityTarget ⟨d.i⟩ d.authorityChecked) ++
   emit true 1 (.PolicyApplied peer d.x.act d.oid d.ok d.displaced) ++
   emit d.replayCheck 2 (.ReplayRecorded d.oid peer.ctx peer.client d.x.q.nonce d.x.q.iat d.now) ++
   emit d.release 3 (.AttemptReserved d.charge d.before d.inc) ++
@@ -276,7 +292,7 @@ def events (d : At) : List (Nat × Event) :=
   emit d.admitted 16 (.SessionCreated d.newId d.binding) ++
   emit d.served 17 (.ServiceAccepted d.oid d.x.q none d.now) ++
   emit true 18 (.Observation default d.oid d.frame) ++
-  emit (!d.ok) 19 (.Rejected d.oid default default)
+  emit (!d.ok && !d.adminAction) 19 (.Rejected d.oid default default)
 
 end At
 
@@ -987,3 +1003,357 @@ theorem recommended_conformance (ext : PolicyFacts) (p : Nat → Joint.Input) (n
       revokeAll ext p n, displacement ext p n⟩, confidential ext p n⟩
 
 end Statements
+
+/- Phase 4 P. L709–713, L735 and L1368. The policy-only history uses
+local checks or request occurrences as publication sources. It has a network receipt placeholder
+and no real wire, role replies or client events. Analyse its actual
+outcome rows separately from the service observer below. -/
+namespace Statements.Joint.P4
+set_option maxHeartbeats 1800000
+open Privacy
+open Transport.Example (peer)
+
+set_option maxHeartbeats 1500000
+set_option maxRecDepth 8192
+
+def outcome (p : Nat → Input) (r : Row) : List Term :=
+  match r.event with
+  | .RequestReceived .. | .TrustChecked .. => [(step p r.idx.val).frame]
+  | _ => []
+
+theorem complete (p n) : PackageC.projects (history p n) default (outcome p) := by
+  rintro ⟨i,o,e⟩ h v hv
+  obtain ⟨pos,le,k,hm,ho⟩ := row.mp (show Has (history p n) i o e from h)
+  cases e <;> simp [outcome] at hv
+  all_goals
+    simp [At.events,emitted] at hm
+    have hk := hm.2.1
+    subst k v o
+    refine ⟨idAt i.val 18,row.mpr ⟨pos,le,18,?_,rfl⟩⟩
+    simp [At.events,emitted,At.oid,step]
+
+theorem sourced (p n) : PackageC.sourced (history p n) default (outcome p) := by
+  intro i id src v h
+  obtain ⟨pos,le,k,hm,_⟩ := row.mp h
+  simp [At.events,emitted] at hm
+  rcases hm with ⟨_,rfl,rfl⟩
+  let d := step p i.val
+  by_cases admin : (step p i.val).adminAction = true
+  · refine ⟨⟨i,idAt i.val 0,.TrustChecked ⟨1⟩ ⟨3⟩ d.authorityTarget ⟨d.i⟩ d.authorityChecked⟩,
+      row.mpr ⟨pos,le,0,?_,rfl⟩,rfl,rfl,by simp [outcome]⟩
+    simp [At.events,emitted,admin,d]
+  · refine ⟨⟨i,idAt i.val 0,.RequestReceived peer.server default default⟩,
+      row.mpr ⟨pos,le,0,?_,rfl⟩,rfl,rfl,by simp [outcome]⟩
+    simp [At.events,emitted,admin]
+
+theorem exact_frame (init p n i v) :
+    v ∈ view init default (history p n) i ↔ v ∈ init ∨
+      ∃ r ∈ (history p n).rows, r.idx ≤ i ∧ v ∈ outcome p r :=
+  PackageC.exact_observations init _ _ _ (complete p n) (sourced p n) v i
+
+/-- This list is obtained from commits directly. It includes a decision
+even when the request fails. Neither ordering nor multiplicity is lost. -/
+def stream (p : Nat → Input) (n : Nat) (u : Index) :=
+  (List.range n).flatMap fun k =>
+    if (⟨k+1⟩ : Index) ≤ u then [(step p (k+1)).frame] else []
+
+def observe (u : Index) (r : Row) : Option Term :=
+  match r.event with
+  | .Observation who _ value =>
+    if who = default ∧ r.idx ≤ u then some value else none
+  | _ => none
+
+def rows (d : At) : List Row := d.events.map fun (j,e) =>
+  ⟨⟨d.i⟩, idAt d.i j, e⟩
+
+theorem single (d : At) (u : Index) :
+    (rows d).filterMap (observe u) =
+      if (⟨d.i⟩ : Index) ≤ u then [d.frame] else [] := by
+  have hide (b : Bool) (k) (e) :
+      ((emit b k e).map fun (j,v) => (⟨⟨d.i⟩, idAt d.i j, v⟩ : Row)).filterMap
+        (observe u) = if b then (observe u ⟨⟨d.i⟩, idAt d.i k, e⟩).toList else [] := by
+    cases b <;> simp [emit]
+    cases h : observe u ⟨⟨d.i⟩, idAt d.i k, e⟩ <;> simp [List.filterMap,h]
+  simp only [rows,At.events,List.map_append,List.filterMap_append,hide]
+  by_cases hu : (⟨d.i⟩ : Index) ≤ u <;> simp [observe,hu]
+
+theorem ordered (init p n u) :
+    view init default (history p n) u = init ++ stream p n u := by
+  change init ++ ((List.range n).flatMap fun k => rows (step p (k+1))).filterMap
+    (observe u) = _
+  unfold stream
+  rw [List.filterMap_flatMap]
+  simp only [single]
+  rfl
+
+/-- Vary the private field and dependent signature bytes at any number
+of positions. Delta, authenticated public inputs, checks and public
+schedule are common. Compare each actual post-state, not a forgetful
+projection of retained fields. -/
+def vary (p : Nat → Input) (data sig : Nat → Bytes) (k : Nat) : Input :=
+  {p k with q := {(p k).q with data := data k, signingInput := sig k}}
+
+theorem retained (p data sig n) :
+    state (vary p data sig) n = state p n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [state,state,ih]
+    rfl
+
+def schedule (d : At) :=
+  (d.now, d.x.act, d.x.q.mode, d.x.q.type, d.replayCheck, d.served,
+   d.release, d.admitted, d.revoked, d.affected, d.frame)
+
+theorem public_at (p data sig i) :
+    schedule (step (vary p data sig) i) = schedule (step p i) := by
+  unfold step
+  rw [retained]
+  rfl
+
+theorem paired (p data sig n init u) :
+    view init default (history (vary p data sig) n) u =
+    view init default (history p n) u := by
+  rw [ordered,ordered]
+  have frame (i) : (step (vary p data sig) i).frame = (step p i).frame := by
+    unfold step
+    rw [retained]
+    rfl
+  simp only [stream,frame]
+
+end Statements.Joint.P4
+
+namespace Statements.Joint.P4
+open Transport.Example (peer)
+set_option maxHeartbeats 1500000
+
+/-- Session identifiers and key references come from the admitting
+commit. Prove this from execution, rather than assuming it at retirement. -/
+theorem handle (p i sid b) (h : (state p i).sid = some (sid,b)) :
+    sid.ctx = peer.ctx ∧ b.key.val = sid.id ∧ sid.id ≤ i := by
+  induction i with
+  | zero => contradiction
+  | succ k ih =>
+    simp only [state, At.post, At.nextSession] at h
+    split at h
+    · simp only [Option.some.injEq, Prod.mk.injEq] at h
+      obtain ⟨rfl,rfl⟩ := h
+      exact ⟨rfl,rfl,Nat.le_refl _⟩
+    split at h
+    · contradiction
+    obtain ⟨ctx,key,le⟩ := ih h
+    exact ⟨ctx,key,le.step⟩
+
+/-- PI-O3. The authority is for the old ordinary session's actual subject.
+Key reference inequality is symbolic. Independent key generation and
+effective destruction of residual material still require contracts. -/
+theorem replaces {p n i id who act src ok affected old}
+    (h : Has (history p n) i id (.PolicyApplied who act src ok affected))
+    (hs : old ∈ affected.items) :
+    let d := step p i.val
+    ∃ b, d.pre.sid = some (old,b) ∧ b.subject = d.s ∧ b.purpose.val = 0 ∧
+      (d.updating || d.x.replaceOrdinary) ∧ d.admitted ∧
+      b.key ≠ d.binding.key ∧ d.post.sid = some (d.newId,d.binding) ∧
+      Has (history p n) i (idAt i.val 14) (.Erase ⟨1⟩ ⟨old.id⟩ ⟨1⟩ (some b.key)) ∧
+      Has (history p n) i (idAt i.val 15) (.SessionEnded old default d.now) ∧
+      Has (history p n) i (idAt i.val 16) (.SessionCreated d.newId d.binding) := by
+  obtain ⟨pos,le,k,hm,_⟩ := row.mp h
+  simp [At.events,emitted] at hm
+  rcases hm with ⟨_,_,_,_,_,rfl⟩
+  let d := step p i.val
+  change old ∈ d.displaced.items at hs
+  simp [At.displaced] at hs
+  obtain ⟨ad,hold⟩ := hs
+  have hc : d.canReplace = true := by
+    have ha := ad
+    simp [At.admitted,hold] at ha
+    exact ha.1.1.2
+  obtain ⟨b,hb⟩ : ∃ b, d.pre.sid = some (old,b) := by
+    simpa [At.old] using hold
+  obtain ⟨_,key,lt⟩ := handle p (i.val-1) old b hb
+  have heq : b.key = ⟨old.id⟩ := by rw [←key]
+  simp [At.canReplace,At.sameSlot,hb] at hc
+  refine ⟨b,hb,hc.1.1,hc.1.2,?_,ad,?_,?_,?_,?_,?_⟩
+  · simpa using hc.2
+  · intro eq
+    have val := congrArg KeyRef.val eq
+    change b.key.val = i.val at val
+    omega
+  · change d.post.sid = some (d.newId,d.binding)
+    simp [At.post,At.nextSession,ad]
+  · refine row.mpr ⟨pos,le,14,?_,rfl⟩
+    change (14, _) ∈ d.events
+    simp [At.events,emitted,At.ending,ad,hold,heq]
+  · refine row.mpr ⟨pos,le,15,?_,rfl⟩
+    change (15, .SessionEnded old default d.now) ∈ d.events
+    simp [At.events,emitted,At.ending,ad,hold]
+  · refine row.mpr ⟨pos,le,16,?_,rfl⟩
+    change (16, .SessionCreated d.newId d.binding) ∈ d.events
+    simp [At.events,emitted,ad]
+
+end Statements.Joint.P4
+
+namespace Statements.Joint.P4
+set_option maxHeartbeats 1800000
+open Privacy
+set_option maxHeartbeats 1500000
+
+/-- Strengthen the native outcome-only view with the time of each
+receipt and each session termination label. Include the model's wire
+placeholder separately, via an arbitrary interpretation. These tags
+describe the observer only and do not alter protocol events. -/
+def metadata (p : Nat → Input) (r : Row) : List Term :=
+  match r.event with
+  | .RequestReceived .. | .TrustChecked .. => [⟨1000 + 2 * (step p r.idx.val).now.val⟩]
+  | .SessionEnded sid .. => [⟨1001 + 2 * sid.id⟩]
+  | _ => []
+
+def sources (p : Nat → Input) (wire : Bytes → Term) :=
+  PackageC.sourceTerms wire (fun _ => true) (metadata p)
+
+def publicHistory p n wire := Privacy.P4.publish default (sources p wire) (history p n)
+
+/-- An actual terminal event's label is present, even when later
+admission, revocation or erasure changes the retained state. -/
+theorem end_label {p n i id sid reason now}
+    (h : Has (history p n) i id (.SessionEnded sid reason now)) (wire init u)
+    (le : i ≤ u) :
+    (⟨1001 + 2 * sid.id⟩ : Term) ∈ view init default (publicHistory p n wire) u := by
+  obtain ⟨_,out⟩ := Privacy.P4.at_source default (sources p wire) (history p n)
+    ⟨i,id,.SessionEnded sid reason now⟩ h
+  obtain ⟨k,obs⟩ := out ⟨1001 + 2 * sid.id⟩ (by simp [sources,PackageC.sourceTerms,metadata])
+  exact (PackageC.view_member ..).mpr (.inr ⟨i,k,id,obs,le⟩)
+
+/-- Exact list of terms for one policy commit. The entry includes its
+receipt timestamp, wire token, optional termination and outcome.
+No observation of the ghost request payload is introduced. -/
+def chunk (d : At) (wire : Bytes → Term) : List Term :=
+  [⟨1000 + 2*d.now.val⟩] ++ (if d.adminAction then [] else [wire default]) ++
+    (if d.ending && d.old.isSome then [⟨1001 + 2*(d.old.getD default).id⟩] else []) ++
+    [d.frame]
+
+def piece (p : Nat → Input) (wire : Bytes → Term) (u : Index) (r : Row) :=
+  (Privacy.P4.copied default u r).toList ++ if r.idx ≤ u then sources p wire r else []
+
+theorem chunk_from_events (p i wire u) :
+    (rows (step p i)).flatMap (piece p wire u) =
+    if (⟨i⟩ : Index) ≤ u then chunk (step p i) wire else [] := by
+  let d := step p i
+  have one (b : Bool) (k) (e) :
+      ((emit b k e).map fun (j,v) => (⟨⟨d.i⟩, idAt d.i j, v⟩ : Row)).flatMap
+        (piece p wire u) = if b then piece p wire u ⟨⟨d.i⟩, idAt d.i k, e⟩ else [] := by
+    cases b <;> simp [emit]
+  change (rows d).flatMap (piece p wire u) = if (⟨d.i⟩ : Index) ≤ u then chunk d wire else []
+  simp only [rows,At.events,List.map_append,List.flatMap_append,one]
+  have tm : (step p d.i).now = d.now := rfl
+  by_cases hu : (⟨d.i⟩ : Index) ≤ u <;>
+    cases ha : d.adminAction <;>
+      simp [piece,Privacy.P4.copied,sources,PackageC.sourceTerms,metadata,hu,tm,ha,chunk]
+
+theorem public_order (init p n wire u) :
+    view init default (publicHistory p n wire) u =
+      init ++ (List.range n).flatMap fun k =>
+        if (⟨k+1⟩ : Index) ≤ u then chunk (step p (k+1)) wire else [] := by
+  unfold publicHistory
+  rw [Privacy.P4.ordered]
+  change init ++ ((List.range n).flatMap fun k => rows (step p (k+1))).flatMap
+    (piece p wire u) = _
+  rw [List.flatMap_assoc]
+  simp only [chunk_from_events]
+
+theorem public_equivalence (p data sig n wire init u) :
+    view init default (publicHistory (vary p data sig) n wire) u =
+    view init default (publicHistory p n wire) u := by
+  rw [public_order,public_order]
+  have pub (i) : chunk (step (vary p data sig) i) wire = chunk (step p i) wire := by
+    unfold step
+    rw [retained]
+    rfl
+  simp only [pub]
+
+end Statements.Joint.P4
+
+namespace Statements.Joint.P4
+open Transport.Example (peer)
+set_option maxHeartbeats 1800000
+set_option maxRecDepth 8192
+
+theorem local_authority (d : At) (localAction : d.adminAction = true) :
+    (0,.TrustChecked ⟨1⟩ ⟨3⟩ d.authorityTarget ⟨d.i⟩ d.authorityChecked) ∈ d.events ∧
+    (∀ k s route w, (k,.RequestReceived s route w) ∉ d.events) ∧
+    (∀ k rx stage why, (k,.Rejected rx stage why) ∉ d.events) ∧
+    d.post.replay = d.pre.replay := by
+  simp [At.events,emitted,At.post,At.replayCheck,localAction]
+
+theorem applied_admin_check (d : At) (h : d.freed ∨ d.revoked) :
+    d.adminAction = true ∧ d.authorityChecked = true := by
+  rcases h with hu | hr
+  · simp [At.freed,At.usable] at hu
+    have ha := hu.1.1.1.1.2
+    have hp := hu.1.1.1.1.1.1.1
+    have hc := hu.1.1.1.2
+    simp [At.protocol,At.adminAction,ha,unlock,revoke] at hp
+    simp [At.adminAction,At.authorityChecked,ha,hc,hp]
+  · simp [At.revoked] at hr
+    obtain ⟨⟨hp,ha⟩,hc⟩ := hr
+    simp [At.protocol,At.adminAction,ha,revoke,unlock] at hp
+    simp [At.adminAction,At.authorityChecked,ha,hc,revoke,unlock,hp]
+
+/-- Short executions of the actual transition, using fresh nonces.
+Establishment and installation still use their external verifiers. -/
+def unlockRun : Nat → Input
+  | 0 => sample reserve 1
+  | 1 => sample closeRun 2 1
+  | 2 => sample reserve 3
+  | 3 => {sample unlock 4 with admin := some (subj {} .opq,⟨0⟩,⟨0⟩)}
+  | _ => sample finish 5 3
+
+def switchRun : Nat → Input
+  | 0 => sample reserve 1
+  | 1 => sample finish 2 1
+  | 2 => sample reserve 3
+  | 3 => {sample finish 4 3 with replaceOrdinary := true}
+  | 4 => {sample revoke 5 with revoker := some peer}
+  | _ => sample reserve 6
+
+def fidoRun (verified : Bool) : Nat → Input
+  | 0 => {sample reserve 1 with mech := .fido}
+  | 1 => {sample finish 2 1 with mech := .fido, verified}
+  | _ => {sample finish 3 1 with mech := .fido}
+
+def rotateRun : Nat → Input
+  | 0 => sample reserve 1
+  | 1 => {sample install 2 with installAuthority := true}
+  | _ => sample finish 3 1
+
+theorem unlock_run :
+    (state unlockRun 3).count = ⟨⟨0⟩,2,0⟩ ∧
+    (step unlockRun 4).freed ∧ (step unlockRun 4).authorityChecked ∧
+    (state unlockRun 4).count = ⟨⟨0⟩,2,1⟩ ∧ (state unlockRun 4).epoch = 1 ∧
+    (state unlockRun 4).opq.pending = none ∧ (step unlockRun 5).success = false := by
+  decide +kernel
+
+theorem switch_run :
+    (step switchRun 4).displaced.items = [⟨peer.ctx,2⟩] ∧
+    (state switchRun 4).sid = some (⟨peer.ctx,4⟩,(step switchRun 4).binding) ∧
+    (step switchRun 5).revoked ∧ (step switchRun 5).authorityChecked ∧
+    (state switchRun 5).dead = [⟨peer.ctx,4⟩,⟨peer.ctx,2⟩] ∧
+    (state switchRun 5).sid = none ∧ (step switchRun 6).issued = false := by
+  decide +kernel
+
+theorem fido_run (verified : Bool) :
+    (step (fidoRun verified) 1).issued ∧
+    (step (fidoRun verified) 2).success = verified ∧
+    (step (fidoRun verified) 2).invalid = !verified ∧
+    (state (fidoRun verified) 2).spent = [⟨1⟩] ∧
+    (state (fidoRun verified) 2).fido.pending = none ∧
+    (step (fidoRun verified) 3).success = false := by
+  cases verified <;> decide +kernel
+
+theorem install_run :
+    (state rotateRun 1).held.isSome ∧ (step rotateRun 2).installed ∧
+    (state rotateRun 2).opq.generation = ⟨1⟩ ∧
+    (state rotateRun 2).held = none ∧ (state rotateRun 2).count = ⟨⟨2⟩,0,0⟩ ∧
+    (step rotateRun 3).success = false := by decide +kernel
+
+end Statements.Joint.P4

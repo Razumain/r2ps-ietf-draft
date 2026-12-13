@@ -272,3 +272,10 @@ Search before new proofs on `ae42e4c` for serialized handler writes, delivery hi
 - Compared [LeanDY and DyLean](report/reuse/W3.1-dsym-reuse.md) and [the DyLean spike](report/reuse/2026-12-13-w3.3-dylean-spike.md). Strict prior histories and earlier charge witnesses are useful. Neither interprets these handler state writes.
 - Searched the [published model survey](report/reuse/W1.1-reuse.md) for credential replacement and OPAQUE accounting. Model-level registration results do not prove R2PS dispatch or retirement order.
 - Use Package A's ga-handler, sa-adapter, sa-interval, sa-delivery and sa-measured families, the reopen simulation and existing handler lemmas. Separate observed changes from external inputs, especially provider independence and A7a.
+
+## 2026-12-13 · Phase 4 P · Privacy projections
+
+- Searched local VCVio, LeanDY and DyLean sources for observation, deducibility, secrecy, erasure, noninterference, pending and wire. VCVio's examples concern computational claims. LeanDY's labels and DyLean's AttackerKnowledgeTheorem do not share the handler state, occurrence IDs or retention semantics.
+- Searched Kestrel and Community Books for prefix, subsequence, deduction and privacy support. The list prefix and subsequence books do not implement per-owner indices. Use existing ACL2 list recursion and the model's trace and frame lemmas.
+- Checked the [W1.1 survey](report/reuse/W1.1-reuse.md) and [W3.1 inventory](report/reuse/W3.1-dsym-reuse.md) for Cryptis OPAQUE and WebAuthn. Neither surveyed result supplies a WSCA application handoff or the R2PS observer projection.
+- Reuse Package C's G3 publication, G4 consumption and G6 role results, W5.10a's serialized policy, and the certified handler reply, dispatch and client facts. Keep actual output production independent of secrecy conclusions.
