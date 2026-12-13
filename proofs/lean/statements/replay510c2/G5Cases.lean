@@ -19,21 +19,21 @@ def writes : List Write := [
 def events : History := ⟨[
   ⟨⟨1⟩,⟨9⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨1⟩,.login,⟨1⟩,⟨1⟩,some ⟨0⟩,⟨110⟩⟩ ⟨⟨0⟩,0,0⟩ ⟨⟨0⟩,1,0⟩⟩,
   ⟨⟨1⟩,⟨10⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨1⟩,.login,⟨1⟩,⟨1⟩,some ⟨0⟩,⟨110⟩⟩ ⟨10⟩⟩,
-  ⟨⟨2⟩,⟨25⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨1⟩,.login,⟨1⟩,⟨1⟩,some ⟨0⟩,⟨110⟩⟩ .cancel ⟨⟨0⟩,1,0⟩ ⟨⟨0⟩,1,0⟩⟩,
-  ⟨⟨3⟩,⟨40⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ ⟨⟨0⟩,1,0⟩ ⟨⟨0⟩,2,0⟩⟩,
-  ⟨⟨3⟩,⟨41⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ ⟨41⟩⟩,
-  ⟨⟨3⟩,⟨42⟩,.Lock subj ⟨1⟩ none⟩,
-  ⟨⟨4⟩,⟨57⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ .cancel ⟨⟨0⟩,2,0⟩ ⟨⟨0⟩,2,0⟩⟩,
-  ⟨⟨5⟩,⟨64⟩,.AdminUnlock subj ⟨1⟩ ⟨5⟩⟩,
-  ⟨⟨5⟩,⟨65⟩,.BudgetReopened subj ⟨1⟩ ⟨⟨0⟩,2,0⟩ ⟨⟨0⟩,2,1⟩⟩,
-  ⟨⟨6⟩,⟨75⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨3⟩,.login,⟨1⟩,⟨3⟩,some ⟨1⟩,⟨110⟩⟩ ⟨⟨0⟩,2,1⟩ ⟨⟨0⟩,3,1⟩⟩,
-  ⟨⟨6⟩,⟨76⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨3⟩,.login,⟨1⟩,⟨3⟩,some ⟨1⟩,⟨110⟩⟩ ⟨76⟩⟩,
-  ⟨⟨7⟩,⟨92⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨3⟩,.login,⟨1⟩,⟨3⟩,some ⟨1⟩,⟨110⟩⟩ .success ⟨⟨0⟩,3,1⟩ ⟨⟨1⟩,0,0⟩⟩,
-  ⟨⟨7⟩,⟨93⟩,.FactorCompleted subj ⟨3⟩ ⟨3⟩ ⟨7⟩⟩,
-  ⟨⟨7⟩,⟨94⟩,.Rejected ⟨86⟩ ⟨1⟩ ⟨1⟩⟩,
-  ⟨⟨8⟩,⟨104⟩,.AttemptReserved ⟨subj,⟨1⟩,⟨4⟩,.login,⟨1⟩,⟨4⟩,some ⟨1⟩,⟨110⟩⟩ ⟨⟨1⟩,0,0⟩ ⟨⟨1⟩,1,0⟩⟩,
-  ⟨⟨8⟩,⟨105⟩,.EvaluationReleased ⟨subj,⟨1⟩,⟨4⟩,.login,⟨1⟩,⟨4⟩,some ⟨1⟩,⟨110⟩⟩ ⟨105⟩⟩,
-  ⟨⟨9⟩,⟨120⟩,.AttemptSettled ⟨subj,⟨1⟩,⟨4⟩,.login,⟨1⟩,⟨4⟩,some ⟨1⟩,⟨110⟩⟩ .cancel ⟨⟨1⟩,1,0⟩ ⟨⟨1⟩,1,0⟩⟩]⟩
+  ⟨⟨2⟩,⟨24⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨1⟩,.login,⟨1⟩,⟨1⟩,some ⟨0⟩,⟨110⟩⟩ .cancel ⟨⟨0⟩,1,0⟩ ⟨⟨0⟩,1,0⟩⟩,
+  ⟨⟨3⟩,⟨38⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ ⟨⟨0⟩,1,0⟩ ⟨⟨0⟩,2,0⟩⟩,
+  ⟨⟨3⟩,⟨39⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ ⟨39⟩⟩,
+  ⟨⟨3⟩,⟨40⟩,.Lock subj ⟨1⟩ none⟩,
+  ⟨⟨4⟩,⟨54⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ .cancel ⟨⟨0⟩,2,0⟩ ⟨⟨0⟩,2,0⟩⟩,
+  ⟨⟨5⟩,⟨60⟩,.AdminUnlock subj ⟨1⟩ ⟨5⟩⟩,
+  ⟨⟨5⟩,⟨61⟩,.BudgetReopened subj ⟨1⟩ ⟨⟨0⟩,2,0⟩ ⟨⟨0⟩,2,1⟩⟩,
+  ⟨⟨6⟩,⟨71⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨3⟩,.login,⟨1⟩,⟨3⟩,some ⟨1⟩,⟨110⟩⟩ ⟨⟨0⟩,2,1⟩ ⟨⟨0⟩,3,1⟩⟩,
+  ⟨⟨6⟩,⟨72⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨3⟩,.login,⟨1⟩,⟨3⟩,some ⟨1⟩,⟨110⟩⟩ ⟨72⟩⟩,
+  ⟨⟨7⟩,⟨87⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨3⟩,.login,⟨1⟩,⟨3⟩,some ⟨1⟩,⟨110⟩⟩ .success ⟨⟨0⟩,3,1⟩ ⟨⟨1⟩,0,0⟩⟩,
+  ⟨⟨7⟩,⟨88⟩,.FactorCompleted subj ⟨3⟩ ⟨3⟩ ⟨7⟩⟩,
+  ⟨⟨7⟩,⟨89⟩,.Rejected ⟨81⟩ ⟨1⟩ ⟨1⟩⟩,
+  ⟨⟨8⟩,⟨99⟩,.AttemptReserved ⟨subj,⟨1⟩,⟨4⟩,.login,⟨1⟩,⟨4⟩,some ⟨1⟩,⟨110⟩⟩ ⟨⟨1⟩,0,0⟩ ⟨⟨1⟩,1,0⟩⟩,
+  ⟨⟨8⟩,⟨100⟩,.EvaluationReleased ⟨subj,⟨1⟩,⟨4⟩,.login,⟨1⟩,⟨4⟩,some ⟨1⟩,⟨110⟩⟩ ⟨100⟩⟩,
+  ⟨⟨9⟩,⟨114⟩,.AttemptSettled ⟨subj,⟨1⟩,⟨4⟩,.login,⟨1⟩,⟨4⟩,some ⟨1⟩,⟨110⟩⟩ .cancel ⟨⟨1⟩,1,0⟩ ⟨⟨1⟩,1,0⟩⟩]⟩
 theorem ledger (ext : PolicyFacts) : accounting (policy ext writes (Policy.nk Policy.experimentLimits) false) events :=
   account ext writes (Policy.nk Policy.experimentLimits) false events (by decide +kernel)
 #print axioms ledger
@@ -53,21 +53,21 @@ def writes : List Write := [
 def events : History := ⟨[
   ⟨⟨1⟩,⟨9⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨1⟩,.login,⟨1⟩,⟨1⟩,some ⟨0⟩,⟨110⟩⟩ ⟨⟨0⟩,0,0⟩ ⟨⟨0⟩,1,0⟩⟩,
   ⟨⟨1⟩,⟨10⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨1⟩,.login,⟨1⟩,⟨1⟩,some ⟨0⟩,⟨110⟩⟩ ⟨10⟩⟩,
-  ⟨⟨2⟩,⟨25⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨1⟩,.login,⟨1⟩,⟨1⟩,some ⟨0⟩,⟨110⟩⟩ .cancel ⟨⟨0⟩,1,0⟩ ⟨⟨0⟩,1,0⟩⟩,
-  ⟨⟨3⟩,⟨40⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ ⟨⟨0⟩,1,0⟩ ⟨⟨0⟩,2,0⟩⟩,
-  ⟨⟨3⟩,⟨41⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ ⟨41⟩⟩,
-  ⟨⟨3⟩,⟨42⟩,.Lock subj ⟨1⟩ none⟩,
-  ⟨⟨4⟩,⟨57⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ .cancel ⟨⟨0⟩,2,0⟩ ⟨⟨0⟩,2,0⟩⟩,
-  ⟨⟨5⟩,⟨64⟩,.AdminUnlock subj ⟨1⟩ ⟨5⟩⟩,
-  ⟨⟨5⟩,⟨65⟩,.BudgetReopened subj ⟨1⟩ ⟨⟨0⟩,2,0⟩ ⟨⟨0⟩,2,1⟩⟩,
-  ⟨⟨6⟩,⟨75⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨3⟩,.login,⟨1⟩,⟨3⟩,some ⟨1⟩,⟨110⟩⟩ ⟨⟨0⟩,2,1⟩ ⟨⟨0⟩,3,1⟩⟩,
-  ⟨⟨6⟩,⟨76⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨3⟩,.login,⟨1⟩,⟨3⟩,some ⟨1⟩,⟨110⟩⟩ ⟨76⟩⟩,
-  ⟨⟨7⟩,⟨92⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨3⟩,.login,⟨1⟩,⟨3⟩,some ⟨1⟩,⟨110⟩⟩ .success ⟨⟨0⟩,3,1⟩ ⟨⟨1⟩,0,0⟩⟩,
-  ⟨⟨7⟩,⟨93⟩,.FactorCompleted subj ⟨3⟩ ⟨3⟩ ⟨7⟩⟩,
-  ⟨⟨7⟩,⟨94⟩,.Rejected ⟨86⟩ ⟨1⟩ ⟨1⟩⟩,
-  ⟨⟨8⟩,⟨104⟩,.AttemptReserved ⟨subj,⟨1⟩,⟨4⟩,.login,⟨1⟩,⟨4⟩,some ⟨1⟩,⟨110⟩⟩ ⟨⟨1⟩,0,0⟩ ⟨⟨1⟩,1,0⟩⟩,
-  ⟨⟨8⟩,⟨105⟩,.EvaluationReleased ⟨subj,⟨1⟩,⟨4⟩,.login,⟨1⟩,⟨4⟩,some ⟨1⟩,⟨110⟩⟩ ⟨105⟩⟩,
-  ⟨⟨9⟩,⟨120⟩,.AttemptSettled ⟨subj,⟨1⟩,⟨4⟩,.login,⟨1⟩,⟨4⟩,some ⟨1⟩,⟨110⟩⟩ .cancel ⟨⟨1⟩,1,0⟩ ⟨⟨1⟩,1,0⟩⟩]⟩
+  ⟨⟨2⟩,⟨24⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨1⟩,.login,⟨1⟩,⟨1⟩,some ⟨0⟩,⟨110⟩⟩ .cancel ⟨⟨0⟩,1,0⟩ ⟨⟨0⟩,1,0⟩⟩,
+  ⟨⟨3⟩,⟨38⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ ⟨⟨0⟩,1,0⟩ ⟨⟨0⟩,2,0⟩⟩,
+  ⟨⟨3⟩,⟨39⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ ⟨39⟩⟩,
+  ⟨⟨3⟩,⟨40⟩,.Lock subj ⟨1⟩ none⟩,
+  ⟨⟨4⟩,⟨54⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ .cancel ⟨⟨0⟩,2,0⟩ ⟨⟨0⟩,2,0⟩⟩,
+  ⟨⟨5⟩,⟨60⟩,.AdminUnlock subj ⟨1⟩ ⟨5⟩⟩,
+  ⟨⟨5⟩,⟨61⟩,.BudgetReopened subj ⟨1⟩ ⟨⟨0⟩,2,0⟩ ⟨⟨0⟩,2,1⟩⟩,
+  ⟨⟨6⟩,⟨71⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨3⟩,.login,⟨1⟩,⟨3⟩,some ⟨1⟩,⟨110⟩⟩ ⟨⟨0⟩,2,1⟩ ⟨⟨0⟩,3,1⟩⟩,
+  ⟨⟨6⟩,⟨72⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨3⟩,.login,⟨1⟩,⟨3⟩,some ⟨1⟩,⟨110⟩⟩ ⟨72⟩⟩,
+  ⟨⟨7⟩,⟨87⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨3⟩,.login,⟨1⟩,⟨3⟩,some ⟨1⟩,⟨110⟩⟩ .success ⟨⟨0⟩,3,1⟩ ⟨⟨1⟩,0,0⟩⟩,
+  ⟨⟨7⟩,⟨88⟩,.FactorCompleted subj ⟨3⟩ ⟨3⟩ ⟨7⟩⟩,
+  ⟨⟨7⟩,⟨89⟩,.Rejected ⟨81⟩ ⟨1⟩ ⟨1⟩⟩,
+  ⟨⟨8⟩,⟨99⟩,.AttemptReserved ⟨subj,⟨1⟩,⟨4⟩,.login,⟨1⟩,⟨4⟩,some ⟨1⟩,⟨110⟩⟩ ⟨⟨1⟩,0,0⟩ ⟨⟨1⟩,1,0⟩⟩,
+  ⟨⟨8⟩,⟨100⟩,.EvaluationReleased ⟨subj,⟨1⟩,⟨4⟩,.login,⟨1⟩,⟨4⟩,some ⟨1⟩,⟨110⟩⟩ ⟨100⟩⟩,
+  ⟨⟨9⟩,⟨114⟩,.AttemptSettled ⟨subj,⟨1⟩,⟨4⟩,.login,⟨1⟩,⟨4⟩,some ⟨1⟩,⟨110⟩⟩ .cancel ⟨⟨1⟩,1,0⟩ ⟨⟨1⟩,1,0⟩⟩]⟩
 theorem ledger (ext : PolicyFacts) : accounting (policy ext writes (Policy.nk Policy.experimentLimits) false) events :=
   account ext writes (Policy.nk Policy.experimentLimits) false events (by decide +kernel)
 #print axioms ledger
@@ -80,7 +80,7 @@ def writes : List Write := [
 def events : History := ⟨[
   ⟨⟨1⟩,⟨9⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨1⟩,.login,⟨1⟩,⟨1⟩,some ⟨0⟩,⟨110⟩⟩ ⟨⟨0⟩,0,0⟩ ⟨⟨0⟩,1,0⟩⟩,
   ⟨⟨1⟩,⟨10⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨1⟩,.login,⟨1⟩,⟨1⟩,some ⟨0⟩,⟨110⟩⟩ ⟨10⟩⟩,
-  ⟨⟨2⟩,⟨25⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨1⟩,.login,⟨1⟩,⟨1⟩,some ⟨0⟩,⟨110⟩⟩ .cancel ⟨⟨0⟩,1,0⟩ ⟨⟨0⟩,1,0⟩⟩]⟩
+  ⟨⟨2⟩,⟨24⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨1⟩,.login,⟨1⟩,⟨1⟩,some ⟨0⟩,⟨110⟩⟩ .cancel ⟨⟨0⟩,1,0⟩ ⟨⟨0⟩,1,0⟩⟩]⟩
 theorem ledger (ext : PolicyFacts) : accounting (policy ext writes (Policy.nk Policy.experimentLimits) false) events :=
   account ext writes (Policy.nk Policy.experimentLimits) false events (by decide +kernel)
 #print axioms ledger
@@ -96,13 +96,13 @@ def writes : List Write := [
 def events : History := ⟨[
   ⟨⟨1⟩,⟨9⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨1⟩,.login,⟨1⟩,⟨1⟩,some ⟨0⟩,⟨110⟩⟩ ⟨⟨0⟩,0,0⟩ ⟨⟨0⟩,1,0⟩⟩,
   ⟨⟨1⟩,⟨10⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨1⟩,.login,⟨1⟩,⟨1⟩,some ⟨0⟩,⟨110⟩⟩ ⟨10⟩⟩,
-  ⟨⟨2⟩,⟨25⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨1⟩,.login,⟨1⟩,⟨1⟩,some ⟨0⟩,⟨110⟩⟩ .cancel ⟨⟨0⟩,1,0⟩ ⟨⟨0⟩,1,0⟩⟩,
-  ⟨⟨3⟩,⟨40⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ ⟨⟨0⟩,1,0⟩ ⟨⟨0⟩,2,0⟩⟩,
-  ⟨⟨3⟩,⟨41⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ ⟨41⟩⟩,
-  ⟨⟨3⟩,⟨42⟩,.Lock subj ⟨1⟩ none⟩,
-  ⟨⟨4⟩,⟨57⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ .cancel ⟨⟨0⟩,2,0⟩ ⟨⟨0⟩,2,0⟩⟩,
-  ⟨⟨5⟩,⟨64⟩,.AdminUnlock subj ⟨1⟩ ⟨5⟩⟩,
-  ⟨⟨5⟩,⟨65⟩,.BudgetReopened subj ⟨1⟩ ⟨⟨0⟩,2,0⟩ ⟨⟨0⟩,2,1⟩⟩]⟩
+  ⟨⟨2⟩,⟨24⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨1⟩,.login,⟨1⟩,⟨1⟩,some ⟨0⟩,⟨110⟩⟩ .cancel ⟨⟨0⟩,1,0⟩ ⟨⟨0⟩,1,0⟩⟩,
+  ⟨⟨3⟩,⟨38⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ ⟨⟨0⟩,1,0⟩ ⟨⟨0⟩,2,0⟩⟩,
+  ⟨⟨3⟩,⟨39⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ ⟨39⟩⟩,
+  ⟨⟨3⟩,⟨40⟩,.Lock subj ⟨1⟩ none⟩,
+  ⟨⟨4⟩,⟨54⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ .cancel ⟨⟨0⟩,2,0⟩ ⟨⟨0⟩,2,0⟩⟩,
+  ⟨⟨5⟩,⟨60⟩,.AdminUnlock subj ⟨1⟩ ⟨5⟩⟩,
+  ⟨⟨5⟩,⟨61⟩,.BudgetReopened subj ⟨1⟩ ⟨⟨0⟩,2,0⟩ ⟨⟨0⟩,2,1⟩⟩]⟩
 theorem ledger (ext : PolicyFacts) : accounting (policy ext writes (Policy.nk Policy.experimentLimits) false) events :=
   account ext writes (Policy.nk Policy.experimentLimits) false events (by decide +kernel)
 #print axioms ledger
@@ -146,21 +146,21 @@ def writes : List Write := [
 def events : History := ⟨[
   ⟨⟨1⟩,⟨9⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨1⟩,.login,⟨1⟩,⟨1⟩,some ⟨0⟩,⟨110⟩⟩ ⟨⟨0⟩,0,0⟩ ⟨⟨0⟩,1,0⟩⟩,
   ⟨⟨1⟩,⟨10⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨1⟩,.login,⟨1⟩,⟨1⟩,some ⟨0⟩,⟨110⟩⟩ ⟨10⟩⟩,
-  ⟨⟨2⟩,⟨25⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨1⟩,.login,⟨1⟩,⟨1⟩,some ⟨0⟩,⟨110⟩⟩ .cancel ⟨⟨0⟩,1,0⟩ ⟨⟨0⟩,1,0⟩⟩,
-  ⟨⟨3⟩,⟨40⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ ⟨⟨0⟩,1,0⟩ ⟨⟨0⟩,2,0⟩⟩,
-  ⟨⟨3⟩,⟨41⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ ⟨41⟩⟩,
-  ⟨⟨3⟩,⟨42⟩,.Lock subj ⟨1⟩ none⟩,
-  ⟨⟨4⟩,⟨57⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ .cancel ⟨⟨0⟩,2,0⟩ ⟨⟨0⟩,2,0⟩⟩,
-  ⟨⟨5⟩,⟨64⟩,.AdminUnlock subj ⟨1⟩ ⟨5⟩⟩,
-  ⟨⟨5⟩,⟨65⟩,.BudgetReopened subj ⟨1⟩ ⟨⟨0⟩,2,0⟩ ⟨⟨0⟩,2,1⟩⟩,
-  ⟨⟨6⟩,⟨75⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨3⟩,.login,⟨1⟩,⟨3⟩,some ⟨1⟩,⟨110⟩⟩ ⟨⟨0⟩,2,1⟩ ⟨⟨0⟩,3,1⟩⟩,
-  ⟨⟨6⟩,⟨76⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨3⟩,.login,⟨1⟩,⟨3⟩,some ⟨1⟩,⟨110⟩⟩ ⟨76⟩⟩,
-  ⟨⟨7⟩,⟨91⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨3⟩,.login,⟨1⟩,⟨3⟩,some ⟨1⟩,⟨110⟩⟩ .cancel ⟨⟨0⟩,3,1⟩ ⟨⟨0⟩,3,1⟩⟩,
-  ⟨⟨8⟩,⟨106⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨4⟩,.login,⟨1⟩,⟨4⟩,some ⟨1⟩,⟨110⟩⟩ ⟨⟨0⟩,3,1⟩ ⟨⟨0⟩,4,1⟩⟩,
-  ⟨⟨8⟩,⟨107⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨4⟩,.login,⟨1⟩,⟨4⟩,some ⟨1⟩,⟨110⟩⟩ ⟨107⟩⟩,
-  ⟨⟨8⟩,⟨108⟩,.Lock subj ⟨2⟩ none⟩,
-  ⟨⟨9⟩,⟨115⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨4⟩,.login,⟨1⟩,⟨4⟩,some ⟨1⟩,⟨110⟩⟩ .expiry ⟨⟨0⟩,4,1⟩ ⟨⟨0⟩,4,1⟩⟩,
-  ⟨⟨9⟩,⟨116⟩,.Block subj ⟨1⟩⟩]⟩
+  ⟨⟨2⟩,⟨24⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨1⟩,.login,⟨1⟩,⟨1⟩,some ⟨0⟩,⟨110⟩⟩ .cancel ⟨⟨0⟩,1,0⟩ ⟨⟨0⟩,1,0⟩⟩,
+  ⟨⟨3⟩,⟨38⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ ⟨⟨0⟩,1,0⟩ ⟨⟨0⟩,2,0⟩⟩,
+  ⟨⟨3⟩,⟨39⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ ⟨39⟩⟩,
+  ⟨⟨3⟩,⟨40⟩,.Lock subj ⟨1⟩ none⟩,
+  ⟨⟨4⟩,⟨54⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ .cancel ⟨⟨0⟩,2,0⟩ ⟨⟨0⟩,2,0⟩⟩,
+  ⟨⟨5⟩,⟨60⟩,.AdminUnlock subj ⟨1⟩ ⟨5⟩⟩,
+  ⟨⟨5⟩,⟨61⟩,.BudgetReopened subj ⟨1⟩ ⟨⟨0⟩,2,0⟩ ⟨⟨0⟩,2,1⟩⟩,
+  ⟨⟨6⟩,⟨71⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨3⟩,.login,⟨1⟩,⟨3⟩,some ⟨1⟩,⟨110⟩⟩ ⟨⟨0⟩,2,1⟩ ⟨⟨0⟩,3,1⟩⟩,
+  ⟨⟨6⟩,⟨72⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨3⟩,.login,⟨1⟩,⟨3⟩,some ⟨1⟩,⟨110⟩⟩ ⟨72⟩⟩,
+  ⟨⟨7⟩,⟨86⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨3⟩,.login,⟨1⟩,⟨3⟩,some ⟨1⟩,⟨110⟩⟩ .cancel ⟨⟨0⟩,3,1⟩ ⟨⟨0⟩,3,1⟩⟩,
+  ⟨⟨8⟩,⟨100⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨4⟩,.login,⟨1⟩,⟨4⟩,some ⟨1⟩,⟨110⟩⟩ ⟨⟨0⟩,3,1⟩ ⟨⟨0⟩,4,1⟩⟩,
+  ⟨⟨8⟩,⟨101⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨4⟩,.login,⟨1⟩,⟨4⟩,some ⟨1⟩,⟨110⟩⟩ ⟨101⟩⟩,
+  ⟨⟨8⟩,⟨102⟩,.Lock subj ⟨2⟩ none⟩,
+  ⟨⟨9⟩,⟨108⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨4⟩,.login,⟨1⟩,⟨4⟩,some ⟨1⟩,⟨110⟩⟩ .expiry ⟨⟨0⟩,4,1⟩ ⟨⟨0⟩,4,1⟩⟩,
+  ⟨⟨9⟩,⟨109⟩,.Block subj ⟨1⟩⟩]⟩
 theorem ledger (ext : PolicyFacts) : accounting (policy ext writes (Policy.nk Policy.experimentLimits) false) events :=
   account ext writes (Policy.nk Policy.experimentLimits) false events (by decide +kernel)
 #print axioms ledger
@@ -180,22 +180,22 @@ def writes : List Write := [
 def events : History := ⟨[
   ⟨⟨1⟩,⟨9⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨1⟩,.login,⟨1⟩,⟨1⟩,some ⟨0⟩,⟨110⟩⟩ ⟨⟨0⟩,0,0⟩ ⟨⟨0⟩,1,0⟩⟩,
   ⟨⟨1⟩,⟨10⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨1⟩,.login,⟨1⟩,⟨1⟩,some ⟨0⟩,⟨110⟩⟩ ⟨10⟩⟩,
-  ⟨⟨2⟩,⟨25⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨1⟩,.login,⟨1⟩,⟨1⟩,some ⟨0⟩,⟨110⟩⟩ .cancel ⟨⟨0⟩,1,0⟩ ⟨⟨0⟩,1,0⟩⟩,
-  ⟨⟨3⟩,⟨40⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ ⟨⟨0⟩,1,0⟩ ⟨⟨0⟩,2,0⟩⟩,
-  ⟨⟨3⟩,⟨41⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ ⟨41⟩⟩,
-  ⟨⟨3⟩,⟨42⟩,.Lock subj ⟨1⟩ none⟩,
-  ⟨⟨4⟩,⟨57⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ .cancel ⟨⟨0⟩,2,0⟩ ⟨⟨0⟩,2,0⟩⟩,
-  ⟨⟨5⟩,⟨64⟩,.AdminUnlock subj ⟨1⟩ ⟨5⟩⟩,
-  ⟨⟨5⟩,⟨65⟩,.BudgetReopened subj ⟨1⟩ ⟨⟨0⟩,2,0⟩ ⟨⟨0⟩,2,1⟩⟩,
-  ⟨⟨6⟩,⟨75⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨3⟩,.login,⟨1⟩,⟨3⟩,some ⟨1⟩,⟨110⟩⟩ ⟨⟨0⟩,2,1⟩ ⟨⟨0⟩,3,1⟩⟩,
-  ⟨⟨6⟩,⟨76⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨3⟩,.login,⟨1⟩,⟨3⟩,some ⟨1⟩,⟨110⟩⟩ ⟨76⟩⟩,
-  ⟨⟨7⟩,⟨91⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨3⟩,.login,⟨1⟩,⟨3⟩,some ⟨1⟩,⟨110⟩⟩ .cancel ⟨⟨0⟩,3,1⟩ ⟨⟨0⟩,3,1⟩⟩,
-  ⟨⟨8⟩,⟨106⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨4⟩,.login,⟨1⟩,⟨4⟩,some ⟨1⟩,⟨110⟩⟩ ⟨⟨0⟩,3,1⟩ ⟨⟨0⟩,4,1⟩⟩,
-  ⟨⟨8⟩,⟨107⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨4⟩,.login,⟨1⟩,⟨4⟩,some ⟨1⟩,⟨110⟩⟩ ⟨107⟩⟩,
-  ⟨⟨8⟩,⟨108⟩,.Lock subj ⟨2⟩ none⟩,
-  ⟨⟨9⟩,⟨124⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨4⟩,.login,⟨1⟩,⟨4⟩,some ⟨1⟩,⟨110⟩⟩ .success ⟨⟨0⟩,4,1⟩ ⟨⟨1⟩,0,0⟩⟩,
-  ⟨⟨9⟩,⟨125⟩,.FactorCompleted subj ⟨4⟩ ⟨4⟩ ⟨9⟩⟩,
-  ⟨⟨9⟩,⟨126⟩,.Rejected ⟨118⟩ ⟨1⟩ ⟨1⟩⟩]⟩
+  ⟨⟨2⟩,⟨24⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨1⟩,.login,⟨1⟩,⟨1⟩,some ⟨0⟩,⟨110⟩⟩ .cancel ⟨⟨0⟩,1,0⟩ ⟨⟨0⟩,1,0⟩⟩,
+  ⟨⟨3⟩,⟨38⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ ⟨⟨0⟩,1,0⟩ ⟨⟨0⟩,2,0⟩⟩,
+  ⟨⟨3⟩,⟨39⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ ⟨39⟩⟩,
+  ⟨⟨3⟩,⟨40⟩,.Lock subj ⟨1⟩ none⟩,
+  ⟨⟨4⟩,⟨54⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ .cancel ⟨⟨0⟩,2,0⟩ ⟨⟨0⟩,2,0⟩⟩,
+  ⟨⟨5⟩,⟨60⟩,.AdminUnlock subj ⟨1⟩ ⟨5⟩⟩,
+  ⟨⟨5⟩,⟨61⟩,.BudgetReopened subj ⟨1⟩ ⟨⟨0⟩,2,0⟩ ⟨⟨0⟩,2,1⟩⟩,
+  ⟨⟨6⟩,⟨71⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨3⟩,.login,⟨1⟩,⟨3⟩,some ⟨1⟩,⟨110⟩⟩ ⟨⟨0⟩,2,1⟩ ⟨⟨0⟩,3,1⟩⟩,
+  ⟨⟨6⟩,⟨72⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨3⟩,.login,⟨1⟩,⟨3⟩,some ⟨1⟩,⟨110⟩⟩ ⟨72⟩⟩,
+  ⟨⟨7⟩,⟨86⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨3⟩,.login,⟨1⟩,⟨3⟩,some ⟨1⟩,⟨110⟩⟩ .cancel ⟨⟨0⟩,3,1⟩ ⟨⟨0⟩,3,1⟩⟩,
+  ⟨⟨8⟩,⟨100⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨4⟩,.login,⟨1⟩,⟨4⟩,some ⟨1⟩,⟨110⟩⟩ ⟨⟨0⟩,3,1⟩ ⟨⟨0⟩,4,1⟩⟩,
+  ⟨⟨8⟩,⟨101⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨4⟩,.login,⟨1⟩,⟨4⟩,some ⟨1⟩,⟨110⟩⟩ ⟨101⟩⟩,
+  ⟨⟨8⟩,⟨102⟩,.Lock subj ⟨2⟩ none⟩,
+  ⟨⟨9⟩,⟨117⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨4⟩,.login,⟨1⟩,⟨4⟩,some ⟨1⟩,⟨110⟩⟩ .success ⟨⟨0⟩,4,1⟩ ⟨⟨1⟩,0,0⟩⟩,
+  ⟨⟨9⟩,⟨118⟩,.FactorCompleted subj ⟨4⟩ ⟨4⟩ ⟨9⟩⟩,
+  ⟨⟨9⟩,⟨119⟩,.Rejected ⟨111⟩ ⟨1⟩ ⟨1⟩⟩]⟩
 theorem ledger (ext : PolicyFacts) : accounting (policy ext writes (Policy.nk Policy.experimentLimits) false) events :=
   account ext writes (Policy.nk Policy.experimentLimits) false events (by decide +kernel)
 #print axioms ledger
@@ -211,14 +211,14 @@ def writes : List Write := [
 def events : History := ⟨[
   ⟨⟨1⟩,⟨9⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨1⟩,.login,⟨1⟩,⟨1⟩,some ⟨0⟩,⟨110⟩⟩ ⟨⟨0⟩,0,0⟩ ⟨⟨0⟩,1,0⟩⟩,
   ⟨⟨1⟩,⟨10⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨1⟩,.login,⟨1⟩,⟨1⟩,some ⟨0⟩,⟨110⟩⟩ ⟨10⟩⟩,
-  ⟨⟨2⟩,⟨25⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨1⟩,.login,⟨1⟩,⟨1⟩,some ⟨0⟩,⟨110⟩⟩ .cancel ⟨⟨0⟩,1,0⟩ ⟨⟨0⟩,1,0⟩⟩,
-  ⟨⟨3⟩,⟨40⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ ⟨⟨0⟩,1,0⟩ ⟨⟨0⟩,2,0⟩⟩,
-  ⟨⟨3⟩,⟨41⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ ⟨41⟩⟩,
-  ⟨⟨3⟩,⟨42⟩,.Lock subj ⟨1⟩ none⟩,
-  ⟨⟨4⟩,⟨49⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ .cancel ⟨⟨0⟩,2,0⟩ ⟨⟨0⟩,2,1⟩⟩,
-  ⟨⟨4⟩,⟨50⟩,.AdminUnlock subj ⟨1⟩ ⟨4⟩⟩,
-  ⟨⟨4⟩,⟨51⟩,.BudgetReopened subj ⟨1⟩ ⟨⟨0⟩,2,0⟩ ⟨⟨0⟩,2,1⟩⟩,
-  ⟨⟨5⟩,⟨61⟩,.Rejected ⟨56⟩ ⟨1⟩ ⟨1⟩⟩]⟩
+  ⟨⟨2⟩,⟨24⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨1⟩,.login,⟨1⟩,⟨1⟩,some ⟨0⟩,⟨110⟩⟩ .cancel ⟨⟨0⟩,1,0⟩ ⟨⟨0⟩,1,0⟩⟩,
+  ⟨⟨3⟩,⟨38⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ ⟨⟨0⟩,1,0⟩ ⟨⟨0⟩,2,0⟩⟩,
+  ⟨⟨3⟩,⟨39⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ ⟨39⟩⟩,
+  ⟨⟨3⟩,⟨40⟩,.Lock subj ⟨1⟩ none⟩,
+  ⟨⟨4⟩,⟨46⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ .cancel ⟨⟨0⟩,2,0⟩ ⟨⟨0⟩,2,1⟩⟩,
+  ⟨⟨4⟩,⟨47⟩,.AdminUnlock subj ⟨1⟩ ⟨4⟩⟩,
+  ⟨⟨4⟩,⟨48⟩,.BudgetReopened subj ⟨1⟩ ⟨⟨0⟩,2,0⟩ ⟨⟨0⟩,2,1⟩⟩,
+  ⟨⟨5⟩,⟨58⟩,.Rejected ⟨53⟩ ⟨1⟩ ⟨1⟩⟩]⟩
 theorem ledger (ext : PolicyFacts) : accounting (policy ext writes (Policy.nk Policy.experimentLimits) false) events :=
   account ext writes (Policy.nk Policy.experimentLimits) false events (by decide +kernel)
 #print axioms ledger
@@ -234,12 +234,12 @@ def writes : List Write := [
 def events : History := ⟨[
   ⟨⟨1⟩,⟨9⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨1⟩,.login,⟨1⟩,⟨1⟩,some ⟨0⟩,⟨110⟩⟩ ⟨⟨0⟩,0,0⟩ ⟨⟨0⟩,1,0⟩⟩,
   ⟨⟨1⟩,⟨10⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨1⟩,.login,⟨1⟩,⟨1⟩,some ⟨0⟩,⟨110⟩⟩ ⟨10⟩⟩,
-  ⟨⟨2⟩,⟨25⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨1⟩,.login,⟨1⟩,⟨1⟩,some ⟨0⟩,⟨110⟩⟩ .cancel ⟨⟨0⟩,1,0⟩ ⟨⟨0⟩,1,0⟩⟩,
-  ⟨⟨3⟩,⟨40⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ ⟨⟨0⟩,1,0⟩ ⟨⟨0⟩,2,0⟩⟩,
-  ⟨⟨3⟩,⟨41⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ ⟨41⟩⟩,
-  ⟨⟨3⟩,⟨42⟩,.Lock subj ⟨1⟩ none⟩,
-  ⟨⟨4⟩,⟨58⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ .success ⟨⟨0⟩,2,0⟩ ⟨⟨1⟩,0,0⟩⟩,
-  ⟨⟨4⟩,⟨59⟩,.FactorCompleted subj ⟨2⟩ ⟨2⟩ ⟨4⟩⟩]⟩
+  ⟨⟨2⟩,⟨24⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨1⟩,.login,⟨1⟩,⟨1⟩,some ⟨0⟩,⟨110⟩⟩ .cancel ⟨⟨0⟩,1,0⟩ ⟨⟨0⟩,1,0⟩⟩,
+  ⟨⟨3⟩,⟨38⟩,.AttemptReserved ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ ⟨⟨0⟩,1,0⟩ ⟨⟨0⟩,2,0⟩⟩,
+  ⟨⟨3⟩,⟨39⟩,.EvaluationReleased ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ ⟨39⟩⟩,
+  ⟨⟨3⟩,⟨40⟩,.Lock subj ⟨1⟩ none⟩,
+  ⟨⟨4⟩,⟨55⟩,.AttemptSettled ⟨subj,⟨0⟩,⟨2⟩,.login,⟨1⟩,⟨2⟩,some ⟨0⟩,⟨110⟩⟩ .success ⟨⟨0⟩,2,0⟩ ⟨⟨1⟩,0,0⟩⟩,
+  ⟨⟨4⟩,⟨56⟩,.FactorCompleted subj ⟨2⟩ ⟨2⟩ ⟨4⟩⟩]⟩
 theorem ledger (ext : PolicyFacts) : accounting (policy ext writes (Policy.nk Policy.experimentLimits) false) events :=
   account ext writes (Policy.nk Policy.experimentLimits) false events (by decide +kernel)
 #print axioms ledger
@@ -300,10 +300,10 @@ end G5other_opq_refused
 namespace G5f_platform
 def writes : List Receipt := [
   ⟨9,100,false,true,false,false⟩,
-  ⟨24,100,true,true,true,true⟩]
+  ⟨23,100,true,true,true,true⟩]
 def events : History := ⟨[
   ⟨⟨1⟩,⟨9⟩,.ChallengeIssued fid ⟨1⟩ ⟨1⟩ ⟨1⟩ ⟨110⟩⟩,
-  ⟨⟨2⟩,⟨24⟩,.AssertionAccepted ⟨19⟩ fid ⟨1⟩ ⟨1⟩ ⟨1⟩ ⟨1⟩ ⟨1⟩ true true⟩]⟩
+  ⟨⟨2⟩,⟨23⟩,.AssertionAccepted ⟨18⟩ fid ⟨1⟩ ⟨1⟩ ⟨1⟩ ⟨1⟩ ⟨1⟩ true true⟩]⟩
 theorem server (ext : PolicyFacts) : Challenges (web ext writes) events fid :=
   challenge ext writes events (by decide +kernel)
 #print axioms server
@@ -312,10 +312,10 @@ end G5f_platform
 namespace G5f_managed
 def writes : List Receipt := [
   ⟨9,100,false,true,false,false⟩,
-  ⟨24,100,true,true,true,true⟩]
+  ⟨23,100,true,true,true,true⟩]
 def events : History := ⟨[
   ⟨⟨1⟩,⟨9⟩,.ChallengeIssued fid ⟨1⟩ ⟨1⟩ ⟨1⟩ ⟨110⟩⟩,
-  ⟨⟨2⟩,⟨24⟩,.AssertionAccepted ⟨19⟩ fid ⟨1⟩ ⟨1⟩ ⟨1⟩ ⟨1⟩ ⟨1⟩ true true⟩]⟩
+  ⟨⟨2⟩,⟨23⟩,.AssertionAccepted ⟨18⟩ fid ⟨1⟩ ⟨1⟩ ⟨1⟩ ⟨1⟩ ⟨1⟩ true true⟩]⟩
 theorem server (ext : PolicyFacts) : Challenges (web ext writes) events fid :=
   challenge ext writes events (by decide +kernel)
 #print axioms server
@@ -344,10 +344,10 @@ end G5token_managed
 namespace G5expired_platform
 def writes : List Receipt := [
   ⟨9,100,false,true,false,false⟩,
-  ⟨16,110,true,false,false,true⟩]
+  ⟨15,110,true,false,false,true⟩]
 def events : History := ⟨[
   ⟨⟨1⟩,⟨9⟩,.ChallengeIssued fid ⟨1⟩ ⟨1⟩ ⟨1⟩ ⟨110⟩⟩,
-  ⟨⟨2⟩,⟨16⟩,.ChallengeInvalidated ⟨1⟩ ⟨1⟩⟩]⟩
+  ⟨⟨2⟩,⟨15⟩,.ChallengeInvalidated ⟨1⟩ ⟨1⟩⟩]⟩
 theorem server (ext : PolicyFacts) : Challenges (web ext writes) events fid :=
   challenge ext writes events (by decide +kernel)
 #print axioms server
@@ -356,10 +356,10 @@ end G5expired_platform
 namespace G5expired_managed
 def writes : List Receipt := [
   ⟨9,100,false,true,false,false⟩,
-  ⟨16,110,true,false,false,true⟩]
+  ⟨15,110,true,false,false,true⟩]
 def events : History := ⟨[
   ⟨⟨1⟩,⟨9⟩,.ChallengeIssued fid ⟨1⟩ ⟨1⟩ ⟨1⟩ ⟨110⟩⟩,
-  ⟨⟨2⟩,⟨16⟩,.ChallengeInvalidated ⟨1⟩ ⟨1⟩⟩]⟩
+  ⟨⟨2⟩,⟨15⟩,.ChallengeInvalidated ⟨1⟩ ⟨1⟩⟩]⟩
 theorem server (ext : PolicyFacts) : Challenges (web ext writes) events fid :=
   challenge ext writes events (by decide +kernel)
 #print axioms server
