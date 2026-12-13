@@ -510,3 +510,39 @@ Basis: WORKPLAN W1.2 decisions 1–6, PLAN §§4.3, 5.2, 5.4 and 15, and W1.1 re
 | C6 | External FIDO2 profile provider. Registered assertion origin, challenge binding and, where selected, authenticated ephemeral agreement with the stated forward-secrecy guarantee. | G1, G3, G5, G7 and G8. Local retry behaviour remains A8. Profile choice is open under gap 11. |
 
 G2 and G9 are local validation predicates on independently supplied inputs. Stronger provenance conclusions would additionally require the corresponding cryptographic premises. See PLAN §§4.1–4.3, 5.1–5.4 and 8, W1.1 reuse report §§1–7 and draft *Outer JWE object*, L200–245, *Inner JWS object*, L248–278, authentication profiles L469–598 and DE-PWD L685–710.
+
+### Scenarios
+
+**W1.2l · Draft for Peter’s review. L1.** Recommend the following capability boundaries. The alternative in each row is a separately labelled stronger exposure. Peter may select that case in addition to the baseline. For every policy meeting the applicable clauses, require the conclusions in the middle column under the remaining premises of §Timing. Each row inherits the receiver checks in G2, G8 and G9 wherever the receiver and its configuration remain honest. A denial of service alone does not violate these goals.
+
+| Scenario and baseline | Required for every conforming policy | Scope change to review |
+| --- | --- | --- |
+| Stolen device, possession only | Preserve G1 and G4 when origin keys and honest paths remain protected. G5 uses PI-2–PI-4 for OPAQUE and PI-F1 plus proposed A8 for the local FIDO2 branch. G7 still needs authority. | Add specified signing, gated use or extraction separately. Possession alone supplies no generic UV outcome. |
+| Phished PIN, `leak-factor` only | Preserve independent CSK origin in G1, G3 for unaffected secrets, device conditions of G6 and G7 change checks. PI-1 and PI-5 still apply. | Include a separately compromised client if justified. The probability of learning an already disclosed factor is outside G5. |
+| Co-resident software with a stated interface | Preserve A1 accounting at the honest server, PI-F1 single use and G7 atomic commit under PI-5 and PI-6. G1 and G3 depend on precisely which inputs and outputs the interface exposes. | Use full `client-control` instead of a limited interface. No service-consent or lifetime attempt claim follows. |
+| Database disclosure only | Require the conditional G6 device-interface result with all earlier and later device outputs in scope. G5 accounting and G7 checks at an honest server continue. G3 uses only branches allowing that snapshot. | Add independent key exposure or server control explicitly. A1 alone supplies no bound on exposure outside the WSCA. |
+| Control of a previously honest server | Preserve completed honest-prefix G1 and G2 facts. Test G3 only for eligible completed, erased exchanges with admitted later exposure, including PI-7 and PI-8 where relevant. Require G8 at unaffected honest receivers. | Earlier control removes the corresponding honest-prefix premise. No post-control conformance of that server is assumed. |
+| Malicious registered insider or controlled other context | Preserve G1 for honest targets, G3 under the declared observations, G4 peer checks, G7 change authority and G8 scoped lookup even with repeated local identifiers. PI-1, PI-5, PI-6 and applicable PI-O2/PI-O3 operations respect context scope. | Shared authority or shared secrets require an explicit alias and exposure analysis. The insider’s own valid send is not an honest-client witness. |
+| Compromised out-of-band channel | Require G7 state checks, single consumption and commit atomicity under A7a, PI-5 and PI-6 wherever the verifier remains honest. Retain unaffected registration and update claims. | Distinguish exposure of one delivered grant from compromised issuance. Drop principal assurance where its A3b premise fails. An administrator unlock remains a distinct PI-O1 operation. |
+
+The choice of scenarios follows [W1.1 reuse report](report/reuse/W1.1-reuse.md) §§1–6. The assurance mapping and deployment ratings are deferred to W1.6.
+
+### Review record
+
+**W1.2m · Draft consistency review for Peter.** The following event families supply inputs to W1.3. Occurrences have distinct identities and trace positions. Secret parameters can be proof-only annotations. Events emitted together in an atomic transition have one commit position. Separate receipt from acceptance. Every event in §Corruption is assigned to goals in its own row.
+
+| Provisional events | Consumer and invariant |
+| --- | --- |
+| `ConfigBound`, `TrustChecked`, `ModeChecked`, `SuiteChecked`, `Dispatch` | G2, G8, G9 compare the receiver’s actual result with independently provisioned configuration. |
+| `ClientSend`, `RequestReceived`, `SigVerified`, `ReplayRecorded`, `ServiceAccepted` | G1 relates signed input to an earlier send and distinct acceptance. G2 checks dispatch. An `Effect` is used only by the conditional G1 external-effect extension with A2. |
+| `RunOpened`, `FactorCompleted`, `SessionCreated`, `SessionEnded` | G1, G3, G7 and G8 separate authentication, admission and termination. PI-O3 displacements are `SessionEnded` events with a reason. |
+| `PendingCreated`, `ServerResponseSent`, `ResponseAcceptedAndConsumed` | G4 response origin and pending-state consumption. G3 distinguishes directions. |
+| `AttemptReserved`, `EvaluationReleased`, `KE3Checked`, `AttemptSettled`, `BudgetReopened` | G5 and G6 distinguish evaluation, outcome and interval history. G1 uses successful completion. The recommended epoch is a witness annotation only. |
+| `ChallengeIssued`, `LocalUV`, `TokenAuthorized`, `AssertionIssued`, `AssertionAccepted`, `ChallengeInvalidated` | G1 and G5 distinguish authenticator evidence, challenge acceptance and terminal rejection. A token authorization event applies only to supporting profiles. |
+| `OobAuthorized`, `ChangeStarted`, `GenerationChange` | G7 checks the predecessor, grant or update session, single consumption, replacement and invalidation as one commit. G8 checks the target context. |
+| `Lock`, `AdminUnlock`, `Block`, `ClientRevoked` | G5 and G7 use PI-O1 for administrator unlock where enabled. G7 uses block as a recovery precondition when present. G1, G3, G7 and G8 use PI-O2 revocation only where enabled. No concrete threshold is required. |
+| `Erase`, `TestSelected`, `Observation` | G3 records both endpoint erasures, matching roles, allowed disclosures and the complete observation history. G5 and G6 use relevant erasures. Test selection is an experiment annotation. |
+
+**Consistency results.** A2 supplies G1 request uniqueness independently of policy. PI-5 already forbids generation changes by policy. PI-O1 makes the boundary explicit for unlocks and supplies reopening accounting. PI-F1 governs server challenges, A8 governs local retries. A5 expiry cannot stand in for A6a erasure. The twelve approved clauses have consumers in §Policy interface. The recommended instance in [WSCA-POLICY.md](WSCA-POLICY.md) preserves TM-1 to TM-3 outside the approval hash. P1–P4 remain proposals. All G1–G3 drafts below are provisional until W1.3 fixes the event vocabulary.
+
+**Pending.** Peter’s sub-task reviews, final consistency review against the agreed vocabulary, the approved threat-model hash and handover remain outstanding. Gaps 1, 3, 4–7, 8a, 8b and 9–14 retain their dispositions. Gap 2 is addressed as the A1 interface assumption. No gap is closed by this draft.

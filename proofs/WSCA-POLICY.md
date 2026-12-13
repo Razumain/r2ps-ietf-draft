@@ -76,6 +76,12 @@ These preserve TM-1 to TM-3 from the W1.2 baseline and the 2026-12-11 attempt po
 
 **TM-3. Lockout and availability.** A party without the CSK or signing access cannot originate a fresh chargeable request when signature checks and replay deduplication precede charging. Delivery failures, interruptions and unavailable clients can still consume quota. G1–G9 give no availability guarantee.
 
+### TM-1 to TM-3 · Draft reconciliation for Peter’s review
+
+- **TM-1.** An administrative unlock preserves the generation and accounting interval. The epoch is local to this instance. A permanent block and client revocation have distinct consequences. The former permits the G7 recovery path with fresh authority. The latter requires a separate registration. A lost factor without a block remains undecided.
+- **TM-2.** Count by slot, generation and interval. A successful authentication ends the interval even if no session is admitted. P1–P4 describe proposed boundary cases. For general PI-4 apply the maximum of `B(i)` over `0 ≤ i ≤ H` unless monotonicity is established. The recommended instance permits `B(H)`. Neither bound controls an arbitrary number of intervals. A8 governs local verification separately.
+- **TM-3.** A valid charge can outlast an incomplete exchange. Expiry or a freed concurrency slot cannot refund a released evaluation. A timing or delivery failure can affect availability while G1–G9 safety claims still hold. Neither successful delivery nor recovery after restart is guaranteed.
+
 ## Confidentiality claims
 
 **Peter, 2026-12-13, PLAN §15.** A deployment that permits additional disclosures must identify them explicitly in a separate, weaker G3 claim. The base G3 claim remains unchanged.
