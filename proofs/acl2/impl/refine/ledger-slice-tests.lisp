@@ -1,0 +1,30 @@
+; W7.4. One contiguous concrete script. A terminal non-success
+; settlement changes the private ledger phase but preserves the charge.
+(in-package "ACL2")
+(include-book "ledger-slice")
+(include-book "../handlers/development-inputs")
+
+(assert-event
+ (let* ((st (hd-init)) (p (h-get :params st))
+        (send (hc-send 1 nil)) (w1 (wp-at 1 send))
+        (a (r-step st w1 (hc-time 1) (hd-observe 1 w1)))
+        (client (hc-receive (wp-at 0 send) (h-get :reply a) (hc-time 1)))
+        (w2 (wp-at 1 (hc-send 2 client)))
+        (obs (h-put :provider (h-evidence w2 (hc-time 2) :ke3 "login-1"
+                                          (list (cons :valid nil)))
+                    (hd-observe 2 w2)))
+        (b (r-step (h-get :post a) w2 (hc-time 2) obs))
+        (w3 (wp-at 1 (hc-send 5 nil)))
+        (c (r-step (h-get :post b) w3 (hc-time 5) (hd-observe 5 w3)))
+        (s (r5-subject a :demo-seed 1))
+        (rows (list c a)) (outcomes '(:stop :continue))
+        (tr (r5-project rows outcomes s)))
+   (and (r-chain st (list a b c))
+        (equal (h-row :policy *hd-slot* (h-get :post b))
+               (h-account :failure (h-row :policy *hd-slot* (h-get :post a)) p))
+        (not (h-get :sessions (h-get :post b)))
+        (r5-slice rows outcomes s :demo-seed 1 p)
+        (r5-linked s tr p (r5-last rows))
+        (equal (oa-count s tr) '(0 2 0 2))
+        (no-duplicatesp-equal (oa-history s tr))
+        (r5-all s tr p))))
