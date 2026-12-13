@@ -281,3 +281,7 @@ Work queue, in order:
 - state full-state equality under a visible premise that the application consumes the handoff and keeps no copy (L1338).
 
 **For Peter:** accept this boundary, or ask for the handler to clear `:dispatch` after handoff. That later change would affect only this theorem.
+
+### Observation N1 · Continuation profiles in the handler (unattended run, 13 December 2026, no decision needed)
+
+**Finding (codex-helper-1, Phase 4 H).** Both 18b continuation selectors were checked at the actual handler writes. The concrete handler requires **both** the stateless echo in `p_data` and the retained server-side row. So the proved results hold for this combined behaviour. A pure stateless or a pure server-state runtime path is not modelled and stays open. No handler was changed. When Peter and Stefan settle 18b, the selected profile needs its own handler path and a rerun of the Phase 4 H accounting results.
