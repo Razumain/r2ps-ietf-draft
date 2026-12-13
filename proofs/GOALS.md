@@ -12,11 +12,12 @@ Approval dates refer to decisions recorded in PLAN §15. Review of W1.11 and the
 
 ## Overnight review guide — draft only
 
-**No new approvals.** Read the first column as option labels, not decisions. The W3.2 and W3.3 comparison can proceed provisionally with V1 and the narrow G3-F case. It does not need a choice of deployment thresholds. The W1.4 text covers G1–G3 only. W1.3, the other goals and the final handover remain pending.
+**No new approvals.** Read the first column as option labels, not decisions. The W3.2 and W3.3 comparison can proceed provisionally with V1 and the narrow G3-F case. It does not need a choice of deployment thresholds. The W1.3 event signatures and W1.4 statements for G1–G9 are drafts. Type-checking, witness execution and handover remain pending.
 
 | Item | Recommended for review | Alternative |
 | --- | --- | --- |
 | V1 · first comparison | One pending OPAQUE run per client and context. Use an existing credential, explicit confirmation and one 2FA service. | Authenticated continuation with an explicit run identifier. |
+| G7 · recovery and update | Permit recovery from a blocked predecessor. Treat the full update as one authorized task. | Add a separately authorized loss transition or defer the multi-round update branch. |
 | H1 · continuity | Admit migration or restore only with uninterrupted logical history. Exclude logical restart. | Exclude restore entirely. |
 | D1 / E1 · exposure | Represent client control and loss of trust explicitly, with adaptive, ordered events. | Static initial exposure only, with a narrower result. |
 | I1 · grants | Require full A3b bindings for the principal claim. | State only grant redemption for weaker delivery, or omit that branch. |
@@ -657,7 +658,7 @@ Use the following typed spellings for the event families in §Corruption. A time
 
 ## Goals — W1.4 draft for Peter’s review
 
-**Provisional G1–G3 only.** These are targets for the W3.2 and W3.3 comparison. No theorem, protocol amendment or W1.9 approval is asserted. The provisional W1.3 signatures appear in §Events. Here `j` names a commit position and each occurrence at that position has a separate identity, even where suppressed in notation. W1.5 owns complete traceability. The draft reference is `draft-santesson-r2ps.md` at `fc13cd4`. W1.1 reuse report §§1–5 and its adoption summary supply statement patterns. The variant below records the extra checks required by each branch.
+**Provisional G1–G9.** Only the specified G1–G3 slice is targeted by the W3.2 and W3.3 comparison. No theorem, protocol amendment or W1.9 approval is asserted. The provisional W1.3 signatures appear in §Events. Here `j` names a commit position and each occurrence at that position has a separate identity, even where suppressed in notation. W1.5 owns complete traceability. The draft reference is `draft-santesson-r2ps.md` at `fc13cd4`. W1.1 reuse report §§1–5 and its adoption summary supply statement patterns. The variant below records the extra checks required by each branch.
 
 ### Common domains and quantifiers
 
@@ -789,3 +790,21 @@ For a fixed initial view `v`, let `Mass(v,q)` be the sum of the largest at most 
 **Choices for Peter.** Recommend limiting the recovery branch to the blocked predecessor until an independently authorized loss determination is specified. Alternative: add a separate transition with named evidence, owner and atomic invalidation for a lost factor on an active slot. For gap 3 use one complete authenticated update task covering the mechanism’s required exchanges. Alternative: withhold the multi-round claim until the task definition changes. Neither proposal adds an approved transition.
 
 **Conditions and observations.** Server state and consumed authority are proof observations. Require honesty through commit, authenticated registration or current factor authority, and applicable time and consumption guarantees. Limit any principal conclusion to full A3b. A compromised delivery route removes that inference, without relaxing the honest server’s state checks. PI-1, PI-5, PI-6, PI-7, applicable PI-F1 and PI-O1/PI-O2/PI-O3 apply. Invoke A2, A3a–d as relevant, A5, A7a, A9, C1–C4 and C5 or C6. Invoke A6a/b for final-response erasure and A10 for transfer. A1 separately governs charged evaluations. Draft L176–195, L317–349, L414–455, L491–510 and L600–658. Gaps 1, 3, 4–7, 10–13 and PLAN §5.4 apply by branch.
+
+### G8 · Context separation
+
+**Type and scope.** Receiver safety and isolation of state at an honest client or WSCA. Quantify over distinct `c,d:Ctx`, including overlapping local client, key, credential and session identifiers, a receiver, one registration, `rx:Occurrence` and a decision index. Include both modes, both response classes and directions, both factor families, and any allowed interleaving. The peer in `d` may be controlled. The peer in `c` may be a registered insider. Use the actual authenticated configuration at the decision.
+
+**G8a · Binding.** At every `ServiceAccepted`, `ResponseAcceptedAndConsumed`, `SessionCreated` or `GenerationChange` in `c`, all peer, key-role, replay, pending, credential, policy and session lookups used by that transition must resolve to the authenticated namespace of `c`. Compare the receiver’s actual key reference and context-bound cryptographic evidence, including protected addressing or transcript binding as appropriate. Equal local labels cannot substitute for matching bindings. Evidence valid solely for `d` cannot by itself authorize an acceptance in `c`. Independent honest origin claims still require G1 or G4.
+
+**G8b · State.** A transition scoped only to `c` must preserve the projection onto `d` of registration, credential, reservation, replay, pending, challenge and session state. Compare the pre- and post-state at the same time and factor out independent simultaneous transitions by their own cause. Require the PI-O2 and PI-O3 branches to preserve all unaffected registrations or sessions in their respective scopes. This is isolation of authorization and state. No traffic unlinkability or independence of shared infrastructure availability is claimed.
+
+**Conditions.** Require honest receiver, A3a and trusted key/context separation through the decision. For an intentionally shared cryptographic key require a separate binding argument across its uses. Otherwise exclude that variant. A2, A5, A7a/b and A9 apply to their respective state and key operations. PI-1, PI-5, PI-6 and applicable PI-O2/PI-O3 apply directly. C1–C4 plus C5 or C6 support the corresponding evidence, A10 the transfer. Observe scoped resolutions in the proof even if the wire hides them. Draft L135–142, L176–195, L218–278, L292–296, L386–412, L469–510, L565–598 and L641–651. Gaps 1, 7, 8a, 8b, 10–12 concern branch-specific bindings.
+
+### G9 · Suite enforcement
+
+**Type and scope.** Local receiver predicate over accepted protected envelopes and authentication or registration checks. Quantify over an honest receiver, `rx:Occurrence`, decision index, `version:Version`, context, mode, direction and every key role actually required by the selected mechanism and profile. Include 1FA requests and responses, direct 2FA encryption, both signing directions, credential verification and applicable ephemeral and derivation roles. No key-role selection comes from an unverified algorithm label alone.
+
+**Statement.** Compute the required role set from trusted configuration and the service, mode, direction and mechanism independently of the fields supplied. For each required role require an earlier or simultaneous successful `SuiteChecked` for the same receipt and applicable version. The receiver’s actual algorithm, resolved key type, curve where applicable, content protection and derivation profile must equal the configured values. Validate protected header type, content type, key identifier, mode and required parameter presence and absence against the role profile. Reject before acceptance on ambiguity, unknown configuration, missing required information or mismatch. Check group compatibility for each individual agreement and enforce point validation for its selected group. No equality of curves across unrelated roles is required. A local configuration change cannot retroactively validate a prior failed receipt.
+
+**Conditions and observations.** The observer for this check is the receiver’s trace projection of actual validated fields, key roles, configured expectations and acceptance. Require A3a and honest checking through acceptance. Permit controlled senders, key disclosure and arbitrary offered inputs. PI-1 prevents waivers. A10 applies only for transfer. This is a check of the configured profile, with no assertion about suitability of a suite, regulatory eligibility, negotiation, secrecy or peer honesty. Draft L176–182, L200–278, L319–329, L469–489, L516–520, L565–598, L641–651 and L685–710. PLAN §§7.2–7.3. Gaps 7, 9–11 and profile-specific key-role choices remain open.
