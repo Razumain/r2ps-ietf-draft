@@ -54,6 +54,8 @@ $ACL2_SYSTEM_BOOKS/build/cert.pl -j 8 $(git ls-files 'proofs/acl2/*.lisp')
 
 `cert.pl` also certifies any Community Books dependency that is still uncertified, and that takes longest. Every R2PS book must certify in under 60 seconds; see the timings in the manifest. The source digests must match the manifest. Your certificate digests will differ, because certificates embed paths.
 
+When certifying in parallel, bound each ACL2 process's heap. With an unbounded or very large `--dynamic-space-size`, parallel jobs can exhaust memory and fail at the end of `certify-book` even though every assertion passed. The 9950 runs use `export SBCL_USER_ARGS="--dynamic-space-size 7000"` with `cert.pl -j 16` under `~/.local/bin/capped`.
+
 ## What a certificate means
 
 ACL2 writes a certificate only after every event in the book is admitted, with every proof checked. Including a certified book does not repeat those proofs. Test vectors (RFCs, NIST CAVP, Wycheproof) are checked inside the books with `assert-event`, which stops certification if a vector fails. A certified book therefore also confirms that its vectors pass.
