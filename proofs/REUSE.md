@@ -190,3 +190,10 @@ This extends the first survey for the ACL2 target.
   list lemmas, pkg4/kdf/concat-kdf definitions and RFC 7518 Appendix C
   fixture where applicable. No R2PS FIDO transcript theorem found.
   Distinguish LP and fixed-width results from underspecified byte layouts.
+
+Night 2 implementation detail. At the same pin, std/osets/primitives
+and membership supply ordered insertion, membership and extensionality
+for semantic objects. Kestrel utilities/strings/chars-codes supplies the
+ASCII projections for pkg7. The combined header reader reuses pkg6
+directly. RFC examples and locally derived cases are distinguished in
+each test book.
