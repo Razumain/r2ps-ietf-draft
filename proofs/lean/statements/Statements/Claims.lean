@@ -2,6 +2,7 @@ import Statements.TransportCases
 import Statements.Privacy
 import Statements.G5
 import Statements.Change
+import Statements.Unlock
 
 /-! Common quantifiers, GOALS L658. This is a signature for the future
     model adapter. In particular no default choice of reachable histories
@@ -176,6 +177,44 @@ def ExchangeLinks (v : Transport.View) (w : W789.View) (t : History) :=
     ∃ p : Pending, p.entry = entry ∧ v.pending i p ∧ p.peer = r.peer ∧
       p.mode = r.mode ∧ p.session = r.session ∧ p.nonce = r.nonce ∧ p.type = x.service)
 
+/-- L620–622. Both store decisions inherit the version at the causal
+acceptance, even when a later commit sees another configuration. -/
+theorem storeDecision {s : Setup} {p : Policy} {a : Adversary} {t : History}
+    {i id peer}
+    (links : DecisionLinks (s.provenance p a t) (Lookup s p a t) t)
+    (fields : ExchangeLinks (Receiver s p a t) (Lookup s p a t) t)
+    (modes : Transport.G2 (Receiver s p a t) t)
+    (roles : W789.G9 (Lookup s p a t) t)
+    (decision : (∃ sess b, Has t i id (.SessionCreated sess b) ∧ b.subject.peer = peer) ∨
+      ∃ slot run op old new recId auth,
+        Has t i id (.GenerationChange peer slot run op old new recId auth)) :
+    let w := Lookup s p a t
+    let v := Receiver s p a t
+    let rx := (w.isolation.localOf id).rx
+    UniqueRequest (s.provenance p a t) t i id rx peer.server ∧
+    ∃ j oid q task now, j ≤ i ∧ Has t j oid (.ServiceAccepted rx q task now) ∧ q.peer = peer ∧
+      (W789.TrustedStage w j rx → v.serverOK j (v.receiver j rx) → v.modeMapTrusted j q.peer.ctx →
+        (w.suite.selected j rx).version = v.config j q.peer.ctx ∧
+        W789.Checked w t j rx .acceptance ∧ ∃ h, Transport.DecisionOK v t j rx q.peer.ctx h q) := by
+  intro w v rx
+  have previous : UniqueRequest (s.provenance p a t) t i id rx peer.server ∧
+      FinalAcceptance t i rx peer := by
+    rcases decision with ⟨sess,b,event,rfl⟩ | ⟨slot,run,op,old,new,recId,auth,event⟩
+    · obtain ⟨unique,_,accept,_⟩ := links.2.1 i id sess b event
+      exact ⟨unique,accept⟩
+    · obtain ⟨unique,eq,_,accept⟩ := links.2.2 i id peer slot run op old new recId auth event
+      change rx = _ at eq
+      rw [eq]
+      exact ⟨unique,accept⟩
+  obtain ⟨unique,j,oid,q,task,now,le,event,agree⟩ := previous
+  refine ⟨unique,j,oid,q,task,now,le,event,agree,?_⟩
+  intro trusted server map
+  have ctx : (w.suite.exchange rx).ctx = q.peer.ctx :=
+    (fields.2.1 j oid rx q task now event trusted).2.1.2.2.1
+  refine ⟨?_,(roles j oid rx _ event rfl trusted).2,
+          modes.2 j oid rx q task now event server map⟩
+  exact congrArg (v.config j) ctx
+
 def StateChecks (s : Setup) (t : History) : Prop :=
   (∀ i slot r r', s.liveAttempt t i slot r → s.liveAttempt t i slot r' → r = r') ∧
   (∀ i (slot slot' : Slot) r r', slot.mechanism = .opq → slot'.mechanism = .opq →
@@ -328,4 +367,86 @@ theorem twoFAControls :
     contradiction
 
 end BindingWitness
+namespace CredentialControls
+open W789 W789.Witness UnlockWitness
+
+/-- Only the unlock is a lifecycle event in the atomic PI-O1 example.
+The credential-store log is independent of that event. -/
+def observed (bytes : Bytes) (writer : Option Occurrence) : W789.View :=
+  let v := view .opq .update false
+  {v with change := {v.change with
+    storedBytes := fun _ _ => bytes
+    otherCause := fun _ _ => writer.isSome = true
+    otherAuthorized := fun _ _ => writer.isSome = true
+    writeAt := fun i w x => i = ⟨1⟩ ∧ writer = some w ∧ x = target .opq .update
+    authorizedAtCommit := fun i auth => i = ⟨1⟩ ∧ auth = authority .update }}
+
+theorem unlockOnly (bytes writer i id p s l)
+    (h : LifeAt (observed bytes writer) atomic i id p s l) :
+    i = ⟨1⟩ ∧ id = ⟨1⟩ ∧ s = slot .opq ∧ l = lift .opq := by
+  obtain ⟨_,_,hs,evt⟩ := h
+  change s = slot .opq at hs
+  cases l <;> simp [Has,atomic,lockOpq,reopen,lift,Life.event] at evt
+  obtain ⟨rfl,rfl,rfl,rfl,rfl⟩ := evt
+  exact ⟨rfl,rfl,hs,rfl⟩
+
+theorem pureUnlock (ext : PolicyFacts) :
+    Policy.Unlock (adminPolicy ext) atomic ∧ G7optional (observed ⟨[9]⟩ none) atomic := by
+  refine ⟨(atomicUnlock ext).2,?_⟩
+  intro i id p s l h
+  obtain ⟨rfl,rfl,rfl,rfl⟩ := unlockOnly _ _ _ _ _ _ _ h
+  exact ⟨fun h => h,.inr ⟨rfl,fun _ _ _ => ⟨rfl,rfl⟩⟩⟩
+
+theorem changedBytesIff (writer : Option Occurrence) :
+    G7optional (observed ⟨[10]⟩ writer) atomic ↔
+      ∃ w, writer = some w ∧ w ≠ ⟨1⟩ := by
+  constructor
+  · intro h
+    have result := (h ⟨1⟩ ⟨1⟩ (peer 0) (slot .opq) (lift .opq)
+      ⟨rfl,trivial,rfl,by decide +kernel⟩).2
+    rcases result with ⟨_,_,w,x,ne,⟨_,hw,_⟩,_⟩ | ⟨_,keep⟩
+    · exact ⟨w,hw,ne⟩
+    · exact ((by decide : (⟨[10]⟩ : Bytes) ≠ ⟨[9]⟩) (keep ⟨0⟩ ⟨8⟩ rfl).1).elim
+  · rintro ⟨w,rfl,ne⟩ i id p s l h
+    obtain ⟨rfl,rfl,rfl,rfl⟩ := unlockOnly _ _ _ _ _ _ _ h
+    exact ⟨fun h => h,.inl ⟨rfl,rfl,w,target .opq .update,ne,⟨rfl,rfl,rfl⟩,rfl,rfl,rfl,rfl⟩⟩
+
+theorem unlockControls :
+    (¬ G7optional (observed ⟨[10]⟩ none) atomic) ∧
+    G7optional (observed ⟨[10]⟩ (some ⟨3⟩)) atomic ∧
+    ¬ G7optional (observed ⟨[10]⟩ (some ⟨1⟩)) atomic := by
+  simp [changedBytesIff]
+
+theorem changedIdOnly :
+    let a := observed ⟨[9]⟩ none
+    ¬ G7optional {a with change := {a.change with installedCredentialId := fun _ _ => ⟨13⟩}} atomic := by
+  intro a h
+  have result := (h ⟨1⟩ ⟨1⟩ (peer 0) (slot .opq) (lift .opq)
+    ⟨rfl,trivial,rfl,by decide +kernel⟩).2
+  rcases result with ⟨impossible,_⟩ | ⟨_,keep⟩
+  · cases impossible
+  · exact (by decide : (⟨13⟩ : ObjectRef) ≠ ⟨12⟩) (keep ⟨0⟩ ⟨8⟩ rfl).2
+
+def writerView (owner : Peer) (auth : Bool) : W789.View :=
+  let a := observed ⟨[10]⟩ (some ⟨3⟩)
+  {a with change := {a.change with
+    writeAt := fun (i : Index) (w : Occurrence) x => i = ⟨1⟩ ∧ w = ⟨3⟩ ∧ x = {target .opq .update with peer := owner}
+    authorizedAtCommit := fun i k => auth = true ∧ a.change.authorizedAtCommit i k }}
+
+theorem writerRequired (owner auth) (h : G7optional (writerView owner auth) atomic) :
+    owner = peer 0 ∧ auth = true := by
+  have result := (h ⟨1⟩ ⟨1⟩ (peer 0) (slot .opq) (lift .opq)
+    ⟨rfl,trivial,rfl,by decide +kernel⟩).2
+  rcases result with ⟨_,_,w,x,_,⟨_,_,rfl⟩,_,honest,ok,_⟩ | ⟨_,keep⟩
+  · exact ⟨honest,ok⟩
+  · exact ((by decide : (⟨[10]⟩ : Bytes) ≠ ⟨[9]⟩) (keep ⟨0⟩ ⟨8⟩ rfl).1).elim
+
+theorem writerControls :
+    (¬ G7optional (writerView ⟨⟨0⟩, ⟨0⟩, ⟨0⟩, ⟨1⟩⟩ true) atomic) ∧
+    ¬ G7optional (writerView (peer 0) false) atomic := by
+  exact ⟨fun h => (by decide : (⟨⟨0⟩, ⟨0⟩, ⟨0⟩, ⟨1⟩⟩ : Peer) ≠ peer 0)
+    (writerRequired _ _ h).1,fun h => Bool.false_ne_true (writerRequired _ _ h).2⟩
+
+end CredentialControls
+
 end Statements

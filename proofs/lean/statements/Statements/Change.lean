@@ -90,8 +90,14 @@ structure CredentialView where
   grantBinding : Grant → Principal × Ctx × Registration
   concludingReceipt : Occurrence → Occurrence
   validatedBytes : Occurrence → RecordId → Bytes
+  /-- Independent bytes from the preceding commit or initial store, never inferred
+  from the post-commit storedBytes observation. -/
+  priorBytes : Index → Slot → Bytes
   storedBytes : Index → Slot → Bytes
   validatedCredentialId : Occurrence → ObjectRef
+  /-- Independent identifier from the preceding commit or initial store, never
+  inferred from the post-commit bytes or installed identifier. -/
+  priorCredentialId : Index → Slot → ObjectRef
   installedCredentialId : Index → Slot → ObjectRef
   validRegistration : Index → Peer → Prop
   seenGeneration : Index → Slot → Generation → Prop
@@ -389,6 +395,13 @@ def G7a :=
   (∀ i id x, CommitAt v t i id x →
     (∃ w, v.change.writeAt i w x) ∧ CommitChecks v t i id x)
 
+theorem writerCommit (all : G7a v t) {i w x} (hw : v.change.writeAt i w x)
+    (honest : v.change.honest i x.peer) :
+    ∃ id, CommitAt v t i id x ∧ CommitChecks v t i id x := by
+  obtain ⟨id,he⟩ := (all.2.1 i w x honest hw).1
+  have hc : CommitAt v t i id x := ⟨honest,he⟩
+  exact ⟨id,hc,(all.2.2.2 i id x hc).2⟩
+
 def FailedAt (i : Index) (id : Occurrence) (p : Peer) (s : Slot) (r : Run)
     (k : ChangeKind) (out : Outcome) :=
   v.change.honest i p ∧ out ≠ .success ∧ Has t i id (.ChangeClosed p s r k out)
@@ -406,7 +419,14 @@ def G7optional :=
     ¬ v.change.replacementPower id ∧
     match l with
     | .revoke peer _ => ∀ j, i ≤ j → ¬ v.change.eligibleAfter j peer
-    | _ => (v.change.after i s).map Prod.fst = (v.change.before i s).map Prod.fst
+    | _ =>
+      (v.change.otherCause i s ∧ v.change.otherAuthorized i s ∧
+        ∃ w x, w ≠ id ∧ v.change.writeAt i w x ∧ x.slot = s ∧
+          v.change.honest i x.peer ∧ v.change.authorizedAtCommit i x.auth) ∨
+      (v.change.after i s = v.change.before i s ∧
+        (∀ g r, v.change.before i s = some (g, r) →
+          v.change.storedBytes i s = v.change.priorBytes i s ∧
+          v.change.installedCredentialId i s = v.change.priorCredentialId i s))
 
 /-- The receiving context is supplied independently of the payload peer. -/
 def boundPeer : Event → Option Peer
@@ -632,6 +652,91 @@ theorem singleCompletion (rx : Occurrence) (i j : Index)
     (hi : v.suite.completed i rx) (hj : v.suite.completed j rx) : i = j :=
   Option.some.inj (hi.symm.trans hj)
 
+/-! Symbolic consequences of the W1.9 projections. The local and trusted
+inputs are kept separate from observed resolutions, checks and writes. -/
+theorem roleCoverage {i id rx e role}
+    (g : G9 v t) (event : Has t i id e) (link : acceptanceRx v.suite id e = some rx)
+    (trusted : TrustedStage v i rx)
+    (need : role ∈ rolesAt v.suite i (v.suite.selected i rx) (stage e)) :
+    let s := v.suite.selected i rx
+    RoleValid v i rx s role ∧
+    ∃ j check suite, j ≤ i ∧ v.suite.actual rx role = some suite ∧
+      v.suite.expected i s role = some suite ∧
+      Has t j check (.SuiteChecked rx s.version role suite suite true) := by
+  obtain ⟨_,valid,logged⟩ := (g i id rx e event link trusted).2
+  have good := valid.2.2.2 role need
+  obtain ⟨j,oid,suite,le,expected,recorded⟩ := logged role need
+  obtain ⟨other,same,_,actual,_⟩ := good
+  have eq := Option.some.inj (same.symm.trans expected)
+  subst other
+  exact ⟨valid.2.2.2 role need,j,oid,suite,le,actual,expected,recorded⟩
+
+/-- Missing earlier evidence survives later rotation, even when the last
+stage would pass on its own. RejectedOnly excludes dispatch at any index. -/
+theorem omittedStage {i j rx st role}
+    (g : G9reject v t) (done : v.suite.completed i rx) (received : Received t rx i)
+    (trusted : TrustedStage v i rx) (le : j ≤ i) (attempt : v.suite.attempted j rx st)
+    (thenTrusted : TrustedStage v j rx)
+    (need : role ∈ rolesAt v.suite j (v.suite.selected j rx) st)
+    (absent : ∀ k oid suite, k ≤ j →
+      v.suite.expected j (v.suite.selected j rx) role = some suite →
+      ¬ Has t k oid (.SuiteChecked rx (v.suite.selected j rx).version role suite suite true)) :
+    RejectedOnly v t i rx ∧ ∀ k, v.suite.completed k rx → k = i := by
+  have missing : ¬ Checked v t j rx st := by
+    intro checked
+    obtain ⟨k,oid,suite,before,exp,event⟩ := checked.2.2 role need
+    exact absent k oid suite before exp event
+  exact ⟨g.2 i rx ⟨done,received,trusted,.inr ⟨j,st,le,attempt,thenTrusted,missing⟩⟩,
+    fun k hk => singleCompletion v rx k i hk done⟩
+
+theorem scopedResolution {a : IsolationView} {id l k}
+    (checks : LookupChecks a id l) (call : a.invoked id k) :
+    k.ctx = l.peer.ctx ∧ k.reg = l.peer.reg ∧
+    ∃ r, a.resolved id k r ∧ r.ctx = k.ctx ∧ r.reg = k.reg ∧
+      a.configuredResult l k r.value ∧
+      (a.functional l k.family → ∀ other, a.resolved id k other → other = r) := by
+  obtain ⟨ctx,reg,r,res⟩ := checks.2.1 k ((checks.1 k).mp call)
+  obtain ⟨_,c,d,good,unique⟩ := checks.2.2 k r res
+  exact ⟨ctx,reg,r,res,c.trans ctx.symm,d.trans reg.symm,good,unique⟩
+
+theorem admissionFrame {a : IsolationView} {i id c reg peer action src ok reported}
+    (checks : EffectChecks a t i id c reg)
+    (event : Has t i id (.PolicyApplied peer action src ok reported))
+    (admission : a.isAdmission action) :
+    (∀ s, s ∈ reported ↔ a.affectedSession id s) ∧
+    (∀ s, (ok = false ∨ s.ctx ≠ c ∨ ¬ a.mayDisplace i peer s ∨
+      s ∉ a.admissionScope i peer action src) →
+      (∀ b, ¬ Has t i src (.SessionCreated s b)) →
+      ¬ a.affectedSession id s ∧ a.sessionState id s false = a.sessionState id s true) := by
+  obtain ⟨_,_,commit,report,writes,refused⟩ := checks.2 peer action src ok reported event admission
+  refine ⟨fun s => (report s).trans (writes s).symm,?_⟩
+  intro s outside old
+  have absent : ¬ a.affectedSession id s := by
+    intro written
+    obtain ⟨yes,ctx,may,scope⟩ := (writes s).mp written
+    rcases outside with no | outsideCtx | denied | excluded
+    · exact Bool.false_ne_true (no.symm.trans yes)
+    · exact outsideCtx ctx
+    · exact denied may
+    · exact excluded scope
+  refine ⟨absent,?_⟩
+  cases h : ok with
+  | false => exact refused h s
+  | true =>
+    obtain ⟨fresh,b,created,_,_,_,frame⟩ := commit h
+    apply frame s _ (fun p => absent ((writes s).mpr p))
+    intro eq
+    subst fresh
+    exact old b created
+
+theorem revocationFrame {a : IsolationView} {i id c reg peer auth r}
+    (checks : EffectChecks a t i id c reg)
+    (event : Has t i id (.ClientRevoked peer auth)) (other : r ≠ reg) :
+    ¬ a.affectedRegistration id r ∧ a.registrationState id r false = a.registrationState id r true := by
+  obtain ⟨_,_,_,same,writes,frame⟩ := checks.1 peer auth event
+  have ne : r ≠ peer.reg := fun eq => other (eq.trans same)
+  exact ⟨fun affected => ne ((writes r).mp affected),frame r ne⟩
+
 def Goals := G7a v t ∧ G7b v t ∧ G7optional v t ∧ G8a v t ∧ G8b v t ∧ G9 v t ∧ G9reject v t
 
 namespace Witness
@@ -694,8 +799,10 @@ def credential (f : Factor) (k : ChangeKind) (commit : Bool) : CredentialView wh
   grantBinding _ := (⟨0⟩, ⟨0⟩, ⟨0⟩)
   concludingReceipt _ := ⟨4⟩
   validatedBytes _ _ := ⟨[9]⟩
+  priorBytes _ _ := ⟨[9]⟩
   storedBytes _ _ := ⟨[9]⟩
   validatedCredentialId _ := ⟨12⟩
+  priorCredentialId _ _ := ⟨12⟩
   installedCredentialId _ _ := ⟨12⟩
   permanentBlock _ sub := k = .recovery ∧ sub = subject f
   seenGeneration _ s g := s = slot f ∧ old k = some g
