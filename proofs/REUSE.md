@@ -279,3 +279,9 @@ Search before new proofs on `ae42e4c` for serialized handler writes, delivery hi
 - Searched Kestrel and Community Books for prefix, subsequence, deduction and privacy support. The list prefix and subsequence books do not implement per-owner indices. Use existing ACL2 list recursion and the model's trace and frame lemmas.
 - Checked the [W1.1 survey](report/reuse/W1.1-reuse.md) and [W3.1 inventory](report/reuse/W3.1-dsym-reuse.md) for Cryptis OPAQUE and WebAuthn. Neither surveyed result supplies a WSCA application handoff or the R2PS observer projection.
 - Reuse Package C's G3 publication, G4 consumption and G6 role results, W5.10a's serialized policy, and the certified handler reply, dispatch and client facts. Keep actual output production independent of secrecy conclusions.
+
+## 2026-12-13 · W5.10c slice C3
+
+- Searched VCVio and its dependencies for paired worlds and indistinguishability, and LeanDY and DyLean for attacker knowledge. Perfect secrecy and symbolic closures lack the candidate's session, delivery and provider observations.
+- Searched Kestrel and Community Books projects for key inventories, erasure and paired worlds. No matching adapter surfaced. The [published model survey](report/reuse/W1.1-reuse.md) records Cryptis OPAQUE's different disclosure game.
+- Reuse the full W5.10b transition function and plan inputs, Package C, Phase 4 P producers, per-cut frame, cleanup, P2 boundary and role lemmas. Check the actual rows independently of the earlier classifications. Use the existing Privacy predicates on the Lean side.

@@ -1,0 +1,105 @@
+; W5.10c C3. Interpret complete CX verified terms at the existing
+; Package C interface. An opaque handle embeds the entire factor root.
+; Service data is an atom scoped by its fresh input, not a row number.
+(in-package "ACL2")
+(include-book "device")
+(include-book "../w510b/export")
+
+(defun c3-root (w) (list :opaque :root (cadr (cadr (cadr w)))))
+(defun c3-key (w)
+  (if (eq (caadr w) :dir) (mi-cek (c3-root w)) (cadr w)))
+(defun c3-field (w)
+  (let* ((body (caddr w)) (data (nth 6 body)))
+    (if (eq (nth 4 body) :request) (nth 5 (car data)) (cadr data))))
+(defun c3-datum (w) (list :opaque :data (c3-field w)))
+(defun c3-seal (w)
+  (let* ((body (caddr w)) (kind (nth 4 body))
+         (signer (list (if (eq kind :request) :csk :ssk) (cadr body)))
+         (signed (list :pair (list :opaque :input body) (c3-datum w))))
+    (dy-seal (c3-key w) (list :iv-ref (if (eq kind :request) :request :reply) (caddr (nth 5 body))) (car w)
+             (dy-sign signer signed))))
+; IV references are symbolic occurrence handles. The verified CX input
+; has no physical IV. Header and occurrence are public separately.
+(defun c3-wire (w)
+  (if w (list (sp-pub (list :header (car w)))
+              (sp-pub (nth 3 (c3-seal w))) (c3-seal w)) nil))
+(defun c3-row (r)
+  (let* ((p (nth 8 r)) (a (nth 11 r)) (x (cadddr r)) (now (nth 4 r))
+         (policy (and x (pv-policy (caddr r) x now (nth 5 r)))))
+    (append (list (sp-pub (list :at (cadr r) now (nth 6 p))))
+            (c3-wire (car p))
+            (and x (list policy))
+            (list (sp-pub (list :reply (if a t nil) (caddr a))))
+            (c3-wire (car a)))))
+(defun c3-visible (rs)
+  (if (atom rs) nil (append (c3-row (car rs)) (c3-visible (cdr rs)))))
+(defun c3-setup ()
+  (pv-run (c3d-inputs (c3d-prefix *wb-slots*)) *wb-empty*))
+(defun c3-tape (rs)
+  (pp-effects (reverse (append (c3-setup) (c3-visible rs)))))
+(defun c3-policy (rs)
+  (if (atom rs) nil
+    (let ((r (car rs)))
+      (append (and (cadddr r) (list (list :policy (caddr r) (cadddr r) (nth 4 r))))
+              (c3-policy (cdr rs))))))
+(defun c3-policy-rows (rs)
+  (if (atom rs) nil
+    (let ((r (car rs)))
+      (append (and (cadddr r) (list (pv-policy (caddr r) (cadddr r) (nth 4 r) (nth 5 r))))
+              (c3-policy-rows (cdr rs))))))
+(defun c3-sources (rs db)
+  (let* ((commands (c3-policy rs)) (ys (pp-project commands nil db nil nil nil))
+         (ps (c3-policy-rows rs)) (tape (c3-tape rs)))
+    (and (equal db (j-exec (c3d-inputs (c3d-prefix *wb-slots*)) *wb-empty*))
+         (equal (len (c3-setup)) 12)
+         (equal (strip-cdrs commands) (wb-inputs rs))
+         (pp-inputs commands) (p4g-checked t nil ys)
+         (equal (reverse ps) (p4g-lane :effect ys))
+         (equal ps (pv-run (wb-inputs rs) db))
+         (subsetp-equal ps (c3-visible rs))
+         (p4g-admitted t nil tape)
+         (equal (p4g-view nil nil tape)
+                (append (reverse (append (c3-setup) (c3-visible rs))) (p4g-view nil nil nil))))))
+; PP supplies the policy projection only. The actual CX terms above
+; enter the augmented schedule, which is checked separately below.
+(defthm c3-policy-cuts
+  (let* ((xs (c3-policy rs)) (ys (pp-project xs nil db nil nil nil))
+         (cut (nthcdr i ys)))
+    (implies (c3-sources rs db)
+             (and (p4g-admitted t nil ys)
+                  (iff (derivable-p target (p4g-view nil nil cut))
+                       (derivable-p target (p4g-frame nil nil cut))))))
+  :hints (("Goal" :use ((:instance pp-g3s (xs (c3-policy rs))
+                          (prior nil) (st nil) (d nil) (a nil) (dedicated nil)
+                          (fix t) (cfg nil) (sid nil) (ans nil) (data nil)))
+           :in-theory (disable c3-policy pp-inputs pp-project p4g-checked
+             p4g-admitted p4g-view p4g-frame derivable-p c3-policy-rows j-exec c3-setup
+             c3-tape c3-visible wb-inputs pv-run p4g-lane)))
+  :rule-classes nil)
+
+; A finite calculation on every actual observation prefix. No premise
+; about secrecy appears in tape construction or producer admission.
+(defun c3-scan (x tape)
+  (and (not (ds-check x (p4g-frame nil nil tape)))
+       (or (atom tape) (c3-scan x (cdr tape)))))
+(local (in-theory (disable p4g-frame ds-check p4g-view p4g-admitted
+                           derivable-p dy-derives ds-derives dy-old)))
+(defthm c3-scan-at
+  (implies (and (true-listp tape) (c3-scan x tape))
+           (not (ds-check x (p4g-frame nil nil (nthcdr i tape)))))
+  :hints (("Goal" :in-theory (enable nthcdr) :induct (nthcdr i tape) :expand ((c3-scan x tape)))))
+(defun c3-result (x tape)
+  (and (true-listp tape) (dy-old x) (p4g-admitted t nil tape)
+       (c3-scan x tape)))
+(defthm c3-at-every-cut
+  (implies (c3-result x tape)
+           (let* ((cut (nthcdr i tape)) (v (p4g-view nil nil cut)))
+             (and (not (dy-derives x v))
+                  (not (derivable-p x v))
+                  (not (ds-derives x (p4g-frame nil nil cut))))))
+  :hints (("Goal" :use (c3-scan-at
+                  (:instance p4g-deduction (s nil) (prior nil) (xs (nthcdr i tape)))
+                  (:instance p4g-correspondence (fix t) (cfg nil)
+                    (s nil) (prior nil) (xs tape)))
+           :in-theory (disable c3-scan-at c3-scan)))
+  :rule-classes nil)
