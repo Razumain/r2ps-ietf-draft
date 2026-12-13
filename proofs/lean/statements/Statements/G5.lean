@@ -108,7 +108,6 @@ def ownedRow (t : History) (s : Subject) (r : Row) : Bool :=
 
 def owned (t : History) (s : Subject) : Bool := t.rows.all (ownedRow t s)
 
-
 /-- One completion row per subject and commit. Per-slot serialization and
     observation completeness have to justify this condition in an adapter. -/
 def UniqueCompletion (t : History) (s : Subject) : Prop :=
@@ -148,6 +147,22 @@ theorem activeAfter_count (t : History) (s : Subject) (i : Index)
     simpa [List.filter_map, Function.comp_def] using nd
   unfold activeAfter
   rw [← List.filter_filter, eraseDups_of_nodup filtered, List.length_map]
+
+/-- The active interval just before a successor commit is the interval
+    at the preceding whole commit, even if that index has no observations. -/
+theorem activeBefore_at_previous_index (t : History) (s : Subject) (i : Nat) :
+    activeBefore t s ⟨i + 1⟩ = activeAfter (through t ⟨i⟩) s ⟨i⟩ := by
+  have same : (t.rows.filter fun row => decide (row.idx < ⟨i + 1⟩) && closesRow s row) =
+      ((through t ⟨i⟩).rows.filter fun row => decide (row.idx ≤ ⟨i⟩) && closesRow s row) := by
+    unfold through
+    rw [List.filter_filter]
+    apply List.filter_congr
+    intro row _
+    change (decide (row.idx.val < i + 1) && closesRow s row) =
+      ((decide (row.idx.val ≤ i) && closesRow s row) && decide (row.idx.val ≤ i))
+    simp only [Nat.lt_succ_iff]
+    cases (decide (row.idx.val ≤ i)) <;> simp
+  simp only [activeBefore, activeAfter, same]
 
 theorem owned_reservation {t : History} {s : Subject} {i : Index} {o : Occurrence}
     {ch : Charge} {a b : Count} (valid : owned t s = true)
@@ -212,34 +227,248 @@ def derivedReservations (t : History) (s : Subject) (a : Interval) : List Charge
       if ch.subject == s && activeBefore t s row.idx == a then some ch else none
     | _ => none).eraseDups
 
+theorem filterMap_eq_of_mem_eq {xs : List α} {f g : α → Option β}
+    (align : ∀ x ∈ xs, f x = g x) : xs.filterMap f = xs.filterMap g := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    simp only [List.filterMap_cons]
+    rw [align x (by simp), ih (fun y mem => align y (List.mem_cons_of_mem _ mem))]
+
 theorem reserved_eq_derived (t : History) (s : Subject) (a : Interval)
     (valid : owned t s = true) : reserved t s a = derivedReservations t s a := by
   unfold reserved derivedReservations
   congr 1
-  suffices congrOn : ∀ (xs : List Row), (∀ row ∈ xs, row ∈ t.rows) →
-      (xs.filterMap fun row => match row.event with
-        | .AttemptReserved ch _ _ => if ch.subject == s && ch.interval == a then some ch else none
-        | _ => none) =
-      (xs.filterMap fun row => match row.event with
-        | .AttemptReserved ch _ _ =>
-          if ch.subject == s && activeBefore t s row.idx == a then some ch else none
-        | _ => none) from congrOn _ (fun _ mem => mem)
-  intro xs
-  induction xs with
-  | nil => intro _; rfl
-  | cons row xs ih =>
-    intro included
-    simp only [List.filterMap_cons]
-    rw [ih (fun r mem => included r (List.mem_cons_of_mem _ mem))]
-    have head : row ∈ t.rows := included row (by simp)
-    obtain ⟨idx, id, event⟩ := row
-    cases event <;> try rfl
-    rename_i ch before after
-    by_cases subject : ch.subject = s
-    · have eq := (owned_reservation valid (show Has t idx id (.AttemptReserved ch before after)
-        from head) subject).1
-      simp [eq]
-    · simp [beq_iff_eq, subject]
+  apply filterMap_eq_of_mem_eq
+  intro row mem
+  obtain ⟨idx, id, event⟩ := row
+  cases event <;> try rfl
+  rename_i ch before after
+  by_cases subject : ch.subject = s
+  · have eq := (owned_reservation valid (show Has t idx id (.AttemptReserved ch before after)
+      from mem) subject).1
+    simp [eq]
+  · simp [beq_iff_eq, subject]
+
+/-- Testing for no completion at or after the operation's commit is the
+    time-indexed form of the ACL2 scan up to the latest success. -/
+def sinceLatestCompletion (t : History) (s : Subject) (i : Index) : Bool :=
+  !(t.rows.any fun row => closesRow s row && !decide (row.idx < i))
+
+theorem activeBefore_eq_activeAfter_iff {t : History} {s : Subject} {i u : Index}
+    (serialized : UniqueCompletion t s) (bounded : ∀ row ∈ t.rows, row.idx ≤ u) :
+    activeBefore t s i = activeAfter t s u ↔ sinceLatestCompletion t s i = true := by
+  have within : (t.rows.filter fun row => decide (row.idx ≤ u) && closesRow s row) =
+      t.rows.filter (closesRow s) := by
+    apply List.filter_congr
+    intro row mem
+    simp [bounded row mem]
+  constructor <;> intro given
+  · have counts := congrArg Interval.val given
+    rw [activeBefore_count _ _ _ serialized, activeAfter_count _ _ _ serialized,
+      within, ← List.filter_filter] at counts
+    have old := List.length_filter_eq_length_iff.mp counts
+    simp only [sinceLatestCompletion, Bool.not_eq_true', List.any_eq_false,
+      Bool.and_eq_true, Bool.not_eq_true', decide_eq_false_iff_not]
+    intro row mem both
+    have strictlyEarlier : row.idx < i :=
+      of_decide_eq_true (old row (List.mem_filter.mpr ⟨mem, both.1⟩))
+    exact both.2 strictlyEarlier
+  · have allOld : ∀ row ∈ t.rows.filter (closesRow s), decide (row.idx < i) = true := by
+      intro row mem
+      obtain ⟨observed, closes⟩ := List.mem_filter.mp mem
+      have noneLater : (t.rows.any fun row => closesRow s row && !decide (row.idx < i)) = false :=
+        by simpa only [sinceLatestCompletion, Bool.not_eq_true'] using given
+      by_cases earlier : row.idx < i
+      · simp [earlier]
+      · exact False.elim (List.any_eq_false.mp noneLater row observed (by simp [closes, earlier]))
+    have counts := List.length_filter_eq_length_iff.mpr allOld
+    rw [List.filter_filter] at counts
+    have v : (activeBefore t s i).val = (activeAfter t s u).val := by
+      rwa [activeBefore_count _ _ _ serialized, activeAfter_count _ _ _ serialized, within]
+    exact congrArg Interval.mk v
+
+/-- Event alignment for a single subject at a cut. Newest-first ACL2 success
+    events correspond to completion commits, and the active ACL2 segment
+    corresponds to the scoped reopenings and reservations after the latest
+    completion. Reservations are translated to full Lean charge identities.
+    The projection contains no counter labels. -/
+def CounterCorrespondence (t : History) (s : Subject)
+    (completed : List Index) (reopened : List Index) (charged : List Charge) : Prop :=
+  completed = ((t.rows.filter (closesRow s)).map (·.idx)).reverse ∧
+  reopened = ((t.rows.filter fun row => match row.event with
+    | .BudgetReopened who _ _ _ => who == s && sinceLatestCompletion t s row.idx
+    | _ => false).map (·.idx)).reverse ∧
+  charged = (t.rows.filterMap fun row => match row.event with
+    | .AttemptReserved ch _ _ =>
+      if ch.subject == s && sinceLatestCompletion t s row.idx then some ch else none
+    | _ => none).reverse
+
+/-- The order of the triple is the order in ACL2's wc-tally and wc-public.
+    The ACL2 projection is supplied by the adapter for each cut (represented
+    by nthcdr on the newest-first ACL2 history). Its event alignment, the
+    30A ownership and serialization conditions, and charge uniqueness are
+    premises. The active interval and its two counts are derived. -/
+theorem counters_correspond_at {t : History} {s : Subject} {u : Index}
+    {completed reopened : List Index} {charged : List Charge}
+    (projected : CounterCorrespondence (through t u) s completed reopened charged)
+    (serialized : UniqueCompletion (through t u) s) (valid : owned (through t u) s = true)
+    (distinct : charged.Nodup) :
+    let pre := through t u
+    let current := activeAfter pre s u
+    (current.val, h pre s current, c pre s current) =
+      (completed.length, reopened.length, charged.length) := by
+  dsimp only
+  let pre := through t u
+  let current := activeAfter pre s u
+  change (current.val, h pre s current, c pre s current) = _
+  have bounded : ∀ row ∈ pre.rows, row.idx ≤ u := by
+    intro row mem
+    exact of_decide_eq_true (List.mem_filter.mp mem).2
+  have align (i : Index) : (activeBefore (through t u) s i == current) =
+      sinceLatestCompletion (through t u) s i := by
+    apply Bool.eq_iff_iff.mpr
+    simpa only [beq_iff_eq] using
+      (activeBefore_eq_activeAfter_iff (i := i) serialized bounded)
+  obtain ⟨comp, lift, reserve⟩ := projected
+  have intervals : current.val = completed.length := by
+    rw [show current.val = _ from activeAfter_count _ _ _ serialized, comp]
+    simp only [List.length_reverse, List.length_map]
+    congr 1
+    apply List.filter_congr
+    intro row mem
+    simp [bounded row mem]
+  have lifts : h pre s current = reopened.length := by
+    rw [h_eq_derived _ _ _ valid, lift]
+    simp only [derivedReopenings, List.length_reverse, List.length_map]
+    congr 1
+    apply List.filter_congr
+    intro row _
+    cases row.event <;> simp only [align] <;> rfl
+  have reserves : c pre s current = charged.length := by
+    unfold c
+    rw [reserved_eq_derived _ _ _ valid]
+    have ledger : derivedReservations pre s current = charged.reverse.eraseDups := by
+      unfold derivedReservations
+      rw [reserve, List.reverse_reverse]
+      congr 2
+      funext row
+      have eq : (activeBefore pre s row.idx == current) =
+          sinceLatestCompletion (through t u) s row.idx := align row.idx
+      cases row.event <;> try rfl
+      rw [eq]
+    have nd : charged.reverse.Nodup := by
+      rw [List.nodup_iff_pairwise_ne, List.pairwise_reverse]
+      exact distinct.imp (fun ne eq => ne eq.symm)
+    rw [ledger, eraseDups_of_nodup nd, List.length_reverse]
+  rw [intervals, lifts, reserves]
+
+/-- The modeled charges in the current OA segment, obtained by matching
+    the full charge identity to an observed reservation. -/
+def reservationInCurrentInterval (t : History) (s : Subject) (ch : Charge) : Bool :=
+  t.rows.any fun row => match row.event with
+    | .AttemptReserved charge _ _ => charge == ch && sinceLatestCompletion t s row.idx
+    | _ => false
+
+/-- Distinct released pairs from the current segment in newest-first order.
+    A redelivery maps to the release's original pair. The adapter supplies the
+    ACL2 ticket and result translation and its scope. -/
+def ReleaseCorrespondence (t : History) (s : Subject) (outputs : List (Charge × Term)) : Prop :=
+  outputs = ((t.rows.filterMap fun row => match row.event with
+    | .EvaluationReleased ch out =>
+      if ch.subject == s && reservationInCurrentInterval t s ch then some (ch, out) else none
+    | _ => none).eraseDups).reverse
+
+theorem releases_correspond_at {p : Policy} {t : History} {s : Subject} {u : Index}
+    {outputs : List (Charge × Term)}
+    (projected : ReleaseCorrespondence (through t u) s outputs)
+    (serialized : UniqueCompletion (through t u) s) (valid : owned (through t u) s = true)
+    (associated : Associated p (through t u) s) :
+    let pre := through t u
+    r pre s (activeAfter pre s u) = outputs.length := by
+  dsimp only
+  let pre := through t u
+  let current := activeAfter pre s u
+  change r pre s current = _
+  have bounded : ∀ row ∈ pre.rows, row.idx ≤ u := by
+    intro row mem
+    exact of_decide_eq_true (List.mem_filter.mp mem).2
+  have align (ch : Charge) (j : Index) (oid : Occurrence) (a b : Count)
+      (scopedCharge : ch.subject = s) (observed : Has pre j oid (.AttemptReserved ch a b)) :
+      ch.interval = current ↔ sinceLatestCompletion pre s j = true := by
+    rw [(owned_reservation valid observed scopedCharge).1]
+    exact activeBefore_eq_activeAfter_iff serialized bounded
+  change outputs = ((pre.rows.filterMap _).eraseDups).reverse at projected
+  unfold r released
+  rw [projected, List.length_reverse]
+  congr 2
+  apply filterMap_eq_of_mem_eq
+  intro row mem
+  obtain ⟨i, id, event⟩ := row
+  cases event <;> try rfl
+  rename_i ch out
+  by_cases subject : ch.subject = s
+  · have releaseRow : Has pre i id (.EvaluationReleased ch out) := mem
+    have same : (ch.interval == current) = reservationInCurrentInterval pre s ch := by
+      apply Bool.eq_iff_iff.mpr
+      simp only [beq_iff_eq, reservationInCurrentInterval, List.any_eq_true]
+      constructor
+      · intro sameInterval
+        obtain ⟨j, oid, a, b, _, reserved, _⟩ :=
+          release_owned_reservation associated valid releaseRow subject
+        exact ⟨⟨j, oid, .AttemptReserved ch a b⟩, reserved, by
+          simp [(align ch j oid a b subject reserved).mp sameInterval]⟩
+      · rintro ⟨⟨j, oid, event⟩, seen, chosen⟩
+        cases event <;> try contradiction
+        rename_i charged a b
+        have both : charged = ch ∧ sinceLatestCompletion pre s j = true := by
+          simpa [beq_iff_eq, Bool.and_eq_true] using chosen
+        obtain ⟨rfl, currentCharge⟩ := both
+        exact (align _ _ _ _ _ subject seen).mpr currentCharge
+    change (if ch.subject == s && ch.interval == current then some (ch, out) else none) =
+      (if ch.subject == s && reservationInCurrentInterval pre s ch then some (ch, out) else none)
+    rw [same]
+  · have different : (ch.subject == s) = false := by simp [subject]
+    simp [different]
+
+/-- The accounting subject of a row that changes a derived G5o count. -/
+def counterSubject : Event → Option Subject
+  | .FactorCompleted who _ _ _ | .BudgetReopened who _ _ _ => some who
+  | .AttemptReserved ch _ _ | .EvaluationReleased ch _ => some ch.subject
+  | _ => none
+
+/-- An unrelated slot or generation can advance independently, even within
+    the same commit. A block, disclosure or generation-change notice is
+    likewise neutral for the old subject's derived accounting counts. -/
+theorem counters_append_neutral {t : History} {s : Subject} {row : Row}
+    (other : counterSubject row.event ≠ some s) (i : Index) (a : Interval) :
+    let next : History := ⟨t.rows ++ [row]⟩
+    activeBefore next s i = activeBefore t s i ∧ activeAfter next s i = activeAfter t s i ∧
+      c next s a = c t s a ∧ r next s a = r t s a ∧ h next s a = h t s a := by
+  obtain ⟨idx, id, event⟩ := row
+  cases event <;> simp_all [counterSubject, activeBefore, activeAfter, closesRow,
+    c, r, h, reserved, released, List.filter_append, List.filterMap_append]
+
+/-- A freshly installed subject has no previous accounting effects for
+    its generation, regardless of earlier events for the same slot. -/
+theorem fresh_generation_counters {t : History} {s : Subject}
+    (fresh : ∀ row ∈ t.rows, counterSubject row.event ≠ some s) (i : Index) :
+    activeAfter t s i = ⟨0⟩ ∧ c t s ⟨0⟩ = 0 ∧ r t s ⟨0⟩ = 0 ∧ h t s ⟨0⟩ = 0 := by
+  have empty (rev : List Row) (included : ∀ row ∈ rev, row ∈ t.rows) :
+      activeAfter (⟨rev.reverse⟩ : History) s i = ⟨0⟩ ∧ c (⟨rev.reverse⟩ : History) s ⟨0⟩ = 0 ∧
+        r (⟨rev.reverse⟩ : History) s ⟨0⟩ = 0 ∧ h (⟨rev.reverse⟩ : History) s ⟨0⟩ = 0 := by
+    induction rev with
+    | nil => exact ⟨rfl, rfl, rfl, rfl⟩
+    | cons row xs ih =>
+      have tail := ih (fun r mem => included r (List.mem_cons_of_mem _ mem))
+      have neutral := counters_append_neutral (t := (⟨xs.reverse⟩ : History))
+        (fresh row (included row (by simp))) i ⟨0⟩
+      simp only [List.reverse_cons]
+      exact ⟨neutral.2.1.trans tail.1, neutral.2.2.1.trans tail.2.1,
+        neutral.2.2.2.1.trans tail.2.2.1, neutral.2.2.2.2.trans tail.2.2.2⟩
+  have result := empty t.rows.reverse (fun _ mem => List.mem_reverse.mp mem)
+  cases t
+  simpa only [List.reverse_reverse] using result
 
 /-- G5o: accounting is not stopped at an unauthorized authentication or a
     factor disclosure. The adapter supplies the scope of honest enforcement.
@@ -330,7 +559,6 @@ def measured (p : Policy) (s : Subject) (t : History) (horizon : Index) : Histor
   ⟨t.rows.filter fun row => decide (row.idx ≤ horizon) &&
     !(t.rows.any fun other => decide (other.idx < row.idx) && stops p t s other)⟩
 
-
 theorem db_disclosure_of_class {p : Policy} {s : Subject} {ctx : Ctx} {snapshot : Finset Term}
     {kind : SnapshotClass} (affected : p.obs.exposure s ctx snapshot = some kind) :
     disclosure p s (.DBLeak ctx snapshot) = true := by
@@ -366,6 +594,12 @@ theorem db_disclosure_stops {p : Policy} {s : Subject} {t : History} {row : Row}
     stops p t s row = true := by
   simp [stops, observed, db_disclosure_of_class affected]
 
+theorem generation_change_stops {p : Policy} {t : History} {s : Subject} {row : Row}
+    {run : Run} {kind : ChangeKind} {next : Generation} {record : RecordId} {auth : Authority}
+    (observed : row.event = .GenerationChange s.peer s.slot run kind
+      (some s.generation) next record auth) : stops p t s row = true := by
+  simp [stops, observed]
+
 theorem uncharged_stops {p : Policy} {t : History} {s : Subject} {row : Row}
     (uncharged : p.obs.unchargedInstalled t s row = true) :
     stops p t s row = true := by
@@ -381,7 +615,6 @@ theorem uncharged_violates_accounting {p : Policy} {t : History} {s : Subject}
   have charged := (holds s isOpaque enabled u integrity).1.1 row observed
   rw [uncharged] at charged
   contradiction
-
 
 def authorizedCompletion (p : Policy) (s : Subject) (row : Row) : Bool :=
   match row.event with
@@ -493,7 +726,6 @@ theorem authorized_count_at_success {p : Policy} {s : Subject} {t : History}
 def Budgeted (p : Policy) (s : Subject) (t : History) (H J : Nat) : Prop :=
   (∀ a, h t s a ≤ H) ∧
   1 + (t.rows.filter (authorizedCompletion p s)).length ≤ J
-
 
 theorem budgeted_without_success {p : Policy} {s : Subject} {t : History}
     {horizon : Index} {H J : Nat} (serialized : UniqueCompletion t s)
