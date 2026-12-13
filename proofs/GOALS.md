@@ -960,7 +960,7 @@ Use `git show <pin>:proofs/report/certification/<file>` for the following report
 | D536 | 536 | text | D | G3 C6 | trust | Separately defined agreement conflicts with L595–598 scope. Gap 11. |
 | R540.1 | 540 | MUST | B | G2 | goal | FIDO2 create_session in 1FA. |
 | D542 | 542-544 | text | B | G1 C6 | goal | Two exchanges for challenge, assertion and session-key establishment. |
-| D553 | 553 | text | B | unassigned | open | Challenge request is null here, object in L548. Review T1. |
+| D553 | 553 | text | B | G1 G2 W6.6 W7.5 (17) | open | Challenge request is null here, object in L548. Review T1. |
 | D555 | 555-566 | text | B | G1 PI-F1 W0 | goal | Response includes base64 challenge at least 16 bytes, opaque token and user_verification. Echo the token. |
 | R567.1 | 567 | MUST | S | G1 G5 PI-F1 | goal | Require UV. |
 | R569.1 | 569 | MUST | S | G1 C3 PI-F1 | goal | Protect challenge, iat, client_id and context with server-only authenticated encryption. Validate issuance and binding. |
@@ -975,8 +975,8 @@ Use `git show <pin>:proofs/report/certification/<file>` for the following report
 | R604.1 | 604 | MUST | B | G7 A3b | goal | Require authorization at finalize. |
 | R604.2 | 604 | MAY | B | G7 A3b | goal | Also allow authorization at challenge. |
 | D606 | 606-610 | text | B | G7 C6 | goal | Run two-round credential creation. Bind the registered credential to the client within context. |
-| R619.1 | 619 | MAY | B | unassigned | open | Capabilities or preferences permitted, otherwise null. L614 requires an object. Review T2. |
-| D621 | 621 | text | D | unassigned | open | Capability schema decision belongs to T2. |
+| R619.1 | 619 | MAY | B | G7 W6.6 W7.5 (18) | open | Capabilities or preferences permitted, otherwise null. L614 requires an object. Review T2. |
+| D621 | 621 | text | D | G7 W6.6 W7.5 (18) | open | Capability schema decision belongs to T2. |
 | D623 | 623-627 | text | S | G7 C1 W0 | goal | Registration challenge response with base64 challenge of at least 16 bytes. |
 | D631 | 631-637 | text | B | G7 W0 W6.7 | goal | Finalize credential_id, attestation_object and client_data as base64 values. |
 | R641.1 | 641 | MUST | S | G7 W6.7 C6 | goal | Perform WebAuthn attestation validation at finalize. |
@@ -1070,11 +1070,11 @@ Use the presence definitions R368.1–R371.1 with the failure override D373. A r
 | T502 | OPAQUE registration | evaluate · Response · Registration response as Base64 encoded string | B | W6.6 G7 C5 J0 | goal |
 | T503 | OPAQUE registration | finalize · Request · Registration record as Base64 encoded string | B | W6.6 G7 C5 J0 | goal |
 | T504 | OPAQUE registration | finalize · Response · null | B | W6.6 G7 C5 J0 | goal |
-| T548 | FIDO2 session | challenge · Request · Authentication challenge request as JSON object · T1 | B | unassigned | open |
+| T548 | FIDO2 session | challenge · Request · Authentication challenge request as JSON object · T1 | B | G1 G2 W6.6 W7.5 (17) | open |
 | T549 | FIDO2 session | challenge · Response · Authentication challenge response as JSON object | B | W6.6 G1 C6 J0 | goal |
 | T550 | FIDO2 session | finalize · Request · Authentication finalize request as JSON object | B | W6.6 G1 C6 J0 | goal |
 | T551 | FIDO2 session | finalize · Response · Authentication finalize response as JSON object | B | W6.6 G1 C6 J0 | goal |
-| T614 | FIDO2 registration | challenge · Request · Registration challenge request as JSON object · T2 | B | unassigned | open |
+| T614 | FIDO2 registration | challenge · Request · Registration challenge request as JSON object · T2 | B | G7 W6.6 W7.5 (18) | open |
 | T615 | FIDO2 registration | challenge · Response · Registration challenge response as JSON object | B | W6.6 G7 C6 J0 | goal |
 | T616 | FIDO2 registration | finalize · Request · Registration finalize request as JSON object | B | W6.6 G7 C6 J0 | goal |
 | T617 | FIDO2 registration | finalize · Response · null | B | W6.6 G7 C6 J0 | goal |
@@ -1152,9 +1152,9 @@ These are section-level contracts for the paths R2PS invokes. They include condi
 | K01 | 5869 §§2–3 | 329,598,705–706 | B | G3 G6 C4 | goal | Specify digest, salt, IKM, extract/expand stages, domain label, info bytes, output size and separation for each selected use. |
 | K02 | 9380 §§3,5,8.2 | 689–704 | C | G6 C4 | goal | Use the stated P-256 random-oracle suite with the profile’s exact input and domain, encodings and point validation. |
 
-### Unassigned interpretations for review
+### Open editorial choices in revision 36
 
-These labels are local to the matrix. No number has been assigned in the live gaps table.
+T1 maps to gap 17 and T2 to gap 18, including update by reference at L658. Both schema choices remain open for the editors. The owner column gives the intended verification route.
 
 | Candidate | Rows | Draft decision needed | Proposed route after clarification |
 | --- | --- | --- | --- |
