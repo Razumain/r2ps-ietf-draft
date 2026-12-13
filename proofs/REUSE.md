@@ -207,3 +207,12 @@ for semantic objects. Kestrel utilities/strings/chars-codes supplies the
 ASCII projections for pkg7. The combined header reader reuses pkg6
 directly. RFC examples and locally derived cases are distinguished in
 each test book.
+
+## 2026-12-13 · Package A, symbolic G5o and G7
+
+Search before new proofs at `382b7e1`. Scope is single-subject interval ownership, measured paths, exposure classes, slot isolation and credential installation.
+
+- Searched the local VCVio sources for credentials and query-bound lemmas. The `SimulateQ` resource lemmas concern query accounting. They do not model installed generations or serialized releases. Defer probability transfer.
+- Searched Community Books filenames for OPAQUE, credentials, ledgers and intervals and inspected Kestrel `lists-light`, maps and alists. The interval library concerns numeric domains. Reuse ACL2 list recursion and existing certified dependencies instead of a new collection library.
+- Compared [LeanDY](https://github.com/SecPriv/leandy), [DyLean](https://github.com/BobDyLean/dylean/tree/066c6f9) and the [pinned trace-library inventory](report/reuse/W3.1-dsym-reuse.md). Searched published symbolic protocol models for OPAQUE and credential changes and consulted the [Cryptis OPAQUE inventory](report/reuse/W1.1-reuse.md). Compromise and trace reasoning are relevant, but the inspected results do not give R2PS charging intervals or the installation transition.
+- Reuse the local `opa-*` ledger, `oa-g5o-at`, `wc-correspondence`, `wc-reopened`, `g7-*` and `g7gen` transition families, plus Lean `G5.activeBefore`, `owned` and `Budgeted`. Keep the actual release and installation observations separate from policy premises. No imported result establishes cross-language correspondence by itself.
