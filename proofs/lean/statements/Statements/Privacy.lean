@@ -1,4 +1,4 @@
-import Statements.Base
+import Statements.Transport
 
 /-!
 W1.8 • G3 and G6. Typed statements over external executions, views,
@@ -152,6 +152,8 @@ structure Symbolic where
   eligibleFactorHistory : Channel → History → Prop
   noExplicitExport : Channel → Term → Prop
   -- L733. Actual wrapping input, session key, export key and optional separate CEK.
+  -- Honesty at the wrapping operation, independent of subsequent compromise.
+  honestWrapAt : Channel → History → Prop
   opaqueWrap : Channel → History → Term → Term → Term → Option Term → Prop
 
 def wrapOK (used session exported : Term) (derived : Option Term) :=
@@ -264,7 +266,7 @@ open Privacy
 contracts quantify over every admitted policy, observer and history. -/
 def G3s (s : Symbolic) (h : History) : Prop :=
   (∀ (x : Channel) used session exported derived, x.mechanism = some .opq →
-    s.opaqueWrap x h used session exported derived → wrapOK used session exported derived) ∧
+    s.honestWrapAt x h → s.opaqueWrap x h used session exported derived → wrapOK used session exported derived) ∧
   ∀ x late kind v born, secretEligible s h x late kind v born →
     ∀ i, born ≤ i → i ≤ x.horizon →
       ¬s.derives (view (s.initial x.observer) x.observer h i) v
@@ -377,8 +379,12 @@ def rolePremises (d : DeviceBound) (s : DeviceScope) (h : History) : Prop :=
   a.protectedTypedOnly s h ∧ a.allCallsAuthorizedAndRecorded s h ∧
   match s.useProfile with
   | .dedicatedB => s.agreementKey ∉ s.aliases ∧ s.key ∉ s.agreementAliases ∧
+      s.aliases.items.all (fun k => !(s.agreementAliases.items.contains k)) = true ∧
       a.independentKeys s
   | .sharedA => s.agreementKey ∈ s.aliases ∧ s.key ∈ s.agreementAliases ∧
+      -- Compare full inventories extensionally. Finset uses list presentations.
+      s.aliases.items.all (fun k => s.agreementAliases.items.contains k) = true ∧
+      s.agreementAliases.items.all (fun k => s.aliases.items.contains k) = true ∧
       a.disjointScopedOneWayKDF s ∧ a.independentInsiderKeys s ∧
       h.rows.all (fun r => decide ((coveredCall d.api s r).length ≤ 1)) = true
 
@@ -700,6 +706,8 @@ def symbolic : Symbolic where
   honestMatchingEstablishment := fun x h => authenticated x h = true
   eligibleFactorHistory := fun _ h => noControl h = true
   noExplicitExport := fun x _ => !(x.recipients.isEmpty) = true
+  honestWrapAt := fun x h => emission x h = true ∧
+    h.rows.any (fun r => r.id == x.send && noControl ⟨h.rows.filter fun a => decide (a.idx ≤ r.idx)⟩) = true
   opaqueWrap := fun x h used session exported derived =>
     authenticated x h = true ∧ used = secret .derivedCek ∧ session = secret .established ∧
     exported = ⟨15⟩ ∧ derived = some (secret .derivedCek)
@@ -992,5 +1000,369 @@ theorem deviceExperimentAntecedent :
   · decide +kernel
 
 end Privacy.Witness
+
+namespace Privacy.PackageC
+
+/- GOALS 710–714, 641–649. The source interface is fixed before deduction.
+The network sees whole wire terms. The adapter supplies the scope of each
+acquired disclosure and the actual further outputs (including policy and
+device outputs). A reference in an event does not expose a secret. -/
+def sourceTerms (wire : Bytes → Term) (acquired : Row → Bool)
+    (outputs : Row → List Term) (r : Row) : List Term :=
+  outputs r ++ match r.event with
+  | .ClientSend _ _ w | .ServerResponseSent _ _ _ w
+  | .RequestReceived _ _ w | .ResponseReceived _ _ w => [wire w]
+  | .DBLeak _ xs | .LongTermExposure _ _ _ xs | .RevealSession _ _ xs =>
+    if acquired r then xs.items else []
+  | _ => []
+
+/-- A proof obligation for the adapter, independent of allowed leakage and
+of the deduction relation. The source occurrence, observer and commit must
+agree. The projection may include additional observations. -/
+def projects (h : History) (o : Observer) (actual : Row → List Term) : Prop :=
+  ∀ r ∈ h.rows, ∀ v ∈ actual r, ∃ id, Has h r.idx id (.Observation o r.id v)
+
+theorem view_member (init : List Term) (h : History) (o : Observer) (i : Index)
+    (v : Term) :
+    v ∈ view init o h i ↔ v ∈ init ∨
+      ∃ j id src, Has h j id (.Observation o src v) ∧ j ≤ i := by
+  unfold view
+  rw [List.mem_append, List.mem_filterMap]
+  apply or_congr_right
+  constructor
+  · rintro ⟨⟨j,id,e⟩,mem,ev⟩
+    cases e <;> simp at ev
+    obtain ⟨⟨rfl,le⟩,rfl⟩ := ev
+    exact ⟨j,id,_,mem,le⟩
+  · rintro ⟨j,id,src,mem,le⟩
+    exact ⟨⟨j,id,.Observation o src v⟩,mem,by simp [le]⟩
+
+theorem projected_through (init : List Term) (h : History) (o : Observer)
+    (actual : Row → List Term) (proj : projects h o actual)
+    (r : Row) (mem : r ∈ h.rows) (v : Term) (out : v ∈ actual r)
+    (i : Index) (le : r.idx ≤ i) : v ∈ view init o h i := by
+  obtain ⟨id,ev⟩ := proj r mem v out
+  exact (view_member ..).mpr (.inr ⟨r.idx,id,r.id,ev,le⟩)
+
+theorem retained (init : List Term) (h : History) (o : Observer)
+    (i j : Index) (le : i ≤ j) (v : Term) (seen : v ∈ view init o h i) :
+    v ∈ view init o h j := by
+  rw [view_member] at seen ⊢
+  rcases seen with old | ⟨k,id,src,ev,lk⟩
+  · exact .inl old
+  · exact .inr ⟨k,id,src,ev,Nat.le_trans lk le⟩
+
+theorem snapshot_visible (s : DeviceScope) (h : History) (leak : disclosedAt s h)
+    (wire : Bytes → Term) (acquired : Row → Bool) (outputs : Row → List Term)
+    (proj : projects h s.observer (sourceTerms wire acquired outputs))
+    (seen : acquired ⟨s.disclosed,s.disclosureId,.DBLeak s.subject.peer.ctx s.snapshot⟩ = true)
+    (x : Term) (member : x ∈ s.snapshot) : x ∈ view s.initial s.observer h s.horizon := by
+  apply projected_through _ _ _ _ proj _ leak.2.2.2 _ _ _ leak.2.2.1
+  exact List.mem_append_right _ (by simpa [seen] using (show x ∈ s.snapshot.items from member))
+
+/- G3f. The original cleanup witness specifies the CEK at both endpoints.
+For 1FA also identify the sender's ephemeral erasure by its own occurrence,
+object, class, key and cutoff. The operation log supplies these inputs.
+No new payload or wire field. The selected OPAQUE branch stays combined. -/
+def sender (x : Channel) :=
+  if x.kind.direction = .request then x.clientEnd else x.serverEnd
+
+def senderErased (x : Channel) (h : History) (l : Cleanup)
+    (obj : ObjectRef) (mat : MaterialClass) (key : KeyRef) (cut : Index) : Prop :=
+  ∃ i id, i ≤ cut ∧ i < l.exposed ∧ id ≠ l.clientObs ∧ id ≠ l.serverObs ∧
+    Has h i id (.Erase (sender x) obj mat (some key))
+
+def endpointEvidence (rules : ScheduleContract)
+    (ephemeral : Channel → History → ObjectRef × MaterialClass × KeyRef × Index) : Prop :=
+  ∀ x h l, x.mode = .one → rules.allRequiredErasures x h l →
+    let (obj,mat,key,cut) := ephemeral x h
+    senderErased x h l obj mat key cut
+
+theorem oneFA_cleanup (rules : ScheduleContract) (tags)
+    (evidence : endpointEvidence rules tags) (x : Channel) (h : History) (l : Cleanup)
+    (one : x.mode = .one) (ok : scheduled rules x h (some l)) :
+    Has h l.clientErase l.clientObs (.Erase x.clientEnd l.object l.material l.key) ∧
+    Has h l.serverErase l.serverObs (.Erase x.serverEnd l.object l.material l.key) ∧
+    (let (obj,mat,key,cut) := tags x h
+     senderErased x h l obj mat key cut) := by
+  have late := ok.2.2.2.2
+  simp only at late
+  exact ⟨late.1.2.1, late.1.2.2.1, evidence x h l one late.2.2.1⟩
+
+theorem combined_only (x : Channel) (h : History) (l : Cleanup) (snap : Finset Term)
+    (kind : l.branch = .opaqueAKE snap) (ok : cleanupOK x h l) :
+    (∃ r ∈ h.rows, r.idx = l.exposed ∧
+      ∃ ep target keys terms, r.event = .LongTermExposure ep target keys terms) ∧
+    ∃ r ∈ h.rows, l.clientErase < r.idx ∧ l.serverErase < r.idx ∧
+      l.completed < r.idx ∧ r.idx ≤ x.horizon ∧ r.event = .DBLeak x.peer.ctx snap := by
+  obtain ⟨_,_,_,_,_,_,_,lt,db⟩ := ok
+  rw [kind] at db
+  simp only at db
+  constructor
+  · obtain ⟨r,mem,test⟩ := List.any_eq_true.mp lt
+    obtain ⟨idx,body⟩ := Bool.and_eq_true_iff.mp test
+    refine ⟨r,mem,eq_of_beq idx,?_⟩
+    cases hr : r.event <;> simp [hr] at body ⊢
+  · obtain ⟨r,mem,test⟩ := List.any_eq_true.mp db.2
+    simp at test
+    exact ⟨r,mem,test.1.1,test.1.2.1,test.1.2.2.1,test.1.2.2.2,test.2⟩
+
+/- G6a. Grounding is the proof obligation corresponding to the ACL2
+protected-source lemma. A direct frame is obtained independently of
+deduction. The API contract on direct outputs does not refer to Known or D. -/
+def grounding (d : DeviceBound) (s : DeviceScope) (h : History) (frame : List Term) :=
+  ∀ v, d.derives (view s.initial s.observer h s.horizon) v →
+    ((∃ r, d.effectiveInput s r v) ∨ (∃ r, d.channelValue s r v) ∨ d.nonExportable s v) →
+    v ∈ frame
+
+def directRoles (d : DeviceBound) (s : DeviceScope) (h : History) (frame : List Term) :=
+  (∀ r v, d.effectiveInput s r v → v ∈ frame →
+    r ∈ s.prior ∨ matchingCall d s h .depwd r v) ∧
+  (∀ r v, d.channelValue s r v → v ∈ frame → matchingCall d s h .agreement r v) ∧
+  (∀ v, d.nonExportable s v → v ∉ frame)
+
+theorem match_covered (d : DeviceBound) (s : DeviceScope) (h : History)
+    (ref : TermRef) (v : Term) (src : ref ∈ s.prior ∨ matchingCall d s h .depwd ref v) :
+    ref ∈ coverage d.api s h := by
+  rw [coverage,List.mem_eraseDups,List.mem_append]
+  rcases src with prior | ⟨c,_,_,_,_,_,call⟩
+  · exact .inl prior
+  · simp only at call
+    obtain ⟨_,id,target,result,_,mem,out⟩ := call
+    exact .inr (List.mem_flatMap.mpr ⟨_,mem,out⟩)
+
+theorem g6a_by_roles (d : DeviceBound) (h : History) (frame : DeviceScope → List Term)
+    (ground : ∀ s, deviceEligible d s h → grounding d s h (frame s))
+    (roles : ∀ s, deviceEligible d s h → directRoles d s h (frame s)) : G6a d h := by
+  intro s eligible
+  have source := ground s eligible
+  obtain ⟨de,ag,hidden⟩ := roles s eligible
+  refine ⟨?_,?_,?_⟩
+  · intro ref v effective known
+    have link := de ref v effective (source v known (.inl ⟨ref,effective⟩))
+    exact ⟨match_covered d s h ref v link,link⟩
+  · intro input v channel known
+    exact ag input v channel (source v known (.inr (.inl ⟨input,channel⟩)))
+  · intro v privateKey known
+    exact hidden v privateKey (source v known (.inr (.inr privateKey)))
+
+/- L743–747. Logical entry and occurrence identities are local to the
+actual owner. Their product is injective even with reused local numbers.
+The owner comes from local state, not from an incoming route. -/
+theorem qualified_consumption (logs : Endpoint → History) (views : Endpoint → Transport.View)
+    (localProof : ∀ ep, Transport.G4a (views ep) (logs ep))
+    (p q : Endpoint) (x y : Transport.Consumption)
+    (hx : Transport.LocalAnte (views p) (logs p) x)
+    (hy : Transport.LocalAnte (views q) (logs q) y)
+    (same : (p,x.entry) = (q,y.entry)) : (p,x.id) = (q,y.id) := by
+  obtain ⟨rfl,e⟩ := Prod.mk.inj same
+  have unique := (localProof _ x hx).2.2.2.2.2.2 y hy e.symm
+  exact congrArg (fun id => (p,id)) unique.symm
+
+/-- Full binding identifies the send selected by local consumption,
+not merely a pending entry mentioned by some other delivery. -/
+theorem bound_pending_send (v : Transport.View) (t : History)
+    (localProof : Transport.G4a v t) (peerProof : Transport.G4b v t true)
+    (x : Transport.Consumption) (honest : Transport.PeerAnte v t x)
+    (p : Pending) (eligible : Transport.Eligible v t x p) :
+    ∃ i id request hdr wire, i < x.idx ∧ v.honestReply id ∧
+      Has t i id (.ServerResponseSent request x.a hdr wire) ∧
+      Transport.Receipt t i request x.a.peer.server ∧ request ≠ x.rx ∧
+      p.entry = x.entry ∧ v.identifies x.rx p ∧ v.binds request p.sent := by
+  obtain ⟨i,id,req,hdr,wire,earlier,emitted,ev,seen,ne,full⟩ := peerProof x honest
+  obtain ⟨q,hq,entry,identified,bound⟩ := full rfl
+  obtain ⟨_,_,_,unique⟩ := (localProof x honest.1).2.1
+  have eq := (unique q hq).symm.trans (unique p eligible)
+  subst q
+  exact ⟨i,id,req,hdr,wire,earlier,emitted,ev,seen,ne,entry,identified,bound⟩
+
+/-- A nonempty observer projection with same-commit source annotations.
+Only actual disclosures are listed. The retained prior value is initial. -/
+def sampleHistory : History :=
+  ⟨[⟨⟨0⟩,⟨0⟩,.RequestReceived Witness.peer.server ⟨1⟩ ⟨[9]⟩⟩,
+    ⟨⟨0⟩,⟨1⟩,.Observation Witness.obs ⟨0⟩ ⟨30⟩⟩,
+    ⟨⟨1⟩,⟨2⟩,Witness.snapshot⟩,
+    ⟨⟨1⟩,⟨3⟩,.Observation Witness.obs ⟨2⟩ ⟨70⟩⟩,
+    ⟨⟨1⟩,⟨4⟩,.Observation Witness.obs ⟨2⟩ ⟨71⟩⟩,
+    ⟨⟨2⟩,⟨5⟩,.Erase ⟨0⟩ ⟨8⟩ ⟨2⟩ none⟩,
+    ⟨⟨3⟩,⟨6⟩,.PolicyApplied Witness.peer ⟨0⟩ ⟨0⟩ false ⟨[]⟩⟩,
+    ⟨⟨3⟩,⟨7⟩,.Observation Witness.obs ⟨6⟩ ⟨40⟩⟩]⟩
+
+def sampleOutputs (r : Row) : List Term :=
+  match r.event with
+  | .PolicyApplied .. => [⟨40⟩]
+  | _ => []
+
+def sampleSource := sourceTerms (fun _ => ⟨30⟩) (fun _ => true) sampleOutputs
+
+theorem projection_example : projects sampleHistory Witness.obs sampleSource := by
+  intro r mem v known
+  simp only [sampleHistory, List.mem_cons, List.mem_nil_iff, or_false] at mem
+  rcases mem with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    simp [sampleSource,sourceTerms,sampleOutputs,Witness.snapshot,Witness.snap] at known
+  · subst v
+    exact ⟨⟨1⟩,by decide +kernel⟩
+  · rcases known with rfl | rfl
+    · exact ⟨⟨3⟩,by decide +kernel⟩
+    · exact ⟨⟨4⟩,by decide +kernel⟩
+  · subst v
+    exact ⟨⟨7⟩,by decide +kernel⟩
+
+theorem observer_example :
+    view [⟨20⟩] Witness.obs sampleHistory ⟨0⟩ = [⟨20⟩,⟨30⟩] ∧
+    view [⟨20⟩] Witness.obs sampleHistory ⟨2⟩ = [⟨20⟩,⟨30⟩,⟨70⟩,⟨71⟩] ∧
+    view [⟨20⟩] Witness.obs sampleHistory ⟨3⟩ = [⟨20⟩,⟨30⟩,⟨70⟩,⟨71⟩,⟨40⟩] := by
+  decide +kernel
+
+theorem missing_snapshot_fails : ¬ projects (fixture [Witness.snapshot]) Witness.obs sampleSource := by
+  intro h
+  obtain ⟨id,ev⟩ := h ⟨⟨0⟩,⟨0⟩,Witness.snapshot⟩ (by decide +kernel) ⟨70⟩ (by decide +kernel)
+  simp [Has,fixture,Witness.snapshot] at ev
+
+theorem alias_overlap_fails :
+    ¬ rolePremises Witness.device
+      {Witness.scope true with agreementAliases := ⟨[⟨52⟩,⟨51⟩]⟩} Witness.deviceTrace := by
+  unfold rolePremises
+  dsimp only [Witness.device,Witness.scope]
+  decide +kernel
+
+/-- For an arbitrary prefix, an observed term has an independent source.
+This is the converse interface to projects. An unlisted public or policy
+release is a failure of this obligation, never grounds to omit the row. -/
+def sourced (h : History) (o : Observer) (actual : Row → List Term) : Prop :=
+  ∀ i id src v, Has h i id (.Observation o src v) →
+    ∃ r ∈ h.rows, r.idx = i ∧ r.id = src ∧ v ∈ actual r
+
+theorem exact_observations (init : List Term) (h : History) (o : Observer)
+    (actual : Row → List Term) (complete : projects h o actual) (sound : sourced h o actual)
+    (v : Term) (i : Index) :
+    v ∈ view init o h i ↔ v ∈ init ∨ ∃ r ∈ h.rows, r.idx ≤ i ∧ v ∈ actual r := by
+  constructor
+  · intro seen
+    rcases (view_member ..).mp seen with prior | ⟨j,id,src,ev,le⟩
+    · exact .inl prior
+    obtain ⟨r,mem,eq,_,out⟩ := sound j id src v ev
+    exact .inr ⟨r,mem,eq.symm ▸ le,out⟩
+  · rintro (prior | ⟨r,mem,le,out⟩)
+    · exact (view_member ..).mpr (.inl prior)
+    exact projected_through init h o actual complete r mem v out i le
+
+theorem source_example : sourced sampleHistory Witness.obs sampleSource := by
+  intro i id src v ev
+  simp [Has,sampleHistory,Witness.snapshot] at ev
+  rcases ev with ⟨rfl,rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl,rfl⟩
+  · exact ⟨⟨⟨0⟩,⟨0⟩,.RequestReceived Witness.peer.server ⟨1⟩ ⟨[9]⟩⟩,by decide +kernel,
+      rfl,rfl,by decide +kernel⟩
+  · exact ⟨⟨⟨1⟩,⟨2⟩,Witness.snapshot⟩,by decide +kernel,rfl,rfl,by decide +kernel⟩
+  · exact ⟨⟨⟨1⟩,⟨2⟩,Witness.snapshot⟩,by decide +kernel,rfl,rfl,by decide +kernel⟩
+  · exact ⟨⟨⟨3⟩,⟨6⟩,.PolicyApplied Witness.peer ⟨0⟩ ⟨0⟩ false ⟨[]⟩⟩,by decide +kernel,
+      rfl,rfl,by decide +kernel⟩
+
+/-- A concrete independent check of the additional sender-only erasure.
+The ordinary CEK facts use separate identifiers at both endpoints. -/
+def cleanupSample (ep : Endpoint) : History :=
+  fixture [.Erase ep ⟨11⟩ ⟨3⟩ (some ⟨12⟩), .Erase ⟨0⟩ ⟨8⟩ ⟨2⟩ none,
+    .Erase ⟨1⟩ ⟨8⟩ ⟨2⟩ none,
+    .LongTermExposure ep Witness.target ⟨[⟨21⟩]⟩ ⟨[⟨81⟩]⟩]
+
+def sampleCut : Cleanup :=
+  ⟨⟨2⟩,⟨1⟩,⟨2⟩,⟨1⟩,⟨2⟩,⟨8⟩,⟨2⟩,none,⟨3⟩,.senderSigning ⟨30⟩⟩
+
+theorem sender_example (k : Class) :
+    let x := Witness.flowChannel .one k
+    let h := cleanupSample (sender x)
+    cleanupOK x h sampleCut ∧ senderErased x h sampleCut ⟨11⟩ ⟨3⟩ ⟨12⟩ ⟨0⟩ := by
+  dsimp only
+  constructor
+  · cases k with
+    | request => unfold cleanupOK; dsimp only [sampleCut]; decide +kernel
+    | response c => cases c <;> unfold cleanupOK <;> dsimp only [sampleCut] <;> decide +kernel
+  · exact ⟨⟨0⟩,⟨0⟩,by decide,by decide,by decide,by decide,by simp [Has,cleanupSample,fixture]⟩
+
+theorem wrong_sender :
+    ¬ senderErased (Witness.flowChannel .one .request) (cleanupSample ⟨1⟩) sampleCut
+      ⟨11⟩ ⟨3⟩ ⟨12⟩ ⟨0⟩ := by
+  rintro ⟨i,id,_,_,_,_,ev⟩
+  simp [Has,cleanupSample,fixture,sender,Witness.flowChannel,Witness.channel,Class.direction] at ev
+
+/-- A fixture is provisioned for exactly one externally chosen scope,
+including its observer, prior information and horizon. All event checks,
+the device API and direct visibility are inherited from Witness.device. -/
+def fixtureScope (shared : Bool) : DeviceScope :=
+  if shared then Witness.sharedScope true else Witness.scope true
+
+def fixtureDevice (shared : Bool) : DeviceBound :=
+  { Witness.device with
+    installedHonestThroughLeak := fun s h =>
+      s = fixtureScope shared ∧ Witness.device.installedHonestThroughLeak s h }
+
+/-- Exercise the full G6a transfer for both profiles. The two released
+DE-PWD outputs straddle the snapshot. The agreement result is recorded
+by the provider but absent from the observer's view in this fixture. -/
+theorem g6a_fixture (shared : Bool) :
+    let d := fixtureDevice shared
+    let s := fixtureScope shared
+    let h := Witness.deviceTrace
+    deviceEligible d s h ∧
+    d.derives (view s.initial s.observer h s.horizon) ⟨120⟩ ∧
+    d.derives (view s.initial s.observer h s.horizon) ⟨121⟩ ∧
+    G6a d h := by
+  have eligible : deviceEligible Witness.device (fixtureScope shared) Witness.deviceTrace := by
+    cases shared
+    · exact Witness.deviceAntecedent
+    · exact Witness.sharedProfileInputs.2
+  have observed : view (fixtureScope shared).initial (fixtureScope shared).observer
+      Witness.deviceTrace (fixtureScope shared).horizon =
+        [⟨120⟩, ⟨70⟩, ⟨71⟩, ⟨121⟩] := by
+    cases shared <;> exact Witness.twoOutputs.2.2.2.2.2
+  refine ⟨⟨eligible.1, ⟨rfl,eligible.2.1⟩, eligible.2.2⟩, ?_, ?_, ?_⟩
+  · change (⟨120⟩ : Term) ∈ _
+    rw [observed]
+    decide
+  · change (⟨121⟩ : Term) ∈ _
+    rw [observed]
+    decide
+  apply g6a_by_roles _ _ (fun _ => [⟨120⟩, ⟨70⟩, ⟨71⟩, ⟨121⟩])
+  · intro s hs
+    have eq : s = fixtureScope shared := hs.2.1.1
+    subst s
+    intro v known _
+    rw [observed] at known
+    exact known
+  · intro s hs
+    have eq : s = fixtureScope shared := hs.2.1.1
+    subst s
+    refine ⟨?_, ?_, ?_⟩
+    · rintro ⟨n⟩ v ev mem
+      change v.val = n + 100 at ev
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at mem
+      rcases mem with rfl | rfl | rfl | rfl <;> simp only at ev
+      · have : n = 20 := by omega
+        subst n
+        exact .inr (Witness.providerInputs shared).2.1
+      · omega
+      · omega
+      · have : n = 21 := by omega
+        subst n
+        exact .inr (Witness.providerInputs shared).2.2
+    · rintro _ _ ⟨_,rfl⟩ mem
+      exact False.elim ((by decide : (⟨142⟩ : Term) ∉ [⟨120⟩, ⟨70⟩, ⟨71⟩, ⟨121⟩]) mem)
+    · intro v hidden mem
+      change v.val ≥ 200 at hidden
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at mem
+      rcases mem with rfl | rfl | rfl | rfl <;> simp only at hidden <;> omega
+
+theorem incomplete_shared_inventory :
+    ¬ rolePremises Witness.device
+      {Witness.sharedScope true with agreementAliases := ⟨[⟨50⟩]⟩} Witness.deviceTrace ∧
+    ¬ rolePremises Witness.device
+      {Witness.sharedScope true with agreementAliases := ⟨[⟨50⟩,⟨51⟩,⟨52⟩]⟩} Witness.deviceTrace ∧
+    rolePremises Witness.device
+      {Witness.sharedScope true with agreementAliases := ⟨[⟨51⟩,⟨50⟩]⟩} Witness.deviceTrace := by
+  unfold rolePremises
+  dsimp only [Witness.device,Witness.sharedScope,Witness.scope]
+  decide +kernel
+
+end Privacy.PackageC
 
 end Statements

@@ -207,3 +207,13 @@ for semantic objects. Kestrel utilities/strings/chars-codes supplies the
 ASCII projections for pkg7. The combined header reader reuses pkg6
 directly. RFC examples and locally derived cases are distinguished in
 each test book.
+
+## 2026-12-13 · Package C symbolic G3, G4 and G6a
+
+- Searched [W1.1](report/reuse/W1.1-reuse.md), [W3.1](report/reuse/W3.1-dsym-reuse.md) and their published-model references for response agreement, disclosure and role separation. Cryptis OPAQUE and the surveyed WebAuthn models inform the separation of assumptions. None of the surveyed statements supplies this pending-entry or DE-PWD contract.
+- Searched VCVio 1527575 and [W8.1](report/reuse/W8.1-vcvio-audit.md) for role separation and observer machinery. Computational experiments stay deferred. Searched DyLean 066c6f9 (AttackerKnowledge) and LeanDY e070598 (Lib/Attacker, Lib/Crypto) for knowledge and secrecy. Retained the existing ACL2 deduction relation and the typed Lean statement vocabulary to avoid a second encoding.
+- Searched Kestrel and Community Books filenames for deduction, protocol and set/list tools. Reviewed lists-light subset and duplicate-removal options. The existing model's lists and observation rules suffice. Lean uses core List lemmas. No new dependency.
+- G3. Searched the certified R2PS model for composition, publication, erasure and later exposure proofs. Reused `sp-ready-one`, `sp-shared-view`, `dy-legacy-exact`, the device frame, the combined disclosure schedule and the service and reply wrapping lemmas. Extended the observer without adding equations.
+- G4. Searched for pending entries, history, receipt identity and consumption. Reused the W5.3 response books through `response/witness`, including `ra-g4a-occurrence`, `ra-g4b-origin` and `ra-g4b-full`. The one-exchange refinement alone does not establish cross-owner uniqueness.
+- G6a. Searched the compromise layer for interface, separation and coverage. Reused `compromise/bound`, `cp-covered`, `cp-calls`, `cp-snapshot-at`, `cp-view`, `cp-initial` and `ds-iff`. Extended the two role inventories to handle independent keys.
+- Review follow-up. Checked `compromise/interface`, `compromise/separation` and `sym-c/g6-frame`. Their channel and effective values already have distinct labels, so the common-label control needs a separate agreement projection. Reused the generic frame contract, deduction theorem, occurrence search, snapshot interface and prior ledger. The G4 counterexample reuses the existing W5.3 service constructors. The Lean proof examples reuse `Witness.device` and its operation records.
