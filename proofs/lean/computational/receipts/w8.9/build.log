@@ -1,0 +1,9 @@
+✔ [5505/5765] Built G5p.Policy (319ms)
+✔ [5751/5765] Built G5p.Mass (574ms)
+✔ [5753/5765] Built G5p.Uniform (592ms)
+✔ [5755/5765] Built G5p.Contracts (660ms)
+✔ [5757/5765] Built G5p.Theorem (620ms)
+✔ [5759/5765] Built G5p.Numeric (632ms)
+✔ [5761/5765] Built G5p.Witness (558ms)
+✔ [5763/5765] Built G5p (491ms)
+Build completed successfully (5765 jobs).

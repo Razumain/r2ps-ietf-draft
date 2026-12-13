@@ -1,0 +1,41 @@
+-- Copyright (c) 2026 The SIROS Foundation
+-- SPDX-License-Identifier: Apache-2.0
+import G5p
+
+#print axioms R2PS.G5p.replacement_separate
+#print axioms R2PS.G5p.mem_covered
+#print axioms R2PS.G5p.covered_card
+#print axioms R2PS.G5p.event_le_mass
+#print axioms R2PS.G5p.mass_le_one
+#print axioms R2PS.G5p.mass_le_mul
+#print axioms R2PS.G5p.mass_eq_top_sum
+#print axioms R2PS.G5p.mass_attained
+#print axioms R2PS.G5p.average_const
+#print axioms R2PS.G5p.average_mono
+#print axioms R2PS.G5p.expected_uniform
+#print axioms R2PS.G5p.uniform_bound
+#print axioms R2PS.G5p.g5p_uniform
+#print axioms R2PS.G5p.nk_cap
+#print axioms R2PS.G5p.demo_cap
+#print axioms R2PS.G5p.demo_fraction
+#print axioms R2PS.G5p.six_digit
+#print axioms R2PS.G5p.le_maxB
+#print axioms R2PS.G5p.maxB_nk
+#print axioms R2PS.G5p.interval_cap
+#print axioms R2PS.G5p.decreasing_example
+#print axioms R2PS.G5p.conditional_le_mass
+#print axioms R2PS.G5p.ideal_le_expected
+#print axioms R2PS.G5p.g5p
+#print axioms R2PS.G5p.expectedMass_le_mul
+#print axioms R2PS.G5p.g5p_point
+#print axioms R2PS.G5p.uniform_point
+#print axioms R2PS.G5p.mass_uniform
+#print axioms R2PS.G5p.Witness.labels_exist
+#print axioms R2PS.G5p.Witness.atoms_card
+#print axioms R2PS.G5p.Witness.bridge
+#print axioms R2PS.G5p.Witness.law
+#print axioms R2PS.G5p.Witness.risk_eq
+#print axioms R2PS.G5p.Witness.reduction
+#print axioms R2PS.G5p.Witness.numeric_bound
+#print axioms R2PS.G5p.Witness.attained
+#print axioms R2PS.G5p.Witness.positive
