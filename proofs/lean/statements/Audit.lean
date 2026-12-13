@@ -341,3 +341,17 @@ import Statements
 #print axioms Statements.Joint.P4.switch_run
 #print axioms Statements.Joint.P4.fido_run
 #print axioms Statements.Joint.P4.install_run
+#print axioms Statements.W510c3.pairedBindings
+#print axioms Statements.W510c3.pairedNegative
+#print axioms Statements.W510c3.c3lSeparate
+#print axioms Statements.W510c3.c3lFailure
+#print axioms Statements.W510c3.c3lCases
+#print axioms Statements.W510c3.c3lAllLater
+#print axioms Statements.W510c3.Device.installed
+#print axioms Statements.W510c3.Device.callEvidence
+#print axioms Statements.W510c3.Device.snapshot
+#print axioms Statements.W510c3.Device.twoOutputs
+#print axioms Statements.W510c3.Ordinary.instantiate
+#print axioms Statements.W510c3.Ordinary.controls
+#print axioms Statements.W510c3.Ordinary.concrete
+#print axioms Statements.W510c3.Ordinary.allKeys

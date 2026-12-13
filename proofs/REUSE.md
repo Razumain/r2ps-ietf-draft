@@ -299,3 +299,9 @@ Search before new proofs on `1e20007` for policy variants, decision logs and sta
 - Compared [LeanDY and DyLean](report/reuse/W3.1-dsym-reuse.md) and [the DyLean spike](report/reuse/2026-12-13-w3.3-dylean-spike.md). Ordered event references are reusable ideas. The existing joint candidate provides the matching transitions.
 - Searched the [published model survey](report/reuse/W1.1-reuse.md) for OPAQUE and credential replacement models. These do not supply joint decision logs or policy variants.
 - Reuse W5.10a and W5.10b, Phase 4 H and Package A. Require an explicit relation before transferring a concrete handler fact to a generated symbolic history.
+
+## 2026-12-13 · W5.10c slice C3
+
+- Searched VCVio and its dependencies for paired worlds and indistinguishability, and LeanDY and DyLean for attacker knowledge. Perfect secrecy and symbolic closures lack the candidate's session, delivery and provider observations.
+- Searched Kestrel and Community Books projects for key inventories, erasure and paired worlds. No matching adapter surfaced. The [published model survey](report/reuse/W1.1-reuse.md) records Cryptis OPAQUE's different disclosure game.
+- Reuse the full W5.10b transition function and plan inputs, Package C, Phase 4 P producers, per-cut frame, cleanup, P2 boundary and role lemmas. Check the actual rows independently of the earlier classifications. Use the existing Privacy predicates on the Lean side.
