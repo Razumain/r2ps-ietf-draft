@@ -78,3 +78,12 @@ Relayed by `codex-p-verify-work` on 13 December 2026. Peter's answer was "A, A a
 **Open point raised by Claude (18b).** The two profiles use different `p_data` formats for `evaluate` and `finalize`, so client and server must agree on one. The options are a profile identifier in configuration or metadata, or detection by `p_data` type (string versus object). This needs a decision with Stefan.
 
 **Clarification of 18b, and 18d** (relayed by `codex-p-verify-work`, 13 December 2026). Profile **B**, server-side state with the existing `p_data`, is the default. Profile **A**, the stateless continuation in `p_data`, is optional. **18d:** assume the profile in use is communicated between client and server. The mechanism is outside the proof scope. Both remain preferences pending Stefan.
+
+## A4 · Decisions 24 and 25, limited scope (relayed by `codex-p-verify-work`, 13 December 2026)
+
+Peter agrees to **24A and 25A as reference proof profiles only.**
+- **L3:** the proofs keep the existing length-prefixed FIDO2 transcript with scoped identifiers and distinct absent and empty tasks. They also keep the rule that `p_data` must be present and JSON null on both challenge requests, including updates by reference.
+- **L1:** stays at the existing contracts (`fi-ka`, abstract challenge request).
+- **Out of scope here:** broader specification, placement (gap 11) and capability-schema (gap 18) decisions stay with the editors.
+
+This is not a specification amendment.
