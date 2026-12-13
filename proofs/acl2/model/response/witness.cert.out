@@ -1,0 +1,305 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/g4-codex/final/stage/proofs/acl2/model/response
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/night2-dev/books
+ACL2=/home/peter/receipts/g4-codex/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "injective.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "witness" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/model/response/witness
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "injective" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+"/home/peter/receipts/g4-codex/final/stage/proofs/acl2/model/response/injective.lisp"
+
+Summary
+Form:  ( DEFCONST *RA-PEER* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*RA-PEER*
+
+Summary
+Form:  ( DEFCONST *RA-CFG* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*RA-CFG*
+
+Summary
+Form:  ( DEFCONST *RA-Q1* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*RA-Q1*
+
+Summary
+Form:  ( DEFCONST *RA-Q2* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*RA-Q2*
+
+Summary
+Form:  ( DEFCONST *RA-Q3* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*RA-Q3*
+
+Summary
+Form:  ( DEFCONST *RA-Q4* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*RA-Q4*
+
+Summary
+Form:  ( DEFUN RA-ANSWER ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-ANSWER
+
+Summary
+Form:  ( DEFCONST *RA-A1* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*RA-A1*
+
+Summary
+Form:  ( DEFCONST *RA-A2* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*RA-A2*
+
+Summary
+Form:  ( DEFCONST *RA-A3* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*RA-A3*
+
+Summary
+Form:  ( DEFCONST *RA-A4* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*RA-A4*
+
+Summary
+Form:  ( DEFCONST *RA-W1* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*RA-W1*
+
+Summary
+Form:  ( DEFCONST *RA-W2* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*RA-W2*
+
+Summary
+Form:  ( DEFCONST *RA-W3* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*RA-W3*
+
+Summary
+Form:  ( DEFCONST *RA-W4* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*RA-W4*
+
+Summary
+Form:  ( DEFCONST *RA-RUN* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*RA-RUN*
+
+Summary
+Form:  ( DEFUN RA-EXAMPLE ...)
+Rules: ((:TYPE-PRESCRIPTION RA-CLOSED))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-EXAMPLE
+
+Summary
+Form:  ( DEFTHM RA-POSITIVE-EXCHANGES ...)
+Rules: ((:EXECUTABLE-COUNTERPART EQ)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART IF)
+        (:EXECUTABLE-COUNTERPART NTH)
+        (:EXECUTABLE-COUNTERPART RA-C2)
+        (:EXECUTABLE-COUNTERPART RA-CLASS)
+        (:EXECUTABLE-COUNTERPART RA-EXAMPLE)
+        (:EXECUTABLE-COUNTERPART RA-VALID))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  64
+RA-POSITIVE-EXCHANGES
+
+Summary
+Form:  ( DEFTHM RA-PROTECTED-FAILURES ...)
+Rules: ((:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART IF)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART NTH)
+        (:EXECUTABLE-COUNTERPART RA-BEFORE)
+        (:EXECUTABLE-COUNTERPART RA-CLASS)
+        (:EXECUTABLE-COUNTERPART RA-CLOSED)
+        (:EXECUTABLE-COUNTERPART RA-EXAMPLE)
+        (:EXECUTABLE-COUNTERPART RA-PENDING)
+        (:EXECUTABLE-COUNTERPART RA-SCHEMA))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  62
+RA-PROTECTED-FAILURES
+
+Summary
+Form:  ( DEFCONST *RA-WAIT* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*RA-WAIT*
+
+Summary
+Form:  ( DEFCONST *RA-LATE* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*RA-LATE*
+
+Summary
+Form:  ( DEFCONST *RA-TRANSPORT* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*RA-TRANSPORT*
+
+Summary
+Form:  ( DEFCONST *RA-LOST* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*RA-LOST*
+
+Summary
+Form:  ( DEFTHM RA-LOCAL-CONTROLS ...)
+Rules: ((:EXECUTABLE-COUNTERPART IF)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART RA-C2)
+        (:EXECUTABLE-COUNTERPART RA-CLOSED)
+        (:EXECUTABLE-COUNTERPART RA-ELIGIBLE)
+        (:EXECUTABLE-COUNTERPART RA-STEP)
+        (:EXECUTABLE-COUNTERPART RA-VALID))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  63
+RA-LOCAL-CONTROLS
+
+Summary
+Form:  ( DEFCONST *RA-DUPLICATE* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*RA-DUPLICATE*
+
+Summary
+Form:  ( DEFTHM RA-REPEAT-DELIVERY ...)
+Rules: ((:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART IF)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART RA-AT)
+        (:EXECUTABLE-COUNTERPART RA-C2)
+        (:EXECUTABLE-COUNTERPART RA-STEP)
+        (:EXECUTABLE-COUNTERPART RA-VALID))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  33
+RA-REPEAT-DELIVERY
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "witness" ...)
+Rules: NIL
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Prover steps counted:  222
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.03 seconds realtime, 0.03 seconds runtime
+; (24,130,752 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 7943 Dec 13 02:25 witness.cert
