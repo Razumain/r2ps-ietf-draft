@@ -177,6 +177,44 @@ def ExchangeLinks (v : Transport.View) (w : W789.View) (t : History) :=
     ∃ p : Pending, p.entry = entry ∧ v.pending i p ∧ p.peer = r.peer ∧
       p.mode = r.mode ∧ p.session = r.session ∧ p.nonce = r.nonce ∧ p.type = x.service)
 
+/-- L620–622. Both store decisions inherit the version at the causal
+acceptance, even when a later commit sees another configuration. -/
+theorem storeDecision {s : Setup} {p : Policy} {a : Adversary} {t : History}
+    {i id peer}
+    (links : DecisionLinks (s.provenance p a t) (Lookup s p a t) t)
+    (fields : ExchangeLinks (Receiver s p a t) (Lookup s p a t) t)
+    (modes : Transport.G2 (Receiver s p a t) t)
+    (roles : W789.G9 (Lookup s p a t) t)
+    (decision : (∃ sess b, Has t i id (.SessionCreated sess b) ∧ b.subject.peer = peer) ∨
+      ∃ slot run op old new recId auth,
+        Has t i id (.GenerationChange peer slot run op old new recId auth)) :
+    let w := Lookup s p a t
+    let v := Receiver s p a t
+    let rx := (w.isolation.localOf id).rx
+    UniqueRequest (s.provenance p a t) t i id rx peer.server ∧
+    ∃ j oid q task now, j ≤ i ∧ Has t j oid (.ServiceAccepted rx q task now) ∧ q.peer = peer ∧
+      (W789.TrustedStage w j rx → v.serverOK j (v.receiver j rx) → v.modeMapTrusted j q.peer.ctx →
+        (w.suite.selected j rx).version = v.config j q.peer.ctx ∧
+        W789.Checked w t j rx .acceptance ∧ ∃ h, Transport.DecisionOK v t j rx q.peer.ctx h q) := by
+  intro w v rx
+  have previous : UniqueRequest (s.provenance p a t) t i id rx peer.server ∧
+      FinalAcceptance t i rx peer := by
+    rcases decision with ⟨sess,b,event,rfl⟩ | ⟨slot,run,op,old,new,recId,auth,event⟩
+    · obtain ⟨unique,_,accept,_⟩ := links.2.1 i id sess b event
+      exact ⟨unique,accept⟩
+    · obtain ⟨unique,eq,_,accept⟩ := links.2.2 i id peer slot run op old new recId auth event
+      change rx = _ at eq
+      rw [eq]
+      exact ⟨unique,accept⟩
+  obtain ⟨unique,j,oid,q,task,now,le,event,agree⟩ := previous
+  refine ⟨unique,j,oid,q,task,now,le,event,agree,?_⟩
+  intro trusted server map
+  have ctx : (w.suite.exchange rx).ctx = q.peer.ctx :=
+    (fields.2.1 j oid rx q task now event trusted).2.1.2.2.1
+  refine ⟨?_,(roles j oid rx _ event rfl trusted).2,
+          modes.2 j oid rx q task now event server map⟩
+  exact congrArg (v.config j) ctx
+
 def StateChecks (s : Setup) (t : History) : Prop :=
   (∀ i slot r r', s.liveAttempt t i slot r → s.liveAttempt t i slot r' → r = r') ∧
   (∀ i (slot slot' : Slot) r r', slot.mechanism = .opq → slot'.mechanism = .opq →

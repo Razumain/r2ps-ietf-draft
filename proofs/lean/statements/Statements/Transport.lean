@@ -197,6 +197,84 @@ theorem sameInterpretation {v : View} {t : History} {i j rx c d f g q r}
     (a : DecisionOK v t i rx c f q) (b : DecisionOK v t j rx d g r) : q = r :=
   Option.some.inj (a.1.1.symm.trans b.1.1)
 
+/-! Symbolic consequences on any projected history. The hypotheses here
+are the W1.9 adapter contracts, not a decision procedure for the trace. -/
+section
+variable {v : View} {t : History}
+
+theorem currentMap {j rx c h q} (ok : DecisionOK v t j rx c h q) :
+    q.peer.ctx = c ∧ v.handler (v.config j c) c q.type = some h ∧
+    ∃ ms, v.modes (v.config j c) c q.type = some ms ∧ q.mode ∈ ms ∧
+      AtOrBefore t j (.ModeChecked rx c (v.config j c) q.type (some ms) q.mode true) ∧
+      (q.mode = .two → ∃ s, q.session = some s ∧ v.live j q.peer s) := by
+  obtain ⟨r,ms,_,unique,ctx,_,handler,modes,allowed,checked,_,live⟩ := ok.2.2
+  obtain rfl := unique q ok.1.2.1
+  exact ⟨ctx,handler,ms,modes,allowed,checked,live⟩
+
+theorem deferredDecisions (g : G2 v t) {i j first last rx c h q task now}
+    (dispatch : Has t i first (.Dispatch rx c h))
+    (accept : Has t j last (.ServiceAccepted rx q task now))
+    (si : v.serverOK i (v.receiver i rx)) (sj : v.serverOK j (v.receiver j rx))
+    (mi : v.modeMapTrusted i c) (mj : v.modeMapTrusted j q.peer.ctx) :
+    c = q.peer.ctx ∧ DecisionOK v t i rx c h q ∧ ∃ k, DecisionOK v t j rx c k q := by
+  obtain ⟨r,di⟩ := g.1 i first rx c h dispatch si mi
+  obtain ⟨k,dj⟩ := g.2 j last rx q task now accept sj mj
+  obtain rfl := sameInterpretation di dj
+  have ctx := (currentMap di).1
+  exact ⟨ctx.symm,di,k,ctx ▸ dj⟩
+
+theorem blockedAt (g : G2 v t) {j rx q}
+    (decoded : v.decoded rx = some q) (server : v.serverOK j (v.receiver j rx))
+    (trust : v.modeMapTrusted j q.peer.ctx)
+    (bad : v.handler (v.config j q.peer.ctx) q.peer.ctx q.type = none ∨
+      ∀ ms, v.modes (v.config j q.peer.ctx) q.peer.ctx q.type = some ms → q.mode ∉ ms) :
+    (∀ id h, ¬ Has t j id (.Dispatch rx q.peer.ctx h)) ∧
+    ∀ id task now, ¬ Has t j id (.ServiceAccepted rx q task now) := by
+  have deny (h) (ok : DecisionOK v t j rx q.peer.ctx h q) : False := by
+    obtain ⟨_,handler,ms,modes,allowed,_⟩ := currentMap ok
+    rcases bad with absent | forbidden
+    · rw [absent] at handler
+      contradiction
+    · exact forbidden ms modes allowed
+  constructor
+  · intro id h event
+    obtain ⟨r,ok⟩ := g.1 j id rx _ h event server trust
+    have eq := Option.some.inj (ok.1.1.symm.trans decoded)
+    subst r
+    exact deny h ok
+  · intro id task now event
+    obtain ⟨h,ok⟩ := g.2 j id rx q task now event server trust
+    exact deny h ok
+
+/-- Two distinct acceptances on a shared session still need two sends.
+The signing key cutoff is queried separately at each acceptance. -/
+theorem repeatedSends (g : G1a v t) (a b : Acceptance)
+    (ha : OriginAnte v t a) (hb : OriginAnte v t b) (ne : a.id ≠ b.id) :
+    ∃ u w, u ≠ w ∧ v.honestSend u ∧ v.honestSend w ∧
+      (∃ i q hdr wire, i < a.idx ∧ Has t i u (.ClientSend q hdr wire) ∧ SameQ q a.q) ∧
+      (∃ i q hdr wire, i < b.idx ∧ Has t i w (.ClientSend q hdr wire) ∧ SameQ q b.q) := by
+  obtain ⟨f,inj,send⟩ := g
+  obtain ⟨_,hu,i,q,h,r,_,_,lt,ev,same,_⟩ := send ⟨a,ha⟩
+  obtain ⟨_,hw,j,p,k,s,_,_,lt',ev',same',_⟩ := send ⟨b,hb⟩
+  exact ⟨f ⟨a,ha⟩,f ⟨b,hb⟩,fun eq => ne (congrArg (fun x => x.val.id) (inj _ _ eq)),
+    hu,hw,⟨i,q,h,r,lt,ev,same⟩,⟨j,p,k,s,lt',ev',same'⟩⟩
+
+/-- The immutable decode links both deferred decisions even for an insider.
+Neither key protection nor an honest send is assumed. -/
+theorem onePerReceipt (g : G2 v t) (server : G1b v t) (a b : Acceptance)
+    (ha : ServerAnte v t a) (hb : ServerAnte v t b) (rx : a.rx = b.rx)
+    (sa : v.serverOK a.idx (v.receiver a.idx a.rx)) (sb : v.serverOK b.idx (v.receiver b.idx b.rx))
+    (ma : v.modeMapTrusted a.idx a.q.peer.ctx) (mb : v.modeMapTrusted b.idx b.q.peer.ctx) :
+    Replay v t a ∧ Replay v t b ∧ a.id = b.id := by
+  obtain ⟨_,da⟩ := g.2 _ _ _ _ _ _ ha.1 sa ma
+  obtain ⟨_,db⟩ := g.2 _ _ _ _ _ _ hb.1 sb mb
+  have eq := da.1.1
+  rw [rx] at eq
+  have same := Option.some.inj (eq.symm.trans db.1.1)
+  exact ⟨(server a ha).2.1,(server b hb).2.1,
+    (server a ha).2.2.2 b hb (congrArg Request.peer same) (congrArg Request.signingInput same)⟩
+end
+
 /-- G4 antecedents do not assume there was a pending entry. -/
 structure Consumption where
   idx : Index
