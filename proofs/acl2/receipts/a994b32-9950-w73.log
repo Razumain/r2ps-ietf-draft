@@ -1,0 +1,1558 @@
+W7.3 WSCA handler certification on 9950
+result=PASS, provisional external paths
+source=a994b3218f731cdf7276ffc72a63429ef453e5a7
+base=7d15b602ab06bc9a1d9a36f21ec9bdf07d4ef307
+ACL2=8.7 bc6f4f49e81a0711214a8d91f0d06e0e084d2204, SBCL=2.6.0
+tmux w73rootcold, bash $R/stage-final final
+tmux w73rootjoint, bash $R/joint
+117 books in one batch, 29 new, 88 supporting
+All cert.pl processes exited 0, each certification ACL2 process exited 43.
+No shared installation edits. Cold for repository dependencies, warm system books.
+=== stage-final
+#!/bin/bash
+set -euo pipefail
+export W=$HOME/r2ps-wt-w7.3 R=$HOME/receipts/w73-codex
+export OUT=$R/$1
+shift
+export ACL2_SYSTEM_BOOKS="$HOME/receipts/w66-codex/vectors-test/books" ACL2="$R/measure"
+mkdir -p "$OUT/stage"
+cd "$W"
+test ! -e "$OUT/ready"
+git archive a994b3218f731cdf7276ffc72a63429ef453e5a7 -- 'proofs/acl2/*.lisp' 'proofs/acl2/*.acl2' | tar xf - -C "$OUT/stage"
+touch "$OUT/ready"
+cd "$OUT/stage"
+exec "$HOME/.local/bin/capped" 8 bash "$R/batch" "$@"
+
+=== measure
+#!/bin/bash
+set -eu
+f="$OUT/job-$(date +%s%N)-$$"
+pwd > "$f.path"
+date -u +%FT%T.%3NZ > "$f.start"
+set +e
+/usr/bin/time -f 'job_wall=%e rss_kib=%M rc=%x' -o "$f.time" timeout -k 1s 59s "$HOME/acl2/saved_acl2" "$@" | tee "$f.raw"
+rc=${PIPESTATUS[0]}
+date -u +%FT%T.%3NZ > "$f.end"
+exit "$rc"
+
+=== batch
+#!/bin/bash
+set -eu
+cg="/sys/fs/cgroup$(cut -d : -f3 /proc/self/cgroup)"
+echo "$cg" > "$OUT/scope"
+date -u +%FT%T.%3NZ > "$OUT/start"
+/usr/bin/time -v -o "$OUT/time" "$ACL2_SYSTEM_BOOKS/build/cert.pl" -j 4 proofs/acl2/impl/handlers/*.lisp
+date -u +%FT%T.%3NZ > "$OUT/end"
+cat "$cg/memory.peak" > "$OUT/peak"
+
+=== joint
+#!/bin/bash
+set -eu
+R="$HOME/receipts/w73-codex"
+cd "$R/final/stage/proofs/acl2/impl/handlers"
+export ACL2_SYSTEM_BOOKS="$HOME/receipts/w66-codex/vectors-test/books"
+"$HOME/.local/bin/capped" 8 /usr/bin/time -v -o "$R/final/joint.time" timeout -k 1s 59s "$HOME/acl2/saved_acl2" < "$R/check.in" > "$R/final/joint.log" 2>&1
+grep -q ':W73-PASS' "$R/final/joint.log"
+grep -q ':GUARDS-PASS' "$R/final/joint.log"
+grep -q ':PASSED' "$R/final/joint.log"
+! grep -Eq 'ACL2 Error|\*\*\*\* FAILED' "$R/final/joint.log"
+
+=== check.in
+(in-package "ACL2")
+(include-book "accounting")
+(include-book "atomic")
+(include-book "authority")
+(include-book "base")
+(include-book "boundary-tests")
+(include-book "client")
+(include-book "commit")
+(include-book "development-inputs")
+(include-book "development-state")
+(include-book "development")
+(include-book "dispatch")
+(include-book "effects")
+(include-book "failure-tests")
+(include-book "fido-client")
+(include-book "fido-development")
+(include-book "handlers")
+(include-book "install")
+(include-book "login")
+(include-book "maintenance")
+(include-book "policy-proof")
+(include-book "policy-tests")
+(include-book "policy")
+(include-book "refusal")
+(include-book "registration-tests")
+(include-book "start")
+(include-book "state")
+(include-book "total")
+(include-book "transport-tests")
+(include-book "transport")
+(defun w73-guard-audit (names world) (declare (xargs :mode :program)) (if (endp names) nil (if (and (function-symbolp (car names) world) (eq (symbol-class (car names) world) :common-lisp-compliant)) (w73-guard-audit (cdr names) world) (cons (car names) (w73-guard-audit (cdr names) world)))))
+(let ((bad (w73-guard-audit '(h-account-effect h-cap-nk h-open-nk h-ticket-nk h-account h-locked h-cap h-valid-ledger h-account-params h-account-open h-charge-ticket h-zero h-account-prefix h-login h-update h-final h-opaque h-future h-registered h-ledger h-active-slot h-current h-update-authority h-session-ok h-operation h-live-grant h-route h-other-login-live h-authority-error h-policy-slot h-map h-get h-drop h-put h-row h-store h-hex h-escape h-quote hb-permit hc-time hc-nonce hc-iv hc-mode hc-task hc-service hc-phase hc-data hc-coordinate hc-header hc-payload hc-wire hc-ready hc-config hc-send hc-provisional hc-admit hc-success hc-receive h-init h-purge h-no-authority h-evict h-current-id h-run-key h-pending h-save h-finish h-swap h-plan h-deny h-refuse h-commit hd-init hd-id hd-provider hd-observe hd-draws hd-replayed-until hd-retained hd-session-agrees hd-login-start hd-update-start hd-installed hd-post hd-retry hd-lost hd-accepted hd-step hd-run hd-check hf-protected-refusal hf-expected hf-branch hf-check hfc-direct hfc-service hfc-phase hfc-config hfc-ready hfc-client-data hfc-data hfc-wire hfc-send hfc-peer hfc-establish hfc-success hfc-material hfc-receive hfd-init hfd-provider hfd-round hfd-challenged hfd-installed hfd-agreed hfd-refused hfd-update-started hfd-updated hfd-outer-draws h-expire h-exchange h-allowed h-decide h-reply-schema h-reply h-stage h-process h-handle-as h-handle h-opaque-create-evaluate h-opaque-create-finalize h-fido-create-challenge h-fido-create-finalize h-opaque-registration-evaluate h-opaque-registration-finalize h-fido-registration-challenge h-fido-registration-finalize h-opaque-update-evaluate h-opaque-update-finalize h-fido-update-challenge h-fido-update-finalize h-sign-service h-error-response h-id-used h-install-authority h-record-match h-validated h-installation h-sign h-stop h-explicit-bool h-conflict h-admission-p h-session h-admission h-ke3 h-point h-pdata h-live-ceremony h-assertion-ok h-fido-key h-assertion h-local-scope h-unlock h-cancel h-revoke h-retire h-budget-prefix h-policy-ready h-policy-nk h-policy h-admit-nk h-admit h-policy-commit h-challenge-nk h-challenge h-initial h-params-p h-ledger-p h-blocked-nk h-blocked h-nk-event h-nk-apply h-nk-transition h-budget-nk h-budget h-refusal-shape hr-start hr-data hr-wire hr-obs hr-response hr-marked hr-offered hr-installed hr-refused h-provider h-nonempty-bytes h-b64 h-quoted-b64 h-offer-p h-challenge-p h-first-result h-first-body h-generation-in-use h-fresh-offer h-first-ok h-run-data h-new-run h-start h-field-map-p h-state-p h-table h-delete h-slot-id h-run-id h-generation h-slot h-registration h-evidence h-observe h-grant h-replay-key h-prune h-replay-error h-insert h-output-p h-t-map-p h-t-selection-error h-t-live h-t-profile h-t-outer-error h-t-session-key h-t-open-key h-t-label h-t-request h-t-body-error h-read h-t-agreement-header h-t-direct-header h-t-response-header h-t-response-key h-t-response-payload h-t-response-inner h-t-transmitted-p h-send) (w state)))) (if bad (er soft 'guard-audit "Unverified ~x0" bad) (value :guards-pass)))
+(assert-event (and (eq (hd-check) :done) (eq (hf-check) :done)))
+(value-triple :w73-pass)
+(good-bye)
+
+=== final/scope
+/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/proofs.slice/run-p570760-i420927.scope
+
+=== final/start
+2026-12-13T02:49:36.599Z
+
+=== final/end
+2026-12-13T02:50:14.857Z
+
+=== final/peak
+1944289280
+
+=== final/time
+	Command being timed: "/home/peter/receipts/w66-codex/vectors-test/books/build/cert.pl -j 4 proofs/acl2/impl/handlers/accounting.lisp proofs/acl2/impl/handlers/atomic.lisp proofs/acl2/impl/handlers/authority.lisp proofs/acl2/impl/handlers/base.lisp proofs/acl2/impl/handlers/boundary-tests.lisp proofs/acl2/impl/handlers/client.lisp proofs/acl2/impl/handlers/commit.lisp proofs/acl2/impl/handlers/development-inputs.lisp proofs/acl2/impl/handlers/development-state.lisp proofs/acl2/impl/handlers/development.lisp proofs/acl2/impl/handlers/dispatch.lisp proofs/acl2/impl/handlers/effects.lisp proofs/acl2/impl/handlers/failure-tests.lisp proofs/acl2/impl/handlers/fido-client.lisp proofs/acl2/impl/handlers/fido-development.lisp proofs/acl2/impl/handlers/handlers.lisp proofs/acl2/impl/handlers/install.lisp proofs/acl2/impl/handlers/login.lisp proofs/acl2/impl/handlers/maintenance.lisp proofs/acl2/impl/handlers/policy-proof.lisp proofs/acl2/impl/handlers/policy-tests.lisp proofs/acl2/impl/handlers/policy.lisp proofs/acl2/impl/handlers/refusal.lisp proofs/acl2/impl/handlers/registration-tests.lisp proofs/acl2/impl/handlers/start.lisp proofs/acl2/impl/handlers/state.lisp proofs/acl2/impl/handlers/total.lisp proofs/acl2/impl/handlers/transport-tests.lisp proofs/acl2/impl/handlers/transport.lisp"
+	User time (seconds): 91.31
+	System time (seconds): 12.77
+	Percent of CPU this job got: 272%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:38.25
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 675180
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 40
+	Minor (reclaiming a frame) page faults: 11868058
+	Voluntary context switches: 24518
+	Involuntary context switches: 2245
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 34344
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+=== final/joint.time
+	Command being timed: "timeout -k 1s 59s /home/peter/acl2/saved_acl2"
+	User time (seconds): 9.59
+	System time (seconds): 0.21
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:09.80
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 677028
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 223959
+	Voluntary context switches: 190
+	Involuntary context switches: 105
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+=== generate.py
+from pathlib import Path
+import re
+r=Path.home()/'receipts/w73-codex'
+books=Path('proofs/acl2/impl/handlers')
+paths=sorted(books.glob('*.lisp'))
+assert len(paths)==29
+source='\n'.join(f.read_text() for f in paths)
+fn=re.findall(r'\(defund?\s+([^\s()]+)',source)
+thm=re.findall(r'\(defthmd?\s+([^\s()]+)',source)
+local=re.findall(r'\(local\s+\(defthmd?\s+([^\s()]+)',source)
+assert len(fn)==len(set(fn))
+assert len(thm)==len(set(thm))
+assert not re.search(r'\((skip-proofs|defaxiom|defttag|set-guard-checking|set-verify-guards-eagerness)\b|:verify-guards\s+nil|:program\b',source,re.I)
+print(len(paths),len(fn),len(thm),len(local),len(thm)-len(local),source.count('(assert-event'),source.count('(defattach'))
+with (r/'check.in').open('w') as f:
+    print('(in-package "ACL2")',file=f)
+    for book in paths: print(f'(include-book "{book.stem}")',file=f)
+    print('(defun w73-guard-audit (names world) (declare (xargs :mode :program)) (if (endp names) nil (if (and (function-symbolp (car names) world) (eq (symbol-class (car names) world) :common-lisp-compliant)) (w73-guard-audit (cdr names) world) (cons (car names) (w73-guard-audit (cdr names) world)))))',file=f)
+    print("(let ((bad (w73-guard-audit '("+' '.join(fn)+") (w state)))) (if bad (er soft 'guard-audit \"Unverified ~x0\" bad) (value :guards-pass)))",file=f)
+    print('(assert-event (and (eq (hd-check) :done) (eq (hf-check) :done)))',file=f)
+    print('(value-triple :w73-pass)\n(good-bye)',file=f)
+with (r/'theorems.tsv').open('w') as f:
+    for label in sorted(thm):
+        print('local' if label in local else 'exported',label,sep='\t',file=f)
+
+=== theorems.tsv
+exported	h-account-blocked-terminal
+exported	h-account-bounded
+exported	h-account-cap-finite
+exported	h-account-charge-before-release
+exported	h-account-every-prefix
+exported	h-account-initial
+exported	h-account-no-refund
+exported	h-account-no-unpaid-release
+exported	h-account-predicates
+local	h-account-prefix-invariant
+exported	h-account-preserved
+exported	h-account-settle
+exported	h-account-success-once
+exported	h-account-transition
+exported	h-account-unlock-fits
+exported	h-admit-boolean
+exported	h-admit-filter
+exported	h-args-of-plan
+local	h-assertion-no-install
+local	h-assertion-refusal
+exported	h-atomic-write
+exported	h-authority-direct
+exported	h-blocked-definition
+exported	h-body-of-plan
+exported	h-budget-accounting
+exported	h-budget-blocked-terminal
+exported	h-budget-charge-before-release
+exported	h-budget-every-prefix
+exported	h-budget-other-slot
+exported	h-budget-success-once
+exported	h-budget-transition
+exported	h-budget-write-frame
+exported	h-byte-install
+exported	h-challenge-decision
+exported	h-challenge-projection
+exported	h-challenge-terminal-no-reuse
+exported	h-control-types
+exported	h-deleted
+local	h-drop-assoc
+exported	h-drop-type
+exported	h-duplicate-in-window
+exported	h-error-response-total
+exported	h-escape-type
+exported	h-expired-removed
+exported	h-fido-create-challenge-total
+exported	h-fido-create-finalize-total
+exported	h-fido-registration-challenge-total
+exported	h-fido-registration-finalize-total
+exported	h-fido-update-challenge-total
+exported	h-fido-update-finalize-total
+exported	h-field-store
+exported	h-first-unique
+exported	h-get-drop
+exported	h-get-put
+exported	h-handle-as-total
+exported	h-handle-total
+exported	h-insert-only
+exported	h-installation-preconditions
+exported	h-installation-predecessor
+local	h-installation-refusal
+exported	h-ke2-bounded
+exported	h-ke2-commits-charge
+local	h-ke3-no-install
+local	h-ke3-refusal
+exported	h-late-effects-retain-replay
+exported	h-ledger-bounded
+exported	h-ledger-initial
+local	h-ledger-on-accounting
+local	h-ledger-on-transition
+exported	h-ledger-preserved
+exported	h-map-type
+local	h-new-run-ledger
+local	h-nk-account-effect
+local	h-nk-account-finite
+local	h-nk-account-initial
+local	h-nk-account-preserves
+local	h-nk-account-unlocked
+local	h-nk-settle
+local	h-nk-valid-shape
+local	h-no-admission-install
+exported	h-no-expiry-no-other-effect
+exported	h-noninstallation
+exported	h-once-sign
+exported	h-op-of-plan
+exported	h-opaque-create-evaluate-total
+exported	h-opaque-create-finalize-total
+exported	h-opaque-registration-evaluate-total
+exported	h-opaque-registration-finalize-total
+exported	h-opaque-update-evaluate-total
+exported	h-opaque-update-finalize-total
+exported	h-policy-boolean
+exported	h-policy-commit-requires-checks
+exported	h-policy-filter
+exported	h-post-replay-visibility
+exported	h-post-s1
+local	h-prefix-invariant
+exported	h-process-total
+exported	h-prune-map
+exported	h-purge-removes-authority
+exported	h-purge-type
+exported	h-put-type
+exported	h-quote-string
+exported	h-read-candidate
+exported	h-read-checked
+exported	h-read-live-session
+exported	h-read-projections
+exported	h-read-type
+exported	h-refusal-effects
+exported	h-refusal-frame
+local	h-refusal-of-plan
+exported	h-refused-commit
+exported	h-reject-after-s1
+exported	h-reject-before-s1
+exported	h-reply-boundary
+exported	h-reply-total
+exported	h-revoked
+exported	h-row-store
+exported	h-run-reserved
+exported	h-s2-or-s3-refusal
+exported	h-send-checked
+exported	h-send-projections
+exported	h-send-type
+exported	h-settled
+local	h-sign-no-install
+local	h-sign-refusal
+exported	h-sign-service-total
+exported	h-sole-installer
+exported	h-stage-frame
+local	h-start-no-install
+local	h-start-refusal
+exported	h-state-commit
+exported	h-state-delete
+exported	h-state-evict
+exported	h-state-expire
+exported	h-state-finish
+exported	h-state-implies-map
+exported	h-state-insert
+exported	h-state-put
+exported	h-state-save
+exported	h-state-stage
+exported	h-state-store
+exported	h-state-swap
+exported	h-store-type
+local	h-success-prefix
+local	h-t-body-reason
+local	h-t-errors-atomic
+local	h-t-inner-reason
+local	h-t-outer-reason
+local	h-t-request-projections
+local	h-t-selection-reason
+local	h-typed-finish
+exported	h-unlock-frame
+exported	h-unmatched-token
+local	h-zero-stop
+exported	hc-accept-consumes
+exported	hc-accepted-reply
+exported	hc-admission-agrees
+local	hc-parsed-reply
+local	hc-parsed-tag
+local	hc-response-route
+local	hc-simple-results
+local	hc-typed-reply
+exported	hc-unmatched-or-expired
+exported	hfc-accept-consumes
+exported	hfc-accepted-reply
+exported	hfc-admission-agrees
+exported	hfc-no-late-acceptance
+local	hfc-parsed-tag
+local	hfc-simple-results
+
+=== cold.log
+System books directory is /home/peter/receipts/w66-codex/vectors-test/books
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg1/curves/nist-curve-parameters.cert on 13-Dec-2026 03:49:37.765
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg1/curves/p384-field-prime.cert on 13-Dec-2026 03:49:37.768
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg1/kdf/hmac-sha-384.cert on 13-Dec-2026 03:49:37.768
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg1/curves/p521-field-prime.cert on 13-Dec-2026 03:49:37.768
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg1/curves/nist-curve-parameters.cert (0.111s) at 13-Dec-2026 03:49:37.878
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg3/gcm-core.cert on 13-Dec-2026 03:49:37.891
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg1/kdf/hmac-sha-384.cert (0.186s) at 13-Dec-2026 03:49:37.956
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/ec/p384-group-prime.cert on 13-Dec-2026 03:49:37.969
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg1/curves/p384-field-prime.cert (0.214s) at 13-Dec-2026 03:49:37.983
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg1/curves/p521-field-prime.cert (0.222s) at 13-Dec-2026 03:49:37.991
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/ec/p521-group-prime.cert on 13-Dec-2026 03:49:37.996
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg2/lp.cert on 13-Dec-2026 03:49:38.005
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg3/gcm-core.cert (0.287s) at 13-Dec-2026 03:49:38.180
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/ec/p384-group-prime.cert (0.217s) at 13-Dec-2026 03:49:38.187
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg5/expand-message-xmd.cert on 13-Dec-2026 03:49:38.193
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg5/simple-swu.cert on 13-Dec-2026 03:49:38.199
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg2/lp.cert (0.206s) at 13-Dec-2026 03:49:38.212
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/ec/p521-group-prime.cert (0.216s) at 13-Dec-2026 03:49:38.214
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg5/rfc9380-test-support.cert on 13-Dec-2026 03:49:38.226
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg6/utf8.cert on 13-Dec-2026 03:49:38.229
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg5/rfc9380-test-support.cert (0.058s) at 13-Dec-2026 03:49:38.285
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg2/base64.cert on 13-Dec-2026 03:49:38.297
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg5/simple-swu.cert (0.173s) at 13-Dec-2026 03:49:38.373
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg6/decimal.cert on 13-Dec-2026 03:49:38.386
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg6/utf8.cert (0.172s) at 13-Dec-2026 03:49:38.404
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg2/lp-fields.cert on 13-Dec-2026 03:49:38.418
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg6/decimal.cert (0.057s) at 13-Dec-2026 03:49:38.446
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/base.cert on 13-Dec-2026 03:49:38.461
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg5/expand-message-xmd.cert (0.334s) at 13-Dec-2026 03:49:38.529
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/policy/pkg9/opaque.cert on 13-Dec-2026 03:49:38.542
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/base.cert (0.101s) at 13-Dec-2026 03:49:38.563
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/policy/pkg10/challenge.cert on 13-Dec-2026 03:49:38.576
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg2/base64.cert (0.288s) at 13-Dec-2026 03:49:38.586
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/state.cert on 13-Dec-2026 03:49:38.600
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg2/lp-fields.cert (0.191s) at 13-Dec-2026 03:49:38.611
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg1/curves/nist-curves.cert on 13-Dec-2026 03:49:38.624
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/policy/pkg10/challenge.cert (0.132s) at 13-Dec-2026 03:49:38.710
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg1/kdf/hkdf.cert on 13-Dec-2026 03:49:38.723
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/state.cert (0.164s) at 13-Dec-2026 03:49:38.765
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg3/gcm-proofs.cert on 13-Dec-2026 03:49:38.778
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/policy/pkg9/opaque.cert (0.310s) at 13-Dec-2026 03:49:38.854
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/kdf/concat-kdf.cert on 13-Dec-2026 03:49:38.868
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg1/kdf/hkdf.cert (0.229s) at 13-Dec-2026 03:49:38.953
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg5/swu-square-root.cert on 13-Dec-2026 03:49:38.966
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg3/gcm-proofs.cert (0.230s) at 13-Dec-2026 03:49:39.009
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg5/hash-to-field.cert on 13-Dec-2026 03:49:39.022
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/kdf/concat-kdf.cert (0.226s) at 13-Dec-2026 03:49:39.096
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg2/base64url.cert on 13-Dec-2026 03:49:39.109
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg5/swu-square-root.cert (0.250s) at 13-Dec-2026 03:49:39.218
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg5/hash-to-field.cert (0.200s) at 13-Dec-2026 03:49:39.223
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg6/domain.cert on 13-Dec-2026 03:49:39.232
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg8/fido-framing.cert on 13-Dec-2026 03:49:39.235
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg1/curves/nist-curves.cert (0.800s) at 13-Dec-2026 03:49:39.425
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/crypto/derive-hkdf.cert on 13-Dec-2026 03:49:39.438
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg6/domain.cert (0.211s) at 13-Dec-2026 03:49:39.445
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg8/fido-framing.cert (0.219s) at 13-Dec-2026 03:49:39.455
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/policy.cert on 13-Dec-2026 03:49:39.458
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg2/base64url.cert (0.349s) at 13-Dec-2026 03:49:39.460
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg3/gcm-guards.cert on 13-Dec-2026 03:49:39.469
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/ec/ec-key.cert on 13-Dec-2026 03:49:39.473
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/policy.cert (0.118s) at 13-Dec-2026 03:49:39.578
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg5/swu-map-correctness.cert on 13-Dec-2026 03:49:39.592
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/crypto/derive-hkdf.cert (0.283s) at 13-Dec-2026 03:49:39.723
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg7/compact.cert on 13-Dec-2026 03:49:39.737
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg5/swu-map-correctness.cert (0.179s) at 13-Dec-2026 03:49:39.772
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg6/receive.cert on 13-Dec-2026 03:49:39.785
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg3/gcm-guards.cert (0.357s) at 13-Dec-2026 03:49:39.827
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/policy-proof.cert on 13-Dec-2026 03:49:39.840
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg6/receive.cert (0.204s) at 13-Dec-2026 03:49:39.990
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/policy-tests.cert on 13-Dec-2026 03:49:40.003
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/policy-tests.cert (0.057s) at 13-Dec-2026 03:49:40.061
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg5/swu-curves.cert on 13-Dec-2026 03:49:40.074
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg7/compact.cert (0.391s) at 13-Dec-2026 03:49:40.130
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/crypto/aead.cert on 13-Dec-2026 03:49:40.143
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/policy-proof.cert (0.407s) at 13-Dec-2026 03:49:40.249
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/ec/ec-key.cert (0.776s) at 13-Dec-2026 03:49:40.250
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg7/jwe-hash.cert on 13-Dec-2026 03:49:40.263
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg11/pdata.cert on 13-Dec-2026 03:49:40.263
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/crypto/aead.cert (0.236s) at 13-Dec-2026 03:49:40.381
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/accounting.cert on 13-Dec-2026 03:49:40.393
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/accounting.cert (0.241s) at 13-Dec-2026 03:49:40.637
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/ec/ecdh.cert on 13-Dec-2026 03:49:40.650
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg11/pdata.cert (0.420s) at 13-Dec-2026 03:49:40.686
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/ec/ecdsa-raw.cert on 13-Dec-2026 03:49:40.699
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg7/jwe-hash.cert (0.454s) at 13-Dec-2026 03:49:40.719
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group/generator-annihilation.cert on 13-Dec-2026 03:49:40.732
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg5/swu-curves.cert (0.871s) at 13-Dec-2026 03:49:40.946
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group/scalar-binary.cert on 13-Dec-2026 03:49:40.962
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/ec/ecdh.cert (0.764s) at 13-Dec-2026 03:49:41.415
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group/affine-addition.cert on 13-Dec-2026 03:49:41.432
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/ec/ecdsa-raw.cert (0.799s) at 13-Dec-2026 03:49:41.499
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg5/hash-to-curve.cert on 13-Dec-2026 03:49:41.513
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group/scalar-binary.cert (0.762s) at 13-Dec-2026 03:49:41.725
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/crypto/agreement.cert on 13-Dec-2026 03:49:41.743
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group/affine-addition.cert (0.830s) at 13-Dec-2026 03:49:42.264
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/crypto/digest.cert on 13-Dec-2026 03:49:42.277
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg5/hash-to-curve.cert (0.846s) at 13-Dec-2026 03:49:42.361
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg7/header.cert on 13-Dec-2026 03:49:42.375
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group/generator-annihilation.cert (1.948s) at 13-Dec-2026 03:49:42.681
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/crypto/agreement.cert (0.942s) at 13-Dec-2026 03:49:42.687
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/crypto/derive-curve.cert on 13-Dec-2026 03:49:42.695
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/crypto/digest.cert (0.422s) at 13-Dec-2026 03:49:42.700
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg14/appendix-s384.cert on 13-Dec-2026 03:49:42.699
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/commit.cert on 13-Dec-2026 03:49:42.713
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg7/header.cert (0.436s) at 13-Dec-2026 03:49:42.812
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/ec/ecdsa-math.cert on 13-Dec-2026 03:49:42.825
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/commit.cert (0.189s) at 13-Dec-2026 03:49:42.904
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group/scalar-linearity.cert on 13-Dec-2026 03:49:42.917
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg14/appendix-s384.cert (0.866s) at 13-Dec-2026 03:49:43.567
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group/curve-negation.cert on 13-Dec-2026 03:49:43.580
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/crypto/derive-curve.cert (0.891s) at 13-Dec-2026 03:49:43.589
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group-regular/line-intersection.cert on 13-Dec-2026 03:49:43.602
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/ec/ecdsa-math.cert (0.822s) at 13-Dec-2026 03:49:43.648
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg11/headers.cert on 13-Dec-2026 03:49:43.662
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group/scalar-linearity.cert (0.835s) at 13-Dec-2026 03:49:43.756
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg11/common.cert on 13-Dec-2026 03:49:43.770
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg11/headers.cert (0.468s) at 13-Dec-2026 03:49:44.133
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg11/codec.cert on 13-Dec-2026 03:49:44.148
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg11/common.cert (0.460s) at 13-Dec-2026 03:49:44.231
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/ec/ecdsa-verify.cert on 13-Dec-2026 03:49:44.244
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group/curve-negation.cert (0.811s) at 13-Dec-2026 03:49:44.392
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/ec/rfc6979.cert on 13-Dec-2026 03:49:44.405
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group-regular/line-intersection.cert (0.846s) at 13-Dec-2026 03:49:44.449
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/ec/ecdsa-scalar-proof.cert on 13-Dec-2026 03:49:44.463
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg11/codec.cert (0.490s) at 13-Dec-2026 03:49:44.640
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group/scalar-periodicity.cert on 13-Dec-2026 03:49:44.654
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/ec/ecdsa-verify.cert (0.845s) at 13-Dec-2026 03:49:45.089
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group/outer-vertical.cert on 13-Dec-2026 03:49:45.103
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/ec/rfc6979.cert (0.867s) at 13-Dec-2026 03:49:45.274
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group-regular/coordinate-kernel.cert on 13-Dec-2026 03:49:45.286
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/ec/ecdsa-scalar-proof.cert (0.898s) at 13-Dec-2026 03:49:45.363
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group-regular/nonsingularity.cert on 13-Dec-2026 03:49:45.377
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group/outer-vertical.cert (0.787s) at 13-Dec-2026 03:49:45.891
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg12/service.cert on 13-Dec-2026 03:49:45.904
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group-regular/coordinate-kernel.cert (0.822s) at 13-Dec-2026 03:49:46.110
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/ec/ecdsa.cert on 13-Dec-2026 03:49:46.123
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group-regular/nonsingularity.cert (0.782s) at 13-Dec-2026 03:49:46.160
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/ec/ecdsa-conditional-proof.cert on 13-Dec-2026 03:49:46.174
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group/scalar-periodicity.cert (1.597s) at 13-Dec-2026 03:49:46.252
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group/assoc-exceptional.cert on 13-Dec-2026 03:49:46.265
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg12/service.cert (0.477s) at 13-Dec-2026 03:49:46.382
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group/tangent-addition.cert on 13-Dec-2026 03:49:46.395
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/ec/ecdsa.cert (0.815s) at 13-Dec-2026 03:49:46.940
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group-regular/secant-slopes.cert on 13-Dec-2026 03:49:46.954
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group/assoc-exceptional.cert (0.775s) at 13-Dec-2026 03:49:47.042
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/ec/ecdsa-conditional-proof.cert (0.868s) at 13-Dec-2026 03:49:47.044
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg12/parser.cert on 13-Dec-2026 03:49:47.054
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/ec/rfc6979-proof.cert on 13-Dec-2026 03:49:47.057
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group/tangent-addition.cert (0.812s) at 13-Dec-2026 03:49:47.210
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group/chord-reversal.cert on 13-Dec-2026 03:49:47.223
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg12/parser.cert (0.500s) at 13-Dec-2026 03:49:47.556
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg12/receive.cert on 13-Dec-2026 03:49:47.569
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group-regular/secant-slopes.cert (0.806s) at 13-Dec-2026 03:49:47.762
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg12/facts.cert on 13-Dec-2026 03:49:47.775
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/ec/rfc6979-proof.cert (0.828s) at 13-Dec-2026 03:49:47.886
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group-regular/secant-associativity.cert on 13-Dec-2026 03:49:47.899
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group/chord-reversal.cert (0.785s) at 13-Dec-2026 03:49:48.009
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/ec/ecdsa-group-proof.cert on 13-Dec-2026 03:49:48.022
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg12/receive.cert (0.537s) at 13-Dec-2026 03:49:48.107
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group/affine-cancellation.cert on 13-Dec-2026 03:49:48.120
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/wire/pkg12/facts.cert (0.479s) at 13-Dec-2026 03:49:48.255
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group-regular/secant-associativity.cert (0.903s) at 13-Dec-2026 03:49:48.804
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group-regular/outer-tangent-associativity.cert on 13-Dec-2026 03:49:48.816
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/ec/ecdsa-group-proof.cert (0.846s) at 13-Dec-2026 03:49:48.870
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/ec/ecdsa-direct.cert on 13-Dec-2026 03:49:48.883
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group/affine-cancellation.cert (0.830s) at 13-Dec-2026 03:49:48.952
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/ec/ecdsa-direct.cert (0.807s) at 13-Dec-2026 03:49:49.691
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group-regular/outer-tangent-associativity.cert (0.960s) at 13-Dec-2026 03:49:49.778
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group-regular/inner-tangent-associativity.cert on 13-Dec-2026 03:49:49.792
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group-regular/inner-tangent-associativity.cert (1.014s) at 13-Dec-2026 03:49:50.808
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group/associativity.cert on 13-Dec-2026 03:49:50.821
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/group/associativity.cert (1.037s) at 13-Dec-2026 03:49:51.863
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/ec/ecdsa-concrete-proof.cert on 13-Dec-2026 03:49:51.875
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/attachments/pkg4/ec/ecdsa-concrete-proof.cert (0.794s) at 13-Dec-2026 03:49:52.670
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/crypto/agreement-equality.cert on 13-Dec-2026 03:49:52.683
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/crypto/jws-device.cert on 13-Dec-2026 03:49:52.684
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/crypto/agreement-equality.cert (0.885s) at 13-Dec-2026 03:49:53.570
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/crypto/agreement-p256.cert on 13-Dec-2026 03:49:53.583
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/crypto/jws-device.cert (0.992s) at 13-Dec-2026 03:49:53.677
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/crypto/jws.cert on 13-Dec-2026 03:49:53.690
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/crypto/agreement-p256.cert (0.912s) at 13-Dec-2026 03:49:54.496
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/crypto/composition.cert on 13-Dec-2026 03:49:54.508
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/crypto/jws.cert (0.985s) at 13-Dec-2026 03:49:54.677
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/crypto/bridge.cert on 13-Dec-2026 03:49:54.691
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/crypto/composition.cert (0.937s) at 13-Dec-2026 03:49:55.446
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/crypto/bridge.cert (1.018s) at 13-Dec-2026 03:49:55.713
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/crypto/route.cert on 13-Dec-2026 03:49:55.726
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/crypto/route.cert (1.018s) at 13-Dec-2026 03:49:56.745
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/crypto/messages.cert on 13-Dec-2026 03:49:56.757
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/transport.cert on 13-Dec-2026 03:49:56.758
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/transport.cert (1.441s) at 13-Dec-2026 03:49:58.202
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/authority.cert on 13-Dec-2026 03:49:58.214
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/crypto/messages.cert (2.123s) at 13-Dec-2026 03:49:58.882
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/transport-tests.cert on 13-Dec-2026 03:49:58.894
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/client.cert on 13-Dec-2026 03:49:58.894
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/authority.cert (1.059s) at 13-Dec-2026 03:49:59.274
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/start.cert on 13-Dec-2026 03:49:59.288
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/start.cert (1.107s) at 13-Dec-2026 03:50:00.396
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/login.cert on 13-Dec-2026 03:50:00.409
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/client.cert (1.729s) at 13-Dec-2026 03:50:00.626
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/fido-client.cert on 13-Dec-2026 03:50:00.639
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/development-inputs.cert on 13-Dec-2026 03:50:00.638
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/transport-tests.cert (2.160s) at 13-Dec-2026 03:50:01.055
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/login.cert (1.148s) at 13-Dec-2026 03:50:01.558
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/install.cert on 13-Dec-2026 03:50:01.572
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/development-inputs.cert (1.319s) at 13-Dec-2026 03:50:01.960
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/development-state.cert on 13-Dec-2026 03:50:01.976
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/fido-client.cert (1.749s) at 13-Dec-2026 03:50:02.390
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/install.cert (1.054s) at 13-Dec-2026 03:50:02.627
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/handlers.cert on 13-Dec-2026 03:50:02.640
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/development-state.cert (1.308s) at 13-Dec-2026 03:50:03.286
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/handlers.cert (1.015s) at 13-Dec-2026 03:50:03.657
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/total.cert on 13-Dec-2026 03:50:03.669
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/fido-development.cert on 13-Dec-2026 03:50:03.669
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/development.cert on 13-Dec-2026 03:50:03.669
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/registration-tests.cert on 13-Dec-2026 03:50:03.670
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/total.cert (1.241s) at 13-Dec-2026 03:50:04.912
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/effects.cert on 13-Dec-2026 03:50:04.924
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/effects.cert (1.303s) at 13-Dec-2026 03:50:06.229
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/maintenance.cert on 13-Dec-2026 03:50:06.242
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/registration-tests.cert (3.475s) at 13-Dec-2026 03:50:07.147
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/dispatch.cert on 13-Dec-2026 03:50:07.159
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/maintenance.cert (1.127s) at 13-Dec-2026 03:50:07.371
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/refusal.cert on 13-Dec-2026 03:50:07.384
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/dispatch.cert (1.129s) at 13-Dec-2026 03:50:08.290
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/atomic.cert on 13-Dec-2026 03:50:08.303
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/refusal.cert (2.002s) at 13-Dec-2026 03:50:09.388
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/boundary-tests.cert on 13-Dec-2026 03:50:09.401
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/fido-development.cert (5.742s) at 13-Dec-2026 03:50:09.413
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/atomic.cert (1.288s) at 13-Dec-2026 03:50:09.592
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/development.cert (5.960s) at 13-Dec-2026 03:50:09.631
+Making /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/failure-tests.cert on 13-Dec-2026 03:50:09.644
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/boundary-tests.cert (1.367s) at 13-Dec-2026 03:50:10.769
+Built /home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/failure-tests.cert (5.209s) at 13-Dec-2026 03:50:14.855
+
+=== final/joint.log
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !> "ACL2"
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "accounting" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/accounting.lisp"
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "atomic" ...)
+Rules: NIL
+Time:  0.87 seconds (prove: 0.00, print: 0.00, other: 0.87)
+ "/home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/atomic.lisp"
+ACL2 !>
+The event ( INCLUDE-BOOK "authority" ...) is redundant.  See :DOC redundant-
+events.
+
+Summary
+Form:  ( INCLUDE-BOOK "authority" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>
+The event ( INCLUDE-BOOK "base" ...) is redundant.  See :DOC redundant-
+events.
+
+Summary
+Form:  ( INCLUDE-BOOK "base" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "boundary-tests" ...)
+Rules: NIL
+Time:  0.37 seconds (prove: 0.00, print: 0.00, other: 0.37)
+ "/home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/boundary-tests.lisp"
+ACL2 !>
+The event ( INCLUDE-BOOK "client" ...) is redundant.  See :DOC redundant-
+events.
+
+Summary
+Form:  ( INCLUDE-BOOK "client" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>
+The event ( INCLUDE-BOOK "commit" ...) is redundant.  See :DOC redundant-
+events.
+
+Summary
+Form:  ( INCLUDE-BOOK "commit" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>
+The event ( INCLUDE-BOOK "development-inputs" ...) is redundant.  See
+:DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "development-inputs" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "development-state" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/development-state.lisp"
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "development" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/development.lisp"
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "dispatch" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/dispatch.lisp"
+ACL2 !>
+The event ( INCLUDE-BOOK "effects" ...) is redundant.  See :DOC redundant-
+events.
+
+Summary
+Form:  ( INCLUDE-BOOK "effects" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "failure-tests" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/failure-tests.lisp"
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "fido-client" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/fido-client.lisp"
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "fido-development" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/fido-development.lisp"
+ACL2 !>
+The event ( INCLUDE-BOOK "handlers" ...) is redundant.  See :DOC redundant-
+events.
+
+Summary
+Form:  ( INCLUDE-BOOK "handlers" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>
+The event ( INCLUDE-BOOK "install" ...) is redundant.  See :DOC redundant-
+events.
+
+Summary
+Form:  ( INCLUDE-BOOK "install" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>
+The event ( INCLUDE-BOOK "login" ...) is redundant.  See :DOC redundant-
+events.
+
+Summary
+Form:  ( INCLUDE-BOOK "login" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>
+The event ( INCLUDE-BOOK "maintenance" ...) is redundant.  See :DOC
+redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "maintenance" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>
+The event ( INCLUDE-BOOK "policy-proof" ...) is redundant.  See :DOC
+redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "policy-proof" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "policy-tests" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/policy-tests.lisp"
+ACL2 !>
+The event ( INCLUDE-BOOK "policy" ...) is redundant.  See :DOC redundant-
+events.
+
+Summary
+Form:  ( INCLUDE-BOOK "policy" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "refusal" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/refusal.lisp"
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "registration-tests" ...)
+Rules: NIL
+Time:  0.12 seconds (prove: 0.00, print: 0.00, other: 0.12)
+ "/home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/registration-tests.lisp"
+ACL2 !>
+The event ( INCLUDE-BOOK "start" ...) is redundant.  See :DOC redundant-
+events.
+
+Summary
+Form:  ( INCLUDE-BOOK "start" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>
+The event ( INCLUDE-BOOK "state" ...) is redundant.  See :DOC redundant-
+events.
+
+Summary
+Form:  ( INCLUDE-BOOK "state" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>
+The event ( INCLUDE-BOOK "total" ...) is redundant.  See :DOC redundant-
+events.
+
+Summary
+Form:  ( INCLUDE-BOOK "total" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "transport-tests" ...)
+Rules: NIL
+Time:  0.32 seconds (prove: 0.00, print: 0.00, other: 0.32)
+ "/home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/transport-tests.lisp"
+ACL2 !>
+The event ( INCLUDE-BOOK "transport" ...) is redundant.  See :DOC redundant-
+events.
+
+Summary
+Form:  ( INCLUDE-BOOK "transport" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>
+Summary
+Form:  ( DEFUN W73-GUARD-AUDIT ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ W73-GUARD-AUDIT
+ACL2 !> :GUARDS-PASS
+ACL2 !> :PASSED
+ACL2 !> :W73-PASS
+ACL2 !>
+=== final/jobs.tsv
+book	start_utc	end_utc	seconds	rss_kib	acl2_exit	job
+proofs/acl2/attachments/pkg1/curves/nist-curve-parameters	2026-12-13T02:49:37.771Z	2026-12-13T02:49:37.875Z	0.10	267152	43	job-1797130177770083352-570795
+proofs/acl2/attachments/pkg1/curves/p384-field-prime	2026-12-13T02:49:37.774Z	2026-12-13T02:49:37.981Z	0.20	322040	43	job-1797130177772787615-570808
+proofs/acl2/attachments/pkg1/kdf/hmac-sha-384	2026-12-13T02:49:37.774Z	2026-12-13T02:49:37.953Z	0.17	311216	43	job-1797130177772875914-570809
+proofs/acl2/attachments/pkg1/curves/p521-field-prime	2026-12-13T02:49:37.775Z	2026-12-13T02:49:37.989Z	0.21	336548	43	job-1797130177773863048-570810
+proofs/acl2/attachments/pkg3/gcm-core	2026-12-13T02:49:37.898Z	2026-12-13T02:49:38.177Z	0.27	372016	43	job-1797130177896476991-570847
+proofs/acl2/attachments/pkg4/ec/p384-group-prime	2026-12-13T02:49:37.976Z	2026-12-13T02:49:38.185Z	0.20	327044	43	job-1797130177974652091-570863
+proofs/acl2/attachments/pkg4/ec/p521-group-prime	2026-12-13T02:49:38.305Z	2026-12-13T02:49:38.211Z	0.20	333284	43	job-1797130178001738202-570881
+proofs/acl2/wire/pkg2/lp	2026-12-13T02:49:38.117Z	2026-12-13T02:49:38.209Z	0.19	311880	43	job-1797130178009892270-570894
+proofs/acl2/attachments/pkg5/expand-message-xmd	2026-12-13T02:49:38.199Z	2026-12-13T02:49:38.527Z	0.32	361652	43	job-1797130178198657128-570919
+proofs/acl2/attachments/pkg5/simple-swu	2026-12-13T02:49:38.205Z	2026-12-13T02:49:38.371Z	0.16	308396	43	job-1797130178204334133-570931
+proofs/acl2/attachments/pkg5/rfc9380-test-support	2026-12-13T02:49:38.232Z	2026-12-13T02:49:38.282Z	0.04	216428	43	job-1797130178231161255-570951
+proofs/acl2/wire/pkg6/utf8	2026-12-13T02:49:38.239Z	2026-12-13T02:49:38.401Z	0.15	295744	43	job-1797130178236323053-570963
+proofs/acl2/wire/pkg2/base64	2026-12-13T02:49:38.303Z	2026-12-13T02:49:38.584Z	0.27	363892	43	job-1797130178302117090-570980
+proofs/acl2/wire/pkg6/decimal	2026-12-13T02:49:38.394Z	2026-12-13T02:49:38.444Z	0.04	219044	43	job-1797130178392539044-570998
+proofs/acl2/wire/pkg2/lp-fields	2026-12-13T02:49:38.429Z	2026-12-13T02:49:38.609Z	0.17	305980	43	job-1797130178424937181-571014
+proofs/acl2/impl/handlers/base	2026-12-13T02:49:38.467Z	2026-12-13T02:49:38.561Z	0.09	240164	43	job-1797130178465843115-571030
+proofs/acl2/policy/pkg9/opaque	2026-12-13T02:49:38.549Z	2026-12-13T02:49:38.852Z	0.30	305444	43	job-1797130178548256679-571046
+proofs/acl2/policy/pkg10/challenge	2026-12-13T02:49:38.583Z	2026-12-13T02:49:38.708Z	0.12	248228	43	job-1797130178582282766-571064
+proofs/acl2/impl/handlers/state	2026-12-13T02:49:38.606Z	2026-12-13T02:49:38.763Z	0.15	290720	43	job-1797130178605217083-571079
+proofs/acl2/attachments/pkg1/curves/nist-curves	2026-12-13T02:49:38.630Z	2026-12-13T02:49:39.423Z	0.79	607236	43	job-1797130178629110663-571095
+proofs/acl2/attachments/pkg1/kdf/hkdf	2026-12-13T02:49:38.729Z	2026-12-13T02:49:38.951Z	0.21	334788	43	job-1797130178728098133-571112
+proofs/acl2/attachments/pkg3/gcm-proofs	2026-12-13T02:49:38.784Z	2026-12-13T02:49:39.765Z	0.22	329800	43	job-1797130178783095009-571128
+proofs/acl2/attachments/pkg4/kdf/concat-kdf	2026-12-13T02:49:38.874Z	2026-12-13T02:49:39.940Z	0.21	327788	43	job-1797130178873454543-571146
+proofs/acl2/attachments/pkg5/swu-square-root	2026-12-13T02:49:38.972Z	2026-12-13T02:49:39.215Z	0.24	334760	43	job-1797130178971567048-571162
+proofs/acl2/attachments/pkg5/hash-to-field	2026-12-13T02:49:39.275Z	2026-12-13T02:49:39.221Z	0.19	323724	43	job-1797130179026323636-571179
+proofs/acl2/wire/pkg2/base64url	2026-12-13T02:49:39.115Z	2026-12-13T02:49:39.458Z	0.34	384520	43	job-1797130179114709342-571197
+proofs/acl2/wire/pkg6/domain	2026-12-13T02:49:39.238Z	2026-12-13T02:49:39.443Z	0.20	320464	43	job-1797130179237503163-571217
+proofs/acl2/wire/pkg8/fido-framing	2026-12-13T02:49:39.241Z	2026-12-13T02:49:39.453Z	0.21	320288	43	job-1797130179240146607-571224
+proofs/acl2/impl/crypto/derive-hkdf	2026-12-13T02:49:39.446Z	2026-12-13T02:49:39.721Z	0.27	356704	43	job-1797130179444665706-571248
+proofs/acl2/impl/handlers/policy	2026-12-13T02:49:39.466Z	2026-12-13T02:49:39.575Z	0.10	247360	43	job-1797130179465345077-571268
+proofs/acl2/attachments/pkg3/gcm-guards	2026-12-13T02:49:39.475Z	2026-12-13T02:49:39.824Z	0.34	382980	43	job-1797130179474194031-571281
+proofs/acl2/attachments/pkg4/ec/ec-key	2026-12-13T02:49:39.479Z	2026-12-13T02:49:40.247Z	0.76	606248	43	job-1797130179478008677-571292
+proofs/acl2/attachments/pkg5/swu-map-correctness	2026-12-13T02:49:39.599Z	2026-12-13T02:49:39.771Z	0.16	310220	43	job-1797130179598041286-571313
+proofs/acl2/wire/pkg7/compact	2026-12-13T02:49:39.744Z	2026-12-13T02:49:40.128Z	0.38	391612	43	job-1797130179743066117-571329
+proofs/acl2/wire/pkg6/receive	2026-12-13T02:49:39.791Z	2026-12-13T02:49:39.988Z	0.19	316724	43	job-1797130179790338192-571345
+proofs/acl2/impl/handlers/policy-proof	2026-12-13T02:49:39.846Z	2026-12-13T02:49:40.246Z	0.39	329496	43	job-1797130179845183488-571362
+proofs/acl2/impl/handlers/policy-tests	2026-12-13T02:49:40.961Z	2026-12-13T02:49:40.602Z	0.04	219652	43	job-1797130180008161637-571379
+proofs/acl2/attachments/pkg5/swu-curves	2026-12-13T02:49:40.800Z	2026-12-13T02:49:40.944Z	0.86	610824	43	job-1797130180078786065-571396
+proofs/acl2/impl/crypto/aead	2026-12-13T02:49:40.149Z	2026-12-13T02:49:40.378Z	0.22	333916	43	job-1797130180148579998-571414
+proofs/acl2/wire/pkg11/pdata	2026-12-13T02:49:40.270Z	2026-12-13T02:49:40.683Z	0.41	430064	43	job-1797130180269357372-571438
+proofs/acl2/wire/pkg7/jwe-hash	2026-12-13T02:49:40.270Z	2026-12-13T02:49:40.717Z	0.44	432000	43	job-1797130180269512511-571439
+proofs/acl2/impl/handlers/accounting	2026-12-13T02:49:40.401Z	2026-12-13T02:49:40.634Z	0.23	279940	43	job-1797130180399470697-571464
+proofs/acl2/attachments/pkg4/ec/ecdh	2026-12-13T02:49:40.656Z	2026-12-13T02:49:41.412Z	0.75	607344	43	job-1797130180654800028-571482
+proofs/acl2/attachments/pkg4/ec/ecdsa-raw	2026-12-13T02:49:40.704Z	2026-12-13T02:49:41.497Z	0.78	609568	43	job-1797130180703593253-571498
+proofs/acl2/attachments/pkg4/group/generator-annihilation	2026-12-13T02:49:40.737Z	2026-12-13T02:49:42.678Z	1.93	616956	43	job-1797130180736443307-571514
+proofs/acl2/attachments/pkg4/group/scalar-binary	2026-12-13T02:49:40.968Z	2026-12-13T02:49:41.723Z	0.75	607788	43	job-1797130180967366481-571532
+proofs/acl2/attachments/pkg4/group/affine-addition	2026-12-13T02:49:41.438Z	2026-12-13T02:49:42.262Z	0.82	608744	43	job-1797130181437525107-571553
+proofs/acl2/attachments/pkg5/hash-to-curve	2026-12-13T02:49:41.520Z	2026-12-13T02:49:42.358Z	0.83	609432	43	job-1797130181518445361-571569
+proofs/acl2/impl/crypto/agreement	2026-12-13T02:49:41.750Z	2026-12-13T02:49:42.685Z	0.93	609848	43	job-1797130181749131206-571587
+proofs/acl2/impl/crypto/digest	2026-12-13T02:49:42.283Z	2026-12-13T02:49:42.698Z	0.41	417540	43	job-1797130182282518336-571608
+proofs/acl2/wire/pkg7/header	2026-12-13T02:49:42.381Z	2026-12-13T02:49:42.809Z	0.42	435572	43	job-1797130182380224004-571626
+proofs/acl2/impl/crypto/derive-curve	2026-12-13T02:49:42.703Z	2026-12-13T02:49:43.587Z	0.88	614220	43	job-1797130182701790931-571651
+proofs/acl2/wire/pkg14/appendix-s384	2026-12-13T02:49:42.706Z	2026-12-13T02:49:43.565Z	0.85	615360	43	job-1797130182705005251-571661
+proofs/acl2/impl/handlers/commit	2026-12-13T02:49:42.720Z	2026-12-13T02:49:42.902Z	0.18	304452	43	job-1797130182718868574-571674
+proofs/acl2/attachments/pkg4/ec/ecdsa-math	2026-12-13T02:49:42.831Z	2026-12-13T02:49:43.646Z	0.81	610024	43	job-1797130182830251406-571692
+proofs/acl2/attachments/pkg4/group/scalar-linearity	2026-12-13T02:49:42.926Z	2026-12-13T02:49:43.754Z	0.82	608436	43	job-1797130182924788124-571710
+proofs/acl2/attachments/pkg4/group/curve-negation	2026-12-13T02:49:43.587Z	2026-12-13T02:49:44.390Z	0.80	608740	43	job-1797130183585570107-571731
+proofs/acl2/attachments/pkg4/group-regular/line-intersection	2026-12-13T02:49:43.608Z	2026-12-13T02:49:44.447Z	0.83	609308	43	job-1797130183607085492-571746
+proofs/acl2/wire/pkg11/headers	2026-12-13T02:49:43.670Z	2026-12-13T02:49:44.131Z	0.45	457844	43	job-1797130183668699196-571765
+proofs/acl2/wire/pkg11/common	2026-12-13T02:49:43.776Z	2026-12-13T02:49:44.229Z	0.44	441632	43	job-1797130183774766662-571781
+proofs/acl2/wire/pkg11/codec	2026-12-13T02:49:44.154Z	2026-12-13T02:49:44.637Z	0.48	446884	43	job-1797130184153466131-571801
+proofs/acl2/attachments/pkg4/ec/ecdsa-verify	2026-12-13T02:49:44.253Z	2026-12-13T02:49:45.871Z	0.83	614316	43	job-1797130184251207918-571818
+proofs/acl2/attachments/pkg4/ec/rfc6979	2026-12-13T02:49:44.412Z	2026-12-13T02:49:45.271Z	0.85	614188	43	job-1797130184410928328-571836
+proofs/acl2/attachments/pkg4/ec/ecdsa-scalar-proof	2026-12-13T02:49:44.470Z	2026-12-13T02:49:45.361Z	0.88	609456	43	job-1797130184469285843-571852
+proofs/acl2/attachments/pkg4/group/scalar-periodicity	2026-12-13T02:49:44.661Z	2026-12-13T02:49:46.249Z	1.58	618596	43	job-1797130184659771240-571869
+proofs/acl2/attachments/pkg4/group/outer-vertical	2026-12-13T02:49:45.109Z	2026-12-13T02:49:45.889Z	0.77	607800	43	job-1797130185108328871-571905
+proofs/acl2/attachments/pkg4/group-regular/coordinate-kernel	2026-12-13T02:49:45.292Z	2026-12-13T02:49:46.108Z	0.81	609392	43	job-1797130185291573584-571923
+proofs/acl2/attachments/pkg4/group-regular/nonsingularity	2026-12-13T02:49:45.383Z	2026-12-13T02:49:46.158Z	0.77	607660	43	job-1797130185382192186-571939
+proofs/acl2/wire/pkg12/service	2026-12-13T02:49:45.911Z	2026-12-13T02:49:46.380Z	0.46	455796	43	job-1797130185909546644-572023
+proofs/acl2/attachments/pkg4/ec/ecdsa	2026-12-13T02:49:46.130Z	2026-12-13T02:49:46.937Z	0.80	614680	43	job-1797130186128697552-572074
+proofs/acl2/attachments/pkg4/ec/ecdsa-conditional-proof	2026-12-13T02:49:46.180Z	2026-12-13T02:49:47.423Z	0.85	614828	43	job-1797130186179531614-572090
+proofs/acl2/attachments/pkg4/group/assoc-exceptional	2026-12-13T02:49:46.272Z	2026-12-13T02:49:47.403Z	0.76	609036	43	job-1797130186270851382-572108
+proofs/acl2/attachments/pkg4/group/tangent-addition	2026-12-13T02:49:46.402Z	2026-12-13T02:49:47.207Z	0.80	609188	43	job-1797130186401353385-572124
+proofs/acl2/attachments/pkg4/group-regular/secant-slopes	2026-12-13T02:49:46.961Z	2026-12-13T02:49:47.760Z	0.79	608700	43	job-1797130186959903557-572167
+proofs/acl2/wire/pkg12/parser	2026-12-13T02:49:47.613Z	2026-12-13T02:49:47.554Z	0.49	476148	43	job-1797130187060055530-572217
+proofs/acl2/attachments/pkg4/ec/rfc6979-proof	2026-12-13T02:49:47.626Z	2026-12-13T02:49:47.884Z	0.82	612716	43	job-1797130187061313942-572221
+proofs/acl2/attachments/pkg4/group/chord-reversal	2026-12-13T02:49:47.229Z	2026-12-13T02:49:48.766Z	0.77	609364	43	job-1797130187228021688-572261
+proofs/acl2/wire/pkg12/receive	2026-12-13T02:49:47.577Z	2026-12-13T02:49:48.105Z	0.52	491348	43	job-1797130187575961739-572305
+proofs/acl2/wire/pkg12/facts	2026-12-13T02:49:47.781Z	2026-12-13T02:49:48.253Z	0.46	456432	43	job-1797130187780477629-572360
+proofs/acl2/attachments/pkg4/group-regular/secant-associativity	2026-12-13T02:49:47.906Z	2026-12-13T02:49:48.801Z	0.89	610088	43	job-1797130187904722031-572393
+proofs/acl2/attachments/pkg4/ec/ecdsa-group-proof	2026-12-13T02:49:48.293Z	2026-12-13T02:49:48.868Z	0.83	616060	43	job-1797130188027974719-572411
+proofs/acl2/attachments/pkg4/group/affine-cancellation	2026-12-13T02:49:48.128Z	2026-12-13T02:49:48.948Z	0.81	609788	43	job-1797130188126472692-572428
+proofs/acl2/attachments/pkg4/group-regular/outer-tangent-associativity	2026-12-13T02:49:48.823Z	2026-12-13T02:49:49.776Z	0.95	610944	43	job-1797130188822201486-572484
+proofs/acl2/attachments/pkg4/ec/ecdsa-direct	2026-12-13T02:49:48.889Z	2026-12-13T02:49:49.689Z	0.79	616220	43	job-1797130188888133973-572500
+proofs/acl2/attachments/pkg4/group-regular/inner-tangent-associativity	2026-12-13T02:49:49.799Z	2026-12-13T02:49:50.806Z	1.00	612744	43	job-1797130189797862876-572561
+proofs/acl2/attachments/pkg4/group/associativity	2026-12-13T02:49:50.831Z	2026-12-13T02:49:51.861Z	1.02	613920	43	job-1797130190830000743-572634
+proofs/acl2/attachments/pkg4/ec/ecdsa-concrete-proof	2026-12-13T02:49:51.881Z	2026-12-13T02:49:52.668Z	0.78	616496	43	job-1797130191879996148-572850
+proofs/acl2/impl/crypto/agreement-equality	2026-12-13T02:49:52.690Z	2026-12-13T02:49:53.568Z	0.87	619308	43	job-1797130192689116572-572930
+proofs/acl2/impl/crypto/jws-device	2026-12-13T02:49:52.690Z	2026-12-13T02:49:53.675Z	0.98	622904	43	job-1797130192689554249-572931
+proofs/acl2/impl/crypto/agreement-p256	2026-12-13T02:49:53.589Z	2026-12-13T02:49:54.494Z	0.90	623724	43	job-1797130193587947744-573153
+proofs/acl2/impl/crypto/jws	2026-12-13T02:49:53.698Z	2026-12-13T02:49:54.675Z	0.97	626872	43	job-1797130193696463264-573205
+proofs/acl2/impl/crypto/composition	2026-12-13T02:49:54.514Z	2026-12-13T02:49:55.444Z	0.92	625020	43	job-1797130194513075901-573325
+proofs/acl2/impl/crypto/bridge	2026-12-13T02:49:54.699Z	2026-12-13T02:49:55.711Z	1.00	627532	43	job-1797130194698483420-573410
+proofs/acl2/impl/crypto/route	2026-12-13T02:49:55.732Z	2026-12-13T02:49:56.743Z	1.00	635684	43	job-1797130195731137273-573589
+proofs/acl2/impl/crypto/messages	2026-12-13T02:49:56.763Z	2026-12-13T02:49:58.880Z	2.11	661164	43	job-1797130196762639894-573738
+proofs/acl2/impl/handlers/transport	2026-12-13T02:49:56.765Z	2026-12-13T02:49:58.200Z	1.43	653012	43	job-1797130196764437523-573746
+proofs/acl2/impl/handlers/authority	2026-12-13T02:49:58.220Z	2026-12-13T02:49:59.272Z	1.05	636516	43	job-1797130198219101564-573937
+proofs/acl2/impl/handlers/transport-tests	2026-12-13T02:49:58.900Z	2026-12-13T02:50:01.537Z	2.15	663836	43	job-1797130198899268215-574044
+proofs/acl2/impl/handlers/client	2026-12-13T02:49:58.901Z	2026-12-13T02:50:00.623Z	1.72	662904	43	job-1797130198899819622-574046
+proofs/acl2/impl/handlers/start	2026-12-13T02:49:59.294Z	2026-12-13T02:50:00.394Z	1.09	638240	43	job-1797130199293191619-574117
+proofs/acl2/impl/handlers/login	2026-12-13T02:50:00.415Z	2026-12-13T02:50:01.556Z	1.13	639084	43	job-1797130200414372308-574217
+proofs/acl2/impl/handlers/fido-client	2026-12-13T02:50:00.647Z	2026-12-13T02:50:02.388Z	1.73	660360	43	job-1797130200645696749-574241
+proofs/acl2/impl/handlers/development-inputs	2026-12-13T02:50:00.647Z	2026-12-13T02:50:01.959Z	1.30	641804	43	job-1797130200645773509-574242
+proofs/acl2/impl/handlers/install	2026-12-13T02:50:01.578Z	2026-12-13T02:50:02.625Z	1.04	638892	43	job-1797130201577385775-574292
+proofs/acl2/impl/handlers/development-state	2026-12-13T02:50:01.984Z	2026-12-13T02:50:03.284Z	1.29	644092	43	job-1797130201983399173-574353
+proofs/acl2/impl/handlers/handlers	2026-12-13T02:50:02.648Z	2026-12-13T02:50:03.655Z	1.00	639140	43	job-1797130202646256292-574378
+proofs/acl2/impl/handlers/total	2026-12-13T02:50:03.675Z	2026-12-13T02:50:04.909Z	1.23	639308	43	job-1797130203674578503-574424
+proofs/acl2/impl/handlers/fido-development	2026-12-13T02:50:03.675Z	2026-12-13T02:50:09.411Z	5.73	666260	43	job-1797130203674604973-574423
+proofs/acl2/impl/handlers/development	2026-12-13T02:50:03.677Z	2026-12-13T02:50:09.629Z	5.95	665004	43	job-1797130203675459028-574427
+proofs/acl2/impl/handlers/registration-tests	2026-12-13T02:50:03.677Z	2026-12-13T02:50:07.144Z	3.46	665668	43	job-1797130203675580097-574428
+proofs/acl2/impl/handlers/effects	2026-12-13T02:50:04.932Z	2026-12-13T02:50:06.227Z	1.29	640352	43	job-1797130204930612818-574474
+proofs/acl2/impl/handlers/maintenance	2026-12-13T02:50:06.248Z	2026-12-13T02:50:07.368Z	1.11	640072	43	job-1797130206247116074-574582
+proofs/acl2/impl/handlers/dispatch	2026-12-13T02:50:07.165Z	2026-12-13T02:50:08.287Z	1.11	640236	43	job-1797130207164476250-574623
+proofs/acl2/impl/handlers/refusal	2026-12-13T02:50:07.391Z	2026-12-13T02:50:09.385Z	1.99	659836	43	job-1797130207389937748-574639
+proofs/acl2/impl/handlers/atomic	2026-12-13T02:50:08.309Z	2026-12-13T02:50:09.590Z	1.27	641008	43	job-1797130208308123359-574680
+proofs/acl2/impl/handlers/boundary-tests	2026-12-13T02:50:09.407Z	2026-12-13T02:50:10.767Z	1.35	675180	43	job-1797130209406403652-574708
+proofs/acl2/impl/handlers/failure-tests	2026-12-13T02:50:09.651Z	2026-12-13T02:50:14.853Z	5.20	671072	43	job-1797130209649917577-574730
+
+=== final/stage.sha256
+5e4cbb7703ed567944c338a878b7fd921afd58a7d3166aa383c759a885200776  proofs/acl2/attachments/pkg1/curves/nist-curve-parameters.cert
+1f8d30c5a7af8b82706dd7c687ca68e24c5c4b9f4c2f0c13871c21609e4dc465  proofs/acl2/attachments/pkg1/curves/nist-curve-parameters.cert.out
+c7876d12e3f06f5d356d6b386926172ea5d0cba212d811c04e53ab6872e0b72f  proofs/acl2/attachments/pkg1/curves/nist-curve-parameters.lisp
+2c1c1d083826c28a0a890a954997d960f16b195f557328486dd83d0217a0ef51  proofs/acl2/attachments/pkg1/curves/nist-curve-parameters.port
+e3da43db2e45c42c2d10b925d3300cd365ef358d446f8f04e0616780e4adbe22  proofs/acl2/attachments/pkg1/curves/nist-curves.cert
+b7cf2aa5ef21c557dcf6263da4bf68568fe0934c8f93a9fa9902311bb5dfa658  proofs/acl2/attachments/pkg1/curves/nist-curves.cert.out
+dc1c5f34e30378409008ebb21ded5ce64ac39e1002d1363b7f5e5cb681a4ea76  proofs/acl2/attachments/pkg1/curves/nist-curves.lisp
+98bb9b17429352bd053ea5e8e3cb0619603504b055beaa3c2dd029c74d3dc0f5  proofs/acl2/attachments/pkg1/curves/nist-curves.port
+fe3571e33b1da55cb4a6b3f6ef888adf7e79a7b0ebd1d62a8e0b6aaf4f71b05b  proofs/acl2/attachments/pkg1/curves/p384-field-prime.cert
+cea9bdb57a1d2f33c33bb6ca1d30cf4b976961169062c2e089d33adc7d632f3e  proofs/acl2/attachments/pkg1/curves/p384-field-prime.cert.out
+0ac7bf1b2a3e45e9ebbbb256846e6e8b3e9fb03e8151278b1e1de5410dab2f33  proofs/acl2/attachments/pkg1/curves/p384-field-prime.lisp
+855b7a963b785b6965d5de7c6cc4f9774aa1c8b75497b6072b8f4e35cb5f08d3  proofs/acl2/attachments/pkg1/curves/p384-field-prime.port
+5187b8065fceb99952db0014020d21f79f5e8b97edff660795a0086b529fdcfd  proofs/acl2/attachments/pkg1/curves/p521-field-prime.cert
+a39fcb707ef6493cc9b26a603e790b885da275c2c6d775187a2a0ab013328c28  proofs/acl2/attachments/pkg1/curves/p521-field-prime.cert.out
+1015cf8c4bfc7f738767bee55c4b709c699b4eb933cc3fa0d84644460a392d7f  proofs/acl2/attachments/pkg1/curves/p521-field-prime.lisp
+855b7a963b785b6965d5de7c6cc4f9774aa1c8b75497b6072b8f4e35cb5f08d3  proofs/acl2/attachments/pkg1/curves/p521-field-prime.port
+d2ba2f543e51dce6e10183a956ddac633d8c59bfef03887aad4dc87710d786d1  proofs/acl2/attachments/pkg1/kdf/hkdf.cert
+30736dc31b2b09e3b717cedaca8e53e2ffc73bd19ab71cc07c3e7fbf1af8f5d8  proofs/acl2/attachments/pkg1/kdf/hkdf.cert.out
+8238ecb1efc03e3707ba8e92747a63f80f855d7eb1dd1e6dac38dc44384fd5d1  proofs/acl2/attachments/pkg1/kdf/hkdf.lisp
+a008bfdc602f6cab2e73d0c3c0e0d30204b3f24c99badb09431e2ac33b82db9c  proofs/acl2/attachments/pkg1/kdf/hkdf.port
+4974f8cf421a4c22897c142ddc13b3009dbcbcf1b52f93c6d353d4f45abaa1eb  proofs/acl2/attachments/pkg1/kdf/hmac-sha-384.cert
+ed48e8bc84bf2b3f767d3ce5d7c15cf495befa8af06d7ef571b534fc5c064318  proofs/acl2/attachments/pkg1/kdf/hmac-sha-384.cert.out
+f83b21f19719bd59442234f6362724aaa895c939df56745792d3fe4fe53102c9  proofs/acl2/attachments/pkg1/kdf/hmac-sha-384.lisp
+a008bfdc602f6cab2e73d0c3c0e0d30204b3f24c99badb09431e2ac33b82db9c  proofs/acl2/attachments/pkg1/kdf/hmac-sha-384.port
+b1936f349aa1edf49ec594639b043cb7f717f371e87be8c15ee687330c6ecdea  proofs/acl2/attachments/pkg3/gcm-core.cert
+3306c98f554f6dcc39c5a6d1ecfc85e805fe9b1c7dfe7f45f1b460323f4480f8  proofs/acl2/attachments/pkg3/gcm-core.cert.out
+56b068916596c3850d4b5956bb519f542afe88c0fdb26cd001af19f9bd2620b4  proofs/acl2/attachments/pkg3/gcm-core.lisp
+dc6e97b2f94653006c0f98cc0fd05250cd50507faa70f079043549643ee1e083  proofs/acl2/attachments/pkg3/gcm-core.port
+4dd1e2decae5bb7623ac0bdc3e0f2faca54891ec9272d74930d2e13bc65de076  proofs/acl2/attachments/pkg3/gcm-guards.cert
+e4e5a7b07436bdb7ad4641c68c760f8f7e7a311252d0a98c9d28c7056c91ddfa  proofs/acl2/attachments/pkg3/gcm-guards.cert.out
+219a543d5549249f84af561e9a81a328c1d4c6cf5fba8199c9b8ba7d7c6d3f3b  proofs/acl2/attachments/pkg3/gcm-guards.lisp
+dc6e97b2f94653006c0f98cc0fd05250cd50507faa70f079043549643ee1e083  proofs/acl2/attachments/pkg3/gcm-guards.port
+262906757ddea57277c45f6a3b08d6efe60466e1576491194fee89b3da3ccb22  proofs/acl2/attachments/pkg3/gcm-proofs.cert
+3810aa9a62f70c56c92d5765345f0da167c63b175755db968d5b426dab16ff0d  proofs/acl2/attachments/pkg3/gcm-proofs.cert.out
+2dd3a8d5e14d1b905fec7a00788a5165a525254818afb49a3e2f135406435749  proofs/acl2/attachments/pkg3/gcm-proofs.lisp
+dc6e97b2f94653006c0f98cc0fd05250cd50507faa70f079043549643ee1e083  proofs/acl2/attachments/pkg3/gcm-proofs.port
+716069fdfa85644f37e551307626f1add156ae24b77de77cac1c4615800cf077  proofs/acl2/attachments/pkg4/ec/ec-key.cert
+9577b1c38e14a1307045b7e457baad9d75fcdee7c9d34b131e42ea88b1ecc32a  proofs/acl2/attachments/pkg4/ec/ec-key.cert.out
+2ad3da153778c5508474da4d807623bea26845a179f43c48cad688c788ffd037  proofs/acl2/attachments/pkg4/ec/ec-key.lisp
+1b87f0373ae681f9b003b4c87b0ed3e184e7d347fec7d77c07f9734e02e3e355  proofs/acl2/attachments/pkg4/ec/ec-key.port
+799e045609002af07ef77a801590259a85eb390b2f437f69ef94aeae02af9e22  proofs/acl2/attachments/pkg4/ec/ecdh.cert
+4a67141c2deaaa2cf031fe490384d576ec593ea47ea8c57de6aecf14bf832268  proofs/acl2/attachments/pkg4/ec/ecdh.cert.out
+a00798408d0073db87d70b5be599df160bc33c095f114ecac9c6b644301febaa  proofs/acl2/attachments/pkg4/ec/ecdh.lisp
+1b87f0373ae681f9b003b4c87b0ed3e184e7d347fec7d77c07f9734e02e3e355  proofs/acl2/attachments/pkg4/ec/ecdh.port
+2cf12d6f94dfe2690bae2566f8bf908b386afa8659f31583d0cf27f5120dff86  proofs/acl2/attachments/pkg4/ec/ecdsa-concrete-proof.cert
+2dd611414c803e08e259395b8d47de6aad317811ab0181ebc1674bae250120cb  proofs/acl2/attachments/pkg4/ec/ecdsa-concrete-proof.cert.out
+1ffe1f38586972cbd12037515da7696cf772ea3809bccd79d4d5b602fed1afa0  proofs/acl2/attachments/pkg4/ec/ecdsa-concrete-proof.lisp
+d64dcbe482e758234b9b4cf570553803775eb29039655ee8f1943cbe1d513f07  proofs/acl2/attachments/pkg4/ec/ecdsa-concrete-proof.port
+e140917de680f4f441b459caa9b2594f22a5ab951437480574b79d19414e8520  proofs/acl2/attachments/pkg4/ec/ecdsa-conditional-proof.cert
+08612547934679a3a15ac7ea32ed577a25df04ee391343fa10ef349114c45d38  proofs/acl2/attachments/pkg4/ec/ecdsa-conditional-proof.cert.out
+acefd5eee7027b25c40d3dea043273d84549c9149783bd3623d92ab75a1525f7  proofs/acl2/attachments/pkg4/ec/ecdsa-conditional-proof.lisp
+1b87f0373ae681f9b003b4c87b0ed3e184e7d347fec7d77c07f9734e02e3e355  proofs/acl2/attachments/pkg4/ec/ecdsa-conditional-proof.port
+4bbe9a8b7f5e033396fe64e6451d53fb9f80ef26f73d1e46bc8aab2a5d34fbe0  proofs/acl2/attachments/pkg4/ec/ecdsa-direct.cert
+11af91e0a93b5000a424297219c5f8a17a5adccc6e2854a62d88c0d3bf8d6600  proofs/acl2/attachments/pkg4/ec/ecdsa-direct.cert.out
+930e138c425d5303b19f7e7414479299bd904f27bdd755b2b2410a552444beaa  proofs/acl2/attachments/pkg4/ec/ecdsa-direct.lisp
+d64dcbe482e758234b9b4cf570553803775eb29039655ee8f1943cbe1d513f07  proofs/acl2/attachments/pkg4/ec/ecdsa-direct.port
+2986bbbf651da2142db0502ef7279cf99ad5f62d4cd317259593748c1e8cea8c  proofs/acl2/attachments/pkg4/ec/ecdsa-group-proof.cert
+2a36bb4cdc5506d407588c2a96a3640896965d9b92adfacc1a880536bfd75c7a  proofs/acl2/attachments/pkg4/ec/ecdsa-group-proof.cert.out
+a319ae7af671725aa82801ceab06e6bf92fc0d9943835f0fe57daead4487553a  proofs/acl2/attachments/pkg4/ec/ecdsa-group-proof.lisp
+d64dcbe482e758234b9b4cf570553803775eb29039655ee8f1943cbe1d513f07  proofs/acl2/attachments/pkg4/ec/ecdsa-group-proof.port
+fe83b7ab9c4c20ffac24b12101dec06f8bc7c30c36fca0bced7ca2c08fb31c8b  proofs/acl2/attachments/pkg4/ec/ecdsa-math.cert
+ee61c6246aa02f8aba446d180a0511444fb8d62580dd9ef0836de2aea666219d  proofs/acl2/attachments/pkg4/ec/ecdsa-math.cert.out
+d302ae43d1f2be46093bdd540e5893e204a159c4675907b6f35dd8b24f9f7076  proofs/acl2/attachments/pkg4/ec/ecdsa-math.lisp
+1b87f0373ae681f9b003b4c87b0ed3e184e7d347fec7d77c07f9734e02e3e355  proofs/acl2/attachments/pkg4/ec/ecdsa-math.port
+9ec00be6d348cecfbfafd9f91f7f146286acd21fdb2a4ad77a838551f547178b  proofs/acl2/attachments/pkg4/ec/ecdsa-raw.cert
+265622fa3239bedd61d41a0514a060f550b0b911d3e58cfbcbad957cec732420  proofs/acl2/attachments/pkg4/ec/ecdsa-raw.cert.out
+a8b69456eceb457f6f2550c54113adc33a9d3463ac317747f1dec135aedb2687  proofs/acl2/attachments/pkg4/ec/ecdsa-raw.lisp
+1b87f0373ae681f9b003b4c87b0ed3e184e7d347fec7d77c07f9734e02e3e355  proofs/acl2/attachments/pkg4/ec/ecdsa-raw.port
+7ddd286c750c3402fffd3fd19a10cba752c6b8426923fd057982d5a0afd9ae2f  proofs/acl2/attachments/pkg4/ec/ecdsa-scalar-proof.cert
+a1dff4ae14ee3fbf9aedfd07586d870716608926cd9016449cd9cb55de57bfb5  proofs/acl2/attachments/pkg4/ec/ecdsa-scalar-proof.cert.out
+a6aca19daef56524d383aa7c4e3c4b1b9a60753d25a9303729cd5e15b3472a42  proofs/acl2/attachments/pkg4/ec/ecdsa-scalar-proof.lisp
+1b87f0373ae681f9b003b4c87b0ed3e184e7d347fec7d77c07f9734e02e3e355  proofs/acl2/attachments/pkg4/ec/ecdsa-scalar-proof.port
+5f6b96e59ed46f74d92adce7004c2b1445d6dc3a6d3f4a5e0977a3e2f0a1c446  proofs/acl2/attachments/pkg4/ec/ecdsa-verify.cert
+10fcf3edf29b495096a82ae5c3584ae35d9e86f8bbd875fbe2bd70698472c973  proofs/acl2/attachments/pkg4/ec/ecdsa-verify.cert.out
+c7f59d87d49480a4846077a2f1a2e4a1c9aa88fdafe6e7f47b4017471ab956eb  proofs/acl2/attachments/pkg4/ec/ecdsa-verify.lisp
+d64dcbe482e758234b9b4cf570553803775eb29039655ee8f1943cbe1d513f07  proofs/acl2/attachments/pkg4/ec/ecdsa-verify.port
+e15fbe0033ce083b547f57a958e8342227e293013758992d64cf8a952f010af6  proofs/acl2/attachments/pkg4/ec/ecdsa.cert
+61eafbb10d4461027fdf781544ce2d1465fa5f9cbe770a6bb059c0e449727ac2  proofs/acl2/attachments/pkg4/ec/ecdsa.cert.out
+76ab5cdb1338c6092730db5be6714b13d341e0be3b0cc120987ed20b153de0a9  proofs/acl2/attachments/pkg4/ec/ecdsa.lisp
+d64dcbe482e758234b9b4cf570553803775eb29039655ee8f1943cbe1d513f07  proofs/acl2/attachments/pkg4/ec/ecdsa.port
+3c9720d1c1b155a675f6611dade3b978809ecf15c73a295264a4acb98b7bc7d9  proofs/acl2/attachments/pkg4/ec/p384-group-prime.cert
+8d30e0a42097d803f9d9fe6bcb306517fcbad5133bfeae93b4bab2d5acc04618  proofs/acl2/attachments/pkg4/ec/p384-group-prime.cert.out
+8500b8279ae0257f125d38dbcc2db75e32f15bc1dd387bf964f66a7a1bd9f91f  proofs/acl2/attachments/pkg4/ec/p384-group-prime.lisp
+2713bbe142767ac82afc999179db2e3513148a331e25a068f13450a530ab2e83  proofs/acl2/attachments/pkg4/ec/p384-group-prime.port
+cc0733d3569074a792ac8f17d1dbe9f35da4270e03ba04cfb03e0db7c4764dfa  proofs/acl2/attachments/pkg4/ec/p521-group-prime.cert
+07dd189bbf45cd129f6d73e6ebf50b8b72fb98f4e616bc96c1e2f8555f9205ba  proofs/acl2/attachments/pkg4/ec/p521-group-prime.cert.out
+50287667c52dfd86dccea76976cf923bea5fcd665145b0e0551fd8ae9685718d  proofs/acl2/attachments/pkg4/ec/p521-group-prime.lisp
+2713bbe142767ac82afc999179db2e3513148a331e25a068f13450a530ab2e83  proofs/acl2/attachments/pkg4/ec/p521-group-prime.port
+f626d36ff7d74f3a81a9ddafb16f10bdabb5b9495542313d668bf6bd024952ec  proofs/acl2/attachments/pkg4/ec/rfc6979-proof.cert
+a2b863fb97a533e71caf0d3f64b0c533d9d308ee3426fd10363fd74eb0d4107f  proofs/acl2/attachments/pkg4/ec/rfc6979-proof.cert.out
+b292bdd3cd05771323f8d36c66d29593aac549df2f237aaac73fe704d8814541  proofs/acl2/attachments/pkg4/ec/rfc6979-proof.lisp
+d64dcbe482e758234b9b4cf570553803775eb29039655ee8f1943cbe1d513f07  proofs/acl2/attachments/pkg4/ec/rfc6979-proof.port
+c679ce9345cfc7afff52caf5c3e49e0b4330a3e7ba3c9b525baa2ef589c17908  proofs/acl2/attachments/pkg4/ec/rfc6979.cert
+a7ccbf6acc6c80382e38387c9372f41a6d54ef334a627aa4ccc90c54b2f33f8d  proofs/acl2/attachments/pkg4/ec/rfc6979.cert.out
+e531891b24450c1384197456dd526c6040b4adb6201d0dacebb0b3227df17a02  proofs/acl2/attachments/pkg4/ec/rfc6979.lisp
+d64dcbe482e758234b9b4cf570553803775eb29039655ee8f1943cbe1d513f07  proofs/acl2/attachments/pkg4/ec/rfc6979.port
+96eefe1607a3bea872d066d3fe53a52d0f8f5f8cfcd664bff22fe75f4444b269  proofs/acl2/attachments/pkg4/group-regular/coordinate-kernel.cert
+09702fbb0ec9f3f45615327b7fe00c9a93c892d8bdf37ce337f7c39389498fa7  proofs/acl2/attachments/pkg4/group-regular/coordinate-kernel.cert.out
+c307ec9fcb68cc7eee2bd9547ae8ccfc2c632e7d313e2703de30a20a382cb7e0  proofs/acl2/attachments/pkg4/group-regular/coordinate-kernel.lisp
+1b87f0373ae681f9b003b4c87b0ed3e184e7d347fec7d77c07f9734e02e3e355  proofs/acl2/attachments/pkg4/group-regular/coordinate-kernel.port
+dd01b575298089868cd48012309930bb23eaeec6227ad556f23cd3a42dca9422  proofs/acl2/attachments/pkg4/group-regular/inner-tangent-associativity.cert
+b1f0e841db7de1e909c4a41ccf82d99c94d9b249a29b22e8d09dbcc6d254e988  proofs/acl2/attachments/pkg4/group-regular/inner-tangent-associativity.cert.out
+421ebd3237a28fe5894dac2072eed6bd01cbbba1ed77f3e208de98771fd4cff8  proofs/acl2/attachments/pkg4/group-regular/inner-tangent-associativity.lisp
+1b87f0373ae681f9b003b4c87b0ed3e184e7d347fec7d77c07f9734e02e3e355  proofs/acl2/attachments/pkg4/group-regular/inner-tangent-associativity.port
+74d649358fc5227a6b71ea41ab4b9210723cae350e0ec0ecde5524b8bc005b60  proofs/acl2/attachments/pkg4/group-regular/line-intersection.cert
+3994d2e39bed376eb837db59c9c9cb311bb8d782591fe5f5e1716c09a3dad8bd  proofs/acl2/attachments/pkg4/group-regular/line-intersection.cert.out
+8d0ccba9cd29df675a9e5c353b7a83d7e8a039aa17208ed4bed5263ad41034bd  proofs/acl2/attachments/pkg4/group-regular/line-intersection.lisp
+1b87f0373ae681f9b003b4c87b0ed3e184e7d347fec7d77c07f9734e02e3e355  proofs/acl2/attachments/pkg4/group-regular/line-intersection.port
+c9e28d3023447bb92722a8f7f33c118b92c825e2ff8893190ff3f9834cf249af  proofs/acl2/attachments/pkg4/group-regular/nonsingularity.cert
+19a8bf83114918f9581d01a68e24a5825d57d35d4efd987daafd60fb3afafa12  proofs/acl2/attachments/pkg4/group-regular/nonsingularity.cert.out
+f13a5796e37efa8c3e912ab58a8b8a12a9f352de830933d6f3ff24820da02a2d  proofs/acl2/attachments/pkg4/group-regular/nonsingularity.lisp
+1b87f0373ae681f9b003b4c87b0ed3e184e7d347fec7d77c07f9734e02e3e355  proofs/acl2/attachments/pkg4/group-regular/nonsingularity.port
+89b065001c1a4b83d4a6a8c900c4d718adb59d80f1fed3795e38bf4471055d61  proofs/acl2/attachments/pkg4/group-regular/outer-tangent-associativity.cert
+7a06b474f86200b3828e012e1ae4d9a99fc7b232fef2fb3ca8a06bcbd9dd04a1  proofs/acl2/attachments/pkg4/group-regular/outer-tangent-associativity.cert.out
+f55f15868a73a09171b9c6333bbf2fb216d38547e6536d392d32cb651865f803  proofs/acl2/attachments/pkg4/group-regular/outer-tangent-associativity.lisp
+1b87f0373ae681f9b003b4c87b0ed3e184e7d347fec7d77c07f9734e02e3e355  proofs/acl2/attachments/pkg4/group-regular/outer-tangent-associativity.port
+fc624dfda8da64dcbd67814f429729b4dd0fc6b4640d5c4feec7990ddaed9b3b  proofs/acl2/attachments/pkg4/group-regular/secant-associativity.cert
+bead1ac12a69173dc9bcf98a87acfedad7177b968162b4414b4946b2faa07460  proofs/acl2/attachments/pkg4/group-regular/secant-associativity.cert.out
+5d4aa4ecb60776ee1a4c2d05ad6d087bd0a91999a4254a490e68a19accb64465  proofs/acl2/attachments/pkg4/group-regular/secant-associativity.lisp
+1b87f0373ae681f9b003b4c87b0ed3e184e7d347fec7d77c07f9734e02e3e355  proofs/acl2/attachments/pkg4/group-regular/secant-associativity.port
+64e91f5cafc3dacf46c8dbf06c3ee4de1639232758e83ddf9d70c0c958014367  proofs/acl2/attachments/pkg4/group-regular/secant-slopes.cert
+c1ecf448a184c87bfebe8eb150f0493565ff3c53feae15eb3f95ab136a3299da  proofs/acl2/attachments/pkg4/group-regular/secant-slopes.cert.out
+3e42330a11cfadd611a58055bd379a8807964a524438ca5fc02b615a16dfb66e  proofs/acl2/attachments/pkg4/group-regular/secant-slopes.lisp
+1b87f0373ae681f9b003b4c87b0ed3e184e7d347fec7d77c07f9734e02e3e355  proofs/acl2/attachments/pkg4/group-regular/secant-slopes.port
+091783bee20412c6624a1a139fe8cc3165353b84e5350a69715a127e7b589c5d  proofs/acl2/attachments/pkg4/group/affine-addition.cert
+48268e46cf77c9d44c7355ac7fa3f1d61bcb14884ec523631d8795f9a86fbfde  proofs/acl2/attachments/pkg4/group/affine-addition.cert.out
+6b7376ee2dbffa13918d5ed6306627bb28eaf8060cedf5269440eda3ebac4f96  proofs/acl2/attachments/pkg4/group/affine-addition.lisp
+1b87f0373ae681f9b003b4c87b0ed3e184e7d347fec7d77c07f9734e02e3e355  proofs/acl2/attachments/pkg4/group/affine-addition.port
+00ed868a13ceef1f9ef8b228f351fbf239c6c40f964c8292a123795916cd52c8  proofs/acl2/attachments/pkg4/group/affine-cancellation.cert
+4cbb3d0e7133e132ca9be5086bce95f73866b62325bb16d8664ef2b76ee0b917  proofs/acl2/attachments/pkg4/group/affine-cancellation.cert.out
+db27469eee497609fbcdde6f830f5378a5290c48e52fc5eb1122d63850f57148  proofs/acl2/attachments/pkg4/group/affine-cancellation.lisp
+1b87f0373ae681f9b003b4c87b0ed3e184e7d347fec7d77c07f9734e02e3e355  proofs/acl2/attachments/pkg4/group/affine-cancellation.port
+a8ae09bb4ec8236df242ff6536a70f262ed73dbe7461f1d44ad5402d231269b6  proofs/acl2/attachments/pkg4/group/assoc-exceptional.cert
+d697f97c8aaa575cbdb4d6baea24c09ca325b23350ab82d0a2c662a0a06f0fd9  proofs/acl2/attachments/pkg4/group/assoc-exceptional.cert.out
+d32a8277afe3dc105cbc26b90f2f4e512214600b1c788c89efca35c4655572ff  proofs/acl2/attachments/pkg4/group/assoc-exceptional.lisp
+1b87f0373ae681f9b003b4c87b0ed3e184e7d347fec7d77c07f9734e02e3e355  proofs/acl2/attachments/pkg4/group/assoc-exceptional.port
+f675484bd486072bd778b12922cb52de9b0abf76608b63a14f91a3755b73a4bf  proofs/acl2/attachments/pkg4/group/associativity.cert
+0922aa7a7726fff71ea01d6c6c21c4c0268f0afa9c5873dd88721779cd3f1023  proofs/acl2/attachments/pkg4/group/associativity.cert.out
+b4eec8b6dada920979f6610f1a5605444b99ffa64604a8cf85377649f54aac6d  proofs/acl2/attachments/pkg4/group/associativity.lisp
+1b87f0373ae681f9b003b4c87b0ed3e184e7d347fec7d77c07f9734e02e3e355  proofs/acl2/attachments/pkg4/group/associativity.port
+182d5f9814f79db28bed9ca0b481b45b645d78e19e632055659966d0b01c3677  proofs/acl2/attachments/pkg4/group/chord-reversal.cert
+324b553b08ea7b3f487dba807f0a89d4dc02e650246671b713bfd02d731efa7a  proofs/acl2/attachments/pkg4/group/chord-reversal.cert.out
+f7ffedfdc928da59ceb84b0c48f4cc9821926beeb09487059c2543e14c114f5b  proofs/acl2/attachments/pkg4/group/chord-reversal.lisp
+1b87f0373ae681f9b003b4c87b0ed3e184e7d347fec7d77c07f9734e02e3e355  proofs/acl2/attachments/pkg4/group/chord-reversal.port
+a18afc8864ece003ba36175cdea96da72ea836d8316ddec5f6f1333d496c436f  proofs/acl2/attachments/pkg4/group/curve-negation.cert
+ade907016b2f5b9243ba469624d77f6ea8f69756af69c7a89f94c9d775e873cb  proofs/acl2/attachments/pkg4/group/curve-negation.cert.out
+c9d80722967d848b8d0a4327b3546e2c1d562628c02f325bf81c99637262af3f  proofs/acl2/attachments/pkg4/group/curve-negation.lisp
+1b87f0373ae681f9b003b4c87b0ed3e184e7d347fec7d77c07f9734e02e3e355  proofs/acl2/attachments/pkg4/group/curve-negation.port
+e5d65e6740988936ebeafbd8c28ade6a0b9edd0cc70c951c042056817beb64f1  proofs/acl2/attachments/pkg4/group/generator-annihilation.cert
+c1fab8b2947f8d9edbdd92b7f23ce707230e92203d2205c50d84f7690319455c  proofs/acl2/attachments/pkg4/group/generator-annihilation.cert.out
+5e3efad52a1ba051e17463298ed4e3ce4a05156c9f0619b61767427187e5ad1d  proofs/acl2/attachments/pkg4/group/generator-annihilation.lisp
+1b87f0373ae681f9b003b4c87b0ed3e184e7d347fec7d77c07f9734e02e3e355  proofs/acl2/attachments/pkg4/group/generator-annihilation.port
+cd8c026d04128d426402747f043018b7f4d35bd456701da03536b31ae18f5917  proofs/acl2/attachments/pkg4/group/outer-vertical.cert
+933ccf1858bf50c9e3cd689da5d9b31070376067e4a9a572033e2eacbb2a8504  proofs/acl2/attachments/pkg4/group/outer-vertical.cert.out
+c1a6b1d61e8de07b71b977fddf20d0c08053f031487ad973337f1fd497f662b8  proofs/acl2/attachments/pkg4/group/outer-vertical.lisp
+1b87f0373ae681f9b003b4c87b0ed3e184e7d347fec7d77c07f9734e02e3e355  proofs/acl2/attachments/pkg4/group/outer-vertical.port
+80525e7a32c1096e320bfb0b8ceb03c640ce6e894db357c00dbc2d1342250630  proofs/acl2/attachments/pkg4/group/scalar-binary.cert
+19bb67f468ad4f10d66ab6f4d751ca2c04d241ce82be99d7b0d61cdf62165850  proofs/acl2/attachments/pkg4/group/scalar-binary.cert.out
+4a5faf10cd960c186b0f50868f27df71d6b44c081476e57b334263635988776f  proofs/acl2/attachments/pkg4/group/scalar-binary.lisp
+1b87f0373ae681f9b003b4c87b0ed3e184e7d347fec7d77c07f9734e02e3e355  proofs/acl2/attachments/pkg4/group/scalar-binary.port
+233a9acf0ff486b418a7120c5222a0ad0e5f671e33501c5c67b467c2d0de06e9  proofs/acl2/attachments/pkg4/group/scalar-linearity.cert
+9167e8b41b6c10b3e3b39bc5fefe72cb75a1e1d2b7ab60651d2d2b1713a3cfee  proofs/acl2/attachments/pkg4/group/scalar-linearity.cert.out
+001e4acf16107868b2822b18e6e471700fb42a84577d5af68fa34edbad16cf55  proofs/acl2/attachments/pkg4/group/scalar-linearity.lisp
+1b87f0373ae681f9b003b4c87b0ed3e184e7d347fec7d77c07f9734e02e3e355  proofs/acl2/attachments/pkg4/group/scalar-linearity.port
+8ba021391da4e09b3391a5f14e1acef0e2d67ea6636799d669be06edb573964e  proofs/acl2/attachments/pkg4/group/scalar-periodicity.cert
+6eaf590699dd381f70cc0f84c02112f9ab8e1ecd832d7f48b165297d0dc962f6  proofs/acl2/attachments/pkg4/group/scalar-periodicity.cert.out
+61eba45a599d0946442d0ea458f0b931a0c5e83b738a591dcf7583e21b19f618  proofs/acl2/attachments/pkg4/group/scalar-periodicity.lisp
+1b87f0373ae681f9b003b4c87b0ed3e184e7d347fec7d77c07f9734e02e3e355  proofs/acl2/attachments/pkg4/group/scalar-periodicity.port
+95e90a4c1d6a6f1ec71b00257cf2f29cf77d8664f4f9275f9c7ce766484efd83  proofs/acl2/attachments/pkg4/group/tangent-addition.cert
+424e62f818c8c605ced9ba71621b9b898b68c29d74a8d4bde574f6e90eaf6239  proofs/acl2/attachments/pkg4/group/tangent-addition.cert.out
+1b84ad133cc40ebf5b8ea0d0da1c5db569faf708b00595d623ff5e0cca6b2e54  proofs/acl2/attachments/pkg4/group/tangent-addition.lisp
+1b87f0373ae681f9b003b4c87b0ed3e184e7d347fec7d77c07f9734e02e3e355  proofs/acl2/attachments/pkg4/group/tangent-addition.port
+b121dc1b6281f97ddb75c09d4accc1e2ff04d34204d4ea9d9eca56bd21af6ead  proofs/acl2/attachments/pkg4/kdf/concat-kdf.cert
+22ce956311d0678ebec53a53f07c4cc8ff626b4f45f17ddb5565909c78a4dfa8  proofs/acl2/attachments/pkg4/kdf/concat-kdf.cert.out
+cbff464e20a5f445a7dbe3d3a1dbc92690d6e1a952132da330bf8348b266d684  proofs/acl2/attachments/pkg4/kdf/concat-kdf.lisp
+471be0a6f8ea4725fb6a568fa6bbd1a99abbe7d24ffe179c78d5ca8b8ec14099  proofs/acl2/attachments/pkg4/kdf/concat-kdf.port
+66df00eeb371a3a9058df70179d42f47222f21b6a23d9a2317538cdcae0fe9cd  proofs/acl2/attachments/pkg5/expand-message-xmd.cert
+b6ac25825dbf9f17d89dff80c05833ef6ae4f95021018988a5052913a31a877d  proofs/acl2/attachments/pkg5/expand-message-xmd.cert.out
+fd06819271d7833b2f15a2a9008aabce9e0367ce80909b581d22471f5de64ee1  proofs/acl2/attachments/pkg5/expand-message-xmd.lisp
+b6fcde1422d2055b979d0054ba7b0cb33bade748980efddf9081ee239a9a9ddc  proofs/acl2/attachments/pkg5/expand-message-xmd.port
+8a02fdaabee6be3a4b86ce5d4bf392bf81c29f6c90def18a68128b01575d5a01  proofs/acl2/attachments/pkg5/hash-to-curve.cert
+f51771047d99dcce303ae4eba0fed93042f9bf3e0dc251514f3a38e6f82d7fca  proofs/acl2/attachments/pkg5/hash-to-curve.cert.out
+2298b5b39158f1d10f6f8d39b0af510d0996d91945334bc1d69cd3db23012602  proofs/acl2/attachments/pkg5/hash-to-curve.lisp
+d014cf2e929e0ea14d45c702f88c4223ff32219578707afc544fc488f30bf74a  proofs/acl2/attachments/pkg5/hash-to-curve.port
+74469787a5dcad9a1877679c1f51d55608a1f61edc337c4bcafebfe6314ad539  proofs/acl2/attachments/pkg5/hash-to-field.cert
+9f91a8388452d6bc64ed6bb3f9391cda177650b02314b4c71fba4d1a861274bb  proofs/acl2/attachments/pkg5/hash-to-field.cert.out
+a1eed9dc5d7c03319168e7bfeab750f6c41824c8420145149c7436b5af48c60a  proofs/acl2/attachments/pkg5/hash-to-field.lisp
+3956d9dcdfddd8fa78eed6a4c4349f2c612ddc6c29a6356056caa2d88bbd7a88  proofs/acl2/attachments/pkg5/hash-to-field.port
+220b4f0ec9e87944c067342f9a02e051e3beb530aaeee182ae803d25f3446a10  proofs/acl2/attachments/pkg5/rfc9380-test-support.cert
+4526a7b61bcaef65df251008f5e21238aa44a2981364acc795fff7b05ce33a8e  proofs/acl2/attachments/pkg5/rfc9380-test-support.cert.out
+1f05663b78dfa5e01e6560cdc22ec4f239c924e5fdb6cd0db105916985fe0ed1  proofs/acl2/attachments/pkg5/rfc9380-test-support.lisp
+f4cb7e8160cfa6f41cddb04be508f922aa8e87c4ff126bfaad3379aa92e647e0  proofs/acl2/attachments/pkg5/rfc9380-test-support.port
+8b1f36a31ac558a66871d2a53c6f930172316897be7add46eab3caa15bd0f167  proofs/acl2/attachments/pkg5/simple-swu.cert
+cac6609109a1ea5154708738b99ce41c1058efea9ed710681f72987a182eef30  proofs/acl2/attachments/pkg5/simple-swu.cert.out
+8e78f8a0a8af05a1489ed4fa9aa4e07aeecf3e2c619626c2c3cd504fd610379d  proofs/acl2/attachments/pkg5/simple-swu.lisp
+855b7a963b785b6965d5de7c6cc4f9774aa1c8b75497b6072b8f4e35cb5f08d3  proofs/acl2/attachments/pkg5/simple-swu.port
+468ee51043a5755846436e368c558d07dd603237a22aafa89b103f59603fcda5  proofs/acl2/attachments/pkg5/swu-curves.cert
+7056653ecc8ca505a7b6c6fcf278441f2f64d1e42fb80ce8f9bc7d01f3002136  proofs/acl2/attachments/pkg5/swu-curves.cert.out
+47e86289e5ef0666ef8e0666ad50ec7a39e93b716a41f0c5497f8835309229a7  proofs/acl2/attachments/pkg5/swu-curves.lisp
+98bb9b17429352bd053ea5e8e3cb0619603504b055beaa3c2dd029c74d3dc0f5  proofs/acl2/attachments/pkg5/swu-curves.port
+8179c03c03470ce2459bd41a6cc481087de4df42fedc07a309b51d13c845c356  proofs/acl2/attachments/pkg5/swu-map-correctness.cert
+1bfbba133742c971f0754037d22f09896558673c6e54a466e0911cd5227b2fae  proofs/acl2/attachments/pkg5/swu-map-correctness.cert.out
+3ec12becfc0cb2a7d67f9f4d049f31563253ce60ef178d7ac2fa98726a40998d  proofs/acl2/attachments/pkg5/swu-map-correctness.lisp
+855b7a963b785b6965d5de7c6cc4f9774aa1c8b75497b6072b8f4e35cb5f08d3  proofs/acl2/attachments/pkg5/swu-map-correctness.port
+dec77df055c00abf35d729151d155eab265465ae7810871118b062afbfb433cc  proofs/acl2/attachments/pkg5/swu-square-root.cert
+5f0b08cd85715cf1eeab6129cc4e68bba3330ab14e28910eeab2935bc9f9db8e  proofs/acl2/attachments/pkg5/swu-square-root.cert.out
+b2ed29642fbbeddce5f5197b71e35348bffe300cbb61396e4752f22fa68ebd0b  proofs/acl2/attachments/pkg5/swu-square-root.lisp
+855b7a963b785b6965d5de7c6cc4f9774aa1c8b75497b6072b8f4e35cb5f08d3  proofs/acl2/attachments/pkg5/swu-square-root.port
+07b1b6659031b09f98aa9dea5d072767f22207dec709ca5399fb3abc1dc3c15d  proofs/acl2/impl/crypto/aead.cert
+b5fed3bec139b316e71a06a8722e255ce69d9bfc427e2eb38ee5dafc0521a5ab  proofs/acl2/impl/crypto/aead.cert.out
+e4ea5757f03712ceb57d2804ffcf14693065fb0eae37eb4089f6dcb7da334232  proofs/acl2/impl/crypto/aead.lisp
+dc6e97b2f94653006c0f98cc0fd05250cd50507faa70f079043549643ee1e083  proofs/acl2/impl/crypto/aead.port
+70109be19fff5a2c879570fabaed63fd8086bf43b4d309fe42484ff953f9565d  proofs/acl2/impl/crypto/agreement-equality.cert
+df1f2f24f3e24c8447bfee7c64f230ff55afbb6a64b9e66e513949cad9300289  proofs/acl2/impl/crypto/agreement-equality.cert.out
+4db99f87e66c02e8c062ba8ed251222f315b5dbacb958afe8e6efaac5eea38e6  proofs/acl2/impl/crypto/agreement-equality.lisp
+3bfe9af01bece3e53b014962dd27375a5e5ae67b26bb468092787a7bd6c225b8  proofs/acl2/impl/crypto/agreement-equality.port
+cd316a0d593830cd1f2340c0639a94029882b00dbda3a1f1d123c99e092a9ab1  proofs/acl2/impl/crypto/agreement-p256.cert
+eac1ec1df66862d4a7436bf9999d25307d9b10fe85844f3e94396febf903dbd5  proofs/acl2/impl/crypto/agreement-p256.cert.out
+2fe75000c12cfa29ace8f903f6eb42cf056ba6d9d8d9b5ae2cb5f5a6581b331b  proofs/acl2/impl/crypto/agreement-p256.lisp
+3bfe9af01bece3e53b014962dd27375a5e5ae67b26bb468092787a7bd6c225b8  proofs/acl2/impl/crypto/agreement-p256.port
+e180772741d9e42dd02b6cfcbc06b40e0fd178edf36ad9b5d9a289bd4fd55d15  proofs/acl2/impl/crypto/agreement.cert
+a726ed09752a415b639764322cc27cb4312128ca81580a9eeb9bc26da5345bd2  proofs/acl2/impl/crypto/agreement.cert.out
+25fdeab5514e3a87c39c7813948ea7c46007cff3c728e3d9cb29b69465ec16b3  proofs/acl2/impl/crypto/agreement.lisp
+3bfe9af01bece3e53b014962dd27375a5e5ae67b26bb468092787a7bd6c225b8  proofs/acl2/impl/crypto/agreement.port
+bc5dcb167f274b70510241aee4915bbb79220bee8cbfdedb19ff531258a9c879  proofs/acl2/impl/crypto/bridge.cert
+18a4cbb832a5c69bf1e2ebf98b1ce7a0ab53e586f85fd50a89e4b756c4c9c767  proofs/acl2/impl/crypto/bridge.cert.out
+4b48720bd50f9f67bf3cd73b6b49fdd88c5ae25b0e241c80933587b23fec3016  proofs/acl2/impl/crypto/bridge.lisp
+629e8606ef72995966e459f25f2ecf88c34af1cf282ae994b388b165ac86fb61  proofs/acl2/impl/crypto/bridge.port
+2e39ebb79d505c0a23420707b1afae63fc4565b978d988d7cbaaa3df07b49ddc  proofs/acl2/impl/crypto/composition.cert
+bf44d27f17e6994e4e1e048521cb616ff236a5d809d173dde3e777ce4a940c56  proofs/acl2/impl/crypto/composition.cert.out
+492505493dc4865f9b3c2bf190ff4e37f35342186a35a5051df5fac606ac2039  proofs/acl2/impl/crypto/composition.lisp
+cf02b431e115447b35096b0447b90b0a79d38e46afe0890e7a7c234782d78897  proofs/acl2/impl/crypto/composition.port
+96c24c046735a0b411330fa1b454d9da9d5116a31c60f058b49d750bd349c10c  proofs/acl2/impl/crypto/derive-curve.cert
+c6d620a5634a619bab5af2c711c819943a1c0db1892a3dfbebd33657f09b2387  proofs/acl2/impl/crypto/derive-curve.cert.out
+0ee6915c67a4446f47b3bff7716d3434b59a44933b2473ce0360df644fd0e3d6  proofs/acl2/impl/crypto/derive-curve.lisp
+d014cf2e929e0ea14d45c702f88c4223ff32219578707afc544fc488f30bf74a  proofs/acl2/impl/crypto/derive-curve.port
+78bd09cb54e7511de5d4fefdb1d714e947b8cd5a4dbf17f9ad58d564bcf8b3c8  proofs/acl2/impl/crypto/derive-hkdf.cert
+f2883e57cef7a056b9c71cd9ba6a4022fb55f473fae3f0a126a3078a6d7cfce5  proofs/acl2/impl/crypto/derive-hkdf.cert.out
+5f4a1ec65609bed0a79dcb6ac9494455652eb0179a56b325e1692685b87ba2be  proofs/acl2/impl/crypto/derive-hkdf.lisp
+a008bfdc602f6cab2e73d0c3c0e0d30204b3f24c99badb09431e2ac33b82db9c  proofs/acl2/impl/crypto/derive-hkdf.port
+7d6ff332fa468a1dfd874c1ad5f5a4baf89ec4bb6ca155c617d62c6f3090c764  proofs/acl2/impl/crypto/digest.cert
+614c0317c68cf0b00820c12fda189aee78f3d2b35992b67f520248e6a9a3a491  proofs/acl2/impl/crypto/digest.cert.out
+85fe5c11c4bd1fec44c9eba1db82583fc3e2283ba5c6815a5709c4e800eabe98  proofs/acl2/impl/crypto/digest.lisp
+fc41874fd6641a347440ea7f89c4715691b433015f0eec170c4579028adb6838  proofs/acl2/impl/crypto/digest.port
+dcbd31c4290c3d34a5b4e3d41bb7faab12780ebc93a87f359d4930e22efd8efe  proofs/acl2/impl/crypto/jws-device.cert
+09320e2c723525623cac190b0392dcf09d3fdc94791d82042fb402383ccd7e15  proofs/acl2/impl/crypto/jws-device.cert.out
+baddad6f9d800395cd99e72ed3bd2fae51bbeaa23a72dc0077b789e45b5a885e  proofs/acl2/impl/crypto/jws-device.lisp
+3bfe9af01bece3e53b014962dd27375a5e5ae67b26bb468092787a7bd6c225b8  proofs/acl2/impl/crypto/jws-device.port
+54bc63447d9ea13d5867649bc8bb86c9ab2a1431c82956ad9bdc752ca86f5b9f  proofs/acl2/impl/crypto/jws.cert
+49451b1be86779422b7b8cd47006fea62eed7e0d25b6a7dbbbe2800fe78a6eba  proofs/acl2/impl/crypto/jws.cert.out
+fbf2c1f35e9402a7871a66cc38a668c1af08f0e31bbee1aade871ba15c8fb8e8  proofs/acl2/impl/crypto/jws.lisp
+3bfe9af01bece3e53b014962dd27375a5e5ae67b26bb468092787a7bd6c225b8  proofs/acl2/impl/crypto/jws.port
+447c5fa35046dc68e94dc45fdc57d5d863eb990d806299e72fabd15baa7c7051  proofs/acl2/impl/crypto/messages.cert
+101d5b9054c7e4cb2720f4118fcd57f582a9d0f079bdcb90af579d96b3310960  proofs/acl2/impl/crypto/messages.cert.out
+431c9a7cc7327d8b4df47cb3243743dc56b48bbe21bc6ed166e5ebc59b5caf4d  proofs/acl2/impl/crypto/messages.lisp
+629e8606ef72995966e459f25f2ecf88c34af1cf282ae994b388b165ac86fb61  proofs/acl2/impl/crypto/messages.port
+426bca0c240f71bfcb27d82973d750d509dbba89eafac9605f8620182f0a14b3  proofs/acl2/impl/crypto/route.cert
+c6003bbeeae756d448b4d871981a849c4372a036ab031e3591033e1f099ec6e4  proofs/acl2/impl/crypto/route.cert.out
+d764ee04cacef4ff7181941ec21f707b7f22f6cc5a4ac61576922f98139f95ae  proofs/acl2/impl/crypto/route.lisp
+629e8606ef72995966e459f25f2ecf88c34af1cf282ae994b388b165ac86fb61  proofs/acl2/impl/crypto/route.port
+f96e26f62d57a15d0ac6add3ec654040aa47af09086524a08e01ccf826fe9e3f  proofs/acl2/impl/handlers/accounting.cert
+f8ceb7f5bb22c5db121eb81a495908333299c3450dea1f1376bfba799ec74492  proofs/acl2/impl/handlers/accounting.cert.out
+3e959e03051c158cce49fc59be7f157df6168da8cd42f80d299e93c2db668129  proofs/acl2/impl/handlers/accounting.lisp
+f4cb7e8160cfa6f41cddb04be508f922aa8e87c4ff126bfaad3379aa92e647e0  proofs/acl2/impl/handlers/accounting.port
+8fdcf4b983fbc6838080aa440214e619a1102f67a6b58f6453a257289b5c017d  proofs/acl2/impl/handlers/atomic.cert
+d7fbd706ec9868c72a3a8b1e8410ace94ed93ac0b0a0337a506de6b1f7e66592  proofs/acl2/impl/handlers/atomic.cert.out
+6938b6b6ddf0fe95482d18d85487b059d2a50d47a8031bb237c2d1dd6b9e9785  proofs/acl2/impl/handlers/atomic.lisp
+4dae9e76479ee35414a837b8708db1e9be329a3f75ed5b6f32d136cafb07cb8d  proofs/acl2/impl/handlers/atomic.port
+3e80a2fb3587ea8e39298e98ad764a3869cd1de1502b3be1ecb8249a06340ee9  proofs/acl2/impl/handlers/authority.cert
+b1dd754b898c60a4292949fa053637a3ef57bea37133d3a62b0bef3cefeb5f16  proofs/acl2/impl/handlers/authority.cert.out
+aa1e130d29c8d435ad766e8d82a22356d3ccd40025009a5b347aa5bfdee22ab9  proofs/acl2/impl/handlers/authority.lisp
+4dae9e76479ee35414a837b8708db1e9be329a3f75ed5b6f32d136cafb07cb8d  proofs/acl2/impl/handlers/authority.port
+d1eaa2012856bb7f71da4d7c058e89563a9a4f33ba767b70c6269b7e6d1d1c33  proofs/acl2/impl/handlers/base.cert
+36f6b4dd2d1f1436922e0e6ed1856c76bcdad44f4a45e0d783537047e262ce53  proofs/acl2/impl/handlers/base.cert.out
+a8b083fe254902046e711e74ed54cb8520888d28d93fd0e3d2da3d6cb502d56e  proofs/acl2/impl/handlers/base.lisp
+f4cb7e8160cfa6f41cddb04be508f922aa8e87c4ff126bfaad3379aa92e647e0  proofs/acl2/impl/handlers/base.port
+ae13b3fbb729782ed88979ae7ce83701dae0f474b3cf897e10fcd0d9e55f5d5b  proofs/acl2/impl/handlers/boundary-tests.cert
+898c4a9d9bd794a2eb0a960c2ab331adb01611fac3275b6e89967e48b0105b6e  proofs/acl2/impl/handlers/boundary-tests.cert.out
+3c45699e08586f05cb8753ac142c4be2c4986b5a623b0a83fffd2be0a9cdff3d  proofs/acl2/impl/handlers/boundary-tests.lisp
+4dae9e76479ee35414a837b8708db1e9be329a3f75ed5b6f32d136cafb07cb8d  proofs/acl2/impl/handlers/boundary-tests.port
+651ac887c3d878f9e92782157adac858cdd28aaaf23188245528a3e7b3f66c57  proofs/acl2/impl/handlers/client.cert
+9001922f559655a17c1d7d08f70721f9a4c57b537a0fe45fdaab21ea0abea1d6  proofs/acl2/impl/handlers/client.cert.out
+40316df4e3d5bb9511397d4e9fbaf176996874446b9a570c9739a6234591fbff  proofs/acl2/impl/handlers/client.lisp
+629e8606ef72995966e459f25f2ecf88c34af1cf282ae994b388b165ac86fb61  proofs/acl2/impl/handlers/client.port
+8d7656cd1d6624dc35a817e02993c108bbe7725cf63678873aab384fa8a598a6  proofs/acl2/impl/handlers/commit.cert
+b076cc987dc6ccf6c48dacbad1f895616eedad5e971e77ef5e7c89d7b6ed6eac  proofs/acl2/impl/handlers/commit.cert.out
+772e0ef7f6940d1d22ea3b61b3d8ca73bd6790fe3e399e1f86fb0bd33f37fe87  proofs/acl2/impl/handlers/commit.lisp
+f8b72113be125adbebe5db7327709ee04fd9bc000c230b259f760de7d9882582  proofs/acl2/impl/handlers/commit.port
+7f2bac95c5ac409eceb4a8d644bf09510939bffdf54d9e93d74955c07fababbd  proofs/acl2/impl/handlers/development-inputs.cert
+b4dfe9eda118f7b67d54a8bdc1267741e713ef85d0a2fa2d74c4020368c5a249  proofs/acl2/impl/handlers/development-inputs.cert.out
+c3e3eae8c3c79c9f45cff2fd4a2776fda50bc93734e5a407c920e4cdd255a07d  proofs/acl2/impl/handlers/development-inputs.lisp
+629e8606ef72995966e459f25f2ecf88c34af1cf282ae994b388b165ac86fb61  proofs/acl2/impl/handlers/development-inputs.port
+cfc94d82acdd73f52e828a9ee5e124955aa9b8f3297ad670157d1618132807e6  proofs/acl2/impl/handlers/development-state.cert
+0950cfec4da5aedbbedfa03103b7e6e5a39f1ffb2fa0b7a0131d127ef1b6ccf1  proofs/acl2/impl/handlers/development-state.cert.out
+e8b74b9f0fd26b415ee95ebced8c80b823ca14f4337f6cf61543551c8d19ea9c  proofs/acl2/impl/handlers/development-state.lisp
+629e8606ef72995966e459f25f2ecf88c34af1cf282ae994b388b165ac86fb61  proofs/acl2/impl/handlers/development-state.port
+96701b9e83212a023bcabdea742f4cf8982bea087e7edd1d45d73fc4c9aa8eac  proofs/acl2/impl/handlers/development.cert
+b382c250854a0f7a3a754df23b6d80db8e4d0c76457f6329dbb99098c1ae89f5  proofs/acl2/impl/handlers/development.cert.out
+178124cd4a4cead0c0cf4b3c74ee1c19759ded2ca234c0265cb789e9e84a0397  proofs/acl2/impl/handlers/development.lisp
+629e8606ef72995966e459f25f2ecf88c34af1cf282ae994b388b165ac86fb61  proofs/acl2/impl/handlers/development.port
+91623da628ea415d1fe7284334e6e165552d4aadb42c4eddc63cbd251a175052  proofs/acl2/impl/handlers/dispatch.cert
+25307167478760b04aa51b6da939bee736e3585d8daef35a42386cfeabebaaa0  proofs/acl2/impl/handlers/dispatch.cert.out
+226ce872df7fb86d6301dc3061b23bf2d71fe00289d9d673217912b584f27a52  proofs/acl2/impl/handlers/dispatch.lisp
+4dae9e76479ee35414a837b8708db1e9be329a3f75ed5b6f32d136cafb07cb8d  proofs/acl2/impl/handlers/dispatch.port
+a1022f4e3118a9bddc44c1d3992d114e7d35bebdf8a097a63519edd1deac084a  proofs/acl2/impl/handlers/effects.cert
+2b03972307063c67156de5265f1ce2fe8529e9b00abc9b7b18741a86ff555147  proofs/acl2/impl/handlers/effects.cert.out
+45a48038a8d61a3f7cc097f01e820e2cbf4674e85b340578ae5562db18de7681  proofs/acl2/impl/handlers/effects.lisp
+4dae9e76479ee35414a837b8708db1e9be329a3f75ed5b6f32d136cafb07cb8d  proofs/acl2/impl/handlers/effects.port
+e1d703be71743321c90cf68a848dc111b748d176e92eb9b547728a9911192be3  proofs/acl2/impl/handlers/failure-tests.cert
+4b55c9571ff01c3eb97eefa6a5cfc2712ccfd99b8292d9478c7f61ceba27a2ca  proofs/acl2/impl/handlers/failure-tests.cert.out
+5e517ee622c58c98deac15d6e3cb9b3015bd6c9e42de5234c351e657d4a9d73d  proofs/acl2/impl/handlers/failure-tests.lisp
+629e8606ef72995966e459f25f2ecf88c34af1cf282ae994b388b165ac86fb61  proofs/acl2/impl/handlers/failure-tests.port
+33718015095f6b33debc2b5e114bad12201d6ea00887ca3b2b612e21dce7ce4e  proofs/acl2/impl/handlers/fido-client.cert
+1b7c8a94a8974eb7ca7073eceb41abf409944baf4c5dcb532b8348ed82f3e992  proofs/acl2/impl/handlers/fido-client.cert.out
+a1f45119eee4a294e459a717747fe66377fa59773a21916a3fa4473744277293  proofs/acl2/impl/handlers/fido-client.lisp
+629e8606ef72995966e459f25f2ecf88c34af1cf282ae994b388b165ac86fb61  proofs/acl2/impl/handlers/fido-client.port
+16d38bc346a764ba886ccaeb5eec16251b30f1645003c7fb0663430ab0082905  proofs/acl2/impl/handlers/fido-development.cert
+b04e8e9927bfeb3488eee97009a2ae19dbcf311ae735186b1ab4bff0ee31b1f4  proofs/acl2/impl/handlers/fido-development.cert.out
+588d0c285579235249399f709f5331f389ed5101b7e68f5e0f085f718d82d8f7  proofs/acl2/impl/handlers/fido-development.lisp
+629e8606ef72995966e459f25f2ecf88c34af1cf282ae994b388b165ac86fb61  proofs/acl2/impl/handlers/fido-development.port
+5ab1d4d46f097dbfb4265fd61dec1f6376b0cea7faf70e8b8a8f4a514de5da0e  proofs/acl2/impl/handlers/handlers.cert
+e1c04f557f4c42fd9a58de4d348d2dbae73393df555224cab3b4f725966043a9  proofs/acl2/impl/handlers/handlers.cert.out
+06a41e811a66598f011ace5b67cc45b7e98172b83c5d8b8a88bb227c5fb88781  proofs/acl2/impl/handlers/handlers.lisp
+4dae9e76479ee35414a837b8708db1e9be329a3f75ed5b6f32d136cafb07cb8d  proofs/acl2/impl/handlers/handlers.port
+ea079093d486491f95784962e14c8860c89364c2206ab8e01102216fb1a43bc3  proofs/acl2/impl/handlers/install.cert
+51065b2cf3ffa8a421fe33216e398d60c315abbc6c4215c54948be511527fa3b  proofs/acl2/impl/handlers/install.cert.out
+01eed024b405bdae1a0188a6a3f734bc25a31dec7219622b19ee3a67ab93092a  proofs/acl2/impl/handlers/install.lisp
+4dae9e76479ee35414a837b8708db1e9be329a3f75ed5b6f32d136cafb07cb8d  proofs/acl2/impl/handlers/install.port
+13041f2f30234040f1fdc2d823e7509e6325227f393f587fa1eebde237dcf479  proofs/acl2/impl/handlers/login.cert
+86c014b476214a00a92b3ee51e37341bad6b2eb7b05833ca37206d6f401e3d2a  proofs/acl2/impl/handlers/login.cert.out
+a542c1fef947d792d01e3c23d2abbd4f85b7b392a711c192e9bc2b4cbc677eac  proofs/acl2/impl/handlers/login.lisp
+4dae9e76479ee35414a837b8708db1e9be329a3f75ed5b6f32d136cafb07cb8d  proofs/acl2/impl/handlers/login.port
+370b41cf9226c4ff323130eeecc95a0449d73c885ec7bde4151f68ee4e4feb21  proofs/acl2/impl/handlers/maintenance.cert
+dd81f39f1d3b2d24652bacfefbf62472c37c8f7430702b6c433801014c8f2cc5  proofs/acl2/impl/handlers/maintenance.cert.out
+eb92d94185e10462811fd221ca257f1a4dac8104408d26934eef5449f33b1e39  proofs/acl2/impl/handlers/maintenance.lisp
+4dae9e76479ee35414a837b8708db1e9be329a3f75ed5b6f32d136cafb07cb8d  proofs/acl2/impl/handlers/maintenance.port
+88fb9ec78b4a88cc34d9c3d57f969365efcec5832d905d88fa371556abfc1797  proofs/acl2/impl/handlers/policy-proof.cert
+73a73d9be9e6bf613fb448b1728b1cba2eb3ab46067ca6d6f3a3604e4ae8cea8  proofs/acl2/impl/handlers/policy-proof.cert.out
+b089842e3336128c1032c982127b04cf259c3770e8fea6a73cd9f5a87884a3f1  proofs/acl2/impl/handlers/policy-proof.lisp
+f4cb7e8160cfa6f41cddb04be508f922aa8e87c4ff126bfaad3379aa92e647e0  proofs/acl2/impl/handlers/policy-proof.port
+f8b9cde76701db2bfbe2287acddff22a2a88fa45bf71a00803c6e75a969934ca  proofs/acl2/impl/handlers/policy-tests.cert
+fe3b0be813c1ef13f6c14832beafafbd4c252e34f55f6abc2667d47d660aabc2  proofs/acl2/impl/handlers/policy-tests.cert.out
+f3a5f463060687b0e41c18629608cb64bdd1aa0bf7b01c30e25a132523d35652  proofs/acl2/impl/handlers/policy-tests.lisp
+f4cb7e8160cfa6f41cddb04be508f922aa8e87c4ff126bfaad3379aa92e647e0  proofs/acl2/impl/handlers/policy-tests.port
+437a7c8e2c301a52e611985ee5a71c3179473d2fd61d2e8d098e1fed6ac3d037  proofs/acl2/impl/handlers/policy.cert
+79789579d1f4f9da9f86b0d0f079d66692c6739e6d25921600cfd8dc9e907270  proofs/acl2/impl/handlers/policy.cert.out
+97a415bda86f37aa393a0ccf0d9c5f62432a5e87d241e335bc81620a812f4c3a  proofs/acl2/impl/handlers/policy.lisp
+f4cb7e8160cfa6f41cddb04be508f922aa8e87c4ff126bfaad3379aa92e647e0  proofs/acl2/impl/handlers/policy.port
+7e69639297b2c4bc97445ca969010042c40b26ddd6afc3aff553c41e802b518d  proofs/acl2/impl/handlers/refusal.cert
+372afdae470cbba5b035a0f405a9bdc26c02d0c1c4436a33e52e30e5d61e3fd6  proofs/acl2/impl/handlers/refusal.cert.out
+c5b434fe126b108fbef8b8aa78bc045d5fa2627b6d67863af0246db62d3e89ec  proofs/acl2/impl/handlers/refusal.lisp
+4dae9e76479ee35414a837b8708db1e9be329a3f75ed5b6f32d136cafb07cb8d  proofs/acl2/impl/handlers/refusal.port
+0945fb3208f9d0f105818704c1fc754ae66798ba40ef3c7410c7f3001e05ea5c  proofs/acl2/impl/handlers/registration-tests.cert
+6c3b8969370051a6bf9f122b68c72996dcb9387dab161e3c1a25bd60ce869ff4  proofs/acl2/impl/handlers/registration-tests.cert.out
+2dee9ea02854ea375d13c9b6a1a69ebb054969276be944b3976f875dd4893427  proofs/acl2/impl/handlers/registration-tests.lisp
+629e8606ef72995966e459f25f2ecf88c34af1cf282ae994b388b165ac86fb61  proofs/acl2/impl/handlers/registration-tests.port
+9109678238ed3658e15129abbfe88ec5622a956edef957a39c40d564fbb9f5ac  proofs/acl2/impl/handlers/start.cert
+d93c431c9a84655b73456313ef3cccee9687b5657b01a6030058dc718518c3e4  proofs/acl2/impl/handlers/start.cert.out
+e83e7a7f1badaaa48f42dc8b9a1eb893acbb733170fc7249a499e3b4567e2170  proofs/acl2/impl/handlers/start.lisp
+4dae9e76479ee35414a837b8708db1e9be329a3f75ed5b6f32d136cafb07cb8d  proofs/acl2/impl/handlers/start.port
+f1ed945ec454b588c067405ae95c15631694af01be17926c1204556cf0dd38a4  proofs/acl2/impl/handlers/state.cert
+7de8948b8803a83da965c3b1c02ee38397413fb0e2acbbcb8e2eb23c363e0380  proofs/acl2/impl/handlers/state.cert.out
+1a710810d8fa2f624f73efe9aa00a3f23fb0faf07c3fa9bc31924853d16fea9a  proofs/acl2/impl/handlers/state.lisp
+f8b72113be125adbebe5db7327709ee04fd9bc000c230b259f760de7d9882582  proofs/acl2/impl/handlers/state.port
+d6cf53f95d9ea2d9ecbe4f05b5b7dd205b0f30f337dc7cf484dfc3443d13d0d6  proofs/acl2/impl/handlers/total.cert
+313583bb9cf3ed7ecf61ea2ec1c97347b99d8f80b15a6630aaff0c96d5f8f3cb  proofs/acl2/impl/handlers/total.cert.out
+4251f90b6be57d35519a3414a5dc3ce56b77ba36085ccfd237baf9a761fbbf6e  proofs/acl2/impl/handlers/total.lisp
+4dae9e76479ee35414a837b8708db1e9be329a3f75ed5b6f32d136cafb07cb8d  proofs/acl2/impl/handlers/total.port
+5d01498a18043b00d9757e40417d033c3ffa1c8c6e0783dd295cd293dde122c7  proofs/acl2/impl/handlers/transport-tests.cert
+92233510c65cb022a253cd3fdf989c5b476f39cd08c1c8013a97e34b406a19b4  proofs/acl2/impl/handlers/transport-tests.cert.out
+d8c9ff48ec32f6c2d5160e8a479b530263b336af41ee205748ebd9297a540804  proofs/acl2/impl/handlers/transport-tests.lisp
+629e8606ef72995966e459f25f2ecf88c34af1cf282ae994b388b165ac86fb61  proofs/acl2/impl/handlers/transport-tests.port
+8c65163f679fb3e5c32cc04aef33a15cfa9cec3993c15e5d9929dd8e53785692  proofs/acl2/impl/handlers/transport.cert
+04b583dd88007b10ea35f8c0b8898f10808a97b9be6806e9ba6b857b6c90dcfd  proofs/acl2/impl/handlers/transport.cert.out
+4d0e374fbd6b9caa07e2f5dc87c844ade09c8a37e76cb5a458193522844026d2  proofs/acl2/impl/handlers/transport.lisp
+629e8606ef72995966e459f25f2ecf88c34af1cf282ae994b388b165ac86fb61  proofs/acl2/impl/handlers/transport.port
+35d6ae4437e30c17003baf047243c49cdbf023c9e3bb10173c0f7d797aa96f32  proofs/acl2/policy/pkg10/challenge.cert
+fddd3efae5fd4b86685b5f65a20e1f808f9d7b3de4500ec1ec65cc3179fd0685  proofs/acl2/policy/pkg10/challenge.cert.out
+133998d83325e34240986b1b8bb22f875c94f50a7ea29e4c4fae5567da870525  proofs/acl2/policy/pkg10/challenge.lisp
+f4cb7e8160cfa6f41cddb04be508f922aa8e87c4ff126bfaad3379aa92e647e0  proofs/acl2/policy/pkg10/challenge.port
+ee39295910a98dbc28331f3347acfcb9da62ab96e501961356c04dd8fdf97ac7  proofs/acl2/policy/pkg9/opaque.cert
+2d7a20dd49cc169f29623ca7b02d6e35e83d5ff64820ae7e7413507a76b30a8b  proofs/acl2/policy/pkg9/opaque.cert.out
+0cd148adc59cc2217d43f350594ba31cf75863907102ff0138d4d0b557648e80  proofs/acl2/policy/pkg9/opaque.lisp
+f4cb7e8160cfa6f41cddb04be508f922aa8e87c4ff126bfaad3379aa92e647e0  proofs/acl2/policy/pkg9/opaque.port
+56800065ffb518a3a0ba34d807a9971d6181f3818e090c47a558f878bfac44fc  proofs/acl2/wire/pkg11/codec.cert
+60b0caa10052809ef9c1cbcb91702c22d46a858a749752c105f1f07838340fa5  proofs/acl2/wire/pkg11/codec.cert.out
+1c72be99b77758f1eedb2cc7e68dd111f6108fb4bccc518eb7505e519acc002b  proofs/acl2/wire/pkg11/codec.lisp
+fc41874fd6641a347440ea7f89c4715691b433015f0eec170c4579028adb6838  proofs/acl2/wire/pkg11/codec.port
+72316e8d3f3d3b6c9be0b503a6417dc45886b28ce57ebe657802ec69516cca14  proofs/acl2/wire/pkg11/common.cert
+61f165655bb0b72c2e18a35e537624d995185d9fbe7088f4ba77fb035d54937f  proofs/acl2/wire/pkg11/common.cert.out
+a1192993dc0c0059e2510d7118f0fc5c2203bce96872da09e3111beaf6fb849e  proofs/acl2/wire/pkg11/common.lisp
+fc41874fd6641a347440ea7f89c4715691b433015f0eec170c4579028adb6838  proofs/acl2/wire/pkg11/common.port
+b2ddc8827058645c4713b653ae71a68d6ccb447bc06187501752956f2d45ae46  proofs/acl2/wire/pkg11/headers.cert
+dc38a1561cc3cca8405a0507d6ed0d9365401e55ef31733e3a6710ae10561961  proofs/acl2/wire/pkg11/headers.cert.out
+e9e4a75d36ddcd36e381a03475731e79559ccbec8ea7bea1ae5af1b9bef4725a  proofs/acl2/wire/pkg11/headers.lisp
+fc41874fd6641a347440ea7f89c4715691b433015f0eec170c4579028adb6838  proofs/acl2/wire/pkg11/headers.port
+1adcbb20af57d49cac807771e0e2e652501567d91ac4f5a88f6195f7bba3723a  proofs/acl2/wire/pkg11/pdata.cert
+f36ca3bfab210fc6c6619f0ea7d2723f4aefd17ceabf87aa047265340e6d86b9  proofs/acl2/wire/pkg11/pdata.cert.out
+45c80ef1652d54bb31f28649dfc7b815a3e49bd254a0aa4fedeb8ff7a94f3398  proofs/acl2/wire/pkg11/pdata.lisp
+7d50af33f6dd8f855d2321390632c299799e04b5e36576ad4b05c480856f55aa  proofs/acl2/wire/pkg11/pdata.port
+bd61aaee4b4d371ba4868cb126590fc1fcd283ed0d95f105b56514a43b8fc7db  proofs/acl2/wire/pkg12/facts.cert
+32161484bec33f275a7bdb783166b9219322fe3b96823b18b4196d7b74d685af  proofs/acl2/wire/pkg12/facts.cert.out
+71f273c96201269ab053f34f0a49f81f10b9dc68fa3eccfe881106cc6f3a1f72  proofs/acl2/wire/pkg12/facts.lisp
+fc41874fd6641a347440ea7f89c4715691b433015f0eec170c4579028adb6838  proofs/acl2/wire/pkg12/facts.port
+28267e9a93e76fb888f9d656f1d980e69705c3c6f6ff4e3dfd08019e7ca706a2  proofs/acl2/wire/pkg12/parser.cert
+6d0d0368b3a8d3edbc2a91c14eabc3fb4f4d73686c76cee26d6398cef312130e  proofs/acl2/wire/pkg12/parser.cert.out
+7cc5342290eb01d62e37c1dca1cbefef342785d51b210c4ae0902cd0116e124e  proofs/acl2/wire/pkg12/parser.lisp
+fc41874fd6641a347440ea7f89c4715691b433015f0eec170c4579028adb6838  proofs/acl2/wire/pkg12/parser.port
+37638e5cf5631fd26e60d4ec893edab06ff069c2f6874f14b62efed237bff80d  proofs/acl2/wire/pkg12/receive.cert
+46fad6f639e0b0cfb1343203e73a0e4a0c1de30e739f7ef27e03e312bb6b57d4  proofs/acl2/wire/pkg12/receive.cert.out
+c26ead84041a2146ddf01d9462dca1760b8e3ead39e4b123386d141cf9f6222e  proofs/acl2/wire/pkg12/receive.lisp
+fc41874fd6641a347440ea7f89c4715691b433015f0eec170c4579028adb6838  proofs/acl2/wire/pkg12/receive.port
+9bb598337e8e7ff45e856e5434a88678d91015ec474341e0ab482a30f1349264  proofs/acl2/wire/pkg12/service.cert
+5be7d59e53cf09ab6ddfbf05010bd4389654bf8de96b65c56a05981c775f833b  proofs/acl2/wire/pkg12/service.cert.out
+a2574ff9dd2140667626426360a9bb8947e1402187117a6f785082aabe2f550c  proofs/acl2/wire/pkg12/service.lisp
+fc41874fd6641a347440ea7f89c4715691b433015f0eec170c4579028adb6838  proofs/acl2/wire/pkg12/service.port
+dbdfe07780289daab2b4a70ba2d235bc796ba64216f9ab8c5f1c540376ac0cbd  proofs/acl2/wire/pkg14/appendix-s384.cert
+7a08b56e0470e75892228caf0f1d134c9badf94707768c698aeff90023f332d2  proofs/acl2/wire/pkg14/appendix-s384.cert.out
+2e5ffb6ddd70e5d01e409e86c17f918bc803483bf0f6f7cbefd5210973783bb0  proofs/acl2/wire/pkg14/appendix-s384.lisp
+010b21c44ebaead16763b9d481015c54e56d448030324b3cd3250a0ee70cb27b  proofs/acl2/wire/pkg14/appendix-s384.port
+4fe875802611e2eae49f286f13f4158da8c09d47060b3c42f6061babaec50c3d  proofs/acl2/wire/pkg2/base64.cert
+68c75f7c7a1f847b580fecb87bcbade32257a8efa15b55f45e802587a965dc38  proofs/acl2/wire/pkg2/base64.cert.out
+bbffd15328591d169deff8daafc8762a491c08e1fcdde49f7a16ddc1545be43b  proofs/acl2/wire/pkg2/base64.lisp
+047509b5e4cefa168e3ce1ef83c453c5dcce62d67c689a228f533d21a17bc266  proofs/acl2/wire/pkg2/base64.port
+86ed5ad94b009357f2ea88e4dbd9fe5322a0b9268148793d247fa3c0745e6e13  proofs/acl2/wire/pkg2/base64url.cert
+55ed1b932a4c13764a4164afe815a682343f46c655d2c8bb24ededbd400a5150  proofs/acl2/wire/pkg2/base64url.cert.out
+3e25f1d0d84443e283152fbb25294ee664e8dea4807735b3a68b862b18b8f24d  proofs/acl2/wire/pkg2/base64url.lisp
+047509b5e4cefa168e3ce1ef83c453c5dcce62d67c689a228f533d21a17bc266  proofs/acl2/wire/pkg2/base64url.port
+5831cd440f0fa5b239e9ee4bac7fd65300ef72311aa0f0dda0e7ac4df842d6f2  proofs/acl2/wire/pkg2/lp-fields.cert
+a5988381af02bd68e0964a1370065482bd095732c6bb326325777cdd418fd49f  proofs/acl2/wire/pkg2/lp-fields.cert.out
+6d9a101df2e1e175c231607f86c9abe9bf21d5ae9744a3e8d51c6a66f758aa01  proofs/acl2/wire/pkg2/lp-fields.lisp
+64a24a6e4f6ec5867573614a813ec2b04fdf96879dcedc95315946651a7c6cbb  proofs/acl2/wire/pkg2/lp-fields.port
+0e1da1e25fe78747c06717954500ea791d011cc0c320a72b995dcec82889d5b2  proofs/acl2/wire/pkg2/lp.cert
+e5dc551a46e94dd83a3ac55d8b7a6e1a0761af149cc3e837bcd014a1bbe5e15f  proofs/acl2/wire/pkg2/lp.cert.out
+d038568e1f781dd85b5bcaaf7928d6c2f507dadecfccc6a7fffab0407ab876f4  proofs/acl2/wire/pkg2/lp.lisp
+64a24a6e4f6ec5867573614a813ec2b04fdf96879dcedc95315946651a7c6cbb  proofs/acl2/wire/pkg2/lp.port
+fdd1c5fe7dfe0364e56842260b395dcfb237fb7f21ca703473641b5b74f714d1  proofs/acl2/wire/pkg6/decimal.cert
+697fc787cfa8cbd99f6f2a7bfdd84c0cbb41f9969608c5a20895a085cddabd42  proofs/acl2/wire/pkg6/decimal.cert.out
+c73ec66d594e643152dce1ebd8d98e927af24c780377b95cea25612ed6b6fe85  proofs/acl2/wire/pkg6/decimal.lisp
+f4cb7e8160cfa6f41cddb04be508f922aa8e87c4ff126bfaad3379aa92e647e0  proofs/acl2/wire/pkg6/decimal.port
+bbdcb270023fd03b8823106036a014633f57c8e6f14d4d84aa64ae2ada30f01b  proofs/acl2/wire/pkg6/domain.cert
+c117e3c425b04907cd2eeab706cbe0be21f85befa8d305642d2035a8cf9ffcf0  proofs/acl2/wire/pkg6/domain.cert.out
+43b11d917405b7ed933686c3e379024cfcf0774aff89411e8eb510fe6ad3a222  proofs/acl2/wire/pkg6/domain.lisp
+8a3eedd898492eba056ea1a5af90b4f1a2d04481c99b1999ae0fa2522006a0d5  proofs/acl2/wire/pkg6/domain.port
+49408ce357990c54aef1db58a74c9644b390302725094b61248246095e7d88ea  proofs/acl2/wire/pkg6/receive.cert
+d74ceede848873af923124a2a9116b5301cea40f957051e10b06b4f761072b24  proofs/acl2/wire/pkg6/receive.cert.out
+bcddb94873123029d6500e3c9dc87e62f917b1b62137c29b5b2c1318395c8dc8  proofs/acl2/wire/pkg6/receive.lisp
+8a3eedd898492eba056ea1a5af90b4f1a2d04481c99b1999ae0fa2522006a0d5  proofs/acl2/wire/pkg6/receive.port
+2f3d68e84625cbd8d4ff76d9c00bda2c2fe044a3f31e5aa4fdadee2577a8f547  proofs/acl2/wire/pkg6/utf8.cert
+126c674df21033f01a499233c6415cde2fd0e487e1547b5659acc3424fcb9d4a  proofs/acl2/wire/pkg6/utf8.cert.out
+f758d5525a972ee48a57aae03a039890d7b10bd9b5ea1837967e6f3ceff952f1  proofs/acl2/wire/pkg6/utf8.lisp
+8a3eedd898492eba056ea1a5af90b4f1a2d04481c99b1999ae0fa2522006a0d5  proofs/acl2/wire/pkg6/utf8.port
+d80127251c48cb1d66324f5750da51fe71dc4cfe1d8c82d16c8c744d8f270b99  proofs/acl2/wire/pkg7/compact.cert
+c71c6f006b55c9397162a236f9aa0f6aef3e600ad00b23cdcae8596f61760909  proofs/acl2/wire/pkg7/compact.cert.out
+c6ca5e301bb0e71ab269b3a2f97a1aab68ebedf4ef9ab8ee8b0e61a0b3d1afd5  proofs/acl2/wire/pkg7/compact.lisp
+047509b5e4cefa168e3ce1ef83c453c5dcce62d67c689a228f533d21a17bc266  proofs/acl2/wire/pkg7/compact.port
+477441f850330a9fd0393bad709cd01a751730bdd5d18385cdc0226376c00251  proofs/acl2/wire/pkg7/header.cert
+7aaa250e557bd4f0caa45cc34066a98f73538e26288eaf91060000d84e444e4a  proofs/acl2/wire/pkg7/header.cert.out
+376e8b21ed0d4e9131bc1a8e5e4550634a03375e226a7d3ffbb09d8ec861e7e9  proofs/acl2/wire/pkg7/header.lisp
+fc41874fd6641a347440ea7f89c4715691b433015f0eec170c4579028adb6838  proofs/acl2/wire/pkg7/header.port
+2d0703672a69284e79522585a4b3222a510b520e443539bed59a86b0f0ec735b  proofs/acl2/wire/pkg7/jwe-hash.cert
+fb0a76135d8c85016ceb1312e188dc3c17c749dc0d4c8d4404eca3467c56feff  proofs/acl2/wire/pkg7/jwe-hash.cert.out
+0b683870cfef1009b9c2e2afe5c1075be6ed8b96f919a7f9665925d1c1c2d5eb  proofs/acl2/wire/pkg7/jwe-hash.lisp
+fc41874fd6641a347440ea7f89c4715691b433015f0eec170c4579028adb6838  proofs/acl2/wire/pkg7/jwe-hash.port
+9a51784fed7d3802c013e02435adb98de4415188fd8096f769524d19d24cd867  proofs/acl2/wire/pkg8/fido-framing.cert
+4faf18931134cea6e4fa7964075b2b7809007f515d1fc7ea7c6e6e11582910a4  proofs/acl2/wire/pkg8/fido-framing.cert.out
+a477352437675148e1e0ec10bb4faab82d0d83afe483f7663aa93b0b57fd4f35  proofs/acl2/wire/pkg8/fido-framing.lisp
+64a24a6e4f6ec5867573614a813ec2b04fdf96879dcedc95315946651a7c6cbb  proofs/acl2/wire/pkg8/fido-framing.port
+
+=== final/handlers.sha256
+f96e26f62d57a15d0ac6add3ec654040aa47af09086524a08e01ccf826fe9e3f  proofs/acl2/impl/handlers/accounting.cert
+f8ceb7f5bb22c5db121eb81a495908333299c3450dea1f1376bfba799ec74492  proofs/acl2/impl/handlers/accounting.cert.out
+3e959e03051c158cce49fc59be7f157df6168da8cd42f80d299e93c2db668129  proofs/acl2/impl/handlers/accounting.lisp
+f4cb7e8160cfa6f41cddb04be508f922aa8e87c4ff126bfaad3379aa92e647e0  proofs/acl2/impl/handlers/accounting.port
+8fdcf4b983fbc6838080aa440214e619a1102f67a6b58f6453a257289b5c017d  proofs/acl2/impl/handlers/atomic.cert
+d7fbd706ec9868c72a3a8b1e8410ace94ed93ac0b0a0337a506de6b1f7e66592  proofs/acl2/impl/handlers/atomic.cert.out
+6938b6b6ddf0fe95482d18d85487b059d2a50d47a8031bb237c2d1dd6b9e9785  proofs/acl2/impl/handlers/atomic.lisp
+4dae9e76479ee35414a837b8708db1e9be329a3f75ed5b6f32d136cafb07cb8d  proofs/acl2/impl/handlers/atomic.port
+3e80a2fb3587ea8e39298e98ad764a3869cd1de1502b3be1ecb8249a06340ee9  proofs/acl2/impl/handlers/authority.cert
+b1dd754b898c60a4292949fa053637a3ef57bea37133d3a62b0bef3cefeb5f16  proofs/acl2/impl/handlers/authority.cert.out
+aa1e130d29c8d435ad766e8d82a22356d3ccd40025009a5b347aa5bfdee22ab9  proofs/acl2/impl/handlers/authority.lisp
+4dae9e76479ee35414a837b8708db1e9be329a3f75ed5b6f32d136cafb07cb8d  proofs/acl2/impl/handlers/authority.port
+d1eaa2012856bb7f71da4d7c058e89563a9a4f33ba767b70c6269b7e6d1d1c33  proofs/acl2/impl/handlers/base.cert
+36f6b4dd2d1f1436922e0e6ed1856c76bcdad44f4a45e0d783537047e262ce53  proofs/acl2/impl/handlers/base.cert.out
+a8b083fe254902046e711e74ed54cb8520888d28d93fd0e3d2da3d6cb502d56e  proofs/acl2/impl/handlers/base.lisp
+f4cb7e8160cfa6f41cddb04be508f922aa8e87c4ff126bfaad3379aa92e647e0  proofs/acl2/impl/handlers/base.port
+ae13b3fbb729782ed88979ae7ce83701dae0f474b3cf897e10fcd0d9e55f5d5b  proofs/acl2/impl/handlers/boundary-tests.cert
+898c4a9d9bd794a2eb0a960c2ab331adb01611fac3275b6e89967e48b0105b6e  proofs/acl2/impl/handlers/boundary-tests.cert.out
+3c45699e08586f05cb8753ac142c4be2c4986b5a623b0a83fffd2be0a9cdff3d  proofs/acl2/impl/handlers/boundary-tests.lisp
+4dae9e76479ee35414a837b8708db1e9be329a3f75ed5b6f32d136cafb07cb8d  proofs/acl2/impl/handlers/boundary-tests.port
+651ac887c3d878f9e92782157adac858cdd28aaaf23188245528a3e7b3f66c57  proofs/acl2/impl/handlers/client.cert
+9001922f559655a17c1d7d08f70721f9a4c57b537a0fe45fdaab21ea0abea1d6  proofs/acl2/impl/handlers/client.cert.out
+40316df4e3d5bb9511397d4e9fbaf176996874446b9a570c9739a6234591fbff  proofs/acl2/impl/handlers/client.lisp
+629e8606ef72995966e459f25f2ecf88c34af1cf282ae994b388b165ac86fb61  proofs/acl2/impl/handlers/client.port
+8d7656cd1d6624dc35a817e02993c108bbe7725cf63678873aab384fa8a598a6  proofs/acl2/impl/handlers/commit.cert
+b076cc987dc6ccf6c48dacbad1f895616eedad5e971e77ef5e7c89d7b6ed6eac  proofs/acl2/impl/handlers/commit.cert.out
+772e0ef7f6940d1d22ea3b61b3d8ca73bd6790fe3e399e1f86fb0bd33f37fe87  proofs/acl2/impl/handlers/commit.lisp
+f8b72113be125adbebe5db7327709ee04fd9bc000c230b259f760de7d9882582  proofs/acl2/impl/handlers/commit.port
+7f2bac95c5ac409eceb4a8d644bf09510939bffdf54d9e93d74955c07fababbd  proofs/acl2/impl/handlers/development-inputs.cert
+b4dfe9eda118f7b67d54a8bdc1267741e713ef85d0a2fa2d74c4020368c5a249  proofs/acl2/impl/handlers/development-inputs.cert.out
+c3e3eae8c3c79c9f45cff2fd4a2776fda50bc93734e5a407c920e4cdd255a07d  proofs/acl2/impl/handlers/development-inputs.lisp
+629e8606ef72995966e459f25f2ecf88c34af1cf282ae994b388b165ac86fb61  proofs/acl2/impl/handlers/development-inputs.port
+cfc94d82acdd73f52e828a9ee5e124955aa9b8f3297ad670157d1618132807e6  proofs/acl2/impl/handlers/development-state.cert
+0950cfec4da5aedbbedfa03103b7e6e5a39f1ffb2fa0b7a0131d127ef1b6ccf1  proofs/acl2/impl/handlers/development-state.cert.out
+e8b74b9f0fd26b415ee95ebced8c80b823ca14f4337f6cf61543551c8d19ea9c  proofs/acl2/impl/handlers/development-state.lisp
+629e8606ef72995966e459f25f2ecf88c34af1cf282ae994b388b165ac86fb61  proofs/acl2/impl/handlers/development-state.port
+96701b9e83212a023bcabdea742f4cf8982bea087e7edd1d45d73fc4c9aa8eac  proofs/acl2/impl/handlers/development.cert
+b382c250854a0f7a3a754df23b6d80db8e4d0c76457f6329dbb99098c1ae89f5  proofs/acl2/impl/handlers/development.cert.out
+178124cd4a4cead0c0cf4b3c74ee1c19759ded2ca234c0265cb789e9e84a0397  proofs/acl2/impl/handlers/development.lisp
+629e8606ef72995966e459f25f2ecf88c34af1cf282ae994b388b165ac86fb61  proofs/acl2/impl/handlers/development.port
+91623da628ea415d1fe7284334e6e165552d4aadb42c4eddc63cbd251a175052  proofs/acl2/impl/handlers/dispatch.cert
+25307167478760b04aa51b6da939bee736e3585d8daef35a42386cfeabebaaa0  proofs/acl2/impl/handlers/dispatch.cert.out
+226ce872df7fb86d6301dc3061b23bf2d71fe00289d9d673217912b584f27a52  proofs/acl2/impl/handlers/dispatch.lisp
+4dae9e76479ee35414a837b8708db1e9be329a3f75ed5b6f32d136cafb07cb8d  proofs/acl2/impl/handlers/dispatch.port
+a1022f4e3118a9bddc44c1d3992d114e7d35bebdf8a097a63519edd1deac084a  proofs/acl2/impl/handlers/effects.cert
+2b03972307063c67156de5265f1ce2fe8529e9b00abc9b7b18741a86ff555147  proofs/acl2/impl/handlers/effects.cert.out
+45a48038a8d61a3f7cc097f01e820e2cbf4674e85b340578ae5562db18de7681  proofs/acl2/impl/handlers/effects.lisp
+4dae9e76479ee35414a837b8708db1e9be329a3f75ed5b6f32d136cafb07cb8d  proofs/acl2/impl/handlers/effects.port
+e1d703be71743321c90cf68a848dc111b748d176e92eb9b547728a9911192be3  proofs/acl2/impl/handlers/failure-tests.cert
+4b55c9571ff01c3eb97eefa6a5cfc2712ccfd99b8292d9478c7f61ceba27a2ca  proofs/acl2/impl/handlers/failure-tests.cert.out
+5e517ee622c58c98deac15d6e3cb9b3015bd6c9e42de5234c351e657d4a9d73d  proofs/acl2/impl/handlers/failure-tests.lisp
+629e8606ef72995966e459f25f2ecf88c34af1cf282ae994b388b165ac86fb61  proofs/acl2/impl/handlers/failure-tests.port
+33718015095f6b33debc2b5e114bad12201d6ea00887ca3b2b612e21dce7ce4e  proofs/acl2/impl/handlers/fido-client.cert
+1b7c8a94a8974eb7ca7073eceb41abf409944baf4c5dcb532b8348ed82f3e992  proofs/acl2/impl/handlers/fido-client.cert.out
+a1f45119eee4a294e459a717747fe66377fa59773a21916a3fa4473744277293  proofs/acl2/impl/handlers/fido-client.lisp
+629e8606ef72995966e459f25f2ecf88c34af1cf282ae994b388b165ac86fb61  proofs/acl2/impl/handlers/fido-client.port
+16d38bc346a764ba886ccaeb5eec16251b30f1645003c7fb0663430ab0082905  proofs/acl2/impl/handlers/fido-development.cert
+b04e8e9927bfeb3488eee97009a2ae19dbcf311ae735186b1ab4bff0ee31b1f4  proofs/acl2/impl/handlers/fido-development.cert.out
+588d0c285579235249399f709f5331f389ed5101b7e68f5e0f085f718d82d8f7  proofs/acl2/impl/handlers/fido-development.lisp
+629e8606ef72995966e459f25f2ecf88c34af1cf282ae994b388b165ac86fb61  proofs/acl2/impl/handlers/fido-development.port
+5ab1d4d46f097dbfb4265fd61dec1f6376b0cea7faf70e8b8a8f4a514de5da0e  proofs/acl2/impl/handlers/handlers.cert
+e1c04f557f4c42fd9a58de4d348d2dbae73393df555224cab3b4f725966043a9  proofs/acl2/impl/handlers/handlers.cert.out
+06a41e811a66598f011ace5b67cc45b7e98172b83c5d8b8a88bb227c5fb88781  proofs/acl2/impl/handlers/handlers.lisp
+4dae9e76479ee35414a837b8708db1e9be329a3f75ed5b6f32d136cafb07cb8d  proofs/acl2/impl/handlers/handlers.port
+ea079093d486491f95784962e14c8860c89364c2206ab8e01102216fb1a43bc3  proofs/acl2/impl/handlers/install.cert
+51065b2cf3ffa8a421fe33216e398d60c315abbc6c4215c54948be511527fa3b  proofs/acl2/impl/handlers/install.cert.out
+01eed024b405bdae1a0188a6a3f734bc25a31dec7219622b19ee3a67ab93092a  proofs/acl2/impl/handlers/install.lisp
+4dae9e76479ee35414a837b8708db1e9be329a3f75ed5b6f32d136cafb07cb8d  proofs/acl2/impl/handlers/install.port
+13041f2f30234040f1fdc2d823e7509e6325227f393f587fa1eebde237dcf479  proofs/acl2/impl/handlers/login.cert
+86c014b476214a00a92b3ee51e37341bad6b2eb7b05833ca37206d6f401e3d2a  proofs/acl2/impl/handlers/login.cert.out
+a542c1fef947d792d01e3c23d2abbd4f85b7b392a711c192e9bc2b4cbc677eac  proofs/acl2/impl/handlers/login.lisp
+4dae9e76479ee35414a837b8708db1e9be329a3f75ed5b6f32d136cafb07cb8d  proofs/acl2/impl/handlers/login.port
+370b41cf9226c4ff323130eeecc95a0449d73c885ec7bde4151f68ee4e4feb21  proofs/acl2/impl/handlers/maintenance.cert
+dd81f39f1d3b2d24652bacfefbf62472c37c8f7430702b6c433801014c8f2cc5  proofs/acl2/impl/handlers/maintenance.cert.out
+eb92d94185e10462811fd221ca257f1a4dac8104408d26934eef5449f33b1e39  proofs/acl2/impl/handlers/maintenance.lisp
+4dae9e76479ee35414a837b8708db1e9be329a3f75ed5b6f32d136cafb07cb8d  proofs/acl2/impl/handlers/maintenance.port
+88fb9ec78b4a88cc34d9c3d57f969365efcec5832d905d88fa371556abfc1797  proofs/acl2/impl/handlers/policy-proof.cert
+73a73d9be9e6bf613fb448b1728b1cba2eb3ab46067ca6d6f3a3604e4ae8cea8  proofs/acl2/impl/handlers/policy-proof.cert.out
+b089842e3336128c1032c982127b04cf259c3770e8fea6a73cd9f5a87884a3f1  proofs/acl2/impl/handlers/policy-proof.lisp
+f4cb7e8160cfa6f41cddb04be508f922aa8e87c4ff126bfaad3379aa92e647e0  proofs/acl2/impl/handlers/policy-proof.port
+f8b9cde76701db2bfbe2287acddff22a2a88fa45bf71a00803c6e75a969934ca  proofs/acl2/impl/handlers/policy-tests.cert
+fe3b0be813c1ef13f6c14832beafafbd4c252e34f55f6abc2667d47d660aabc2  proofs/acl2/impl/handlers/policy-tests.cert.out
+f3a5f463060687b0e41c18629608cb64bdd1aa0bf7b01c30e25a132523d35652  proofs/acl2/impl/handlers/policy-tests.lisp
+f4cb7e8160cfa6f41cddb04be508f922aa8e87c4ff126bfaad3379aa92e647e0  proofs/acl2/impl/handlers/policy-tests.port
+437a7c8e2c301a52e611985ee5a71c3179473d2fd61d2e8d098e1fed6ac3d037  proofs/acl2/impl/handlers/policy.cert
+79789579d1f4f9da9f86b0d0f079d66692c6739e6d25921600cfd8dc9e907270  proofs/acl2/impl/handlers/policy.cert.out
+97a415bda86f37aa393a0ccf0d9c5f62432a5e87d241e335bc81620a812f4c3a  proofs/acl2/impl/handlers/policy.lisp
+f4cb7e8160cfa6f41cddb04be508f922aa8e87c4ff126bfaad3379aa92e647e0  proofs/acl2/impl/handlers/policy.port
+7e69639297b2c4bc97445ca969010042c40b26ddd6afc3aff553c41e802b518d  proofs/acl2/impl/handlers/refusal.cert
+372afdae470cbba5b035a0f405a9bdc26c02d0c1c4436a33e52e30e5d61e3fd6  proofs/acl2/impl/handlers/refusal.cert.out
+c5b434fe126b108fbef8b8aa78bc045d5fa2627b6d67863af0246db62d3e89ec  proofs/acl2/impl/handlers/refusal.lisp
+4dae9e76479ee35414a837b8708db1e9be329a3f75ed5b6f32d136cafb07cb8d  proofs/acl2/impl/handlers/refusal.port
+0945fb3208f9d0f105818704c1fc754ae66798ba40ef3c7410c7f3001e05ea5c  proofs/acl2/impl/handlers/registration-tests.cert
+6c3b8969370051a6bf9f122b68c72996dcb9387dab161e3c1a25bd60ce869ff4  proofs/acl2/impl/handlers/registration-tests.cert.out
+2dee9ea02854ea375d13c9b6a1a69ebb054969276be944b3976f875dd4893427  proofs/acl2/impl/handlers/registration-tests.lisp
+629e8606ef72995966e459f25f2ecf88c34af1cf282ae994b388b165ac86fb61  proofs/acl2/impl/handlers/registration-tests.port
+9109678238ed3658e15129abbfe88ec5622a956edef957a39c40d564fbb9f5ac  proofs/acl2/impl/handlers/start.cert
+d93c431c9a84655b73456313ef3cccee9687b5657b01a6030058dc718518c3e4  proofs/acl2/impl/handlers/start.cert.out
+e83e7a7f1badaaa48f42dc8b9a1eb893acbb733170fc7249a499e3b4567e2170  proofs/acl2/impl/handlers/start.lisp
+4dae9e76479ee35414a837b8708db1e9be329a3f75ed5b6f32d136cafb07cb8d  proofs/acl2/impl/handlers/start.port
+f1ed945ec454b588c067405ae95c15631694af01be17926c1204556cf0dd38a4  proofs/acl2/impl/handlers/state.cert
+7de8948b8803a83da965c3b1c02ee38397413fb0e2acbbcb8e2eb23c363e0380  proofs/acl2/impl/handlers/state.cert.out
+1a710810d8fa2f624f73efe9aa00a3f23fb0faf07c3fa9bc31924853d16fea9a  proofs/acl2/impl/handlers/state.lisp
+f8b72113be125adbebe5db7327709ee04fd9bc000c230b259f760de7d9882582  proofs/acl2/impl/handlers/state.port
+d6cf53f95d9ea2d9ecbe4f05b5b7dd205b0f30f337dc7cf484dfc3443d13d0d6  proofs/acl2/impl/handlers/total.cert
+313583bb9cf3ed7ecf61ea2ec1c97347b99d8f80b15a6630aaff0c96d5f8f3cb  proofs/acl2/impl/handlers/total.cert.out
+4251f90b6be57d35519a3414a5dc3ce56b77ba36085ccfd237baf9a761fbbf6e  proofs/acl2/impl/handlers/total.lisp
+4dae9e76479ee35414a837b8708db1e9be329a3f75ed5b6f32d136cafb07cb8d  proofs/acl2/impl/handlers/total.port
+5d01498a18043b00d9757e40417d033c3ffa1c8c6e0783dd295cd293dde122c7  proofs/acl2/impl/handlers/transport-tests.cert
+92233510c65cb022a253cd3fdf989c5b476f39cd08c1c8013a97e34b406a19b4  proofs/acl2/impl/handlers/transport-tests.cert.out
+d8c9ff48ec32f6c2d5160e8a479b530263b336af41ee205748ebd9297a540804  proofs/acl2/impl/handlers/transport-tests.lisp
+629e8606ef72995966e459f25f2ecf88c34af1cf282ae994b388b165ac86fb61  proofs/acl2/impl/handlers/transport-tests.port
+8c65163f679fb3e5c32cc04aef33a15cfa9cec3993c15e5d9929dd8e53785692  proofs/acl2/impl/handlers/transport.cert
+04b583dd88007b10ea35f8c0b8898f10808a97b9be6806e9ba6b857b6c90dcfd  proofs/acl2/impl/handlers/transport.cert.out
+4d0e374fbd6b9caa07e2f5dc87c844ade09c8a37e76cb5a458193522844026d2  proofs/acl2/impl/handlers/transport.lisp
+629e8606ef72995966e459f25f2ecf88c34af1cf282ae994b388b165ac86fb61  proofs/acl2/impl/handlers/transport.port
+
+774c37259c19633709f0adf3e6f2d8e1ff52a9d1ab8f1a900b309bc9a02bbe04  /home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/primes/nist-p-256-base-prime.lisp
+951eb165b2907e894db37370b7e305427e8a3c183244b12387cdcd836f5eccc2  /home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/primes/nist-p-256-base-prime.cert

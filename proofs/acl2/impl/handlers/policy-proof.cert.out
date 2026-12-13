@@ -1,0 +1,759 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
+ACL2=/home/peter/receipts/w73-codex/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "policy.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "policy-proof" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/impl/handlers/policy-proof
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "policy" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+"/home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/policy.lisp"
+
+Summary
+Form:  ( IN-THEORY (ENABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 5673)
+Goal'
+
+Summary
+Form:  ( DEFTHM H-LEDGER-INITIAL ...)
+Rules: ((:COMPOUND-RECOGNIZER POSP-COMPOUND-RECOGNIZER)
+        (:DEFINITION FIX)
+        (:DEFINITION H-LEDGER-P)
+        (:DEFINITION H-PARAMS-P)
+        (:DEFINITION MIN)
+        (:DEFINITION NK-AUX-OK)
+        (:DEFINITION NK-B)
+        (:DEFINITION POSP)
+        (:EXECUTABLE-COUNTERPART <)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART H-INITIAL)
+        (:EXECUTABLE-COUNTERPART LEN)
+        (:EXECUTABLE-COUNTERPART NATP)
+        (:EXECUTABLE-COUNTERPART NFIX)
+        (:EXECUTABLE-COUNTERPART NK-EPOCH)
+        (:EXECUTABLE-COUNTERPART NK-PHASE)
+        (:EXECUTABLE-COUNTERPART NK-SERIAL)
+        (:EXECUTABLE-COUNTERPART NK-SHORT)
+        (:EXECUTABLE-COUNTERPART PO-C)
+        (:EXECUTABLE-COUNTERPART PO-DATA)
+        (:EXECUTABLE-COUNTERPART PO-H)
+        (:EXECUTABLE-COUNTERPART PO-SHAPE)
+        (:EXECUTABLE-COUNTERPART PO-U)
+        (:EXECUTABLE-COUNTERPART TRUE-LISTP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE COMMUTATIVITY-OF-*)
+        (:REWRITE UNICITY-OF-0)
+        (:REWRITE UNICITY-OF-1)
+        (:TYPE-PRESCRIPTION H-LEDGER-P)
+        (:TYPE-PRESCRIPTION NK-K-TYPE)
+        (:TYPE-PRESCRIPTION NK-N-TYPE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  258
+H-LEDGER-INITIAL
+Goal'
+
+Summary
+Form:  ( DEFTHM H-LEDGER-BOUNDED ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION FIX)
+        (:DEFINITION H-LEDGER-P)
+        (:DEFINITION H-PARAMS-P)
+        (:DEFINITION LEN)
+        (:DEFINITION MIN)
+        (:DEFINITION NATP)
+        (:DEFINITION NFIX)
+        (:DEFINITION NK-AUX-OK)
+        (:DEFINITION NK-B)
+        (:DEFINITION NK-EPOCH)
+        (:DEFINITION NK-PHASE)
+        (:DEFINITION NK-SERIAL)
+        (:DEFINITION NK-SHORT)
+        (:DEFINITION PO-C)
+        (:DEFINITION PO-DATA)
+        (:DEFINITION PO-H)
+        (:DEFINITION PO-I)
+        (:DEFINITION PO-SHAPE)
+        (:DEFINITION PO-U)
+        (:DEFINITION POSP)
+        (:DEFINITION SYNP)
+        (:DEFINITION TRUE-LISTP)
+        (:EXECUTABLE-COUNTERPART <)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART INTEGERP)
+        (:EXECUTABLE-COUNTERPART LEN)
+        (:EXECUTABLE-COUNTERPART NATP)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART POSP)
+        (:EXECUTABLE-COUNTERPART TRUE-LISTP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE COMMUTATIVITY-OF-*)
+        (:REWRITE DISTRIBUTIVITY)
+        (:REWRITE FOLD-CONSTS-IN-+)
+        (:REWRITE UNICITY-OF-1)
+        (:TYPE-PRESCRIPTION NK-N-TYPE))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  2095
+H-LEDGER-BOUNDED
+Subgoal 6
+Subgoal 5
+Subgoal 5'
+Subgoal 5.8
+Subgoal 5.8'
+Subgoal 5.7
+Subgoal 5.7'
+Subgoal 5.6
+Subgoal 5.6'
+Subgoal 5.5
+Subgoal 5.5'
+Subgoal 5.4
+Subgoal 5.4'
+Subgoal 5.3
+Subgoal 5.3'
+Subgoal 5.2
+Subgoal 5.2'
+Subgoal 5.1
+Subgoal 5.1'
+Subgoal 4
+Subgoal 4'
+Subgoal 3
+Subgoal 3'
+Subgoal 2
+Subgoal 2'
+Subgoal 1
+Subgoal 1'
+Subgoal 1.8
+Subgoal 1.7
+Subgoal 1.6
+Subgoal 1.5
+Subgoal 1.4
+Subgoal 1.3
+Subgoal 1.2
+Subgoal 1.1
+
+Summary
+Form:  ( DEFTHM H-LEDGER-ON-TRANSITION ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:COMPOUND-RECOGNIZER POSP-COMPOUND-RECOGNIZER)
+        (:DEFINITION EQ)
+        (:DEFINITION FIX)
+        (:DEFINITION H-LEDGER-P)
+        (:DEFINITION H-NK-APPLY)
+        (:DEFINITION H-NK-EVENT)
+        (:DEFINITION H-NK-TRANSITION)
+        (:DEFINITION H-PARAMS-P)
+        (:DEFINITION LEN)
+        (:DEFINITION MIN)
+        (:DEFINITION NATP)
+        (:DEFINITION NFIX)
+        (:DEFINITION NK-ADMIT)
+        (:DEFINITION NK-AUX-OK)
+        (:DEFINITION NK-B)
+        (:DEFINITION NK-EPOCH)
+        (:DEFINITION NK-PHASE)
+        (:DEFINITION NK-SERIAL)
+        (:DEFINITION NK-SHORT)
+        (:DEFINITION NK-STEP)
+        (:DEFINITION NK-UPDATE)
+        (:DEFINITION NOT)
+        (:DEFINITION PO-C)
+        (:DEFINITION PO-DATA)
+        (:DEFINITION PO-H)
+        (:DEFINITION PO-I)
+        (:DEFINITION PO-MOVE)
+        (:DEFINITION PO-REOPEN)
+        (:DEFINITION PO-SHAPE)
+        (:DEFINITION PO-U)
+        (:DEFINITION POSP)
+        (:DEFINITION SYNP)
+        (:DEFINITION TRUE-LISTP)
+        (:EXECUTABLE-COUNTERPART <)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART INTEGERP)
+        (:EXECUTABLE-COUNTERPART LEN)
+        (:EXECUTABLE-COUNTERPART NATP)
+        (:EXECUTABLE-COUNTERPART NFIX)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART POSP)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:EXECUTABLE-COUNTERPART TRUE-LISTP)
+        (:FAKE-RUNE-FOR-LINEAR NIL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE ASSOCIATIVITY-OF-+)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE COMMUTATIVITY-OF-*)
+        (:REWRITE DISTRIBUTIVITY)
+        (:REWRITE FOLD-CONSTS-IN-+)
+        (:REWRITE UNICITY-OF-0)
+        (:REWRITE UNICITY-OF-1)
+        (:TYPE-PRESCRIPTION H-LEDGER-P)
+        (:TYPE-PRESCRIPTION NK-K-TYPE)
+        (:TYPE-PRESCRIPTION NK-N-TYPE))
+Time:  0.06 seconds (prove: 0.06, print: 0.00, other: 0.00)
+Prover steps counted:  52655
+H-LEDGER-ON-TRANSITION
+Goal'
+Goal''
+Goal'''
+Goal'4'
+
+Summary
+Form:  ( DEFTHM H-LEDGER-PRESERVED ...)
+Rules: ((:DEFINITION HIDE)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:REWRITE H-LEDGER-ON-TRANSITION)
+        (:TYPE-PRESCRIPTION H-LEDGER-P))
+Hint-events: ((:USE H-BUDGET-TRANSITION))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  338
+(:DEFTHMD H-LEDGER-PRESERVED)
+Goal'
+Goal''
+Subgoal 6
+Subgoal 5
+Subgoal 5'
+Subgoal 5.3
+Subgoal 5.2
+Subgoal 5.2'
+Subgoal 5.1
+Subgoal 5.1'
+Subgoal 4
+Subgoal 4'
+Subgoal 4.3
+Subgoal 4.2
+Subgoal 4.2'
+Subgoal 4.1
+Subgoal 4.1'
+Subgoal 3
+Subgoal 2
+Subgoal 2'
+Subgoal 2.3
+Subgoal 2.2
+Subgoal 2.2'
+Subgoal 2.1
+Subgoal 2.1'
+Subgoal 1
+Subgoal 1'
+Subgoal 1.3
+Subgoal 1.2
+Subgoal 1.2'
+Subgoal 1.1
+Subgoal 1.1'
+
+Summary
+Form:  ( DEFTHM H-BUDGET-CHARGE-BEFORE-RELEASE ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION FIX)
+        (:DEFINITION H-LEDGER-P)
+        (:DEFINITION H-NK-APPLY)
+        (:DEFINITION H-NK-EVENT)
+        (:DEFINITION H-NK-TRANSITION)
+        (:DEFINITION H-PARAMS-P)
+        (:DEFINITION LEN)
+        (:DEFINITION MIN)
+        (:DEFINITION NATP)
+        (:DEFINITION NFIX)
+        (:DEFINITION NK-ADMIT)
+        (:DEFINITION NK-AUX-OK)
+        (:DEFINITION NK-B)
+        (:DEFINITION NK-EPOCH)
+        (:DEFINITION NK-PHASE)
+        (:DEFINITION NK-SERIAL)
+        (:DEFINITION NK-SHORT)
+        (:DEFINITION NK-STEP)
+        (:DEFINITION NK-UPDATE)
+        (:DEFINITION NOT)
+        (:DEFINITION PO-C)
+        (:DEFINITION PO-DATA)
+        (:DEFINITION PO-H)
+        (:DEFINITION PO-I)
+        (:DEFINITION PO-MOVE)
+        (:DEFINITION PO-REOPEN)
+        (:DEFINITION PO-SHAPE)
+        (:DEFINITION PO-U)
+        (:DEFINITION POSP)
+        (:DEFINITION SYNP)
+        (:DEFINITION TRUE-LISTP)
+        (:ELIM CAR-CDR-ELIM)
+        (:EXECUTABLE-COUNTERPART <)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART INTEGERP)
+        (:EXECUTABLE-COUNTERPART LEN)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART TRUE-LISTP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE COMMUTATIVITY-OF-*)
+        (:REWRITE DISTRIBUTIVITY)
+        (:REWRITE FOLD-CONSTS-IN-+)
+        (:REWRITE UNICITY-OF-1)
+        (:TYPE-PRESCRIPTION NK-N-TYPE))
+Hint-events: ((:USE H-BUDGET-TRANSITION))
+Time:  0.20 seconds (prove: 0.20, print: 0.00, other: 0.00)
+Prover steps counted:  42563
+H-BUDGET-CHARGE-BEFORE-RELEASE
+Subgoal 6
+Subgoal 5
+Subgoal 5'
+Subgoal 4
+Subgoal 4'
+Subgoal 3
+Subgoal 3'
+Subgoal 2
+Subgoal 2'
+Subgoal 1
+Subgoal 1'
+
+Summary
+Form:  ( DEFTHM H-LEDGER-ON-ACCOUNTING ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION EQ)
+        (:DEFINITION FIX)
+        (:DEFINITION H-LEDGER-P)
+        (:DEFINITION H-NK-APPLY)
+        (:DEFINITION H-NK-EVENT)
+        (:DEFINITION H-NK-TRANSITION)
+        (:DEFINITION H-PARAMS-P)
+        (:DEFINITION LEN)
+        (:DEFINITION MIN)
+        (:DEFINITION NATP)
+        (:DEFINITION NFIX)
+        (:DEFINITION NK-ADMIT)
+        (:DEFINITION NK-AUX-OK)
+        (:DEFINITION NK-B)
+        (:DEFINITION NK-EPOCH)
+        (:DEFINITION NK-PHASE)
+        (:DEFINITION NK-SERIAL)
+        (:DEFINITION NK-SHORT)
+        (:DEFINITION NK-STEP)
+        (:DEFINITION NK-UPDATE)
+        (:DEFINITION NOT)
+        (:DEFINITION PO-C)
+        (:DEFINITION PO-DATA)
+        (:DEFINITION PO-H)
+        (:DEFINITION PO-I)
+        (:DEFINITION PO-MOVE)
+        (:DEFINITION PO-REOPEN)
+        (:DEFINITION PO-SHAPE)
+        (:DEFINITION PO-U)
+        (:DEFINITION POSP)
+        (:DEFINITION SYNP)
+        (:DEFINITION TRUE-LISTP)
+        (:EXECUTABLE-COUNTERPART <)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART INTEGERP)
+        (:EXECUTABLE-COUNTERPART LEN)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART POSP)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:EXECUTABLE-COUNTERPART TRUE-LISTP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE COMMUTATIVITY-OF-*)
+        (:REWRITE COMMUTATIVITY-OF-+)
+        (:REWRITE DISTRIBUTIVITY)
+        (:REWRITE FOLD-CONSTS-IN-+)
+        (:REWRITE UNICITY-OF-0)
+        (:REWRITE UNICITY-OF-1)
+        (:TYPE-PRESCRIPTION NK-N-TYPE))
+Time:  0.06 seconds (prove: 0.06, print: 0.00, other: 0.00)
+Prover steps counted:  38128
+H-LEDGER-ON-ACCOUNTING
+Goal'
+Goal''
+Subgoal 8
+Subgoal 8'
+Subgoal 8''
+Subgoal 7
+Subgoal 7'
+Subgoal 7''
+Subgoal 6
+Subgoal 6.2
+Subgoal 6.2'
+Subgoal 6.1
+Subgoal 6.1'
+Subgoal 5
+Subgoal 5'
+Subgoal 5''
+Subgoal 4
+Subgoal 4.2
+Subgoal 4.2'
+Subgoal 4.1
+Subgoal 4.1'
+Subgoal 3
+Subgoal 3.2
+Subgoal 3.2'
+Subgoal 3.1
+Subgoal 3.1'
+Subgoal 2
+Subgoal 2'
+Subgoal 2''
+Subgoal 1
+Subgoal 1'
+Subgoal 1''
+
+Summary
+Form:  ( DEFTHM H-BUDGET-ACCOUNTING ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION FIX)
+        (:DEFINITION HIDE)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART EQ)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART FIX)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART PO-C)
+        (:EXECUTABLE-COUNTERPART PO-H)
+        (:EXECUTABLE-COUNTERPART PO-I)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE COMMUTATIVITY-OF-+)
+        (:REWRITE DEFAULT-+-1)
+        (:REWRITE H-LEDGER-ON-ACCOUNTING)
+        (:REWRITE UNICITY-OF-0)
+        (:TYPE-PRESCRIPTION H-LEDGER-P))
+Hint-events: ((:USE H-BUDGET-TRANSITION))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  4375
+H-BUDGET-ACCOUNTING
+Goal'
+Goal''
+Subgoal 3
+Subgoal 3'
+Subgoal 3.10
+Subgoal 3.9
+Subgoal 3.8
+Subgoal 3.7
+Subgoal 3.6
+Subgoal 3.5
+Subgoal 3.4
+Subgoal 3.3
+Subgoal 3.2
+Subgoal 3.1
+Subgoal 3.1'
+Subgoal 2
+Subgoal 2.10
+Subgoal 2.9
+Subgoal 2.8
+Subgoal 2.7
+Subgoal 2.6
+Subgoal 2.5
+Subgoal 2.4
+Subgoal 2.3
+Subgoal 2.2
+Subgoal 2.1
+Subgoal 2.1'
+Subgoal 1
+Subgoal 1'
+Subgoal 1.10
+Subgoal 1.9
+Subgoal 1.8
+Subgoal 1.7
+Subgoal 1.6
+Subgoal 1.5
+Subgoal 1.4
+Subgoal 1.3
+Subgoal 1.2
+Subgoal 1.1
+Subgoal 1.1'
+
+Summary
+Form:  ( DEFTHM H-BUDGET-SUCCESS-ONCE ...)
+Rules: ((:DEFINITION H-NK-APPLY)
+        (:DEFINITION H-NK-EVENT)
+        (:DEFINITION H-NK-TRANSITION)
+        (:DEFINITION NK-ADMIT)
+        (:DEFINITION NK-EPOCH)
+        (:DEFINITION NK-PHASE)
+        (:DEFINITION NK-SERIAL)
+        (:DEFINITION NK-SHORT)
+        (:DEFINITION NK-STEP)
+        (:DEFINITION NK-UPDATE)
+        (:DEFINITION NOT)
+        (:DEFINITION PO-C)
+        (:DEFINITION PO-DATA)
+        (:DEFINITION PO-H)
+        (:DEFINITION PO-I)
+        (:DEFINITION PO-MOVE)
+        (:DEFINITION PO-U)
+        (:ELIM CAR-CDR-ELIM)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART SYMBOLP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS))
+Hint-events: ((:USE H-BUDGET-TRANSITION))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  9452
+H-BUDGET-SUCCESS-ONCE
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM H-BUDGET-BLOCKED-TERMINAL ...)
+Rules: ((:DEFINITION H-NK-APPLY)
+        (:DEFINITION H-NK-EVENT)
+        (:DEFINITION H-NK-TRANSITION)
+        (:DEFINITION NFIX)
+        (:DEFINITION NK-EPOCH)
+        (:DEFINITION NK-SERIAL)
+        (:DEFINITION NOT)
+        (:DEFINITION PO-DATA)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE NK-PERMANENT-BLOCK)
+        (:TYPE-PRESCRIPTION H-LEDGER-P)
+        (:TYPE-PRESCRIPTION NK-BLOCKED))
+Hint-events: ((:USE H-BLOCKED-DEFINITION)
+              (:USE H-BUDGET-TRANSITION))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  765
+H-BUDGET-BLOCKED-TERMINAL
+
+Summary
+Form:  ( DEFTHM H-BUDGET-WRITE-FRAME ...)
+Rules: ((:DEFINITION NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE H-FIELD-STORE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  72
+H-BUDGET-WRITE-FRAME
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM H-CHALLENGE-PROJECTION ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION IFF)
+        (:DEFINITION NOT)
+        (:DEFINITION PF-OPEN-STEP)
+        (:DEFINITION PF-TRANSITION)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART PF-TERMINAL)
+        (:EXECUTABLE-COUNTERPART PF-TRANSITION)
+        (:REWRITE CDR-CONS))
+Hint-events: ((:USE H-CHALLENGE-DECISION))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  406
+H-CHALLENGE-PROJECTION
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM H-CHALLENGE-TERMINAL-NO-REUSE ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART EQ)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART PF-TERMINAL)
+        (:REWRITE PF-OPEN-TERMINAL))
+Hint-events: ((:USE H-CHALLENGE-DECISION))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  142
+H-CHALLENGE-TERMINAL-NO-REUSE
+
+Summary
+Form:  ( DEFTHM H-BUDGET-OTHER-SLOT ...)
+Rules: ((:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE H-ROW-STORE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  83
+H-BUDGET-OTHER-SLOT
+
+Summary
+Form:  ( DEFUN H-BUDGET-PREFIX ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND H-BUDGET-PREFIX)
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 5674)
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+Subgoal *1/1''
+
+Summary
+Form:  ( DEFTHM H-PREFIX-INVARIANT ...)
+Rules: ((:DEFINITION H-BUDGET-PREFIX)
+        (:DEFINITION NOT)
+        (:INDUCTION H-BUDGET-PREFIX)
+        (:REWRITE H-LEDGER-PRESERVED)
+        (:TYPE-PRESCRIPTION H-LEDGER-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  526
+H-PREFIX-INVARIANT
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM H-BUDGET-EVERY-PREFIX ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:COMPOUND-RECOGNIZER POSP-COMPOUND-RECOGNIZER)
+        (:DEFINITION FIX)
+        (:DEFINITION H-PARAMS-P)
+        (:DEFINITION MIN)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION POSP)
+        (:EXECUTABLE-COUNTERPART H-INITIAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:REWRITE COMMUTATIVITY-OF-*)
+        (:REWRITE DISTRIBUTIVITY)
+        (:REWRITE H-PREFIX-INVARIANT)
+        (:REWRITE UNICITY-OF-1)
+        (:TYPE-PRESCRIPTION H-LEDGER-P)
+        (:TYPE-PRESCRIPTION NK-N-TYPE))
+Hint-events: ((:USE H-LEDGER-BOUNDED)
+              (:USE H-LEDGER-INITIAL)
+              (:USE H-PREFIX-INVARIANT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  736
+H-BUDGET-EVERY-PREFIX
+
+Summary
+Form:  ( INCLUDE-BOOK "policy-proof" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "policy-proof" ...)
+Rules: NIL
+Time:  0.36 seconds (prove: 0.34, print: 0.00, other: 0.02)
+Prover steps counted:  152594
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.36 seconds realtime, 0.36 seconds runtime
+; (119,941,264 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 4905 Dec 13 03:49 policy-proof.cert

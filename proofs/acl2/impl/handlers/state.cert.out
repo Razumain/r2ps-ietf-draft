@@ -1,0 +1,466 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
+ACL2=/home/peter/receipts/w73-codex/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "base.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "std/typed-lists/unsigned-byte-listp.port" :dir :SYSTEM :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "state" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/impl/handlers/state
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/std/typed-lists/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/w66-codex/vectors-test/books/cowles/portcullis.lisp"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "base" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+"/home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/base.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "std/typed-lists/unsigned-byte-listp" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+"/home/peter/receipts/w66-codex/vectors-test/books/std/typed-lists/unsigned-byte-listp.lisp"
+
+Summary
+Form:  ( DEFUN H-FIELD-MAP-P ...)
+Rules: ((:TYPE-PRESCRIPTION ALISTP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+H-FIELD-MAP-P
+
+Summary
+Form:  ( DEFUN H-STATE-P ...)
+Rules: ((:TYPE-PRESCRIPTION H-FIELD-MAP-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND H-STATE-P)
+
+Summary
+Form:  ( DEFTHM H-STATE-IMPLIES-MAP ...)
+Rules: ((:DEFINITION H-FIELD-MAP-P)
+        (:DEFINITION H-STATE-P)
+        (:DEFINITION NATP)
+        (:DEFINITION POSP)
+        (:TYPE-PRESCRIPTION ALISTP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  168
+H-STATE-IMPLIES-MAP
+
+Summary
+Form:  ( DEFUN H-TABLE ...)
+Rules: ((:EXECUTABLE-COUNTERPART IF)
+        (:EXECUTABLE-COUNTERPART SYMBOL-LISTP)
+        (:EXECUTABLE-COUNTERPART TRUE-LISTP)
+        (:REWRITE MEMBER-EQ-EXEC-IS-MEMBER-EQUAL)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  45
+H-TABLE
+Goal'
+
+Summary
+Form:  ( DEFTHM H-STATE-PUT ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:COMPOUND-RECOGNIZER POSP-COMPOUND-RECOGNIZER)
+        (:DEFINITION H-FIELD-MAP-P)
+        (:DEFINITION H-STATE-P)
+        (:DEFINITION H-TABLE)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NATP)
+        (:DEFINITION POSP)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE H-GET-PUT)
+        (:REWRITE H-PUT-TYPE)
+        (:TYPE-PRESCRIPTION ALISTP)
+        (:TYPE-PRESCRIPTION H-STATE-P))
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Prover steps counted:  13698
+H-STATE-PUT
+Goal'
+
+Summary
+Form:  ( DEFTHM H-STATE-STORE ...)
+Rules: ((:DEFINITION H-STORE)
+        (:DEFINITION H-TABLE)
+        (:DEFINITION MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART H-TABLE)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE H-PUT-TYPE)
+        (:REWRITE H-STATE-PUT)
+        (:TYPE-PRESCRIPTION H-STATE-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  633
+H-STATE-STORE
+
+Summary
+Form:  ( DEFUN H-DELETE ...)
+Rules: ((:TYPE-PRESCRIPTION H-PUT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND H-DELETE)
+Goal'
+
+Summary
+Form:  ( DEFTHM H-STATE-DELETE ...)
+Rules: ((:DEFINITION H-DELETE)
+        (:DEFINITION H-TABLE)
+        (:DEFINITION MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART H-TABLE)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE H-DROP-TYPE)
+        (:REWRITE H-STATE-PUT)
+        (:TYPE-PRESCRIPTION H-STATE-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  583
+H-STATE-DELETE
+Goal'
+
+Summary
+Form:  ( DEFTHM H-DELETED ...)
+Rules: ((:DEFINITION H-DELETE)
+        (:DEFINITION H-ROW)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE H-GET-DROP)
+        (:REWRITE H-GET-PUT)
+        (:TYPE-PRESCRIPTION ALISTP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  97
+H-DELETED
+
+Summary
+Form:  ( DEFUN H-SLOT-ID ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+H-SLOT-ID
+
+Summary
+Form:  ( DEFUN H-RUN-ID ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+H-RUN-ID
+
+Summary
+Form:  ( DEFUN H-GENERATION ...)
+Rules: ((:TYPE-PRESCRIPTION UNSIGNED-BYTE-LISTP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+H-GENERATION
+
+Summary
+Form:  ( DEFUN H-SLOT ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+H-SLOT
+
+Summary
+Form:  ( DEFUN H-REGISTRATION ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+H-REGISTRATION
+
+Summary
+Form:  ( DEFUN H-EVIDENCE ...)
+Rules: ((:TYPE-PRESCRIPTION H-PUT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND H-EVIDENCE)
+
+Summary
+Form:  ( DEFUN H-OBSERVE ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND H-OBSERVE)
+
+Summary
+Form:  ( DEFUN H-GRANT ...)
+Rules: ((:TYPE-PRESCRIPTION H-STORE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND H-GRANT)
+
+Summary
+Form:  ( DEFUN H-REPLAY-KEY ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND H-REPLAY-KEY)
+
+Summary
+Form:  ( DEFUN H-PRUNE ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION NFIX))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+H-PRUNE
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2''
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM H-PRUNE-MAP ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION ALISTP)
+        (:DEFINITION ATOM)
+        (:DEFINITION H-PRUNE)
+        (:DEFINITION NATP)
+        (:DEFINITION NFIX)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART ALISTP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION H-PRUNE)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION ALISTP)
+        (:TYPE-PRESCRIPTION H-PRUNE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1266
+H-PRUNE-MAP
+
+Summary
+Form:  ( DEFUN H-REPLAY-ERROR ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION NFIX))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND H-REPLAY-ERROR)
+
+Summary
+Form:  ( DEFUN H-INSERT ...)
+Rules: ((:TYPE-PRESCRIPTION H-PUT)
+        (:TYPE-PRESCRIPTION IFIX)
+        (:TYPE-PRESCRIPTION NFIX))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND H-INSERT)
+
+Summary
+Form:  ( DEFTHM H-STATE-INSERT ...)
+Rules: ((:DEFINITION H-INSERT)
+        (:DEFINITION IFIX)
+        (:DEFINITION NFIX)
+        (:EXECUTABLE-COUNTERPART H-TABLE)
+        (:REWRITE H-PUT-TYPE)
+        (:REWRITE H-STATE-PUT)
+        (:TYPE-PRESCRIPTION H-STATE-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  141
+H-STATE-INSERT
+
+Summary
+Form:  ( DEFTHM H-INSERT-ONLY ...)
+Rules: ((:DEFINITION H-INSERT)
+        (:DEFINITION IFIX)
+        (:DEFINITION NFIX)
+        (:DEFINITION NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE H-GET-PUT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  155
+H-INSERT-ONLY
+Subgoal 54
+Subgoal 53
+Subgoal 52
+Subgoal 51
+Subgoal 50
+Subgoal 49
+Subgoal 48
+Subgoal 47
+Subgoal 46
+Subgoal 45
+Subgoal 44
+Subgoal 43
+Subgoal 42
+Subgoal 41
+Subgoal 40
+Subgoal 39
+Subgoal 38
+Subgoal 37
+Subgoal 36
+Subgoal 35
+Subgoal 34
+Subgoal 33
+Subgoal 32
+Subgoal 31
+Subgoal 30
+Subgoal 29
+Subgoal 28
+Subgoal 27
+Subgoal 26
+Subgoal 25
+Subgoal 24
+Subgoal 23
+Subgoal 22
+Subgoal 21
+Subgoal 20
+Subgoal 19
+Subgoal 18
+Subgoal 17
+Subgoal 16
+Subgoal 15
+Subgoal 14
+Subgoal 13
+Subgoal 12
+Subgoal 11
+Subgoal 10
+Subgoal 9
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM H-DUPLICATE-IN-WINDOW ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION FIX)
+        (:DEFINITION H-INSERT)
+        (:DEFINITION H-REPLAY-ERROR)
+        (:DEFINITION H-REPLAY-KEY)
+        (:DEFINITION H-ROW)
+        (:DEFINITION IFIX)
+        (:DEFINITION NATP)
+        (:DEFINITION NFIX)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:EXECUTABLE-COUNTERPART UNARY--)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE COMMUTATIVITY-OF-+)
+        (:REWRITE H-GET-PUT)
+        (:REWRITE UNICITY-OF-0))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  13714
+H-DUPLICATE-IN-WINDOW
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "state" ...)
+Rules: NIL
+Time:  0.08 seconds (prove: 0.03, print: 0.00, other: 0.05)
+Prover steps counted:  30500
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.08 seconds realtime, 0.08 seconds runtime
+; (38,436,976 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 10308 Dec 13 03:49 state.cert
