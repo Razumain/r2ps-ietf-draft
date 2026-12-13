@@ -39,6 +39,8 @@ structure View where
   record : Endpoint → Index → Session → Option Binding
   localClient : Peer → Endpoint
   localServer : Peer → Endpoint
+  -- One decode of the authenticated bytes, independent of the decision index.
+  decoded : Occurrence → Option Request := fun _ => none
   interpret : Index → Occurrence → Request → Prop
   config : Index → Ctx → Version
   modes : Version → Ctx → TypeId → Option (Finset Mode)
@@ -168,14 +170,32 @@ the same receipt already succeeded under an earlier configuration. -/
 def AtDecision (v : View) (j : Index) (rx : Occurrence) (ctx : Ctx) :=
   v.duplicateFreeAtEveryDepth rx ∧ v.revalidated j rx (v.config j ctx)
 
+/-- L694–696. The immutable parse includes the identity, mode, session and
+all signed fields. Even a dispatch without acceptance needs both checks. -/
+def AuthenticatedAt (v : View) (t : History) (j : Index) (rx : Occurrence) (q : Request) :=
+  v.decoded rx = some q ∧ v.interpret j rx q ∧
+  Receipt t j rx q.peer.server ∧
+  (∃ hdr, AtOrBefore t j (.EnvelopeChecked rx (v.config j q.peer.ctx)
+    (some q.peer) (some q.mode) q.session hdr true) ∧ v.digest hdr = q.headerHash) ∧
+  q.csk = v.registered j q.peer (v.signerRole .request) ∧
+  AtOrBefore t j (.SigVerified rx q.peer (v.signerRole .request) q.csk q.signingInput true)
+
+def DecisionOK (v : View) (t : History) (j : Index) (rx : Occurrence)
+    (c : Ctx) (h : HandlerId) (q : Request) :=
+  AuthenticatedAt v t j rx q ∧ AtDecision v j rx c ∧ Permitted v t j rx c h
+
 def G2 (v : View) (t : History) : Prop :=
   (∀ j id rx c h, Has t j id (.Dispatch rx c h) →
     v.serverOK j (v.receiver j rx) → v.modeMapTrusted j c →
-      AtDecision v j rx c ∧ Receipt t j rx (v.receiver j rx) ∧ Permitted v t j rx c h) ∧
+      ∃ q, DecisionOK v t j rx c h q) ∧
   (∀ j id rx q task now, Has t j id (.ServiceAccepted rx q task now) →
     v.serverOK j (v.receiver j rx) → v.modeMapTrusted j q.peer.ctx →
-    AtDecision v j rx q.peer.ctx ∧ Receipt t j rx q.peer.server ∧
-    v.interpret j rx q ∧ ∃ h, Permitted v t j rx q.peer.ctx h)
+      ∃ h, DecisionOK v t j rx q.peer.ctx h q)
+
+/-- pointwiseVsStable fails for these decisions even across rotations. -/
+theorem sameInterpretation {v : View} {t : History} {i j rx c d f g q r}
+    (a : DecisionOK v t i rx c f q) (b : DecisionOK v t j rx d g r) : q = r :=
+  Option.some.inj (a.1.1.symm.trans b.1.1)
 
 /-- G4 antecedents do not assume there was a pending entry. -/
 structure Consumption where
