@@ -212,7 +212,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:REWRITE CDR-CONS)
         (:REWRITE NTH-0-CONS)
         (:REWRITE NTH-ADD1))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
 Prover steps counted:  17998
 R4-SHAPE-FIELDS
 Goal'
@@ -353,7 +353,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION RA-REQUEST-P)
         (:TYPE-PRESCRIPTION RA-SCHEMA-BOOLEAN))
 Hint-events: ((:USE R4-FRAME-OPEN))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
 Prover steps counted:  15171
 R4-FRAME-VALID
 Goal'
@@ -607,7 +607,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION RA-VALID))
 Hint-events: ((:USE R4-SHAPE-FIELDS)
               (:USE R4-TRANSFER-ABSTRACT))
-Time:  0.73 seconds (prove: 0.73, print: 0.00, other: 0.00)
+Time:  0.73 seconds (prove: 0.72, print: 0.00, other: 0.00)
 Prover steps counted:  712518
 R4-TRANSFER
 
@@ -621,10 +621,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "reply-model" ...)
 Rules: NIL
-Time:  0.81 seconds (prove: 0.79, print: 0.00, other: 0.02)
+Time:  0.83 seconds (prove: 0.79, print: 0.00, other: 0.04)
 Prover steps counted:  773294
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.81 seconds realtime, 0.81 seconds runtime
-; (254,224,464 bytes allocated).
+; 0.83 seconds realtime, 0.83 seconds runtime
+; (254,226,656 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 5225 Dec 13 13:22 reply-model.cert
+-rw-rw-r-- 1 peter peter 5225 Dec 13 18:21 reply-model.cert

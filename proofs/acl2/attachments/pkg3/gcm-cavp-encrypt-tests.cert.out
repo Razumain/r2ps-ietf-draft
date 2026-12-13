@@ -102,7 +102,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -166,7 +166,7 @@ Form:  (CERTIFY-BOOK "gcm-cavp-encrypt-tests" ...)
 Rules: NIL
 Time:  0.14 seconds (prove: 0.00, print: 0.00, other: 0.14)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.14 seconds realtime, 0.14 seconds runtime
-; (89,960,224 bytes allocated).
+; 0.14 seconds realtime, 0.15 seconds runtime
+; (89,960,272 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 33979 Dec 13 13:22 gcm-cavp-encrypt-tests.cert
+-rw-rw-r-- 1 peter peter 33979 Dec 13 18:21 gcm-cavp-encrypt-tests.cert

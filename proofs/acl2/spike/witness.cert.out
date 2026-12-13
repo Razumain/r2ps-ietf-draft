@@ -157,7 +157,7 @@ Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Summary
 Form:  ( INCLUDE-BOOK "wire" ...)
 Rules: NIL
-Time:  0.31 seconds (prove: 0.00, print: 0.00, other: 0.31)
+Time:  0.27 seconds (prove: 0.00, print: 0.00, other: 0.27)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/spike/wire.lisp"
 
 Summary
@@ -284,10 +284,10 @@ SP-IDEMPOTENT-WITNESS-SLICE
 Summary
 Form:  (CERTIFY-BOOK "witness" ...)
 Rules: NIL
-Time:  0.34 seconds (prove: 0.00, print: 0.00, other: 0.34)
+Time:  0.30 seconds (prove: 0.00, print: 0.00, other: 0.30)
 Prover steps counted:  137
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.34 seconds realtime, 0.34 seconds runtime
-; (170,947,024 bytes allocated).
+; 0.30 seconds realtime, 0.30 seconds runtime
+; (170,939,968 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 44233 Dec 13 13:22 witness.cert
+-rw-rw-r-- 1 peter peter 44233 Dec 13 18:21 witness.cert

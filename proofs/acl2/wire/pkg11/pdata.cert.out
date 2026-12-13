@@ -98,7 +98,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -212,13 +212,13 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../pkg2/base64" ...)
 Rules: NIL
-Time:  0.18 seconds (prove: 0.00, print: 0.00, other: 0.18)
+Time:  0.17 seconds (prove: 0.00, print: 0.00, other: 0.17)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg2/base64.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "../pkg6/receive" ...)
 Rules: NIL
-Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
+Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg6/receive.lisp"
 
 Summary
@@ -496,10 +496,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "pdata" ...)
 Rules: NIL
-Time:  0.33 seconds (prove: 0.03, print: 0.00, other: 0.29)
+Time:  0.32 seconds (prove: 0.03, print: 0.00, other: 0.29)
 Prover steps counted:  8678
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.33 seconds realtime, 0.33 seconds runtime
-; (161,643,104 bytes allocated).
+; 0.32 seconds realtime, 0.32 seconds runtime
+; (161,644,288 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 44789 Dec 13 13:22 pdata.cert
+-rw-rw-r-- 1 peter peter 44789 Dec 13 18:21 pdata.cert

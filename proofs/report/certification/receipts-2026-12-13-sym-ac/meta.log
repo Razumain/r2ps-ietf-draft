@@ -1,0 +1,27 @@
+source 3ec7e12abd188358ff658e9f1004c4e692aee3a8 start 2026-12-13T18:20:59+01:00
+0
+SBCL 2.6.0.debian
+forbidden-files 0
+acl2-exit 0 seconds 122
+missing-certs 0
+slowest 28.918 /home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/l1ext/tests.cert
+over-60s 0
+lean-computational build-exit 0 seconds 1
+lean-computational audit-exit 0
+lean-computational audit.py-exit 0
+lean-computational audited 37 disallowed-axioms [] sorry 0
+lean-spike-dylean build-exit 0 seconds 1
+lean-spike-dylean audit-exit 0
+lean-spike-dylean audited 98 disallowed-axioms [] sorry 0
+lean-statements build-exit 0 seconds 13
+lean-statements audit-exit 0
+lean-statements audited 224 disallowed-axioms [] sorry 0
+end 2026-12-13T18:23:18+01:00
+done
+check_w19 0
+replay11 0
+replay 0
+export 0
+export-same-report
+export-same-replay11
+ALLDONE

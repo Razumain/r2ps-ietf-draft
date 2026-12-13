@@ -99,7 +99,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "commit" ...)
 Rules: NIL
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/g7gen/commit.lisp"
 
 Summary
@@ -804,7 +804,7 @@ Rules: ((:DEFINITION G7-BLOCKED)
         (:TYPE-PRESCRIPTION G7-G)
         (:TYPE-PRESCRIPTION G7-OPAQUE)
         (:TYPE-PRESCRIPTION MEMBER-EQUAL))
-Time:  0.09 seconds (prove: 0.09, print: 0.00, other: 0.00)
+Time:  0.10 seconds (prove: 0.10, print: 0.00, other: 0.00)
 Prover steps counted:  166939
 GG-PROGRESS-SOURCE
 Goal'
@@ -902,10 +902,10 @@ GG-BOTH-ROUNDS
 Summary
 Form:  (CERTIFY-BOOK "origin" ...)
 Rules: NIL
-Time:  0.13 seconds (prove: 0.10, print: 0.00, other: 0.02)
+Time:  0.14 seconds (prove: 0.10, print: 0.00, other: 0.04)
 Prover steps counted:  173470
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.13 seconds realtime, 0.13 seconds runtime
-; (51,413,664 bytes allocated).
+; 0.14 seconds realtime, 0.14 seconds runtime
+; (51,445,312 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 4275 Dec 13 13:23 origin.cert
+-rw-rw-r-- 1 peter peter 4275 Dec 13 18:21 origin.cert

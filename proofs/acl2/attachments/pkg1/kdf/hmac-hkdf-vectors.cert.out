@@ -169,6 +169,6 @@ Rules: NIL
 Time:  0.07 seconds (prove: 0.00, print: 0.00, other: 0.07)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.07 seconds realtime, 0.07 seconds runtime
-; (59,567,168 bytes allocated).
+; (59,567,136 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 28070 Dec 13 13:22 hmac-hkdf-vectors.cert
+-rw-rw-r-- 1 peter peter 28070 Dec 13 18:21 hmac-hkdf-vectors.cert

@@ -402,7 +402,7 @@ Rules: ((:DEFINITION EQL)
         (:TYPE-PRESCRIPTION H-QUOTE-STRING)
         (:TYPE-PRESCRIPTION STRING-APPEND)
         (:TYPE-PRESCRIPTION STRING-APPEND-LST))
-Time:  0.11 seconds (prove: 0.00, print: 0.00, other: 0.10)
+Time:  0.11 seconds (prove: 0.00, print: 0.00, other: 0.11)
 Prover steps counted:  1588
 (:DEFUND HFC-DATA)
 Goal'
@@ -754,6 +754,6 @@ Time:  1.57 seconds (prove: 0.09, print: 0.00, other: 1.48)
 Prover steps counted:  57890
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 1.57 seconds realtime, 1.57 seconds runtime
-; (1,419,544,528 bytes allocated).
+; (1,419,541,888 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 103785 Dec 13 13:23 fido-client.cert
+-rw-rw-r-- 1 peter peter 103785 Dec 13 18:21 fido-client.cert

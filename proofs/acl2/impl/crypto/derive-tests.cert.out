@@ -124,7 +124,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -478,13 +478,13 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "derive-hkdf" ...)
 Rules: NIL
-Time:  0.11 seconds (prove: 0.00, print: 0.00, other: 0.11)
+Time:  0.10 seconds (prove: 0.00, print: 0.00, other: 0.10)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/crypto/derive-hkdf.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "derive-curve" ...)
 Rules: NIL
-Time:  0.77 seconds (prove: 0.00, print: 0.00, other: 0.77)
+Time:  0.66 seconds (prove: 0.00, print: 0.00, other: 0.66)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/crypto/derive-curve.lisp"
 
 Summary
@@ -496,7 +496,7 @@ Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Summary
 Form:  ( INCLUDE-BOOK "../../wire/pkg14/appendix-s384" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg14/appendix-s384.lisp"
 
 Summary
@@ -541,9 +541,9 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "derive-tests" ...)
 Rules: NIL
-Time:  0.97 seconds (prove: 0.00, print: 0.00, other: 0.97)
+Time:  0.84 seconds (prove: 0.00, print: 0.00, other: 0.84)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.97 seconds realtime, 0.97 seconds runtime
-; (448,602,048 bytes allocated).
+; 0.84 seconds realtime, 0.84 seconds runtime
+; (448,595,616 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 61065 Dec 13 13:23 derive-tests.cert
+-rw-rw-r-- 1 peter peter 61065 Dec 13 18:21 derive-tests.cert

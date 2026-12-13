@@ -109,7 +109,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "bound" ...)
 Rules: NIL
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/compromise/bound.lisp"
 
 Summary
@@ -217,6 +217,6 @@ Time:  0.03 seconds (prove: 0.01, print: 0.00, other: 0.02)
 Prover steps counted:  3736
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.03 seconds realtime, 0.03 seconds runtime
-; (17,264,544 bytes allocated).
+; (17,264,576 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 4259 Dec 13 13:22 joint.cert
+-rw-rw-r-- 1 peter peter 4259 Dec 13 18:21 joint.cert

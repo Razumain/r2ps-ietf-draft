@@ -224,7 +224,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../wire/pkg2/base64url" ...)
 Rules: NIL
-Time:  0.17 seconds (prove: 0.00, print: 0.00, other: 0.17)
+Time:  0.16 seconds (prove: 0.00, print: 0.00, other: 0.16)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg2/base64url.lisp"
 
 Summary
@@ -394,10 +394,10 @@ CX-INFO-BINDING
 Summary
 Form:  (CERTIFY-BOOK "ctx-address" ...)
 Rules: NIL
-Time:  0.28 seconds (prove: 0.01, print: 0.00, other: 0.27)
+Time:  0.28 seconds (prove: 0.02, print: 0.00, other: 0.27)
 Prover steps counted:  5678
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.28 seconds realtime, 0.28 seconds runtime
-; (157,341,680 bytes allocated).
+; (157,340,240 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 37254 Dec 13 13:22 ctx-address.cert
+-rw-rw-r-- 1 peter peter 37254 Dec 13 18:21 ctx-address.cert

@@ -106,7 +106,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -151,13 +151,13 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../mi-service" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/mi-service.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "../fido/witness" ...)
 Rules: NIL
-Time:  0.36 seconds (prove: 0.00, print: 0.00, other: 0.36)
+Time:  0.33 seconds (prove: 0.00, print: 0.00, other: 0.33)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/fido/witness.lisp"
 
 Summary
@@ -278,10 +278,10 @@ FP-NONEMPTY
 Summary
 Form:  (CERTIFY-BOOK "profile" ...)
 Rules: NIL
-Time:  0.43 seconds (prove: 0.02, print: 0.00, other: 0.41)
+Time:  0.39 seconds (prove: 0.01, print: 0.00, other: 0.38)
 Prover steps counted:  3214
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.43 seconds realtime, 0.43 seconds runtime
-; (189,289,504 bytes allocated).
+; 0.39 seconds realtime, 0.39 seconds runtime
+; (189,288,896 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 48073 Dec 13 13:23 profile.cert
+-rw-rw-r-- 1 peter peter 48073 Dec 13 18:21 profile.cert

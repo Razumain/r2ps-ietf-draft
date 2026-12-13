@@ -141,7 +141,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "wycheproof-ecdh-support" ...)
 Rules: NIL
-Time:  0.64 seconds (prove: 0.00, print: 0.00, other: 0.64)
+Time:  0.66 seconds (prove: 0.00, print: 0.00, other: 0.66)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-support.lisp"
 :PASSED
 :PASSED
@@ -197,9 +197,9 @@ Time:  0.64 seconds (prove: 0.00, print: 0.00, other: 0.64)
 Summary
 Form:  (CERTIFY-BOOK "wycheproof-ecdh-p384-577-624" ...)
 Rules: NIL
-Time:  5.76 seconds (prove: 0.00, print: 0.00, other: 5.76)
+Time:  5.72 seconds (prove: 0.00, print: 0.00, other: 5.72)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 5.76 seconds realtime, 5.76 seconds runtime
-; (9,305,960,624 bytes allocated).
+; 5.72 seconds realtime, 5.72 seconds runtime
+; (9,305,959,856 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 52650 Dec 13 13:22 wycheproof-ecdh-p384-577-624.cert
+-rw-rw-r-- 1 peter peter 52650 Dec 13 18:21 wycheproof-ecdh-p384-577-624.cert

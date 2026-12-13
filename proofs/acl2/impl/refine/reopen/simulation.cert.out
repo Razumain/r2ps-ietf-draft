@@ -689,10 +689,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "simulation" ...)
 Rules: NIL
-Time:  1.33 seconds (prove: 0.10, print: 0.00, other: 1.23)
+Time:  1.32 seconds (prove: 0.09, print: 0.00, other: 1.23)
 Prover steps counted:  66631
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.33 seconds realtime, 1.33 seconds runtime
-; (602,267,776 bytes allocated).
+; 1.32 seconds realtime, 1.32 seconds runtime
+; (602,324,864 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 108979 Dec 13 13:24 simulation.cert
+-rw-rw-r-- 1 peter peter 108979 Dec 13 18:22 simulation.cert

@@ -274,7 +274,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "nk-credit" ...)
 Rules: NIL
-Time:  1.10 seconds (prove: 0.00, print: 0.00, other: 1.10)
+Time:  1.06 seconds (prove: 0.00, print: 0.00, other: 1.06)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/reopen/nk-credit.lisp"
 
 Summary
@@ -414,7 +414,7 @@ Summary
 Form:  ( DEFTHM WN-PERMITTED ...)
 Rules: ((:DEFINITION SP-NK-CONFORM)
         (:DEFINITION SP-NK-VALID))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  103
 WN-PERMITTED
 Goal'
@@ -466,10 +466,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "nk-paid" ...)
 Rules: NIL
-Time:  1.58 seconds (prove: 0.44, print: 0.00, other: 1.14)
+Time:  1.53 seconds (prove: 0.44, print: 0.00, other: 1.09)
 Prover steps counted:  228986
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.58 seconds realtime, 1.58 seconds runtime
-; (626,701,344 bytes allocated).
+; 1.53 seconds realtime, 1.53 seconds runtime
+; (626,718,896 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 103714 Dec 13 13:24 nk-paid.cert
+-rw-rw-r-- 1 peter peter 103714 Dec 13 18:22 nk-paid.cert

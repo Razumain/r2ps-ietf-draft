@@ -314,10 +314,10 @@ WP-UPDATE-NEEDS-2FA
 Summary
 Form:  (CERTIFY-BOOK "service" ...)
 Rules: NIL
-Time:  0.35 seconds (prove: 0.01, print: 0.00, other: 0.34)
+Time:  0.36 seconds (prove: 0.01, print: 0.00, other: 0.35)
 Prover steps counted:  783
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.35 seconds realtime, 0.35 seconds runtime
-; (180,291,504 bytes allocated).
+; 0.36 seconds realtime, 0.36 seconds runtime
+; (180,294,656 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 46654 Dec 13 13:22 service.cert
+-rw-rw-r-- 1 peter peter 46654 Dec 13 18:21 service.cert

@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "origin" ...)
 Rules: NIL
-Time:  0.99 seconds (prove: 0.00, print: 0.00, other: 0.99)
+Time:  1.15 seconds (prove: 0.00, print: 0.00, other: 1.15)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/origin.lisp"
 
 Summary
@@ -427,7 +427,7 @@ Rules: ((:DEFINITION NOT)
         (:TYPE-PRESCRIPTION R-POINT))
 Hint-events: ((:USE FP-G1B-FIDO2)
               (:USE R-PROFILE-STEP))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  1064
 R-FIDO-G1B
 
@@ -441,10 +441,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "transfer" ...)
 Rules: NIL
-Time:  1.54 seconds (prove: 0.52, print: 0.00, other: 1.01)
+Time:  1.70 seconds (prove: 0.52, print: 0.00, other: 1.17)
 Prover steps counted:  295044
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.54 seconds realtime, 1.54 seconds runtime
-; (670,998,144 bytes allocated).
+; 1.70 seconds realtime, 1.70 seconds runtime
+; (671,035,792 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 101346 Dec 13 13:23 transfer.cert
+-rw-rw-r-- 1 peter peter 101346 Dec 13 18:22 transfer.cert

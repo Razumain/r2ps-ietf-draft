@@ -119,7 +119,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -230,7 +230,7 @@ Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Summary
 Form:  ( INCLUDE-BOOK "ctx-isolation" ...)
 Rules: NIL
-Time:  0.31 seconds (prove: 0.00, print: 0.00, other: 0.31)
+Time:  0.30 seconds (prove: 0.00, print: 0.00, other: 0.30)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/ctx-isolation.lisp"
 
 Summary
@@ -267,7 +267,7 @@ Rules: ((:DEFINITION G7-RUN)
         (:TYPE-PRESCRIPTION G7-AUTHORIZED))
 Hint-events: ((:USE G7-INSTALL-IFF-NOTICE)
               (:USE G7-NO-INSTALL))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1419
 MI-CHANGED-IFF
 
@@ -306,7 +306,7 @@ Rules: ((:DEFINITION ATOM)
         (:TYPE-PRESCRIPTION MI-CHANGED))
 Hint-events: ((:USE G7-INSTALL-IFF-NOTICE)
               (:USE MI-CHANGED-IFF))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1576
 MI-WRITE-HISTORY
 Subgoal 2
@@ -394,7 +394,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION G9-EXPECTED)
         (:TYPE-PRESCRIPTION G9-PREPARE)
         (:TYPE-PRESCRIPTION LEN))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  2010
 MI-PREPARED-INDEX
 Goal'
@@ -439,7 +439,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
 Hint-events: ((:USE G9-NO-DOWNGRADE)
               (:USE G9-STAGE-DETAILS)
               (:USE MI-PREPARED-INDEX))
-Time:  0.10 seconds (prove: 0.10, print: 0.00, other: 0.00)
+Time:  0.07 seconds (prove: 0.07, print: 0.00, other: 0.00)
 Prover steps counted:  25677
 MI-EXECUTED-INDEX
 
@@ -448,10 +448,10 @@ MI-EXECUTED-INDEX
 Summary
 Form:  (CERTIFY-BOOK "mi-observations" ...)
 Rules: NIL
-Time:  0.54 seconds (prove: 0.13, print: 0.00, other: 0.41)
+Time:  0.49 seconds (prove: 0.09, print: 0.00, other: 0.39)
 Prover steps counted:  35852
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.54 seconds realtime, 0.54 seconds runtime
-; (210,489,088 bytes allocated).
+; 0.49 seconds realtime, 0.49 seconds runtime
+; (210,500,896 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 45240 Dec 13 13:23 mi-observations.cert
+-rw-rw-r-- 1 peter peter 45240 Dec 13 18:21 mi-observations.cert

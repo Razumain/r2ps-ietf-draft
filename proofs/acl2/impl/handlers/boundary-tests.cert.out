@@ -283,7 +283,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "maintenance" ...)
 Rules: NIL
-Time:  0.97 seconds (prove: 0.00, print: 0.00, other: 0.97)
+Time:  0.96 seconds (prove: 0.00, print: 0.00, other: 0.96)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/handlers/maintenance.lisp"
 
 Summary
@@ -306,9 +306,9 @@ HB-PERMIT
 Summary
 Form:  (CERTIFY-BOOK "boundary-tests" ...)
 Rules: NIL
-Time:  1.39 seconds (prove: 0.00, print: 0.00, other: 1.39)
+Time:  1.39 seconds (prove: 0.00, print: 0.00, other: 1.38)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 1.39 seconds realtime, 1.39 seconds runtime
-; (1,152,980,432 bytes allocated).
+; (1,153,021,872 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 92272 Dec 13 13:23 boundary-tests.cert
+-rw-rw-r-- 1 peter peter 92272 Dec 13 18:21 boundary-tests.cert

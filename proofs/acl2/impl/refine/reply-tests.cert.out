@@ -407,7 +407,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "reply" ...)
 Rules: NIL
-Time:  1.26 seconds (prove: 0.00, print: 0.00, other: 1.26)
+Time:  1.21 seconds (prove: 0.00, print: 0.00, other: 1.21)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/reply.lisp"
 
 Summary
@@ -452,9 +452,9 @@ G4a/b FIDO2 refusal and scope boundaries
 Summary
 Form:  (CERTIFY-BOOK "reply-tests" ...)
 Rules: NIL
-Time:  14.72 seconds (prove: 0.00, print: 0.00, other: 14.72)
+Time:  14.74 seconds (prove: 0.00, print: 0.00, other: 14.74)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 14.72 seconds realtime, 14.72 seconds runtime
-; (30,406,124,464 bytes allocated).
+; 14.74 seconds realtime, 14.73 seconds runtime
+; (30,406,218,944 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 98324 Dec 13 13:23 reply-tests.cert
+-rw-rw-r-- 1 peter peter 98324 Dec 13 18:22 reply-tests.cert

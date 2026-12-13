@@ -394,10 +394,10 @@ CP-G3F-EXPOSED
 Summary
 Form:  (CERTIFY-BOOK "exposure" ...)
 Rules: NIL
-Time:  0.10 seconds (prove: 0.06, print: 0.00, other: 0.03)
+Time:  0.10 seconds (prove: 0.07, print: 0.00, other: 0.03)
 Prover steps counted:  76849
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.09 seconds realtime, 0.09 seconds runtime
-; (40,466,176 bytes allocated).
+; (40,465,088 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 4756 Dec 13 13:22 exposure.cert
+-rw-rw-r-- 1 peter peter 4756 Dec 13 18:21 exposure.cert

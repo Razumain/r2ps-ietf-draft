@@ -196,7 +196,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "jwe-hash" ...)
 Rules: NIL
-Time:  0.24 seconds (prove: 0.00, print: 0.00, other: 0.23)
+Time:  0.24 seconds (prove: 0.00, print: 0.00, other: 0.24)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg7/jwe-hash.lisp"
 
 Summary
@@ -261,10 +261,10 @@ R2PS-OPEN-COMPACT-HEADER
 Summary
 Form:  (CERTIFY-BOOK "header" ...)
 Rules: NIL
-Time:  0.29 seconds (prove: 0.01, print: 0.00, other: 0.28)
+Time:  0.30 seconds (prove: 0.01, print: 0.00, other: 0.29)
 Prover steps counted:  3416
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.29 seconds realtime, 0.29 seconds runtime
-; (160,521,248 bytes allocated).
+; (160,512,368 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 39917 Dec 13 13:22 header.cert
+-rw-rw-r-- 1 peter peter 39917 Dec 13 18:21 header.cert

@@ -221,6 +221,6 @@ Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
 Prover steps counted:  5351
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.02 seconds realtime, 0.02 seconds runtime
-; (14,467,360 bytes allocated).
+; (14,467,296 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 3643 Dec 13 13:22 dy-fido.cert
+-rw-rw-r-- 1 peter peter 3643 Dec 13 18:21 dy-fido.cert

@@ -273,7 +273,7 @@ Rules: ((:DEFINITION DS-OP)
         (:REWRITE DY-SP-RESPONSE)
         (:TYPE-PRESCRIPTION DY-OLD)
         (:TYPE-PRESCRIPTION DY-OLD-FRAME))
-Time:  0.02 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  27934
 DY-OLD-SP-VIEW
 Subgoal *1/2
@@ -345,10 +345,10 @@ DY-SP-PRESERVES
 Summary
 Form:  (CERTIFY-BOOK "dy-spike" ...)
 Rules: NIL
-Time:  0.04 seconds (prove: 0.03, print: 0.00, other: 0.02)
+Time:  0.04 seconds (prove: 0.03, print: 0.00, other: 0.01)
 Prover steps counted:  39252
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.04 seconds realtime, 0.04 seconds runtime
-; (19,381,664 bytes allocated).
+; (19,381,728 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 3207 Dec 13 13:22 dy-spike.cert
+-rw-rw-r-- 1 peter peter 3207 Dec 13 18:21 dy-spike.cert

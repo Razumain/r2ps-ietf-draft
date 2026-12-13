@@ -1,0 +1,306 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/r2ps-ietf-draft/proofs/acl2/model/sym-c
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "g3-observer.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "g3-roles" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/model/sym-c/g3-roles
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "g3-observer" ...)
+Rules: NIL
+Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
+"/home/peter/r2ps-ietf-draft/proofs/acl2/model/sym-c/g3-observer.lisp"
+
+Summary
+Form:  ( DEFUN G3-WRAP-OK ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+G3-WRAP-OK
+Goal'
+Goal''
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM G3-SEND-WRAP ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION G3-WRAP-OK)
+        (:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:DEFINITION SP-H2)
+        (:DEFINITION SP-HASH)
+        (:DEFINITION SP-HONEST)
+        (:DEFINITION SP-INPUT)
+        (:DEFINITION SP-PUB)
+        (:DEFINITION SP-SIG)
+        (:DEFINITION SP-STEP-P)
+        (:DEFINITION SP-VIEW)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART SP-CAP)
+        (:EXECUTABLE-COUNTERPART SP-HONEST)
+        (:EXECUTABLE-COUNTERPART SP-PUB)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS))
+Hint-events: ((:USE MI-CEK-SEPARATE)
+              (:USE MI-SERVICE-WRAP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  2367
+G3-SEND-WRAP
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM G3-REPLY-WRAP ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION G3-WRAP-OK)
+        (:DEFINITION NOT)
+        (:DEFINITION RA-EMISSION)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION RA-STEP))
+Hint-events: ((:USE MI-CEK-SEPARATE)
+              (:USE MI-REPLY-WRAP)
+              (:USE RA-SERVER-STEP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1292
+G3-REPLY-WRAP
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 6560)
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM G3-NO-INPUT ...)
+Rules: ((:DEFINITION G3-OUTPUT)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION MI-ENTRY)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION G3-OUTPUTS)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL))
+Hint-events: ((:USE G3-OUTPUT-MEMBER))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  812
+G3-NO-INPUT
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM G3-PRIVATE-INPUT ...)
+Rules: ((:CONGRUENCE IFF-IMPLIES-EQUAL-NOT)
+        (:DEFINITION DS-CHECK)
+        (:DEFINITION DS-OP)
+        (:DEFINITION DY-OLD)
+        (:DEFINITION G3-FRAME)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION MI-PRIVATE-FORM)
+        (:DEFINITION NOT)
+        (:DEFINITION SP-FRAME)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE G3-NO-INPUT)
+        (:REWRITE SP-MEMBER-APPEND)
+        (:REWRITE SP-SUBSET-SELF)
+        (:TYPE-PRESCRIPTION G3-OUTPUTS)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL)
+        (:TYPE-PRESCRIPTION SP-SHAPES))
+Hint-events: ((:USE G3-EXACT)
+              (:USE MI-SERVICE-PRIVATE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  2588
+G3-PRIVATE-INPUT
+Goal'
+Goal''
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM G3-RKEY ...)
+Rules: ((:DEFINITION DS-OP)
+        (:DEFINITION DY-OLD)
+        (:DEFINITION MI-CEK)
+        (:DEFINITION MI-PROTECTED-KEY)
+        (:DEFINITION MI-RKEY)
+        (:DEFINITION NOT)
+        (:DEFINITION RA-WRAP-KEY)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART DY-OLD)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION DY-OLD)
+        (:TYPE-PRESCRIPTION G3-OUTPUTS)
+        (:TYPE-PRESCRIPTION SP-SHAPES))
+Hint-events: ((:USE G3-EXACT) (:USE G3-HIDDEN-WRAP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  5507
+G3-RKEY
+Goal'
+Goal''
+Subgoal 2
+Subgoal 2'
+Subgoal 1
+Subgoal 1'
+
+Summary
+Form:  ( DEFTHM G3-REPLY ...)
+Rules: ((:DEFINITION G3-OBSERVER)
+        (:DEFINITION NOT)
+        (:DEFINITION RA-INPUT)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE G3-EXTRA-OK)
+        (:TYPE-PRESCRIPTION G3-OUTPUTS)
+        (:TYPE-PRESCRIPTION MI-FRAME)
+        (:TYPE-PRESCRIPTION RA-VALID)
+        (:TYPE-PRESCRIPTION SP-SHAPES))
+Hint-events: ((:USE G3-PRIVATE-INPUT)
+              (:USE G3-RKEY)
+              (:USE MI-PUBLIC-FRAME))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  3075
+G3-REPLY
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM G3-FI-ORDINARY ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION G3-OBSERVER)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:REWRITE G3-EXTRA-OK)
+        (:REWRITE MI-FI-SHAPES)
+        (:TYPE-PRESCRIPTION FI-VALID)
+        (:TYPE-PRESCRIPTION G3-OUTPUTS)
+        (:TYPE-PRESCRIPTION MI-FRAME)
+        (:TYPE-PRESCRIPTION RA-VALID))
+Hint-events: ((:USE G3-PREFIX)
+              (:USE MI-PUBLIC-FRAME))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1558
+G3-FI-ORDINARY
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "g3-roles" ...)
+Rules: NIL
+Time:  0.07 seconds (prove: 0.02, print: 0.00, other: 0.05)
+Prover steps counted:  17199
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.07 seconds realtime, 0.07 seconds runtime
+; (36,046,624 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 10930 Dec 13 18:21 g3-roles.cert

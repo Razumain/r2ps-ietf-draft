@@ -274,7 +274,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "agreement" ...)
 Rules: NIL
-Time:  1.17 seconds (prove: 0.00, print: 0.00, other: 1.17)
+Time:  0.90 seconds (prove: 0.00, print: 0.00, other: 0.90)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/agreement.lisp"
 
 Summary
@@ -303,7 +303,7 @@ Rules: ((:DEFINITION ATOM)
         (:REWRITE CONSP-OF-APPEND)
         (:TYPE-PRESCRIPTION SP-SHAPE)
         (:TYPE-PRESCRIPTION SP-SHAPES))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  692
 R-WELL-FORMED-APPEND
 Subgoal 4
@@ -402,7 +402,7 @@ Rules: ((:DEFINITION LEN)
         (:REWRITE LIST-FIX-WHEN-TRUE-LISTP)
         (:REWRITE R-WELL-FORMED-APPEND)
         (:TYPE-PRESCRIPTION SP-SHAPES))
-Time:  0.30 seconds (prove: 0.29, print: 0.00, other: 0.00)
+Time:  0.26 seconds (prove: 0.26, print: 0.00, other: 0.00)
 Prover steps counted:  197606
 R-LOGIN-FORMS
 Subgoal 21
@@ -478,7 +478,7 @@ Rules: ((:DEFINITION ATOM)
         (:REWRITE R-EVENT-FORMS)
         (:REWRITE R-WELL-FORMED-APPEND)
         (:TYPE-PRESCRIPTION SP-SHAPES))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  236
 R-ALWAYS-SHAPED
 Goal'
@@ -582,7 +582,7 @@ Rules: ((:DEFINITION EQ)
 Hint-events: ((:USE R-DIRECT-SOURCE)
               (:USE R-EARLIER-MATCH)
               (:USE R-SEND-SOURCE))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  3145
 R-NO-UNMATCHED-ACCEPT
 Subgoal 4
@@ -611,7 +611,7 @@ Rules: ((:DEFINITION DY-SEAL)
         (:REWRITE CAR-CONS)
         (:REWRITE CDR-CONS)
         (:REWRITE DY-SP-BOX))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1212
 R-REQUEST-OWNER
 Goal'
@@ -649,10 +649,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "direct" ...)
 Rules: NIL
-Time:  1.60 seconds (prove: 0.39, print: 0.00, other: 1.21)
+Time:  1.25 seconds (prove: 0.32, print: 0.00, other: 0.92)
 Prover steps counted:  234778
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.60 seconds realtime, 1.60 seconds runtime
-; (611,957,568 bytes allocated).
+; 1.25 seconds realtime, 1.25 seconds runtime
+; (611,944,688 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 101886 Dec 13 13:23 direct.cert
+-rw-rw-r-- 1 peter peter 101886 Dec 13 18:22 direct.cert

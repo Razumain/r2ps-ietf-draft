@@ -98,7 +98,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
-Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
+Time:  0.06 seconds (prove: 0.00, print: 0.00, other: 0.06)
  "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -116,7 +116,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -260,7 +260,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "secant-associativity" ...)
 Rules: NIL
-Time:  0.57 seconds (prove: 0.00, print: 0.00, other: 0.57)
+Time:  0.70 seconds (prove: 0.00, print: 0.00, other: 0.70)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group-regular/secant-associativity.lisp"
 
 Summary
@@ -349,7 +349,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION PFIELD::NATP-OF-ADD)
         (:TYPE-PRESCRIPTION PFIELD::NATP-OF-MUL)
         (:TYPE-PRESCRIPTION PFIELD::NATP-OF-NEG))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  410
 (:DEFTHMD R2PS-SW-REMAINING-FACTOR-AT-THIRD-X)
 Goal'
@@ -383,7 +383,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
 Hint-events: ((:USE R2PS-SW-DERIVATIVE-OF-LINE-DEFECT)
               (:USE R2PS-SW-LINE-QUOTIENT-DIFFERENCE)
               (:USE R2PS-SW-REMAINING-FACTOR-AT-THIRD-X))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  1376
 (:DEFTHMD R2PS-SW-LINE-DEFECT-DERIVATIVE-AT-THIRD-INTERSECTION)
 Goal'
@@ -407,7 +407,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:REWRITE PFIELD::NEG-OF-NEG-GEN)
         (:REWRITE POS-FIX-WHEN-POSP)
         (:TYPE-PRESCRIPTION PFIELD::NATP-OF-MUL))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  323
 (:DEFTHMD R2PS-SW-DERIVATIVE-DIFFERENCE-OF-TANGENTS)
 Goal'
@@ -454,7 +454,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION R2PS-SW-LINE-VALUE))
 Hint-events: ((:USE R2PS-SW-DERIVATIVE-DIFFERENCE-OF-TANGENTS)
               (:USE R2PS-SW-TANGENT-SLOPE-EQUATION))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  1258
 (:DEFTHMD R2PS-SW-TANGENT-PRODUCT-WITH-REFLECTED-LINE)
 Goal'
@@ -495,7 +495,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION PFIELD::NATP-OF-SUB)
         (:TYPE-PRESCRIPTION DM::PRIMEP))
 Hint-events: ((:USE R2PS-SW-DIFFERENCE-OF-LINES-WITH-COMMON-ANCHOR))
-Time:  0.09 seconds (prove: 0.09, print: 0.00, other: 0.00)
+Time:  0.12 seconds (prove: 0.12, print: 0.00, other: 0.00)
 Prover steps counted:  617
 (:DEFTHMD R2PS-SW-Y-GAP-FOR-TANGENT-AT-THIRD-X)
 Goal'
@@ -798,10 +798,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "outer-tangent-associativity" ...)
 Rules: NIL
-Time:  0.93 seconds (prove: 0.33, print: 0.00, other: 0.60)
+Time:  1.13 seconds (prove: 0.39, print: 0.00, other: 0.74)
 Prover steps counted:  89774
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.93 seconds realtime, 0.93 seconds runtime
-; (391,791,360 bytes allocated).
+; 1.13 seconds realtime, 1.13 seconds runtime
+; (391,780,400 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 54963 Dec 13 13:23 outer-tangent-associativity.cert
+-rw-rw-r-- 1 peter peter 54963 Dec 13 18:21 outer-tangent-associativity.cert

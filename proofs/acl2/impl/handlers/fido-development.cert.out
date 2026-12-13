@@ -448,10 +448,10 @@ HFD-OUTER-DRAWS
 Summary
 Form:  (CERTIFY-BOOK "fido-development" ...)
 Rules: NIL
-Time:  5.58 seconds (prove: 0.00, print: 0.00, other: 5.58)
+Time:  5.63 seconds (prove: 0.00, print: 0.00, other: 5.63)
 Prover steps counted:  54
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 5.58 seconds realtime, 5.58 seconds runtime
-; (11,068,663,024 bytes allocated).
+; 5.63 seconds realtime, 5.63 seconds runtime
+; (11,068,666,272 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 102587 Dec 13 13:23 fido-development.cert
+-rw-rw-r-- 1 peter peter 102587 Dec 13 18:21 fido-development.cert

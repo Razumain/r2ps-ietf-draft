@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "nk" ...)
 Rules: NIL
-Time:  1.12 seconds (prove: 0.00, print: 0.00, other: 1.11)
+Time:  0.94 seconds (prove: 0.00, print: 0.00, other: 0.94)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/lifecycle/nk.lisp"
 Subgoal *1/2
 Subgoal *1/2'
@@ -182,7 +182,7 @@ Rules: ((:DEFINITION NOT)
         (:REWRITE CDR-OF-APPEND-WHEN-CONSP)
         (:REWRITE CONSP-OF-APPEND)
         (:TYPE-PRESCRIPTION SP-NK-CONFORM))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  369
 UL-NK-TAIL
 Goal'
@@ -292,7 +292,7 @@ Rules: ((:DEFINITION NOT)
         (:TYPE-PRESCRIPTION UL-NK-SYNC))
 Hint-events: ((:USE UL-NK-FINISH-EPOCH)
               (:USE UL-NK-START-EPOCH))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  3155
 UL-NK-REQUIRED-ROW
 
@@ -357,10 +357,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "nk-necessary" ...)
 Rules: NIL
-Time:  1.19 seconds (prove: 0.05, print: 0.00, other: 1.13)
+Time:  1.00 seconds (prove: 0.04, print: 0.00, other: 0.95)
 Prover steps counted:  22278
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.19 seconds realtime, 1.19 seconds runtime
-; (543,524,784 bytes allocated).
+; 1.00 seconds realtime, 1.00 seconds runtime
+; (543,470,512 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 100578 Dec 13 13:23 nk-necessary.cert
+-rw-rw-r-- 1 peter peter 100578 Dec 13 18:22 nk-necessary.cert

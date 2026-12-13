@@ -299,7 +299,7 @@ Hint-events: ((:USE RA-AT-INDEX)
               (:USE RB-CLIENT-EVIDENCE)
               (:USE RB-ONLY-ELIGIBLE)
               (:USE RB-VALID-A7B))
-Time:  0.09 seconds (prove: 0.09, print: 0.00, other: 0.00)
+Time:  0.08 seconds (prove: 0.08, print: 0.00, other: 0.00)
 Prover steps counted:  51305
 RB-G4A
 Goal'
@@ -365,10 +365,10 @@ RB-ACCEPTED-ERROR
 Summary
 Form:  (CERTIFY-BOOK "local" ...)
 Rules: NIL
-Time:  0.34 seconds (prove: 0.31, print: 0.00, other: 0.02)
+Time:  0.33 seconds (prove: 0.31, print: 0.00, other: 0.02)
 Prover steps counted:  212249
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.34 seconds realtime, 0.34 seconds runtime
-; (75,697,632 bytes allocated).
+; 0.33 seconds realtime, 0.33 seconds runtime
+; (75,698,752 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 5626 Dec 13 13:22 local.cert
+-rw-rw-r-- 1 peter peter 5626 Dec 13 18:21 local.cert

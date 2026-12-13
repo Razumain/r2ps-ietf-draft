@@ -96,7 +96,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -141,7 +141,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "agreement" ...)
 Rules: NIL
-Time:  0.38 seconds (prove: 0.00, print: 0.00, other: 0.38)
+Time:  0.34 seconds (prove: 0.00, print: 0.00, other: 0.34)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/w46b/agreement.lisp"
 
 Summary
@@ -185,10 +185,10 @@ FP-MANAGED-NONVACUOUS
 Summary
 Form:  (CERTIFY-BOOK "witness" ...)
 Rules: NIL
-Time:  0.40 seconds (prove: 0.00, print: 0.00, other: 0.39)
+Time:  0.36 seconds (prove: 0.00, print: 0.00, other: 0.36)
 Prover steps counted:  26
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.40 seconds realtime, 0.39 seconds runtime
-; (183,838,864 bytes allocated).
+; 0.36 seconds realtime, 0.36 seconds runtime
+; (183,832,560 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 48976 Dec 13 13:23 witness.cert
+-rw-rw-r-- 1 peter peter 48976 Dec 13 18:21 witness.cert

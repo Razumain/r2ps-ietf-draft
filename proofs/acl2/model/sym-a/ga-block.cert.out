@@ -1,0 +1,264 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/r2ps-ietf-draft/proofs/acl2/model/sym-a
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "../g7gen/history.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "ga-block" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/model/sym-a/ga-block
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "../g7gen/history" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+"/home/peter/r2ps-ietf-draft/proofs/acl2/model/g7gen/history.lisp"
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM GA-RECOVERY-REQUIRES-PERMANENT-BLOCK ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION G7-BLOCKED)
+        (:DEFINITION G7-BRANCH)
+        (:DEFINITION G7-OLD)
+        (:DEFINITION G7-TARGET)
+        (:DEFINITION G7-UNTIL)
+        (:DEFINITION NOT))
+Hint-events: ((:USE GG-PRECONDITIONS))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  456
+GA-RECOVERY-REQUIRES-PERMANENT-BLOCK
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM GA-PERMANENT-BLOCK-ALLOWS-ONLY-RECOVERY-INSTALL ...)
+Rules: ((:COMPOUND-RECOGNIZER POSP-COMPOUND-RECOGNIZER)
+        (:COMPOUND-RECOGNIZER ZP-COMPOUND-RECOGNIZER)
+        (:DEFINITION EQ)
+        (:DEFINITION G7-BLOCKED)
+        (:DEFINITION G7-BRANCH)
+        (:DEFINITION G7-MODE)
+        (:DEFINITION G7-OLD)
+        (:DEFINITION G7-TARGET)
+        (:DEFINITION G7-UNTIL)
+        (:DEFINITION NOT)
+        (:DEFINITION POSP)
+        (:TYPE-PRESCRIPTION G7-G)
+        (:TYPE-PRESCRIPTION GG-AUTHORIZED))
+Hint-events: ((:USE GG-PRECONDITIONS))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1052
+GA-PERMANENT-BLOCK-ALLOWS-ONLY-RECOVERY-INSTALL
+Goal'
+
+Summary
+Form:  ( DEFTHM GA-PROGRESS-PRESERVES-BLOCK ...)
+Rules: ((:DEFINITION G7-BLOCKED)
+        (:DEFINITION G7-OPAQUE)
+        (:DEFINITION GG-END-WORK)
+        (:DEFINITION GG-MAY-UNLOCK)
+        (:DEFINITION GG-PROGRESS)
+        (:DEFINITION GG-START-WORK)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION POSP)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE G7-READ-PUT)
+        (:TYPE-PRESCRIPTION G7-BEGIN)
+        (:TYPE-PRESCRIPTION G7-G)
+        (:TYPE-PRESCRIPTION GG-ENDABLE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1399
+GA-PROGRESS-PRESERVES-BLOCK
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM GA-BLOCK-OR-REVOCATION-STAYS-WITH-PREDECESSOR ...)
+Rules: ((:DEFINITION G7-BLOCKED)
+        (:DEFINITION G7-REVOKED)
+        (:DEFINITION G7-STATE)
+        (:DEFINITION G7-WORK)
+        (:DEFINITION GG-STEP)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART G7-AT)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART NTH)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CDR-CONS)
+        (:REWRITE GA-PROGRESS-PRESERVES-BLOCK)
+        (:REWRITE NTH-0-CONS)
+        (:REWRITE NTH-ADD1)
+        (:TYPE-PRESCRIPTION G7-CURRENT)
+        (:TYPE-PRESCRIPTION GG-PROGRESS)
+        (:TYPE-PRESCRIPTION GG-REVOKE-P))
+Hint-events: ((:USE GA-PROGRESS-PRESERVES-BLOCK)
+              (:USE GG-NO-INSTALL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  2002
+GA-BLOCK-OR-REVOCATION-STAYS-WITH-PREDECESSOR
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2''
+Subgoal *1/2.28
+Subgoal *1/2.27
+Subgoal *1/2.26
+Subgoal *1/2.25
+Subgoal *1/2.24
+Subgoal *1/2.23
+Subgoal *1/2.22
+Subgoal *1/2.21
+Subgoal *1/2.20
+Subgoal *1/2.19
+Subgoal *1/2.18
+Subgoal *1/2.17
+Subgoal *1/2.16
+Subgoal *1/2.15
+Subgoal *1/2.14
+Subgoal *1/2.13
+Subgoal *1/2.12
+Subgoal *1/2.11
+Subgoal *1/2.10
+Subgoal *1/2.9
+Subgoal *1/2.8
+Subgoal *1/2.7
+Subgoal *1/2.6
+Subgoal *1/2.5
+Subgoal *1/2.4
+Subgoal *1/2.3
+Subgoal *1/2.2
+Subgoal *1/2.1
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM GA-PERMANENT-BLOCK-PERSISTS-AT-SAME-GENERATION ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION G7-BLOCKED)
+        (:DEFINITION GG-EXEC)
+        (:DEFINITION NOT)
+        (:FAKE-RUNE-FOR-LINEAR NIL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION GG-EXEC)
+        (:REWRITE GG-GENERATION-LAW)
+        (:TYPE-PRESCRIPTION G7-G)
+        (:TYPE-PRESCRIPTION GG-AUTHORIZED))
+Hint-events: ((:USE GA-BLOCK-OR-REVOCATION-STAYS-WITH-PREDECESSOR)
+              (:USE GG-NEVER-DECREASES))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  8311
+GA-PERMANENT-BLOCK-PERSISTS-AT-SAME-GENERATION
+
+Summary
+Form:  ( INCLUDE-BOOK "ga-block" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "ga-block" ...)
+Rules: NIL
+Time:  0.03 seconds (prove: 0.01, print: 0.00, other: 0.02)
+Prover steps counted:  13220
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.03 seconds realtime, 0.03 seconds runtime
+; (16,180,560 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 2961 Dec 13 18:21 ga-block.cert

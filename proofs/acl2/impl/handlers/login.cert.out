@@ -274,7 +274,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "start" ...)
 Rules: NIL
-Time:  0.89 seconds (prove: 0.00, print: 0.00, other: 0.89)
+Time:  0.88 seconds (prove: 0.00, print: 0.00, other: 0.88)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/handlers/start.lisp"
 
 Summary
@@ -440,10 +440,10 @@ H-UNMATCHED-TOKEN
 Summary
 Form:  (CERTIFY-BOOK "login" ...)
 Rules: NIL
-Time:  1.00 seconds (prove: 0.01, print: 0.00, other: 0.99)
+Time:  0.99 seconds (prove: 0.01, print: 0.00, other: 0.98)
 Prover steps counted:  1492
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.00 seconds realtime, 1.00 seconds runtime
-; (540,584,720 bytes allocated).
+; 0.99 seconds realtime, 0.99 seconds runtime
+; (540,868,048 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 99959 Dec 13 13:23 login.cert
+-rw-rw-r-- 1 peter peter 99959 Dec 13 18:21 login.cert

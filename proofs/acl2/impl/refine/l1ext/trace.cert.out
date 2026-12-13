@@ -96,7 +96,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -108,7 +108,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -141,7 +141,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "grammar" ...)
 Rules: NIL
-Time:  0.40 seconds (prove: 0.00, print: 0.00, other: 0.40)
+Time:  0.46 seconds (prove: 0.00, print: 0.00, other: 0.46)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/l1ext/grammar.lisp"
 
 Summary
@@ -246,7 +246,7 @@ Rules: ((:DEFINITION ATOM)
         (:INDUCTION RA-AT)
         (:TYPE-PRESCRIPTION RX-STEP)
         (:TYPE-PRESCRIPTION RX-VALID))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  1320
 RX-VALID-OCCURRENCE
 Goal'
@@ -269,17 +269,17 @@ RX-SERVER-STEP
 Summary
 Form:  ( INCLUDE-BOOK "trace" ...)
 Rules: NIL
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
 
 
 
 Summary
 Form:  (CERTIFY-BOOK "trace" ...)
 Rules: NIL
-Time:  0.47 seconds (prove: 0.02, print: 0.00, other: 0.45)
+Time:  0.55 seconds (prove: 0.02, print: 0.00, other: 0.53)
 Prover steps counted:  9306
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.47 seconds realtime, 0.47 seconds runtime
-; (230,279,344 bytes allocated).
+; 0.55 seconds realtime, 0.55 seconds runtime
+; (230,309,616 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 51927 Dec 13 13:23 trace.cert
+-rw-rw-r-- 1 peter peter 51927 Dec 13 18:21 trace.cert

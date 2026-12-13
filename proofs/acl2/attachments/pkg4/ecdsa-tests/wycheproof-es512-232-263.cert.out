@@ -181,7 +181,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../ec/ecdsa-verify" ...)
 Rules: NIL
-Time:  0.86 seconds (prove: 0.00, print: 0.00, other: 0.86)
+Time:  0.71 seconds (prove: 0.00, print: 0.00, other: 0.71)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdsa-verify.lisp"
 
 Summary
@@ -227,9 +227,9 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "wycheproof-es512-232-263" ...)
 Rules: NIL
-Time:  16.22 seconds (prove: 0.00, print: 0.00, other: 16.22)
+Time:  16.21 seconds (prove: 0.00, print: 0.00, other: 16.21)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 16.22 seconds realtime, 16.21 seconds runtime
-; (31,602,649,856 bytes allocated).
+; 16.21 seconds realtime, 16.21 seconds runtime
+; (31,602,648,656 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 57218 Dec 13 13:23 wycheproof-es512-232-263.cert
+-rw-rw-r-- 1 peter peter 57218 Dec 13 18:21 wycheproof-es512-232-263.cert

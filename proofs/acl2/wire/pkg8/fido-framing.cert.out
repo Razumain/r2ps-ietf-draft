@@ -117,7 +117,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../pkg2/lp-fields" ...)
 Rules: NIL
-Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
+Time:  0.06 seconds (prove: 0.00, print: 0.00, other: 0.06)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg2/lp-fields.lisp"
 
 Summary
@@ -171,7 +171,7 @@ Rules: ((:DEFINITION R2PS-FIDO-RAW)
         (:REWRITE LIST-FIX-WHEN-TRUE-LISTP)
         (:REWRITE R2PS-FIDO-SUFFIX-CANCEL)
         (:TYPE-PRESCRIPTION BYTE-LISTP))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  821
 R2PS-FIDO-RAW-FIXED-WIDTH-UNIQUE
 
@@ -270,10 +270,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "fido-framing" ...)
 Rules: NIL
-Time:  0.12 seconds (prove: 0.05, print: 0.00, other: 0.07)
+Time:  0.14 seconds (prove: 0.05, print: 0.00, other: 0.09)
 Prover steps counted:  11863
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.12 seconds realtime, 0.12 seconds runtime
-; (62,224,944 bytes allocated).
+; 0.14 seconds realtime, 0.14 seconds runtime
+; (62,222,576 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 24601 Dec 13 13:22 fido-framing.cert
+-rw-rw-r-- 1 peter peter 24601 Dec 13 18:21 fido-framing.cert

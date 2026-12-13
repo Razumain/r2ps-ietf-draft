@@ -240,10 +240,10 @@ Prover steps counted:  792
 Summary
 Form:  (CERTIFY-BOOK "development-state" ...)
 Rules: NIL
-Time:  1.15 seconds (prove: 0.00, print: 0.00, other: 1.14)
+Time:  1.15 seconds (prove: 0.00, print: 0.00, other: 1.15)
 Prover steps counted:  792
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 1.15 seconds realtime, 1.15 seconds runtime
-; (1,143,185,200 bytes allocated).
+; (1,143,200,560 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 96303 Dec 13 13:23 development-state.cert
+-rw-rw-r-- 1 peter peter 96303 Dec 13 18:21 development-state.cert

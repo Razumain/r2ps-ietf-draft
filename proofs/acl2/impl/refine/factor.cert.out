@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "history" ...)
 Rules: NIL
-Time:  1.21 seconds (prove: 0.00, print: 0.00, other: 1.21)
+Time:  0.98 seconds (prove: 0.00, print: 0.00, other: 0.98)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/history.lisp"
 
 Summary
@@ -201,7 +201,7 @@ Rules: ((:DEFINITION ALISTP)
         (:FAKE-RUNE-FOR-TYPE-SET NIL)
         (:REWRITE CAR-CONS)
         (:REWRITE CDR-CONS))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  674
 RH-STOP-CLOSED
 Goal'
@@ -664,7 +664,7 @@ Rules: ((:DEFINITION H-DECIDE)
         (:REWRITE RH-OTHER)
         (:TYPE-PRESCRIPTION H-OPAQUE))
 Hint-events: ((:USE RH-ASSERTION) (:USE RH-KE3))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  2972
 RH-DECISION
 
@@ -820,10 +820,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "factor" ...)
 Rules: NIL
-Time:  1.39 seconds (prove: 0.14, print: 0.00, other: 1.25)
+Time:  1.16 seconds (prove: 0.14, print: 0.00, other: 1.02)
 Prover steps counted:  103780
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.39 seconds realtime, 1.39 seconds runtime
-; (574,393,984 bytes allocated).
+; 1.16 seconds realtime, 1.16 seconds runtime
+; (574,336,240 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 103547 Dec 13 13:23 factor.cert
+-rw-rw-r-- 1 peter peter 103547 Dec 13 18:22 factor.cert

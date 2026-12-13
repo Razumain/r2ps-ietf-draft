@@ -173,7 +173,7 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  ( INCLUDE-BOOK "../response/joint" ...)
 Rules: NIL
-Time:  0.43 seconds (prove: 0.00, print: 0.00, other: 0.43)
+Time:  0.41 seconds (prove: 0.00, print: 0.00, other: 0.41)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/response/joint.lisp"
 
 Summary
@@ -292,10 +292,10 @@ CP-LATER-EXPOSURE-EXAMPLE
 Summary
 Form:  (CERTIFY-BOOK "witness" ...)
 Rules: NIL
-Time:  0.47 seconds (prove: 0.00, print: 0.00, other: 0.47)
+Time:  0.45 seconds (prove: 0.00, print: 0.00, other: 0.45)
 Prover steps counted:  258
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.47 seconds realtime, 0.47 seconds runtime
-; (188,110,352 bytes allocated).
+; 0.45 seconds realtime, 0.45 seconds runtime
+; (188,097,424 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 51460 Dec 13 13:23 witness.cert
+-rw-rw-r-- 1 peter peter 51460 Dec 13 18:21 witness.cert

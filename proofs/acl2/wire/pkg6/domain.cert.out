@@ -176,7 +176,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "utf8" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg6/utf8.lisp"
 
 Summary
@@ -223,7 +223,7 @@ Rules: ((:DEFINITION ACL2-COUNT)
         (:TYPE-PRESCRIPTION ACL2-COUNT)
         (:TYPE-PRESCRIPTION MEMBER-EQUAL)
         (:TYPE-PRESCRIPTION R2PS-JSON-NUMBERP))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  2906
 R2PS-JSON-TREE-P
 
@@ -399,10 +399,10 @@ R2PS-JSON-AT-VALID
 Summary
 Form:  (CERTIFY-BOOK "domain" ...)
 Rules: NIL
-Time:  0.09 seconds (prove: 0.02, print: 0.00, other: 0.08)
+Time:  0.10 seconds (prove: 0.02, print: 0.00, other: 0.08)
 Prover steps counted:  16175
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.09 seconds realtime, 0.09 seconds runtime
-; (54,710,832 bytes allocated).
+; 0.10 seconds realtime, 0.10 seconds runtime
+; (54,712,032 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 24978 Dec 13 13:22 domain.cert
+-rw-rw-r-- 1 peter peter 24978 Dec 13 18:21 domain.cert

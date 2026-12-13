@@ -884,7 +884,7 @@ Rules: ((:DEFINITION EQ)
         (:TYPE-PRESCRIPTION G7-SLOTP)
         (:TYPE-PRESCRIPTION G7-VALID-GRANT)
         (:TYPE-PRESCRIPTION G7-VALID-TASK))
-Time:  1.02 seconds (prove: 1.02, print: 0.00, other: 0.00)
+Time:  1.06 seconds (prove: 1.05, print: 0.00, other: 0.00)
 Prover steps counted:  628075
 GG-PRECONDITIONS
 Goal'
@@ -2168,7 +2168,7 @@ Rules: ((:DEFINITION EQ)
         (:TYPE-PRESCRIPTION GG-STEP))
 Hint-events: ((:USE GG-COMMIT-STATE)
               (:USE GG-PRECONDITIONS))
-Time:  2.20 seconds (prove: 2.20, print: 0.00, other: 0.00)
+Time:  2.22 seconds (prove: 2.22, print: 0.00, other: 0.00)
 Prover steps counted:  1407479
 GG-INSTALL-IFF-NOTICE
 
@@ -2185,10 +2185,10 @@ GG-REVOCATION-SCOPE
 Summary
 Form:  (CERTIFY-BOOK "commit" ...)
 Rules: NIL
-Time:  3.26 seconds (prove: 3.24, print: 0.00, other: 0.02)
+Time:  3.31 seconds (prove: 3.29, print: 0.01, other: 0.02)
 Prover steps counted:  2046309
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 3.26 seconds realtime, 3.26 seconds runtime
-; (1,250,193,520 bytes allocated).
+; 3.31 seconds realtime, 3.31 seconds runtime
+; (1,250,170,800 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 4166 Dec 13 13:22 commit.cert
+-rw-rw-r-- 1 peter peter 4166 Dec 13 18:21 commit.cert

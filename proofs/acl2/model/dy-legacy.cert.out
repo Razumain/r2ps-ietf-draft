@@ -188,7 +188,7 @@ Rules: ((:DEFINITION DS-CHECK)
         (:INDUCTION DY-OLD)
         (:TYPE-PRESCRIPTION DS-OP)
         (:TYPE-PRESCRIPTION DY-OLD))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  5912
 DY-OLD-CHECK
 
@@ -260,6 +260,6 @@ Time:  0.03 seconds (prove: 0.02, print: 0.00, other: 0.01)
 Prover steps counted:  22184
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.03 seconds realtime, 0.03 seconds runtime
-; (15,430,496 bytes allocated).
+; (15,430,320 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 2339 Dec 13 13:22 dy-legacy.cert
+-rw-rw-r-- 1 peter peter 2339 Dec 13 18:21 dy-legacy.cert

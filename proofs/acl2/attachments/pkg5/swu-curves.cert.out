@@ -234,7 +234,7 @@ Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
 Summary
 Form:  ( INCLUDE-BOOK "../pkg1/curves/nist-curves" ...)
 Rules: NIL
-Time:  0.48 seconds (prove: 0.00, print: 0.00, other: 0.48)
+Time:  0.47 seconds (prove: 0.00, print: 0.00, other: 0.47)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/curves/nist-curves.lisp"
 
 Summary
@@ -246,7 +246,7 @@ Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Summary
 Form:  ( INCLUDE-BOOK "arithmetic-3/top" ...)
 Rules: NIL
-Time:  0.13 seconds (prove: 0.00, print: 0.00, other: 0.13)
+Time:  0.11 seconds (prove: 0.00, print: 0.00, other: 0.11)
 "/home/peter/acl2/books/arithmetic-3/top.lisp"
 
 Summary
@@ -592,10 +592,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "swu-curves" ...)
 Rules: NIL
-Time:  0.68 seconds (prove: 0.04, print: 0.00, other: 0.64)
+Time:  0.65 seconds (prove: 0.04, print: 0.00, other: 0.61)
 Prover steps counted:  8306
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.68 seconds realtime, 0.68 seconds runtime
-; (340,916,944 bytes allocated).
+; 0.65 seconds realtime, 0.65 seconds runtime
+; (340,938,880 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 45375 Dec 13 13:22 swu-curves.cert
+-rw-rw-r-- 1 peter peter 45375 Dec 13 18:21 swu-curves.cert

@@ -1,10 +1,10 @@
 # SHA-256 paths relative to repository root. Each pair is the source and its ACL2 certificate.
-# W1.9 integration certification, 13 December 2026, merge approved by Peter directly (decision 2A).
-# Source commit 931d755448fbc384b8fe207060634a36311fc543 at /home/peter/r2ps-ietf-draft (canonical path).
+# W1.9 fixes and symbolic Packages A and C, 13 December 2026, merge approved by Peter directly in Claude's session.
+# Source commit 3ec7e12abd188358ff658e9f1004c4e692aee3a8 at /home/peter/r2ps-ietf-draft (canonical path).
 # ACL2 8.7, ACL2_SYSTEM_BOOKS=/home/peter/acl2/books (Community Books bc6f4f49), SBCL 2.6.0.
 # cert.pl -j 16 under ~/.local/bin/capped 64, SBCL_USER_ARGS=--dynamic-space-size 7000.
-# 517 books, acl2-exit 0, missing-certs 0, slowest 28.664 s, over-60s 0. Receipt: proofs/report/certification/receipts-2026-12-13-w19/.
-# Per-book times: receipts-2026-12-13-w19/times.txt. Earlier manifests remain in Git history.
+# 553 books, acl2-exit 0, missing-certs 0, slowest 28.918 s, over-60s 0. Receipt: proofs/report/certification/receipts-2026-12-13-sym-ac/.
+# Per-book times: receipts-2026-12-13-sym-ac/times.txt. Earlier manifests remain in Git history.
 
 23b8b34fc73badf003ffde6954c2110431bc91ecb55e97d6c176cc1d1a5ca501  proofs/acl2/attachments/pkg1/curves/curve-tests.lisp
 c508e166dadc813405bf2d4c4110b4276ebf075cbff9cc4425f9da63e58fc10e  proofs/acl2/attachments/pkg1/curves/curve-tests.cert
@@ -842,6 +842,78 @@ f7325c0f7e08e55e288da334afb89cc3ddccf83b7c644730b826800193c4c699  proofs/acl2/mo
 0464eb6b828c7b3714b9626c58bd412a2fcc85b1f2f4096ffb02a77d299ad931  proofs/acl2/model/response/trace.cert
 e82b6646f48b4329ffc886f29324362e40d8b6b0d145e5909cecf2bed58b30a0  proofs/acl2/model/response/witness.lisp
 72211b0a7933c3e2ea32ab13177391c1d5dc4d3ce8f46bd845b2e7d83e43738b  proofs/acl2/model/response/witness.cert
+040e7999236bb6981dfa9dd1192952d3118c57a3d6a112fd1f5fcbee1e643458  proofs/acl2/model/sym-a/ex-cutoff.lisp
+ec3ddcb4f800f1f5e62df22485865bb50b0b6658a15d35a2717d5d0da5968e6d  proofs/acl2/model/sym-a/ex-cutoff.cert
+9f67f4eaf85d78e4ced054dcf38e070b95c17be88f83d98c7252f382bfcfe034  proofs/acl2/model/sym-a/ex-disclosure.lisp
+f560aeda1bef235b48a04ad024a30217d8631325e15c33a583834a3e2a77fe4a  proofs/acl2/model/sym-a/ex-disclosure.cert
+d78b61c7c84560c05d344b46e6ce24b00c974d31efcd8d26fd02a2ec8a00a533  proofs/acl2/model/sym-a/ex-handlers.lisp
+4fde3f0718e312c33f350b066e8404052a2cfdefb842bc03e89fd5a6f5b5c943  proofs/acl2/model/sym-a/ex-handlers.cert
+3fb7954f137736d092089b716ef40625a58691f0fc93ee6f7159f6a3139329ea  proofs/acl2/model/sym-a/ex-payment.lisp
+731edb4779da84dbea68886e59c9213dccef7781fb011f92b1187d447403da71  proofs/acl2/model/sym-a/ex-payment.cert
+654ec2bdac629108aa27a1bc1874c2e3897a55390f0321220f38a1712806c5ab  proofs/acl2/model/sym-a/ex-resets.lisp
+44f90156048ad5021e05c5abb06221f6f4abcd88316c3000828d142e38296f72  proofs/acl2/model/sym-a/ex-resets.cert
+884836a0ac5d592ca794b58d6527dd5b48040d17d7a801bba47a1b405ef46a87  proofs/acl2/model/sym-a/ex-slots.lisp
+070635b930fa89a09eceb8eb8a573ed6968add4be4ca331e5fb907f782fa1afc  proofs/acl2/model/sym-a/ex-slots.cert
+c7c9f45ea6cf6d6a3c0586bbbaafb4e5d2cc6ea0c91a0f3f846f2dc67b685db0  proofs/acl2/model/sym-a/ga-block.lisp
+1722dbeb7ed252c7b7498821894581bbe05e4cc3e7f4a81d65a618c859273a0b  proofs/acl2/model/sym-a/ga-block.cert
+5c211908ba9c2f96dec9c67c3e42dd0c247b99fe616c06ae95437c7e3eff842b  proofs/acl2/model/sym-a/ga-bridge.lisp
+3ce4accf1685f35e526e0f83950f98bfe5f1fdcea703ee9d8dd6709f030c193c  proofs/acl2/model/sym-a/ga-bridge.cert
+44f0b39bce33eade4a205289b54a70c2e64020c6b0e496e4d6bd0a47e253b05a  proofs/acl2/model/sym-a/ga-checked.lisp
+5a6543bfa08e392676b5c69fa5cf5bb4b74630f12c55b724eff7c0574920fedb  proofs/acl2/model/sym-a/ga-checked.cert
+0ad0599e56f14c854fe9a6044a381872b6e2cbfcc2c21184114b0db17129ee6c  proofs/acl2/model/sym-a/ga-handler-policy.lisp
+2ea2b45ea67cd0101e794bd775972a17b21e0649bc6e43bca5d30105f2697e4a  proofs/acl2/model/sym-a/ga-handler-policy.cert
+8f695762f42bbcdf4c5f61383f5677088038ba793c0d1fbbd56fdbd01120010b  proofs/acl2/model/sym-a/ga-handler-run.lisp
+6db3421c5b098a90d97599b173dcc5416e2dc02eea85e673578358757fbb70e9  proofs/acl2/model/sym-a/ga-handler-run.cert
+7a9923aec17a2658243c467cb9cde59a8f34e6a557f3a3939ba55790377611a3  proofs/acl2/model/sym-a/ga-handler-witness.lisp
+16a2013b5983fb9220b16d62b8c29fb390c4ddb86438d3d2a133d535686c7567  proofs/acl2/model/sym-a/ga-handler-witness.cert
+c6f9836c64b6c7e5ae103d3a17bb6461ffd7caf64ee243acf9a5fdcdf38b07cc  proofs/acl2/model/sym-a/ga-history.lisp
+137eeb8da065a8be5e04f278e348391bfbad6994ed49b4dcc08d075f22ce9824  proofs/acl2/model/sym-a/ga-history.cert
+fc46bfd99cc0593c75f7ce6f4848996a8b9e9e8218b47fbf9144f32f628b1750  proofs/acl2/model/sym-a/ga-lifecycle.lisp
+e980fb1ea6a9b9aa8187227a9b5e5688e865f527e39407d7317947ae8c40cd08  proofs/acl2/model/sym-a/ga-lifecycle.cert
+32bba523ded30ce30456cbc8d70c61081bd693103640e1507695c5dfce97d0c9  proofs/acl2/model/sym-a/ga-optional.lisp
+bc324afd9691ff204ae08c80b02ece932a2e1b5c657961813865901b149f7e74  proofs/acl2/model/sym-a/ga-optional.cert
+e6ebf7c8966ea1af6d290196c5acc43ed49256d426aea14cbe2cf9b4bc5b2f78  proofs/acl2/model/sym-a/ga-run.lisp
+e050297d0e7a2eb622e496ddf36886b5e249121ce8cc6ebdea3bd9a5d479aa2f  proofs/acl2/model/sym-a/ga-run.cert
+5dbea8185bb1dbf0d48d8c6cf5f4787dc294f63ae20e264d531b05a034fffeea  proofs/acl2/model/sym-a/ga-store.lisp
+d42d7636814aa324bda15d8a9fd72199f4e6fcf9c84d6fb65191897f2ac33b96  proofs/acl2/model/sym-a/ga-store.cert
+67c38ea50b02bc475e2c1acea7ad9fc3590ad8b8bdb2745abfa912dd1a0c4503  proofs/acl2/model/sym-a/sa-adapter.lisp
+bb4be968ba479952562aa02d8b16ebca5dd9611613cfb239bc92b6dd4c80dfcb  proofs/acl2/model/sym-a/sa-adapter.cert
+36ad0ce7db6e3fedb97b08b1b9e43a42483957929609469ffb3e43273cccd06c  proofs/acl2/model/sym-a/sa-buckets.lisp
+9adefd9c052caf28b29308f4eadf2062952d6669b257d3114004ad424a8e5bfb  proofs/acl2/model/sym-a/sa-buckets.cert
+42dd3d69a7ae789f08cfb65a43783859e343e8c955c4e224a2105f1d4940c51c  proofs/acl2/model/sym-a/sa-combined.lisp
+05af3df55dec5009779545f17e89c7b337a8e5c1b9cf9719497994408d5d9b71  proofs/acl2/model/sym-a/sa-combined.cert
+e1adf9f7673e71d9a05cf3f5417342285daec85aec3b57347b3530f59363f2e7  proofs/acl2/model/sym-a/sa-delivery.lisp
+ea0dae8278c6e13061149c330f38ec0657ad4a310439b519f628b8a6722fb3c1  proofs/acl2/model/sym-a/sa-delivery.cert
+e6c551656b72531303af55c5c589373811ca2710b30ed794146301ee4f034bc3  proofs/acl2/model/sym-a/sa-frame.lisp
+92235e805e5713eb26e10cb37dd4dbfa0bcbbd96d18129e4dc204fdf9b65057e  proofs/acl2/model/sym-a/sa-frame.cert
+ca4e4adccc212858f0b03dedd3a756f163e17d2e99915e529aabfb49e3692a97  proofs/acl2/model/sym-a/sa-interval.lisp
+4e0862c5eadb88f4e84969576e3e411832cc215e3120737c66d65393c7f06d6b  proofs/acl2/model/sym-a/sa-interval.cert
+e9ff56b1c57cb5cd43c234b747d564ec88a62be2552c4b05d4e9c18f571e6629  proofs/acl2/model/sym-a/sa-measured.lisp
+df5c8e01c0c17daf9a9800c3cdb50b804d093055906842aae24117886043b941  proofs/acl2/model/sym-a/sa-measured.cert
+902c0ec7dcf37a27d42889614281f5d0c6f4b09478c1ed3392eb143d650e1e14  proofs/acl2/model/sym-a/sa-ownership.lisp
+f352f7bbabdf1f1c57d60b3933c62f94b4b228c2e43da7cf53aa1f3f32f8eaf5  proofs/acl2/model/sym-a/sa-ownership.cert
+d04902db64771024a1e43f0ddacd64bbe2463d2906bec7bcb11cf6ff62f96e43  proofs/acl2/model/sym-c/g3-cleanup.lisp
+cd8b26eb5011e4469fd8fcff9b11054aea9fb5f72ce580d72c71ca111e10281f  proofs/acl2/model/sym-c/g3-cleanup.cert
+8b014c01f8da81a1a732afbad2eafd0908d8e7d964af1aac9ec8cf8f7085095e  proofs/acl2/model/sym-c/g3-frame.lisp
+14cbbdb12bc2c907f2faeb7126540ce06bc28951e7fcd614250e273f10c54d66  proofs/acl2/model/sym-c/g3-frame.cert
+73968a6f06c25971ef66a16ecdc5a54a4d8bc5c42136f170486b92d26fd579c5  proofs/acl2/model/sym-c/g3-observer.lisp
+de6f5b8b1aa922d230e2a927107a89de286fd20d0cfe9a83dc953bef5c315c68  proofs/acl2/model/sym-c/g3-observer.cert
+96963959e56a9d0bc0537938cdd3b90caa522cde1642d0a0c6bcce35ebad86c7  proofs/acl2/model/sym-c/g3-roles.lisp
+54ac20b4ee268d038c4d9c19dc83b00cada43f060ab514ad703587ebdb67bafe  proofs/acl2/model/sym-c/g3-roles.cert
+093259be7c356137235931bf8a3ccdf9a3c64d9c78a53c7afd3a3e1c4fcca998  proofs/acl2/model/sym-c/g3-witness.lisp
+45c97a2ec8e6eaff81ad5aabd67a17e113dfe20f826baeeb63e4c3ce24ea4a60  proofs/acl2/model/sym-c/g3-witness.cert
+c5b98a876038f6ecb7c4f96fb438e16c2b76eaaf7026c9749bd651c10fca7cdf  proofs/acl2/model/sym-c/g4.lisp
+f571f8f3b8193f1322952764da9378816018c4705ee6538ca5e92536800ee580  proofs/acl2/model/sym-c/g4.cert
+8f1b6ceaa035c743f6eaa1a980395bb808374328ad1c241f13127afb6f6e1cc7  proofs/acl2/model/sym-c/g6-contract.lisp
+89b1e3a9e27faa7e5ae62fdfc198f5e74b4b17eb9d57d6c0b3a7e462be23f464  proofs/acl2/model/sym-c/g6-contract.cert
+dbf63c3dbef05598459ab8d8c65b8c76414ebd25897247d7666b228ae0e7f1ad  proofs/acl2/model/sym-c/g6-dedicated.lisp
+a4be65949ed8174b92f86e61701f812131674850fc797844e70f00b3383041bd  proofs/acl2/model/sym-c/g6-dedicated.cert
+0161a94a381b17ba71c7d32d4d648549cf155266f304d11469b9fa8d48a35950  proofs/acl2/model/sym-c/g6-frame.lisp
+eee13a2ac4ebfb10fa83be50060b64aa70b16e1aa38787d8b8223579f8a99131  proofs/acl2/model/sym-c/g6-frame.cert
+00a2b327a52b7301902593f4ecc559e8379a97152fcb9535086748de9e589783  proofs/acl2/model/sym-c/g6-profiles.lisp
+3e984ed9f6b224026415477d6faca09ae6c118453f2acd54afcd6843dd5b0c12  proofs/acl2/model/sym-c/g6-profiles.cert
+c2e9df5a4542d29e6257b410f38980295beb8d3a07a4bf4c939c0250ee64302c  proofs/acl2/model/sym-c/g6-witness.lisp
+720887ee9bc499b2f8239463cc2dd4fd51463e262575a63d6ef24c41c7c26fc6  proofs/acl2/model/sym-c/g6-witness.cert
 78bdcc4a75cd2a7f406b6988d770328a9279b675752358773232f8bd2d8c0a43  proofs/acl2/model/w17/account.lisp
 35a2e427ba56c99b1568a22c25a0615c841e41b5fe0f48f2f81f1b7334b76df8  proofs/acl2/model/w17/account.cert
 2c6a52e366ff8f1f2ee443baf9158f7ed8fc565250810fddee66a16bea0fa6f7  proofs/acl2/model/w17/boundary.lisp

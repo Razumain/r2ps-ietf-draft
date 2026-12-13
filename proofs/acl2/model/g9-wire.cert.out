@@ -241,10 +241,10 @@ G9-INNER-PROJECTION
 Summary
 Form:  (CERTIFY-BOOK "g9-wire" ...)
 Rules: NIL
-Time:  0.34 seconds (prove: 0.00, print: 0.00, other: 0.33)
+Time:  0.33 seconds (prove: 0.01, print: 0.00, other: 0.32)
 Prover steps counted:  388
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.34 seconds realtime, 0.34 seconds runtime
-; (170,726,960 bytes allocated).
+; 0.33 seconds realtime, 0.33 seconds runtime
+; (170,723,904 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 43259 Dec 13 13:22 g9-wire.cert
+-rw-rw-r-- 1 peter peter 43259 Dec 13 18:21 g9-wire.cert

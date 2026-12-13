@@ -274,7 +274,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "u-single" ...)
 Rules: NIL
-Time:  1.00 seconds (prove: 0.00, print: 0.00, other: 1.00)
+Time:  0.93 seconds (prove: 0.00, print: 0.00, other: 0.93)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/lifecycle/u-single.lisp"
 
 Summary
@@ -373,7 +373,7 @@ Rules: ((:DEFINITION ATOM)
         (:TYPE-PRESCRIPTION UL-EMIT)
         (:TYPE-PRESCRIPTION UL-KIND)
         (:TYPE-PRESCRIPTION UL-OPEN))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  3042
 UL-PROTECTED
 Goal'
@@ -545,7 +545,7 @@ Hint-events: ((:USE R-ACTUAL-PREFIX)
               (:USE R-OPAQUE-G1B)
               (:USE UL-SIMULATION)
               (:USE UL-TARGET))
-Time:  6.09 seconds (prove: 6.09, print: 0.00, other: 0.00)
+Time:  6.20 seconds (prove: 6.20, print: 0.00, other: 0.00)
 Prover steps counted:  2859401
 UL-SERVICE
 
@@ -559,10 +559,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "u-service" ...)
 Rules: NIL
-Time:  7.13 seconds (prove: 6.11, print: 0.00, other: 1.02)
+Time:  7.18 seconds (prove: 6.23, print: 0.00, other: 0.95)
 Prover steps counted:  2874283
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 7.13 seconds realtime, 7.13 seconds runtime
-; (1,643,157,472 bytes allocated).
+; 7.18 seconds realtime, 7.18 seconds runtime
+; (1,643,209,664 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 101869 Dec 13 13:24 u-service.cert
+-rw-rw-r-- 1 peter peter 101869 Dec 13 18:22 u-service.cert

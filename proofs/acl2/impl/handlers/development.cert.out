@@ -336,9 +336,9 @@ W7.3 development run :DONE
 Summary
 Form:  (CERTIFY-BOOK "development" ...)
 Rules: NIL
-Time:  5.78 seconds (prove: 0.00, print: 0.00, other: 5.78)
+Time:  5.81 seconds (prove: 0.00, print: 0.00, other: 5.80)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 5.78 seconds realtime, 5.78 seconds runtime
-; (11,657,351,728 bytes allocated).
+; 5.81 seconds realtime, 5.80 seconds runtime
+; (11,657,358,432 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 96474 Dec 13 13:23 development.cert
+-rw-rw-r-- 1 peter peter 96474 Dec 13 18:21 development.cert

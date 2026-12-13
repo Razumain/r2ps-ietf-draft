@@ -96,7 +96,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
-Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
+Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
  "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !>
 Summary
@@ -366,13 +366,13 @@ Summary
 Form:  ( INCLUDE-BOOK "../../attachments/pkg4/ec/ecdsa-concrete-proof"
 ...)
 Rules: NIL
-Time:  0.76 seconds (prove: 0.00, print: 0.00, other: 0.76)
+Time:  0.62 seconds (prove: 0.00, print: 0.00, other: 0.62)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdsa-concrete-proof.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "../../wire/pkg11/headers" ...)
 Rules: NIL
-Time:  0.13 seconds (prove: 0.00, print: 0.00, other: 0.13)
+Time:  0.09 seconds (prove: 0.00, print: 0.00, other: 0.09)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg11/headers.lisp"
 
 Summary
@@ -434,7 +434,7 @@ IO-PAIRS-LENIENCE-TABLE
 Summary
 Form:  ( PROGN (PUSH-IO-PAIRS-LENIENCE DM::PRIMEP) ...)
 Rules: NIL
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  377
 IO-PAIRS-LENIENCE-TABLE
 
@@ -523,7 +523,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION ECURVE::POINT-IN-PXP-P)
         (:TYPE-PRESCRIPTION ECURVE::POINT-ON-WEIERSTRASS-ELLIPTIC-CURVE-P)
         (:TYPE-PRESCRIPTION ECURVE::POINTP))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1298
 (:DEFUND CI-J-DEVICE-SUM)
 Goal'
@@ -570,7 +570,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION NONNEG-OF-MOD-TYPE-2)
         (:TYPE-PRESCRIPTION PACKBV)
         (:TYPE-PRESCRIPTION RATIONALP-OF-MOD))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1512
 (:DEFUND CI-J-DEVICE-VERIFY)
 
@@ -584,10 +584,10 @@ Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Summary
 Form:  (CERTIFY-BOOK "jws-device" ...)
 Rules: NIL
-Time:  0.98 seconds (prove: 0.02, print: 0.00, other: 0.96)
+Time:  0.77 seconds (prove: 0.01, print: 0.00, other: 0.76)
 Prover steps counted:  3997
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.98 seconds realtime, 0.98 seconds runtime
-; (419,630,352 bytes allocated).
+; 0.77 seconds realtime, 0.77 seconds runtime
+; (419,661,104 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 77837 Dec 13 13:23 jws-device.cert
+-rw-rw-r-- 1 peter peter 77837 Dec 13 18:21 jws-device.cert

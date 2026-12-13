@@ -96,7 +96,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "rows" ...)
 Rules: NIL
-Time:  1.11 seconds (prove: 0.00, print: 0.00, other: 1.11)
+Time:  1.13 seconds (prove: 0.00, print: 0.00, other: 1.13)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/reopen/rows.lisp"
 Goal'
 Subgoal 6
@@ -465,7 +465,7 @@ Rules: ((:DEFINITION EQ)
 Hint-events: ((:USE R-REAL-COMMIT)
               (:USE R-REAL-PROJECTIONS)
               (:USE WC-FINISH-PLAN))
-Time:  0.04 seconds (prove: 0.04, print: 0.00, other: 0.00)
+Time:  0.05 seconds (prove: 0.05, print: 0.00, other: 0.00)
 Prover steps counted:  25909
 WC-FINISH-ROW
 Goal'
@@ -539,10 +539,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "settle" ...)
 Rules: NIL
-Time:  1.36 seconds (prove: 0.22, print: 0.00, other: 1.13)
+Time:  1.37 seconds (prove: 0.22, print: 0.00, other: 1.15)
 Prover steps counted:  161249
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.36 seconds realtime, 1.36 seconds runtime
-; (629,775,376 bytes allocated).
+; 1.38 seconds realtime, 1.37 seconds runtime
+; (629,812,640 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 106890 Dec 13 13:23 settle.cert
+-rw-rw-r-- 1 peter peter 106890 Dec 13 18:22 settle.cert

@@ -106,7 +106,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
-Time:  0.06 seconds (prove: 0.00, print: 0.00, other: 0.06)
+Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
  "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -118,7 +118,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -163,7 +163,7 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  ( INCLUDE-BOOK "hash-to-curve" ...)
 Rules: NIL
-Time:  0.83 seconds (prove: 0.00, print: 0.00, other: 0.83)
+Time:  0.67 seconds (prove: 0.00, print: 0.00, other: 0.67)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg5/hash-to-curve.lisp"
 
 Summary
@@ -201,9 +201,9 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "rfc9380-curve-vectors" ...)
 Rules: NIL
-Time:  0.87 seconds (prove: 0.00, print: 0.00, other: 0.87)
+Time:  0.70 seconds (prove: 0.00, print: 0.00, other: 0.70)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.87 seconds realtime, 0.87 seconds runtime
-; (363,946,480 bytes allocated).
+; 0.70 seconds realtime, 0.70 seconds runtime
+; (363,946,992 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 57435 Dec 13 13:23 rfc9380-curve-vectors.cert
+-rw-rw-r-- 1 peter peter 57435 Dec 13 18:21 rfc9380-curve-vectors.cert

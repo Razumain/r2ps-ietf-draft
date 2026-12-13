@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "events" ...)
 Rules: NIL
-Time:  1.18 seconds (prove: 0.00, print: 0.00, other: 1.18)
+Time:  1.12 seconds (prove: 0.00, print: 0.00, other: 1.12)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/reopen/events.lisp"
 
 Summary
@@ -224,10 +224,10 @@ WN-COUNTS
 Summary
 Form:  (CERTIFY-BOOK "nk-state" ...)
 Rules: NIL
-Time:  1.22 seconds (prove: 0.02, print: 0.00, other: 1.20)
+Time:  1.16 seconds (prove: 0.02, print: 0.00, other: 1.14)
 Prover steps counted:  6244
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.22 seconds realtime, 1.22 seconds runtime
-; (529,127,632 bytes allocated).
+; 1.16 seconds realtime, 1.16 seconds runtime
+; (529,167,616 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 101252 Dec 13 13:23 nk-state.cert
+-rw-rw-r-- 1 peter peter 101252 Dec 13 18:22 nk-state.cert

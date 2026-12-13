@@ -298,7 +298,7 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  ( DEFUN RS-WIRE ...)
 Rules: NIL
-Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
 RS-WIRE
 
 Summary
@@ -342,7 +342,7 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  ( MAKE-EVENT (VALUE ...))
 Rules: NIL
-Time:  3.75 seconds (prove: 0.00, print: 0.00, other: 3.75)
+Time:  3.76 seconds (prove: 0.00, print: 0.00, other: 3.76)
 *RS-SIGNED*
 :PASSED
 
@@ -392,10 +392,10 @@ RS-TRANSFER
 Summary
 Form:  (CERTIFY-BOOK "sign-fixture" ...)
 Rules: NIL
-Time:  10.15 seconds (prove: 0.00, print: 0.00, other: 10.15)
+Time:  10.14 seconds (prove: 0.00, print: 0.00, other: 10.14)
 Prover steps counted:  2459
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 10.15 seconds realtime, 10.14 seconds runtime
-; (19,841,481,696 bytes allocated).
+; 10.14 seconds realtime, 10.14 seconds runtime
+; (19,841,330,768 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 155540 Dec 13 13:23 sign-fixture.cert
+-rw-rw-r-- 1 peter peter 155540 Dec 13 18:22 sign-fixture.cert

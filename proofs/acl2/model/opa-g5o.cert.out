@@ -448,10 +448,10 @@ OA-G5O-AT
 Summary
 Form:  (CERTIFY-BOOK "opa-g5o" ...)
 Rules: NIL
-Time:  0.54 seconds (prove: 0.52, print: 0.00, other: 0.02)
+Time:  0.54 seconds (prove: 0.51, print: 0.00, other: 0.03)
 Prover steps counted:  273914
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.54 seconds realtime, 0.54 seconds runtime
-; (128,363,728 bytes allocated).
+; (128,362,256 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 4274 Dec 13 13:22 opa-g5o.cert
+-rw-rw-r-- 1 peter peter 4274 Dec 13 18:21 opa-g5o.cert

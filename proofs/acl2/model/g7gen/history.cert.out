@@ -185,10 +185,10 @@ GG-NO-DOUBLE-CONSUMPTION
 Summary
 Form:  (CERTIFY-BOOK "history" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.01, print: 0.00, other: 0.02)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
 Prover steps counted:  4052
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.02 seconds realtime, 0.02 seconds runtime
-; (12,167,984 bytes allocated).
+; (12,168,288 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 2310 Dec 13 13:23 history.cert
+-rw-rw-r-- 1 peter peter 2310 Dec 13 18:21 history.cert

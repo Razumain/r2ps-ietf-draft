@@ -274,7 +274,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "install-transfer" ...)
 Rules: NIL
-Time:  0.89 seconds (prove: 0.00, print: 0.00, other: 0.89)
+Time:  0.91 seconds (prove: 0.00, print: 0.00, other: 0.91)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/install-transfer.lisp"
 
 Summary
@@ -432,10 +432,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "install-generation" ...)
 Rules: NIL
-Time:  0.98 seconds (prove: 0.06, print: 0.00, other: 0.92)
+Time:  1.00 seconds (prove: 0.06, print: 0.00, other: 0.93)
 Prover steps counted:  34615
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.98 seconds realtime, 0.98 seconds runtime
-; (523,719,360 bytes allocated).
+; 1.00 seconds realtime, 1.00 seconds runtime
+; (523,729,376 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 96197 Dec 13 13:23 install-generation.cert
+-rw-rw-r-- 1 peter peter 96197 Dec 13 18:21 install-generation.cert

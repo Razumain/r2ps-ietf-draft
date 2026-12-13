@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "bridge" ...)
 Rules: NIL
-Time:  1.26 seconds (prove: 0.00, print: 0.00, other: 1.26)
+Time:  1.27 seconds (prove: 0.00, print: 0.00, other: 1.27)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/reopen/bridge.lisp"
 Goal'
 Goal''
@@ -328,10 +328,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "cuts" ...)
 Rules: NIL
-Time:  1.33 seconds (prove: 0.04, print: 0.00, other: 1.28)
+Time:  1.34 seconds (prove: 0.04, print: 0.00, other: 1.30)
 Prover steps counted:  13730
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.33 seconds realtime, 1.33 seconds runtime
-; (599,652,080 bytes allocated).
+; 1.34 seconds realtime, 1.34 seconds runtime
+; (599,639,888 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 110983 Dec 13 13:24 cuts.cert
+-rw-rw-r-- 1 peter peter 110983 Dec 13 18:22 cuts.cert

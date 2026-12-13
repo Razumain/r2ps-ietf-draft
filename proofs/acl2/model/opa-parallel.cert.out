@@ -372,10 +372,10 @@ OA-G5O-NK-EXPLICIT
 Summary
 Form:  (CERTIFY-BOOK "opa-parallel" ...)
 Rules: NIL
-Time:  0.07 seconds (prove: 0.03, print: 0.00, other: 0.04)
+Time:  0.08 seconds (prove: 0.03, print: 0.00, other: 0.04)
 Prover steps counted:  27194
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.07 seconds realtime, 0.07 seconds runtime
-; (30,971,216 bytes allocated).
+; 0.08 seconds realtime, 0.08 seconds runtime
+; (30,973,152 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 6962 Dec 13 13:22 opa-parallel.cert
+-rw-rw-r-- 1 peter peter 6962 Dec 13 18:21 opa-parallel.cert

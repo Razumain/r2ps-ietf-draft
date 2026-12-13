@@ -274,7 +274,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "transfer" ...)
 Rules: NIL
-Time:  1.78 seconds (prove: 0.00, print: 0.00, other: 1.78)
+Time:  1.79 seconds (prove: 0.00, print: 0.00, other: 1.79)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/managed/transfer.lisp"
 
 Summary
@@ -321,10 +321,10 @@ UM-FROZEN
 Summary
 Form:  (CERTIFY-BOOK "tests" ...)
 Rules: NIL
-Time:  15.18 seconds (prove: 0.45, print: 0.00, other: 14.72)
+Time:  15.16 seconds (prove: 0.45, print: 0.00, other: 14.71)
 Prover steps counted:  138
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 15.18 seconds realtime, 15.18 seconds runtime
-; (34,514,042,640 bytes allocated).
+; 15.16 seconds realtime, 15.16 seconds runtime
+; (34,514,027,968 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 137515 Dec 13 13:24 tests.cert
+-rw-rw-r-- 1 peter peter 137515 Dec 13 18:23 tests.cert

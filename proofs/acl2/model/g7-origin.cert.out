@@ -902,10 +902,10 @@ G7-BOTH-ROUNDS
 Summary
 Form:  (CERTIFY-BOOK "g7-origin" ...)
 Rules: NIL
-Time:  0.12 seconds (prove: 0.10, print: 0.00, other: 0.02)
+Time:  0.12 seconds (prove: 0.09, print: 0.00, other: 0.02)
 Prover steps counted:  173572
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.12 seconds realtime, 0.12 seconds runtime
-; (49,063,472 bytes allocated).
+; 0.12 seconds realtime, 0.11 seconds runtime
+; (49,080,480 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 3902 Dec 13 13:23 g7-origin.cert
+-rw-rw-r-- 1 peter peter 3902 Dec 13 18:21 g7-origin.cert

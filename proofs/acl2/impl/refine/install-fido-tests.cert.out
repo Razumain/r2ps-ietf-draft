@@ -283,13 +283,13 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "install-tests" ...)
 Rules: NIL
-Time:  1.37 seconds (prove: 0.00, print: 0.00, other: 1.37)
+Time:  1.56 seconds (prove: 0.00, print: 0.00, other: 1.56)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/install-tests.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "../handlers/fido-development" ...)
 Rules: NIL
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/handlers/fido-development.lisp"
 
 Summary
@@ -305,9 +305,9 @@ R7-FIDO-ROUND
 Summary
 Form:  (CERTIFY-BOOK "install-fido-tests" ...)
 Rules: NIL
-Time:  6.84 seconds (prove: 0.00, print: 0.00, other: 6.84)
+Time:  7.08 seconds (prove: 0.00, print: 0.00, other: 7.07)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 6.84 seconds realtime, 6.83 seconds runtime
-; (13,179,445,792 bytes allocated).
+; 7.08 seconds realtime, 7.07 seconds runtime
+; (13,179,491,296 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 95137 Dec 13 13:23 install-fido-tests.cert
+-rw-rw-r-- 1 peter peter 95137 Dec 13 18:22 install-fido-tests.cert

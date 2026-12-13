@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../handlers/dispatch" ...)
 Rules: NIL
-Time:  0.91 seconds (prove: 0.00, print: 0.00, other: 0.91)
+Time:  0.93 seconds (prove: 0.00, print: 0.00, other: 0.93)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/handlers/dispatch.lisp"
 
 Summary
@@ -198,9 +198,9 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "core" ...)
 Rules: NIL
-Time:  0.92 seconds (prove: 0.00, print: 0.00, other: 0.92)
+Time:  0.94 seconds (prove: 0.00, print: 0.00, other: 0.94)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.92 seconds realtime, 0.92 seconds runtime
-; (483,642,624 bytes allocated).
+; 0.94 seconds realtime, 0.94 seconds runtime
+; (483,664,224 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 93070 Dec 13 13:23 core.cert
+-rw-rw-r-- 1 peter peter 93070 Dec 13 18:21 core.cert

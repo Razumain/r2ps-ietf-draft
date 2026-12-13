@@ -264,7 +264,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "ecdsa-verify" ...)
 Rules: NIL
-Time:  0.67 seconds (prove: 0.00, print: 0.00, other: 0.67)
+Time:  0.65 seconds (prove: 0.00, print: 0.00, other: 0.65)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdsa-verify.lisp"
 
 Summary
@@ -356,10 +356,10 @@ ES512-SIGN-SUCCESS-IMPLIES-VERIFIES
 Summary
 Form:  (CERTIFY-BOOK "ecdsa" ...)
 Rules: NIL
-Time:  0.70 seconds (prove: 0.01, print: 0.00, other: 0.69)
+Time:  0.67 seconds (prove: 0.00, print: 0.00, other: 0.67)
 Prover steps counted:  929
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.70 seconds realtime, 0.70 seconds runtime
-; (311,179,680 bytes allocated).
+; 0.67 seconds realtime, 0.67 seconds runtime
+; (311,193,296 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 59065 Dec 13 13:23 ecdsa.cert
+-rw-rw-r-- 1 peter peter 59065 Dec 13 18:21 ecdsa.cert

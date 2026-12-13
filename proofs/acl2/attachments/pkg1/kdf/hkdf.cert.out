@@ -530,10 +530,10 @@ Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Summary
 Form:  (CERTIFY-BOOK "hkdf" ...)
 Rules: NIL
-Time:  0.11 seconds (prove: 0.01, print: 0.00, other: 0.10)
+Time:  0.10 seconds (prove: 0.01, print: 0.00, other: 0.10)
 Prover steps counted:  4105
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.11 seconds realtime, 0.11 seconds runtime
-; (67,454,800 bytes allocated).
+; 0.10 seconds realtime, 0.10 seconds runtime
+; (67,452,272 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 31314 Dec 13 13:22 hkdf.cert
+-rw-rw-r-- 1 peter peter 31314 Dec 13 18:21 hkdf.cert

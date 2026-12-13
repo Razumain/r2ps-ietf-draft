@@ -108,7 +108,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -141,7 +141,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "g9-enforce" ...)
 Rules: NIL
-Time:  0.39 seconds (prove: 0.00, print: 0.00, other: 0.39)
+Time:  0.37 seconds (prove: 0.00, print: 0.00, other: 0.37)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/g9-enforce.lisp"
 
 Summary
@@ -277,6 +277,6 @@ Time:  0.48 seconds (prove: 0.00, print: 0.00, other: 0.48)
 Prover steps counted:  199
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.48 seconds realtime, 0.48 seconds runtime
-; (202,718,784 bytes allocated).
+; (202,690,864 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 46376 Dec 13 13:23 g9-witness.cert
+-rw-rw-r-- 1 peter peter 46376 Dec 13 18:21 g9-witness.cert

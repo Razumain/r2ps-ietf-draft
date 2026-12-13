@@ -179,7 +179,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "scalar-binary" ...)
 Rules: NIL
-Time:  0.53 seconds (prove: 0.00, print: 0.00, other: 0.53)
+Time:  0.50 seconds (prove: 0.00, print: 0.00, other: 0.50)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/scalar-binary.lisp"
 
 Summary
@@ -431,7 +431,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION R2PS-EC-MEMBER-P))
 Hint-events: ((:USE R2PS-EC-MUL-OPEN)
               (:USE R2PS-EC-REPEATED-ADD-OF-TWICE))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  2224
 R2PS-EC-MUL-IS-REPEATED-ADD
 Goal'
@@ -485,7 +485,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION R2PS-EC-ASSOCIATIVE-P)
         (:TYPE-PRESCRIPTION R2PS-EC-MEMBER-P))
 Hint-events: ((:USE R2PS-EC-REPEATED-ADD-OF-SUM))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1484
 R2PS-EC-REPEATED-ADD-COMPOSES
 Goal'
@@ -499,7 +499,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:REWRITE R2PS-EC-REPEATED-ADD-OF-SUM)
         (:TYPE-PRESCRIPTION R2PS-EC-ASSOCIATIVE-P)
         (:TYPE-PRESCRIPTION R2PS-EC-MEMBER-P))
-Time:  0.07 seconds (prove: 0.00, print: 0.00, other: 0.07)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  243
 (:DEFTHMD R2PS-EC-MUL-ADD-SCALARS-UNDER-ASSOCIATIVITY)
 Goal'
@@ -528,10 +528,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "scalar-linearity" ...)
 Rules: NIL
-Time:  0.66 seconds (prove: 0.03, print: 0.00, other: 0.63)
+Time:  0.62 seconds (prove: 0.02, print: 0.00, other: 0.59)
 Prover steps counted:  9541
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.66 seconds realtime, 0.66 seconds runtime
-; (304,539,648 bytes allocated).
+; 0.62 seconds realtime, 0.62 seconds runtime
+; (304,532,464 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 51463 Dec 13 13:22 scalar-linearity.cert
+-rw-rw-r-- 1 peter peter 51463 Dec 13 18:21 scalar-linearity.cert

@@ -92,7 +92,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
-Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
+Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
  "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !> T
 ACL2 !>
@@ -357,7 +357,7 @@ IO-PAIRS-LENIENCE-TABLE
 Summary
 Form:  ( PROGN (PUSH-IO-PAIRS-LENIENCE DM::PRIMEP) ...)
 Rules: NIL
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Prover steps counted:  291
 IO-PAIRS-LENIENCE-TABLE
 
@@ -751,10 +751,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "agreement" ...)
 Rules: NIL
-Time:  0.77 seconds (prove: 0.05, print: 0.00, other: 0.72)
+Time:  0.75 seconds (prove: 0.04, print: 0.00, other: 0.71)
 Prover steps counted:  18037
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.77 seconds realtime, 0.77 seconds runtime
-; (355,238,448 bytes allocated).
+; 0.75 seconds realtime, 0.75 seconds runtime
+; (355,261,328 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 66641 Dec 13 13:22 agreement.cert
+-rw-rw-r-- 1 peter peter 66641 Dec 13 18:21 agreement.cert

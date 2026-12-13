@@ -141,7 +141,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "origin" ...)
 Rules: NIL
-Time:  0.43 seconds (prove: 0.00, print: 0.00, other: 0.43)
+Time:  0.37 seconds (prove: 0.00, print: 0.00, other: 0.37)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/l1ext/origin.lisp"
 
 Summary
@@ -192,7 +192,7 @@ Rules: ((:DEFINITION EQ)
 Hint-events: ((:USE RA-UNIQUE-SEND)
               (:USE RX-G4A)
               (:USE RX-PREVIOUS-ENTRY))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1710
 RX-DISTINCT-SCOPE
 Goal'
@@ -261,10 +261,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "injective" ...)
 Rules: NIL
-Time:  0.48 seconds (prove: 0.04, print: 0.00, other: 0.44)
+Time:  0.40 seconds (prove: 0.03, print: 0.00, other: 0.37)
 Prover steps counted:  13820
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.48 seconds realtime, 0.48 seconds runtime
-; (212,062,288 bytes allocated).
+; 0.40 seconds realtime, 0.41 seconds runtime
+; (212,065,632 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 49014 Dec 13 13:23 injective.cert
+-rw-rw-r-- 1 peter peter 49014 Dec 13 18:21 injective.cert

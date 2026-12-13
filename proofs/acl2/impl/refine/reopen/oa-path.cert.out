@@ -181,7 +181,7 @@ Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
 Summary
 Form:  ( INCLUDE-BOOK "physical" ...)
 Rules: NIL
-Time:  0.96 seconds (prove: 0.00, print: 0.00, other: 0.96)
+Time:  1.10 seconds (prove: 0.00, print: 0.00, other: 1.10)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/reopen/physical.lisp"
 
 Summary
@@ -227,7 +227,7 @@ Rules: ((:CONGRUENCE IFF-IMPLIES-EQUAL-NOT)
         (:EXECUTABLE-COUNTERPART NOT)
         (:FAKE-RUNE-FOR-TYPE-SET NIL))
 Hint-events: ((:USE WC-UNLOCK))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  808
 WO-UNLOCK-CLOSED
 
@@ -320,7 +320,7 @@ Rules: ((:DEFINITION EQ)
         (:FAKE-RUNE-FOR-TYPE-SET NIL)
         (:REWRITE CAR-CONS)
         (:REWRITE CDR-CONS))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
 Prover steps counted:  5834
 WO-OUTPUT
 Subgoal *1/2
@@ -398,10 +398,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "oa-path" ...)
 Rules: NIL
-Time:  1.03 seconds (prove: 0.04, print: 0.00, other: 0.99)
+Time:  1.19 seconds (prove: 0.04, print: 0.00, other: 1.15)
 Prover steps counted:  22286
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.03 seconds realtime, 1.03 seconds runtime
-; (581,894,192 bytes allocated).
+; 1.19 seconds realtime, 1.19 seconds runtime
+; (581,894,608 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 108076 Dec 13 13:24 oa-path.cert
+-rw-rw-r-- 1 peter peter 108076 Dec 13 18:22 oa-path.cert

@@ -98,7 +98,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -383,7 +383,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "link" ...)
 Rules: NIL
-Time:  1.20 seconds (prove: 0.00, print: 0.00, other: 1.20)
+Time:  1.23 seconds (prove: 0.00, print: 0.00, other: 1.23)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/platform/link.lisp"
 
 Summary
@@ -506,7 +506,7 @@ Rules: ((:DEFINITION EQ)
         (:TYPE-PRESCRIPTION R-ACCEPTED)
         (:TYPE-PRESCRIPTION UF-SPINE))
 Hint-events: ((:USE UF-FILTER) (:USE UF-SIGN-KIND))
-Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Time:  0.02 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  7081
 UF-COMPACT
 Goal'
@@ -548,10 +548,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "unified" ...)
 Rules: NIL
-Time:  1.30 seconds (prove: 0.08, print: 0.00, other: 1.22)
+Time:  1.33 seconds (prove: 0.08, print: 0.00, other: 1.26)
 Prover steps counted:  37020
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.30 seconds realtime, 1.30 seconds runtime
-; (599,020,544 bytes allocated).
+; 1.33 seconds realtime, 1.33 seconds runtime
+; (599,053,808 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 108638 Dec 13 13:24 unified.cert
+-rw-rw-r-- 1 peter peter 108638 Dec 13 18:22 unified.cert

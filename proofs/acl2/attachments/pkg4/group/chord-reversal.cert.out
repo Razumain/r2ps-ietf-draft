@@ -187,7 +187,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "tangent-addition" ...)
 Rules: NIL
-Time:  0.59 seconds (prove: 0.00, print: 0.00, other: 0.59)
+Time:  0.55 seconds (prove: 0.00, print: 0.00, other: 0.55)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/tangent-addition.lisp"
 
 Summary
@@ -449,10 +449,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "chord-reversal" ...)
 Rules: NIL
-Time:  0.71 seconds (prove: 0.02, print: 0.00, other: 0.69)
+Time:  0.67 seconds (prove: 0.02, print: 0.00, other: 0.65)
 Prover steps counted:  3407
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.71 seconds realtime, 0.71 seconds runtime
-; (299,874,512 bytes allocated).
+; 0.67 seconds realtime, 0.67 seconds runtime
+; (299,893,728 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 51793 Dec 13 13:23 chord-reversal.cert
+-rw-rw-r-- 1 peter peter 51793 Dec 13 18:21 chord-reversal.cert

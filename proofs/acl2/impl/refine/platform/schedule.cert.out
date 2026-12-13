@@ -96,7 +96,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -114,7 +114,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "source" ...)
 Rules: NIL
-Time:  1.27 seconds (prove: 0.00, print: 0.00, other: 1.27)
+Time:  1.28 seconds (prove: 0.00, print: 0.00, other: 1.27)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/platform/source.lisp"
 
 Summary
@@ -360,10 +360,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "schedule" ...)
 Rules: NIL
-Time:  1.35 seconds (prove: 0.06, print: 0.00, other: 1.30)
+Time:  1.36 seconds (prove: 0.06, print: 0.00, other: 1.30)
 Prover steps counted:  52165
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.35 seconds realtime, 1.35 seconds runtime
-; (580,085,168 bytes allocated).
+; 1.36 seconds realtime, 1.36 seconds runtime
+; (580,113,760 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 107755 Dec 13 13:24 schedule.cert
+-rw-rw-r-- 1 peter peter 107755 Dec 13 18:22 schedule.cert

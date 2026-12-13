@@ -274,7 +274,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "ledger-slice" ...)
 Rules: NIL
-Time:  0.94 seconds (prove: 0.00, print: 0.00, other: 0.94)
+Time:  0.91 seconds (prove: 0.00, print: 0.00, other: 0.91)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/ledger-slice.lisp"
 
 Summary
@@ -370,7 +370,7 @@ Rules: ((:DEFINITION ATOM)
         (:TYPE-PRESCRIPTION RC-PAYMENT)
         (:TYPE-PRESCRIPTION RC-RELEASE))
 Hint-events: ((:USE RC-ACCOUNTED))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
 Prover steps counted:  7282
 RC-ALL-RELEASES-PAID
 
@@ -425,10 +425,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "coverage" ...)
 Rules: NIL
-Time:  1.03 seconds (prove: 0.03, print: 0.00, other: 1.00)
+Time:  1.01 seconds (prove: 0.03, print: 0.00, other: 0.97)
 Prover steps counted:  13673
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.03 seconds realtime, 1.03 seconds runtime
-; (538,300,416 bytes allocated).
+; 1.01 seconds realtime, 1.01 seconds runtime
+; (538,312,112 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 102417 Dec 13 13:23 coverage.cert
+-rw-rw-r-- 1 peter peter 102417 Dec 13 18:21 coverage.cert

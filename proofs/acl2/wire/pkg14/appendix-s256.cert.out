@@ -94,7 +94,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
-Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
+Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
  "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !> T
 ACL2 !>
@@ -417,7 +417,7 @@ Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
 Summary
 Form:  ( INCLUDE-BOOK "../../attachments/pkg4/ec/ecdh" ...)
 Rules: NIL
-Time:  0.60 seconds (prove: 0.00, print: 0.00, other: 0.60)
+Time:  0.62 seconds (prove: 0.00, print: 0.00, other: 0.62)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdh.lisp"
 
 Summary
@@ -640,10 +640,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "appendix-s256" ...)
 Rules: NIL
-Time:  0.72 seconds (prove: 0.00, print: 0.00, other: 0.72)
+Time:  0.73 seconds (prove: 0.00, print: 0.00, other: 0.73)
 Prover steps counted:  291
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.72 seconds realtime, 0.72 seconds runtime
-; (354,972,016 bytes allocated).
+; 0.73 seconds realtime, 0.73 seconds runtime
+; (354,972,896 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 61658 Dec 13 13:22 appendix-s256.cert
+-rw-rw-r-- 1 peter peter 61658 Dec 13 18:21 appendix-s256.cert

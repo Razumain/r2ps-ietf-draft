@@ -365,7 +365,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:REWRITE H-PRUNE-MAP)
         (:TYPE-PRESCRIPTION ALISTP)
         (:TYPE-PRESCRIPTION H-PRUNE))
-Time:  0.13 seconds (prove: 0.13, print: 0.00, other: 0.00)
+Time:  0.14 seconds (prove: 0.14, print: 0.00, other: 0.00)
 Prover steps counted:  78554
 RR-PRUNE
 Goal'
@@ -415,7 +415,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:REWRITE H-GET-PUT)
         (:REWRITE RR-PRUNE)
         (:REWRITE UNICITY-OF-0))
-Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Time:  0.03 seconds (prove: 0.03, print: 0.00, other: 0.00)
 Prover steps counted:  10316
 RR-RETAIN
 Goal'
@@ -549,7 +549,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION R-ENTER)
         (:TYPE-PRESCRIPTION R-REAL))
 Hint-events: ((:USE RR-RETAIN) (:USE RR-TRANSITION))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  747
 RR-PRESERVED
 Goal'
@@ -673,7 +673,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION RR-END)
         (:TYPE-PRESCRIPTION RR-ENTER))
 Hint-events: ((:USE RR-PRESERVED) (:USE RR-WRITTEN))
-Time:  0.29 seconds (prove: 0.29, print: 0.00, other: 0.00)
+Time:  0.32 seconds (prove: 0.32, print: 0.00, other: 0.00)
 Prover steps counted:  132324
 RR-RETAINED-PREFIX
 Subgoal 45
@@ -767,7 +767,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION RR-PRIOR))
 Hint-events: ((:USE RR-RETAINED-PREFIX)
               (:USE RR-WINDOW))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  2240
 RR-BYTE-INJECTIVE
 
@@ -781,10 +781,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "replay" ...)
 Rules: NIL
-Time:  1.69 seconds (prove: 0.54, print: 0.00, other: 1.14)
+Time:  1.77 seconds (prove: 0.62, print: 0.00, other: 1.15)
 Prover steps counted:  297767
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.69 seconds realtime, 1.68 seconds runtime
-; (689,472,416 bytes allocated).
+; 1.77 seconds realtime, 1.77 seconds runtime
+; (689,438,560 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 104100 Dec 13 13:23 replay.cert
+-rw-rw-r-- 1 peter peter 104100 Dec 13 18:22 replay.cert

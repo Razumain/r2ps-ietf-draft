@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "project" ...)
 Rules: NIL
-Time:  0.98 seconds (prove: 0.00, print: 0.00, other: 0.98)
+Time:  0.91 seconds (prove: 0.00, print: 0.00, other: 0.91)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/project.lisp"
 
 Summary
@@ -301,7 +301,7 @@ Rules: ((:DEFINITION ATOM)
         (:TYPE-PRESCRIPTION SP-STEP-P)
         (:TYPE-PRESCRIPTION SP-TRACE-P))
 Hint-events: ((:USE R-SCHEDULE-STEP))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  1731
 R-STUTTERING-SIMULATION
 Subgoal *1/3
@@ -364,10 +364,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "simulation" ...)
 Rules: NIL
-Time:  1.03 seconds (prove: 0.02, print: 0.00, other: 1.02)
+Time:  0.96 seconds (prove: 0.02, print: 0.00, other: 0.94)
 Prover steps counted:  3968
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.03 seconds realtime, 1.04 seconds runtime
-; (531,283,056 bytes allocated).
+; 0.96 seconds realtime, 0.96 seconds runtime
+; (531,184,016 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 102997 Dec 13 13:23 simulation.cert
+-rw-rw-r-- 1 peter peter 102997 Dec 13 18:21 simulation.cert

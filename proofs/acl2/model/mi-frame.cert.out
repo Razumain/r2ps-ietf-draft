@@ -507,7 +507,7 @@ Rules: ((:DEFINITION DS-CHECK)
 Hint-events: ((:USE MI-EXACT)
               (:USE MI-HIDDEN)
               (:USE MI-MEMBER))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  4809
 MI-SIG-UNAVAILABLE
 Goal'
@@ -545,10 +545,10 @@ MI-NO-JWS
 Summary
 Form:  (CERTIFY-BOOK "mi-frame" ...)
 Rules: NIL
-Time:  0.13 seconds (prove: 0.10, print: 0.00, other: 0.02)
+Time:  0.12 seconds (prove: 0.10, print: 0.00, other: 0.02)
 Prover steps counted:  140072
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.13 seconds realtime, 0.13 seconds runtime
-; (49,780,688 bytes allocated).
+; 0.12 seconds realtime, 0.12 seconds runtime
+; (49,787,456 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 5809 Dec 13 13:22 mi-frame.cert
+-rw-rw-r-- 1 peter peter 5809 Dec 13 18:21 mi-frame.cert

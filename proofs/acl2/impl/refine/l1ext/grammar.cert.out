@@ -98,7 +98,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -110,7 +110,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -224,7 +224,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../../../model/response/joint" ...)
 Rules: NIL
-Time:  0.42 seconds (prove: 0.00, print: 0.00, other: 0.42)
+Time:  0.34 seconds (prove: 0.00, print: 0.00, other: 0.34)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/response/joint.lisp"
 
 The event ( INCLUDE-BOOK "../../../model/response/injective" ...) is
@@ -239,7 +239,7 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  ( INCLUDE-BOOK "../../../wire/pkg12/facts" ...)
 Rules: NIL
-Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
+Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg12/facts.lisp"
 
 Summary
@@ -332,7 +332,7 @@ Rules: ((:DEFINITION NATP)
         (:EXECUTABLE-COUNTERPART SP-REQUIRED)
         (:EXECUTABLE-COUNTERPART STRINGP)
         (:FAKE-RUNE-FOR-TYPE-SET NIL))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1484
 RX-REQUEST-RESTRICTION
 
@@ -354,7 +354,7 @@ Rules: ((:DEFINITION NATP)
         (:EXECUTABLE-COUNTERPART SP-REQUIRED)
         (:EXECUTABLE-COUNTERPART STRINGP)
         (:FAKE-RUNE-FOR-TYPE-SET NIL))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1913
 RX-SCHEMA-RESTRICTION
 
@@ -521,10 +521,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "grammar" ...)
 Rules: NIL
-Time:  0.56 seconds (prove: 0.06, print: 0.00, other: 0.50)
+Time:  0.45 seconds (prove: 0.04, print: 0.00, other: 0.41)
 Prover steps counted:  30523
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.56 seconds realtime, 0.56 seconds runtime
-; (224,455,568 bytes allocated).
+; 0.45 seconds realtime, 0.45 seconds runtime
+; (224,447,744 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 51864 Dec 13 13:23 grammar.cert
+-rw-rw-r-- 1 peter peter 51864 Dec 13 18:21 grammar.cert

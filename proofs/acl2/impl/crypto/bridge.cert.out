@@ -439,7 +439,7 @@ Time:  0.20 seconds (prove: 0.00, print: 0.00, other: 0.20)
 Summary
 Form:  ( INCLUDE-BOOK "jws" ...)
 Rules: NIL
-Time:  0.54 seconds (prove: 0.00, print: 0.00, other: 0.54)
+Time:  0.53 seconds (prove: 0.00, print: 0.00, other: 0.53)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/crypto/jws.lisp"
 
 Summary
@@ -600,10 +600,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "bridge" ...)
 Rules: NIL
-Time:  0.90 seconds (prove: 0.02, print: 0.00, other: 0.88)
+Time:  0.89 seconds (prove: 0.02, print: 0.00, other: 0.87)
 Prover steps counted:  12041
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.90 seconds realtime, 0.90 seconds runtime
-; (457,028,336 bytes allocated).
+; 0.89 seconds realtime, 0.89 seconds runtime
+; (457,043,728 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 89730 Dec 13 13:23 bridge.cert
+-rw-rw-r-- 1 peter peter 89730 Dec 13 18:21 bridge.cert

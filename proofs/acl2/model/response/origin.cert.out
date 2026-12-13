@@ -255,7 +255,7 @@ Hint-events: ((:USE RA-ADDRESSED)
               (:USE RA-EMISSION-RECORD)
               (:USE RA-G4A)
               (:USE RA-SIGNED-ORIGIN))
-Time:  0.07 seconds (prove: 0.07, print: 0.00, other: 0.00)
+Time:  0.06 seconds (prove: 0.06, print: 0.00, other: 0.00)
 Prover steps counted:  17874
 RA-G4B-ORIGIN
 
@@ -308,10 +308,10 @@ RA-G4B-FULL
 Summary
 Form:  (CERTIFY-BOOK "origin" ...)
 Rules: NIL
-Time:  0.13 seconds (prove: 0.11, print: 0.00, other: 0.02)
+Time:  0.12 seconds (prove: 0.10, print: 0.00, other: 0.02)
 Prover steps counted:  36848
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.13 seconds realtime, 0.13 seconds runtime
-; (36,253,904 bytes allocated).
+; 0.12 seconds realtime, 0.12 seconds runtime
+; (36,254,128 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 5682 Dec 13 13:22 origin.cert
+-rw-rw-r-- 1 peter peter 5682 Dec 13 18:21 origin.cert

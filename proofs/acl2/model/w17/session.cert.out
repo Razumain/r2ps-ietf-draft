@@ -106,13 +106,13 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
  "/home/peter/acl2/books/cowles/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -157,7 +157,7 @@ Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
 Summary
 Form:  ( INCLUDE-BOOK "route" ...)
 Rules: NIL
-Time:  0.37 seconds (prove: 0.00, print: 0.00, other: 0.37)
+Time:  0.32 seconds (prove: 0.00, print: 0.00, other: 0.32)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/w17/route.lisp"
 
 Summary
@@ -188,7 +188,7 @@ Summary
 Form:  ( DEFUN W17-COMBINED ...)
 Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL)
         (:TYPE-PRESCRIPTION RA-SAME-REQUEST))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 W17-COMBINED
 
 Summary
@@ -247,10 +247,10 @@ W17-G2TWO-OPQ
 Summary
 Form:  (CERTIFY-BOOK "session" ...)
 Rules: NIL
-Time:  0.44 seconds (prove: 0.00, print: 0.00, other: 0.44)
+Time:  0.38 seconds (prove: 0.00, print: 0.00, other: 0.38)
 Prover steps counted:  126
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.44 seconds realtime, 0.44 seconds runtime
-; (195,955,600 bytes allocated).
+; 0.38 seconds realtime, 0.38 seconds runtime
+; (195,952,848 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 53339 Dec 13 13:23 session.cert
+-rw-rw-r-- 1 peter peter 53339 Dec 13 18:21 session.cert

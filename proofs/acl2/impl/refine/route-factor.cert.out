@@ -274,7 +274,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "route-dispatch" ...)
 Rules: NIL
-Time:  0.94 seconds (prove: 0.00, print: 0.00, other: 0.94)
+Time:  1.12 seconds (prove: 0.00, print: 0.00, other: 1.12)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/route-dispatch.lisp"
 
 Summary
@@ -434,7 +434,7 @@ Rules: ((:CONGRUENCE NAT-EQUIV-IMPLIES-EQUAL-NFIX-1)
         (:REWRITE-QUOTED-CONSTANT NFIX-UNDER-NAT-EQUIV)
         (:TYPE-PRESCRIPTION ALISTP)
         (:TYPE-PRESCRIPTION NFIX))
-Time:  0.46 seconds (prove: 0.46, print: 0.00, other: 0.00)
+Time:  0.48 seconds (prove: 0.48, print: 0.00, other: 0.00)
 Prover steps counted:  293431
 R9-PROJECTIONS
 
@@ -625,7 +625,7 @@ Rules: ((:COMPOUND-RECOGNIZER BOOLEANP-COMPOUND-RECOGNIZER)
         (:FAKE-RUNE-FOR-TYPE-SET NIL)
         (:REWRITE R9-NO-STOP))
 Hint-events: ((:USE R9-ADMISSION))
-Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Time:  0.03 seconds (prove: 0.03, print: 0.00, other: 0.00)
 Prover steps counted:  38410
 R9-KE3
 
@@ -749,7 +749,7 @@ Rules: ((:CONGRUENCE STR::CHARLISTEQV-IMPLIES-CHARLISTEQV-CONS-2)
 Hint-events: ((:USE R9-ADMISSION)
               (:USE R9-LIVE)
               (:USE R9-VALID))
-Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Time:  0.03 seconds (prove: 0.03, print: 0.00, other: 0.00)
 Prover steps counted:  32426
 R9-ASSERTION
 Goal'
@@ -799,7 +799,7 @@ Rules: ((:COMPOUND-RECOGNIZER BOOLEANP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION H-ID-USED)
         (:TYPE-PRESCRIPTION P384-VALID-POINT-P))
 Hint-events: ((:USE H-INSTALLATION-PRECONDITIONS))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.02 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  11026
 R9-INSTALL
 Goal'
@@ -858,7 +858,7 @@ Hint-events: ((:USE R-REAL-PROJECTIONS)
               (:USE R9-ENTERED)
               (:USE R9-INSTALL)
               (:USE R9-KE3))
-Time:  0.14 seconds (prove: 0.14, print: 0.00, other: 0.00)
+Time:  0.17 seconds (prove: 0.17, print: 0.00, other: 0.00)
 Prover steps counted:  86888
 R9-CHECKED-FACTOR
 
@@ -1021,7 +1021,7 @@ Rules: ((:DEFINITION G9-FACTOR-ROLES)
         (:TYPE-PRESCRIPTION R9-PROFILE-EVIDENCE))
 Hint-events: ((:USE R9-FACTOR-BOUNDARY)
               (:USE R9-PROJECTED))
-Time:  0.04 seconds (prove: 0.04, print: 0.00, other: 0.00)
+Time:  0.05 seconds (prove: 0.05, print: 0.00, other: 0.00)
 Prover steps counted:  36150
 R9-COMPLETE-RECEIPT
 Goal'
@@ -1033,7 +1033,7 @@ Rules: ((:DEFINITION H-PROVIDER)
         (:EXECUTABLE-COUNTERPART EQUAL)
         (:FAKE-RUNE-FOR-TYPE-SET NIL)
         (:TYPE-PRESCRIPTION H-T-MAP-P))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1293
 R9-CALL-BOUND
 Goal'
@@ -1092,7 +1092,7 @@ Hint-events: ((:USE H-READ-PROJECTIONS)
               (:USE R9-CALL-BOUND)
               (:USE R9-CHECKED-FACTOR)
               (:USE R9-ENTERED))
-Time:  0.04 seconds (prove: 0.04, print: 0.00, other: 0.00)
+Time:  0.05 seconds (prove: 0.04, print: 0.00, other: 0.00)
 Prover steps counted:  35936
 R9-COMPLETION-PROVENANCE
 Goal'
@@ -1143,10 +1143,10 @@ Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Summary
 Form:  (CERTIFY-BOOK "route-factor" ...)
 Rules: NIL
-Time:  1.79 seconds (prove: 0.80, print: 0.00, other: 0.99)
+Time:  2.09 seconds (prove: 0.89, print: 0.01, other: 1.19)
 Prover steps counted:  578381
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.79 seconds realtime, 1.79 seconds runtime
-; (739,412,096 bytes allocated).
+; 2.09 seconds realtime, 2.09 seconds runtime
+; (739,429,616 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 103323 Dec 13 13:23 route-factor.cert
+-rw-rw-r-- 1 peter peter 103323 Dec 13 18:22 route-factor.cert

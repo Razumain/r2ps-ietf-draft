@@ -316,7 +316,7 @@ Rules: ((:DEFINITION ATOM)
         (:TYPE-PRESCRIPTION OA-RESERVE)
         (:TYPE-PRESCRIPTION OA-UNUSED)
         (:TYPE-PRESCRIPTION SUBSETP-EQUAL))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  8867
 OA-INJECTION
 Goal'
@@ -393,7 +393,7 @@ Rules: ((:DEFINITION ATOM)
         (:TYPE-PRESCRIPTION OA-I)
         (:TYPE-PRESCRIPTION OA-RESERVE)
         (:TYPE-PRESCRIPTION OA-SUCCESS))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  6163
 OA-FIND-RESERVATION
 Goal'
@@ -450,10 +450,10 @@ OA-RETRANSMISSION
 Summary
 Form:  (CERTIFY-BOOK "opa-ledger" ...)
 Rules: NIL
-Time:  0.04 seconds (prove: 0.02, print: 0.00, other: 0.02)
+Time:  0.05 seconds (prove: 0.02, print: 0.00, other: 0.03)
 Prover steps counted:  27574
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.05 seconds realtime, 0.04 seconds runtime
-; (26,287,472 bytes allocated).
+; 0.05 seconds realtime, 0.05 seconds runtime
+; (26,289,600 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 5491 Dec 13 13:22 opa-ledger.cert
+-rw-rw-r-- 1 peter peter 5491 Dec 13 18:21 opa-ledger.cert

@@ -274,7 +274,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "u-service" ...)
 Rules: NIL
-Time:  0.97 seconds (prove: 0.00, print: 0.00, other: 0.97)
+Time:  0.98 seconds (prove: 0.00, print: 0.00, other: 0.98)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/lifecycle/u-service.lisp"
 
 Summary
@@ -359,7 +359,7 @@ Rules: ((:DEFINITION R-ALPHA)
         (:TYPE-PRESCRIPTION R-REAL)
         (:TYPE-PRESCRIPTION UL-ORDER)
         (:TYPE-PRESCRIPTION UL-ORIGIN))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  2354
 UL-EXTEND
 
@@ -404,7 +404,7 @@ Rules: ((:DEFINITION ALISTP)
         (:TYPE-PRESCRIPTION H-DECIDE)
         (:TYPE-PRESCRIPTION H-STAGE)
         (:TYPE-PRESCRIPTION R-ENTER))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  2935
 UL-PRE
 Goal'
@@ -470,10 +470,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "u-stutter" ...)
 Rules: NIL
-Time:  1.07 seconds (prove: 0.02, print: 0.00, other: 1.04)
+Time:  1.09 seconds (prove: 0.03, print: 0.00, other: 1.06)
 Prover steps counted:  8856
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.07 seconds realtime, 1.07 seconds runtime
-; (570,181,616 bytes allocated).
+; 1.09 seconds realtime, 1.09 seconds runtime
+; (570,008,880 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 106838 Dec 13 13:24 u-stutter.cert
+-rw-rw-r-- 1 peter peter 106838 Dec 13 18:22 u-stutter.cert

@@ -106,7 +106,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -118,7 +118,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -157,7 +157,7 @@ Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Summary
 Form:  ( INCLUDE-BOOK "witness" ...)
 Rules: NIL
-Time:  0.32 seconds (prove: 0.00, print: 0.00, other: 0.32)
+Time:  0.37 seconds (prove: 0.00, print: 0.00, other: 0.37)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/spike/witness.lisp"
 Goal'
 Goal''
@@ -183,7 +183,7 @@ Rules: ((:DEFINITION EQ)
         (:TYPE-PRESCRIPTION SP-RECEIVE)
         (:TYPE-PRESCRIPTION SP-WIRE-KID))
 Hint-events: ((:USE SP-WIRE-TO-RECEIVER))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  2772
 SP-WIRE-LOCAL-STEP
 Goal'
@@ -212,7 +212,7 @@ Rules: ((:DEFINITION EQ)
 Hint-events: ((:USE SP-WIRE-LOCAL-STEP)
               (:USE SP-WIRE-SINGLE-HEADER)
               (:USE SP-WIRE-TO-RECEIVER))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  2363
 SP-WIRE-COMMIT-SLICE
 
@@ -260,10 +260,10 @@ SP-WITNESS-SECRECY-SLICE
 Summary
 Form:  (CERTIFY-BOOK "end-to-end" ...)
 Rules: NIL
-Time:  0.35 seconds (prove: 0.01, print: 0.00, other: 0.34)
+Time:  0.41 seconds (prove: 0.02, print: 0.00, other: 0.39)
 Prover steps counted:  5254
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.35 seconds realtime, 0.35 seconds runtime
-; (169,987,776 bytes allocated).
+; 0.41 seconds realtime, 0.42 seconds runtime
+; (169,989,600 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 43780 Dec 13 13:23 end-to-end.cert
+-rw-rw-r-- 1 peter peter 43780 Dec 13 18:21 end-to-end.cert

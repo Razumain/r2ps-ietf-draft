@@ -252,7 +252,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION H-ACCOUNT-EFFECT)
         (:TYPE-PRESCRIPTION H-OPEN-NK)
         (:TYPE-PRESCRIPTION NK-N-TYPE))
-Time:  0.08 seconds (prove: 0.07, print: 0.00, other: 0.00)
+Time:  0.07 seconds (prove: 0.07, print: 0.00, other: 0.00)
 Prover steps counted:  55534
 H-NK-ACCOUNT-EFFECT
 Goal'
@@ -750,10 +750,10 @@ Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Summary
 Form:  (CERTIFY-BOOK "accounting" ...)
 Rules: NIL
-Time:  0.20 seconds (prove: 0.14, print: 0.00, other: 0.06)
+Time:  0.19 seconds (prove: 0.14, print: 0.00, other: 0.05)
 Prover steps counted:  77797
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.20 seconds realtime, 0.20 seconds runtime
-; (68,300,880 bytes allocated).
+; 0.19 seconds realtime, 0.19 seconds runtime
+; (68,362,640 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 7041 Dec 13 13:22 accounting.cert
+-rw-rw-r-- 1 peter peter 7041 Dec 13 18:21 accounting.cert

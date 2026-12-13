@@ -214,7 +214,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "gate" ...)
 Rules: NIL
-Time:  0.35 seconds (prove: 0.00, print: 0.00, other: 0.35)
+Time:  0.36 seconds (prove: 0.00, print: 0.00, other: 0.36)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/w46b/gate.lisp"
 
 Summary
@@ -334,10 +334,10 @@ RW-PROFILE-CHECK
 Summary
 Form:  (CERTIFY-BOOK "observations" ...)
 Rules: NIL
-Time:  0.43 seconds (prove: 0.00, print: 0.00, other: 0.43)
+Time:  0.45 seconds (prove: 0.00, print: 0.00, other: 0.45)
 Prover steps counted:  27
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.43 seconds realtime, 0.43 seconds runtime
-; (208,013,680 bytes allocated).
+; 0.45 seconds realtime, 0.45 seconds runtime
+; (207,997,088 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 55697 Dec 13 13:23 observations.cert
+-rw-rw-r-- 1 peter peter 55697 Dec 13 18:21 observations.cert

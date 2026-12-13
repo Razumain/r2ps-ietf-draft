@@ -1450,7 +1450,7 @@ Rules: ((:COMPOUND-RECOGNIZER BOOLEANP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION STR::TRUE-LISTP-OF-EXPLODE))
 Hint-events: ((:USE R-REAL-PROJECTIONS)
               (:USE RE-EARLY))
-Time:  5.30 seconds (prove: 5.28, print: 0.02, other: 0.00)
+Time:  5.29 seconds (prove: 5.27, print: 0.01, other: 0.00)
 Prover steps counted:  2413235
 WC-EARLY
 Goal'
@@ -1504,7 +1504,7 @@ Rules: ((:DEFINITION EQ)
         (:TYPE-PRESCRIPTION H-FINAL)
         (:TYPE-PRESCRIPTION UL-LAPSE)
         (:TYPE-PRESCRIPTION WC-SCOPE))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  1074
 WC-RX-CLASS
 Subgoal 4
@@ -1796,7 +1796,7 @@ Rules: ((:CONGRUENCE IFF-IMPLIES-EQUAL-NOT)
 Hint-events: ((:USE WC-ACTUAL-ROW)
               (:USE WC-RX-CLASS)
               (:USE WC-UNLOCK))
-Time:  0.18 seconds (prove: 0.18, print: 0.00, other: 0.00)
+Time:  0.17 seconds (prove: 0.17, print: 0.00, other: 0.00)
 Prover steps counted:  141148
 WC-PHYSICAL-STEP
 
@@ -1810,10 +1810,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "physical" ...)
 Rules: NIL
-Time:  6.70 seconds (prove: 5.53, print: 0.02, other: 1.16)
+Time:  6.69 seconds (prove: 5.52, print: 0.01, other: 1.16)
 Prover steps counted:  2607837
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 6.70 seconds realtime, 6.71 seconds runtime
-; (2,235,712,128 bytes allocated).
+; 6.69 seconds realtime, 6.69 seconds runtime
+; (2,235,743,648 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 106421 Dec 13 13:24 physical.cert
+-rw-rw-r-- 1 peter peter 106421 Dec 13 18:22 physical.cert

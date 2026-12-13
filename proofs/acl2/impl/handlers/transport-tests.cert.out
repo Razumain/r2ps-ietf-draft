@@ -289,7 +289,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "transport" ...)
 Rules: NIL
-Time:  0.84 seconds (prove: 0.00, print: 0.00, other: 0.84)
+Time:  0.83 seconds (prove: 0.00, print: 0.00, other: 0.83)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/handlers/transport.lisp"
 
 Summary
@@ -349,9 +349,9 @@ Time:  0.17 seconds (prove: 0.00, print: 0.00, other: 0.17)
 Summary
 Form:  (CERTIFY-BOOK "transport-tests" ...)
 Rules: NIL
-Time:  1.94 seconds (prove: 0.00, print: 0.00, other: 1.94)
+Time:  1.95 seconds (prove: 0.00, print: 0.00, other: 1.95)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.94 seconds realtime, 1.94 seconds runtime
-; (2,723,203,952 bytes allocated).
+; 1.95 seconds realtime, 1.95 seconds runtime
+; (2,723,178,944 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 88862 Dec 13 13:23 transport-tests.cert
+-rw-rw-r-- 1 peter peter 88862 Dec 13 18:21 transport-tests.cert

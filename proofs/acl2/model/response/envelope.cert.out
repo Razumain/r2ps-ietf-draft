@@ -453,7 +453,7 @@ Rules: ((:DEFINITION NATP)
         (:REWRITE CONS-EQUAL))
 Hint-events: ((:USE RA-HEADER-DETERMINES-MODE-AND-SESSION)
               (:USE RA-REBUILD))
-Time:  0.02 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  7866
 RA-SIGNED-BINDING
 Goal'
@@ -570,7 +570,7 @@ Rules: ((:DEFINITION HIDE)
         (:REWRITE NTH-0-CONS)
         (:REWRITE NTH-ADD1))
 Hint-events: ((:USE RA-PEER-REBUILD))
-Time:  0.34 seconds (prove: 0.34, print: 0.00, other: 0.00)
+Time:  0.35 seconds (prove: 0.35, print: 0.00, other: 0.00)
 Prover steps counted:  135630
 RA-SIGNED-ROUTING
 
@@ -584,10 +584,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "envelope" ...)
 Rules: NIL
-Time:  0.44 seconds (prove: 0.41, print: 0.00, other: 0.03)
+Time:  0.45 seconds (prove: 0.42, print: 0.00, other: 0.03)
 Prover steps counted:  238076
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.44 seconds realtime, 0.44 seconds runtime
-; (110,821,392 bytes allocated).
+; 0.45 seconds realtime, 0.45 seconds runtime
+; (110,823,872 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 7605 Dec 13 13:22 envelope.cert
+-rw-rw-r-- 1 peter peter 7605 Dec 13 18:21 envelope.cert

@@ -89,7 +89,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
-Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
+Time:  0.07 seconds (prove: 0.00, print: 0.00, other: 0.07)
  "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !> T
 ACL2 !>
@@ -233,10 +233,10 @@ T
 Summary
 Form:  (CERTIFY-BOOK "p384-field-prime" ...)
 Rules: NIL
-Time:  0.08 seconds (prove: 0.00, print: 0.00, other: 0.07)
+Time:  0.07 seconds (prove: 0.00, print: 0.00, other: 0.07)
 Prover steps counted:  230
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.08 seconds realtime, 0.08 seconds runtime
-; (53,381,104 bytes allocated).
+; 0.07 seconds realtime, 0.07 seconds runtime
+; (53,381,200 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 28803 Dec 13 13:22 p384-field-prime.cert
+-rw-rw-r-- 1 peter peter 28803 Dec 13 18:21 p384-field-prime.cert

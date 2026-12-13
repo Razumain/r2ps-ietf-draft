@@ -383,10 +383,10 @@ RA-EXACT-ORDER
 Summary
 Form:  (CERTIFY-BOOK "history" ...)
 Rules: NIL
-Time:  0.06 seconds (prove: 0.04, print: 0.00, other: 0.01)
+Time:  0.05 seconds (prove: 0.04, print: 0.00, other: 0.01)
 Prover steps counted:  36522
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.06 seconds realtime, 0.06 seconds runtime
-; (24,018,912 bytes allocated).
+; 0.05 seconds realtime, 0.05 seconds runtime
+; (24,018,800 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 3594 Dec 13 13:22 history.cert
+-rw-rw-r-- 1 peter peter 3594 Dec 13 18:21 history.cert

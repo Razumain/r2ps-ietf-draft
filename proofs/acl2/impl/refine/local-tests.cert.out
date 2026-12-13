@@ -383,13 +383,13 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "local-transfer" ...)
 Rules: NIL
-Time:  1.00 seconds (prove: 0.00, print: 0.00, other: 1.00)
+Time:  1.04 seconds (prove: 0.00, print: 0.00, other: 1.04)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/local-transfer.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "hd" ...)
 Rules: NIL
-Time:  0.51 seconds (prove: 0.00, print: 0.00, other: 0.51)
+Time:  0.53 seconds (prove: 0.00, print: 0.00, other: 0.53)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/hd.lisp"
 
 Summary
@@ -439,10 +439,10 @@ RX-BYTE-EXAMPLES
 Summary
 Form:  (CERTIFY-BOOK "local-tests" ...)
 Rules: NIL
-Time:  9.33 seconds (prove: 0.00, print: 0.00, other: 9.33)
+Time:  9.40 seconds (prove: 0.00, print: 0.00, other: 9.40)
 Prover steps counted:  28
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 9.33 seconds realtime, 9.32 seconds runtime
-; (18,438,550,768 bytes allocated).
+; 9.40 seconds realtime, 9.40 seconds runtime
+; (18,438,468,352 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 139949 Dec 13 13:24 local-tests.cert
+-rw-rw-r-- 1 peter peter 139949 Dec 13 18:22 local-tests.cert

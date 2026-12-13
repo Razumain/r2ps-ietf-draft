@@ -197,7 +197,7 @@ Rules: ((:DEFINITION ACL2-COUNT)
         (:TYPE-PRESCRIPTION ATOM-LISTP)
         (:TYPE-PRESCRIPTION CHARACTER-LISTP)
         (:TYPE-PRESCRIPTION EQLABLE-LISTP))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  3648
 R2PS-BASE64URL-FROM-PADDED
 Subgoal *1/5
@@ -336,7 +336,7 @@ Rules: ((:DEFINITION ATOM)
         (:REWRITE R2PS-BASE64URL-SWAP-INVOLUTION)
         (:TYPE-PRESCRIPTION STR::BASE64-ENCODE-LIST)
         (:TYPE-PRESCRIPTION R2PS-BASE64URL-FROM-PADDED))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  3433
 R2PS-BASE64URL-REPADS-ENCODED-CHARS
 
@@ -451,17 +451,17 @@ R2PS-BASE64URL-ACCEPTED-IS-CANONICAL
 Summary
 Form:  ( INCLUDE-BOOK "base64url" ...)
 Rules: NIL
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 
 
 
 Summary
 Form:  (CERTIFY-BOOK "base64url" ...)
 Rules: NIL
-Time:  0.20 seconds (prove: 0.02, print: 0.00, other: 0.18)
+Time:  0.22 seconds (prove: 0.03, print: 0.00, other: 0.20)
 Prover steps counted:  16727
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.20 seconds realtime, 0.20 seconds runtime
-; (117,602,080 bytes allocated).
+; 0.22 seconds realtime, 0.22 seconds runtime
+; (117,593,264 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 17533 Dec 13 13:22 base64url.cert
+-rw-rw-r-- 1 peter peter 17533 Dec 13 18:21 base64url.cert

@@ -288,4 +288,4 @@ Prover steps counted:  9837
 ; 0.01 seconds realtime, 0.01 seconds runtime
 ; (10,027,520 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 1560 Dec 13 13:22 opa-cardinality.cert
+-rw-rw-r-- 1 peter peter 1560 Dec 13 18:21 opa-cardinality.cert

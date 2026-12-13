@@ -274,7 +274,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "events" ...)
 Rules: NIL
-Time:  1.04 seconds (prove: 0.00, print: 0.00, other: 1.04)
+Time:  1.06 seconds (prove: 0.00, print: 0.00, other: 1.06)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/reopen/events.lisp"
 
 Summary
@@ -911,7 +911,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION UL-USED))
 Hint-events: ((:USE WC-FINAL-STEP)
               (:USE WC-RESERVE-STEP))
-Time:  3.19 seconds (prove: 3.18, print: 0.01, other: 0.00)
+Time:  3.19 seconds (prove: 3.19, print: 0.00, other: 0.00)
 Prover steps counted:  1800893
 WC-ENABLED
 
@@ -925,10 +925,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "order" ...)
 Rules: NIL
-Time:  4.44 seconds (prove: 3.29, print: 0.01, other: 1.14)
+Time:  4.46 seconds (prove: 3.30, print: 0.00, other: 1.16)
 Prover steps counted:  1862815
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 4.44 seconds realtime, 4.44 seconds runtime
-; (1,149,874,912 bytes allocated).
+; 4.46 seconds realtime, 4.46 seconds runtime
+; (1,149,862,720 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 107992 Dec 13 13:24 order.cert
+-rw-rw-r-- 1 peter peter 107992 Dec 13 18:22 order.cert

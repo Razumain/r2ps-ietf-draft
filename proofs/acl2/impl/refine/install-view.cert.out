@@ -570,7 +570,7 @@ Rules: ((:DEFINITION H-UPDATE)
         (:TYPE-PRESCRIPTION R7-SHAPE))
 Hint-events: ((:USE R7-CONDITIONS)
               (:USE R7-INSTALL-FACTS))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  2059
 R7-CUT-SHAPE
 
@@ -615,6 +615,6 @@ Time:  1.12 seconds (prove: 0.13, print: 0.00, other: 0.99)
 Prover steps counted:  54516
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 1.12 seconds realtime, 1.12 seconds runtime
-; (544,085,248 bytes allocated).
+; (544,054,368 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 99900 Dec 13 13:23 install-view.cert
+-rw-rw-r-- 1 peter peter 99900 Dec 13 18:21 install-view.cert

@@ -141,7 +141,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "curve-negation" ...)
 Rules: NIL
-Time:  0.52 seconds (prove: 0.00, print: 0.00, other: 0.52)
+Time:  0.50 seconds (prove: 0.00, print: 0.00, other: 0.50)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/curve-negation.lisp"
 Goal'
 
@@ -247,10 +247,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "outer-vertical" ...)
 Rules: NIL
-Time:  0.54 seconds (prove: 0.01, print: 0.00, other: 0.53)
+Time:  0.52 seconds (prove: 0.01, print: 0.00, other: 0.51)
 Prover steps counted:  6266
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.55 seconds realtime, 0.54 seconds runtime
-; (289,996,128 bytes allocated).
+; 0.52 seconds realtime, 0.52 seconds runtime
+; (289,995,280 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 51599 Dec 13 13:22 outer-vertical.cert
+-rw-rw-r-- 1 peter peter 51599 Dec 13 18:21 outer-vertical.cert

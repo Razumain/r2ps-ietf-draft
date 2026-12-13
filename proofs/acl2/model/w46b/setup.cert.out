@@ -214,7 +214,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "witness" ...)
 Rules: NIL
-Time:  0.36 seconds (prove: 0.00, print: 0.00, other: 0.36)
+Time:  0.38 seconds (prove: 0.00, print: 0.00, other: 0.38)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/w46b/witness.lisp"
 
 Summary
@@ -337,9 +337,9 @@ FW-UNCHANGED
 Summary
 Form:  (CERTIFY-BOOK "setup" ...)
 Rules: NIL
-Time:  0.42 seconds (prove: 0.00, print: 0.00, other: 0.42)
+Time:  0.44 seconds (prove: 0.00, print: 0.00, other: 0.44)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.42 seconds realtime, 0.42 seconds runtime
-; (207,251,968 bytes allocated).
+; 0.44 seconds realtime, 0.44 seconds runtime
+; (207,236,976 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 53639 Dec 13 13:23 setup.cert
+-rw-rw-r-- 1 peter peter 53639 Dec 13 18:21 setup.cert

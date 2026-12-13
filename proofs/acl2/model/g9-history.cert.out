@@ -141,7 +141,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "g9-witness" ...)
 Rules: NIL
-Time:  0.37 seconds (prove: 0.00, print: 0.00, other: 0.37)
+Time:  0.39 seconds (prove: 0.00, print: 0.00, other: 0.39)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/g9-witness.lisp"
 
 Summary
@@ -239,10 +239,10 @@ G9-SNAPSHOT-WITNESS
 Summary
 Form:  (CERTIFY-BOOK "g9-history" ...)
 Rules: NIL
-Time:  0.40 seconds (prove: 0.02, print: 0.00, other: 0.39)
+Time:  0.43 seconds (prove: 0.02, print: 0.00, other: 0.41)
 Prover steps counted:  3725
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.40 seconds realtime, 0.40 seconds runtime
-; (167,233,888 bytes allocated).
+; 0.43 seconds realtime, 0.43 seconds runtime
+; (167,234,272 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 43724 Dec 13 13:23 g9-history.cert
+-rw-rw-r-- 1 peter peter 43724 Dec 13 18:21 g9-history.cert

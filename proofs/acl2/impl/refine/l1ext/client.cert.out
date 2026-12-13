@@ -214,7 +214,7 @@ Rules: ((:DEFINITION IFIX)
         (:FAKE-RUNE-FOR-TYPE-SET NIL)
         (:REWRITE COMMUTATIVITY-OF-+))
 Hint-events: ((:USE RX-NOT-HALF))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  1062
 RX-STAMP-INJECTIVE
 
@@ -283,7 +283,7 @@ Hint-events: ((:USE RX-FIXED-CURVE)
               (:USE RX-SERVICE-STRING)
               (:USE WP-ALPHA-FIELDS)
               (:USE WP-ALPHA-PAYLOAD))
-Time:  0.12 seconds (prove: 0.11, print: 0.00, other: 0.00)
+Time:  0.11 seconds (prove: 0.11, print: 0.00, other: 0.00)
 Prover steps counted:  20669
 RX-WIRE-TYPED
 Goal'
@@ -465,17 +465,17 @@ RX-G4A-BYTES
 Summary
 Form:  ( INCLUDE-BOOK "client" ...)
 Rules: NIL
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 
 
 
 Summary
 Form:  (CERTIFY-BOOK "client" ...)
 Rules: NIL
-Time:  2.45 seconds (prove: 0.72, print: 0.00, other: 1.73)
+Time:  2.46 seconds (prove: 0.72, print: 0.00, other: 1.74)
 Prover steps counted:  260840
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 2.45 seconds realtime, 2.45 seconds runtime
-; (1,573,520,848 bytes allocated).
+; 2.46 seconds realtime, 2.46 seconds runtime
+; (1,573,418,048 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 104919 Dec 13 13:23 client.cert
+-rw-rw-r-- 1 peter peter 104919 Dec 13 18:22 client.cert

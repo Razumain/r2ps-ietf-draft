@@ -274,7 +274,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "u-single" ...)
 Rules: NIL
-Time:  1.04 seconds (prove: 0.00, print: 0.00, other: 1.04)
+Time:  1.08 seconds (prove: 0.00, print: 0.00, other: 1.08)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/lifecycle/u-single.lisp"
 
 Summary
@@ -388,10 +388,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "nk-single" ...)
 Rules: NIL
-Time:  1.08 seconds (prove: 0.02, print: 0.00, other: 1.06)
+Time:  1.12 seconds (prove: 0.03, print: 0.00, other: 1.10)
 Prover steps counted:  8825
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.08 seconds realtime, 1.08 seconds runtime
-; (537,928,560 bytes allocated).
+; 1.12 seconds realtime, 1.12 seconds runtime
+; (537,967,616 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 101705 Dec 13 13:23 nk-single.cert
+-rw-rw-r-- 1 peter peter 101705 Dec 13 18:22 nk-single.cert

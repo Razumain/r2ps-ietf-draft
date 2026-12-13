@@ -344,7 +344,7 @@ Rules: ((:DEFINITION EC-REQUEST)
         (:REWRITE CDR-CONS)
         (:REWRITE EC-PRIVATE-CHECK)
         (:TYPE-PRESCRIPTION TX-REQUEST))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1349
 EC-FRAME-REQUEST
 Subgoal *1/2
@@ -442,10 +442,10 @@ EC-FRAME-FLOW
 Summary
 Form:  (CERTIFY-BOOK "annotate" ...)
 Rules: NIL
-Time:  0.57 seconds (prove: 0.11, print: 0.00, other: 0.45)
+Time:  0.56 seconds (prove: 0.11, print: 0.00, other: 0.45)
 Prover steps counted:  85194
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.57 seconds realtime, 0.57 seconds runtime
-; (287,574,944 bytes allocated).
+; 0.56 seconds realtime, 0.56 seconds runtime
+; (287,608,656 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 63064 Dec 13 13:23 annotate.cert
+-rw-rw-r-- 1 peter peter 63064 Dec 13 18:21 annotate.cert

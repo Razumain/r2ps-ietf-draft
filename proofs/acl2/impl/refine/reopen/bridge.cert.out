@@ -274,7 +274,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "snapshot" ...)
 Rules: NIL
-Time:  1.23 seconds (prove: 0.00, print: 0.00, other: 1.23)
+Time:  1.24 seconds (prove: 0.00, print: 0.00, other: 1.23)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/reopen/snapshot.lisp"
 
 Summary
@@ -417,6 +417,6 @@ Time:  1.32 seconds (prove: 0.05, print: 0.00, other: 1.27)
 Prover steps counted:  40041
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 1.32 seconds realtime, 1.32 seconds runtime
-; (596,742,816 bytes allocated).
+; (596,721,488 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 109617 Dec 13 13:24 bridge.cert
+-rw-rw-r-- 1 peter peter 109617 Dec 13 18:22 bridge.cert

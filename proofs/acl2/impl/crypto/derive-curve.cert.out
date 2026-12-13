@@ -305,7 +305,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../../attachments/pkg5/hash-to-curve" ...)
 Rules: NIL
-Time:  0.66 seconds (prove: 0.00, print: 0.00, other: 0.66)
+Time:  0.62 seconds (prove: 0.00, print: 0.00, other: 0.62)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg5/hash-to-curve.lisp"
 
 Summary
@@ -350,7 +350,7 @@ IO-PAIRS-LENIENCE-TABLE
 Summary
 Form:  ( PROGN (PUSH-IO-PAIRS-LENIENCE DM::PRIMEP) ...)
 Rules: NIL
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Prover steps counted:  291
 IO-PAIRS-LENIENCE-TABLE
 
@@ -629,17 +629,17 @@ CI-D-H2C-INSTANCE
 Summary
 Form:  ( INCLUDE-BOOK "derive-curve" ...)
 Rules: NIL
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 
 
 
 Summary
 Form:  (CERTIFY-BOOK "derive-curve" ...)
 Rules: NIL
-Time:  0.72 seconds (prove: 0.02, print: 0.00, other: 0.71)
+Time:  0.68 seconds (prove: 0.01, print: 0.00, other: 0.67)
 Prover steps counted:  2845
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.72 seconds realtime, 0.72 seconds runtime
-; (339,272,928 bytes allocated).
+; 0.68 seconds realtime, 0.68 seconds runtime
+; (339,281,568 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 63099 Dec 13 13:22 derive-curve.cert
+-rw-rw-r-- 1 peter peter 63099 Dec 13 18:21 derive-curve.cert

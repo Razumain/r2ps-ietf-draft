@@ -146,3 +146,34 @@ The same tree was certified first on the trial branch `integrate/w19`, with the 
   - `lean/games`: `lake build` succeeded and `audit.py` passed over 30 theorems.
 - **Receipts.** In `report/certification/receipts-2026-12-13-w19/`. Host logs are under `/home/peter/receipts/w19-final-2026-12-13/`.
 - **Scope.** This entry certifies the books and Lean projects, and it records W1.9 as the approved statement baseline for symbolic proofs. The W2.6 protocol freeze is not settled. Decisions 18, 22 and 23 remain pending with Stefan. Nothing was pushed.
+
+### 5.7 W1.9 statement fixes and symbolic Packages A and C (2026-12-13)
+
+Peter approved this merge directly in Claude's session on 2026-12-13 ("Yes, merge"). `formal-proof` was fast-forwarded from `63c2c93` to `3ec7e12`, which adds three `--no-ff` merges:
+- `integrate/w19fix` at `67e6de0`: the W1.9 statement fixes (1) to (3) under the relayed decision in `report/decisions/2026-12-13-peter-review.md`. Fixes (1) and (2) are `claude/w19-g5o-unlock` `09c8ab8` (G5o ownership and PI-O1 unlock). Fix (3) is `codex/w19-binding` `37696a4` (G2, G8 and G9 binding).
+- `codex/sym-c` at `c191bae`: Package C by `codex-p-verify-work`, covering symbolic G3s, G3f, G4 and G6a. It adds 11 books in `acl2/model/sym-c/` and the `PackageC` namespace in `Privacy.lean`.
+- `codex/sym-a` at `18f6b23`: Package A by `codex-helper-1`, covering G5o and G7. It adds 25 books in `acl2/model/sym-a/`, including the run-sensitive L1 store (`ga-store`, `ga-step` and `ga-exec`), and extends `G5.lean`.
+
+The only conflict was in `REUSE.md`, where both packages had added an entry. Both entries were kept. `gemini-helper` reviewed each piece independently through Agent Relay, Claude rechecked each one in a clean clone, and every finding was fixed and rechecked. The same tree was certified first on the trial branch `integrate/sym-ac`, with the same result.
+
+- **ACL2.** All generated artifacts were deleted first.
+  - 553 of 553 books, exit 0, no certificate missing.
+  - 122 s wall with `cert.pl -j 16`. The slowest book took 28.92 s (`acl2/impl/refine/l1ext/tests`), and none went over 60 s.
+  - No `skip-proofs`, `defaxiom` or `defttag`.
+  - `acl2/MANIFEST.sha256` has 1,114 lines. Compared with entry 5.6, it adds 72 digests for the 36 new books. No earlier source or certificate digest changed. The committed `.cert.out` logs differ only in timings.
+  - No committed certificate contains a worktree path.
+- **Trace export.** A fresh `model/ec/export.sh` run produced 103 traces. They are byte-identical to `report/event-coverage/traces` and `lean/statements/replay11/data/traces`.
+- **Lean.** All projects use only subsets of `propext`, `Classical.choice` and `Quot.sound`, with no `sorry`.
+  - `lean/computational`: 37 theorems audited, and `audit.py` passed.
+  - `lean/spike-dylean`: 98 declarations audited.
+  - `lean/statements`: 224 declarations audited, 165 theorems and 59 definitions.
+  - `check_w19.py` passed against GOALS blob `f4ac9c2`. The index (`0b535fa9…67429`), the listing (`1ccec355…6d108`) and the 178 case keys are unchanged, and the audit digest is `10abc5ee…ffb1`.
+  - The replay outputs and audit logs are byte-identical to the certification files: v1.1 103/0/0 (branch checks 7/84/12) and v1 62/40/1.
+  - `lean/games`: `lake build` succeeded and `audit.py` passed over 30 theorems.
+- **Receipts.** In `report/certification/receipts-2026-12-13-sym-ac/`. Host logs are under `/home/peter/receipts/symac-canonical-2026-12-13/`.
+- **Scope.** This entry certifies symbolic results only. The open obligations recorded in the package reports remain open:
+  - Package A: the cross-language adapter, provider binding, the stateless variant, and arbitrary handler histories.
+  - Package C: the projection and deduction correspondence, the PI-8 producers, and joint reachability.
+  - Concurrency beyond 30A.
+  
+  G3p, G5p, quantitative G5f and G6b stay deferred as computational extensions. Package B (G1, G2, G8 and G9) is not included. The W2.6 protocol freeze is not settled, and decisions 18, 22 and 23 remain pending with Stefan. Nothing was pushed.

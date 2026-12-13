@@ -238,7 +238,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "route-path" ...)
 Rules: NIL
-Time:  0.96 seconds (prove: 0.00, print: 0.00, other: 0.96)
+Time:  0.85 seconds (prove: 0.00, print: 0.00, other: 0.85)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/route-path.lisp"
 
 Summary
@@ -365,7 +365,7 @@ Hint-events: ((:USE CX-INFO-RECOVER)
               (:USE R8-AGREEMENT)
               (:USE R8-WP-BINDING)
               (:USE R9-OPENED))
-Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  10733
 R8-REQUEST-BINDING
 Goal'
@@ -427,10 +427,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "context-binding" ...)
 Rules: NIL
-Time:  1.03 seconds (prove: 0.06, print: 0.00, other: 0.97)
+Time:  0.92 seconds (prove: 0.05, print: 0.00, other: 0.87)
 Prover steps counted:  30151
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.03 seconds realtime, 1.04 seconds runtime
-; (517,670,432 bytes allocated).
+; 0.92 seconds realtime, 0.92 seconds runtime
+; (517,626,864 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 95968 Dec 13 13:23 context-binding.cert
+-rw-rw-r-- 1 peter peter 95968 Dec 13 18:21 context-binding.cert

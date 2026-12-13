@@ -96,7 +96,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -141,7 +141,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "profile" ...)
 Rules: NIL
-Time:  0.36 seconds (prove: 0.00, print: 0.00, other: 0.36)
+Time:  0.34 seconds (prove: 0.00, print: 0.00, other: 0.34)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/w46b/profile.lisp"
 
 Summary
@@ -187,7 +187,7 @@ Hint-events: ((:USE FI-ACCEPT-STEP)
               (:USE MI-FI-SHAPES)
               (:USE SP-ACCEPT-VERIFIED)
               (:USE SP-UNFORGEABLE))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1500
 FP-SENDER
 Goal'
@@ -226,7 +226,7 @@ Hint-events: ((:USE FI-ACCEPT-STEP)
               (:USE FP-SENDER)
               (:USE SP-ACCEPT-VERIFIED)
               (:USE SP-FIND-EXACT))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1783
 FP-SELECTED
 
@@ -518,10 +518,10 @@ FP-G1B-FIDO2-MANAGED
 Summary
 Form:  (CERTIFY-BOOK "agreement" ...)
 Rules: NIL
-Time:  0.42 seconds (prove: 0.04, print: 0.00, other: 0.39)
+Time:  0.39 seconds (prove: 0.04, print: 0.00, other: 0.36)
 Prover steps counted:  12994
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.42 seconds realtime, 0.42 seconds runtime
-; (205,350,320 bytes allocated).
+; 0.39 seconds realtime, 0.39 seconds runtime
+; (205,358,656 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 49589 Dec 13 13:23 agreement.cert
+-rw-rw-r-- 1 peter peter 49589 Dec 13 18:21 agreement.cert

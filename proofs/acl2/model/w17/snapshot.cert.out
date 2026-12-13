@@ -131,7 +131,7 @@ Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Summary
 Form:  ( INCLUDE-BOOK "../dy-rules" ...)
 Rules: NIL
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/dy-rules.lisp"
 
 Summary
@@ -204,10 +204,10 @@ W17-G6B
 Summary
 Form:  (CERTIFY-BOOK "snapshot" ...)
 Rules: NIL
-Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
 Prover steps counted:  197
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.04 seconds realtime, 0.04 seconds runtime
-; (20,666,384 bytes allocated).
+; 0.03 seconds realtime, 0.03 seconds runtime
+; (20,666,416 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 7571 Dec 13 13:23 snapshot.cert
+-rw-rw-r-- 1 peter peter 7571 Dec 13 18:21 snapshot.cert

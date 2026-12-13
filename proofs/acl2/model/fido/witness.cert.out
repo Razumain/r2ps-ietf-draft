@@ -128,7 +128,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -161,7 +161,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "server" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/fido/server.lisp"
 
 Summary
@@ -173,7 +173,7 @@ Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Summary
 Form:  ( INCLUDE-BOOK "../../spike/end-to-end" ...)
 Rules: NIL
-Time:  0.37 seconds (prove: 0.00, print: 0.00, other: 0.37)
+Time:  0.34 seconds (prove: 0.00, print: 0.00, other: 0.34)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/spike/end-to-end.lisp"
 
 Summary
@@ -322,10 +322,10 @@ FI-OPAQUE-COMPATIBILITY
 Summary
 Form:  (CERTIFY-BOOK "witness" ...)
 Rules: NIL
-Time:  0.44 seconds (prove: 0.00, print: 0.00, other: 0.44)
+Time:  0.39 seconds (prove: 0.00, print: 0.00, other: 0.39)
 Prover steps counted:  183
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.44 seconds realtime, 0.44 seconds runtime
-; (182,650,192 bytes allocated).
+; 0.39 seconds realtime, 0.39 seconds runtime
+; (182,644,032 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 50572 Dec 13 13:23 witness.cert
+-rw-rw-r-- 1 peter peter 50572 Dec 13 18:21 witness.cert

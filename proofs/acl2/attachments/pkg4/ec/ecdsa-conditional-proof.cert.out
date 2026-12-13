@@ -91,7 +91,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
-Time:  0.06 seconds (prove: 0.00, print: 0.00, other: 0.06)
+Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
  "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !>
 Summary
@@ -135,7 +135,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -198,7 +198,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "ecdsa-scalar-proof" ...)
 Rules: NIL
-Time:  0.61 seconds (prove: 0.00, print: 0.00, other: 0.61)
+Time:  0.55 seconds (prove: 0.00, print: 0.00, other: 0.55)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdsa-scalar-proof.lisp"
 
 Summary
@@ -278,7 +278,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION R2PS-EC-FINITE-P)
         (:TYPE-PRESCRIPTION RATIONALP-OF-MOD))
 Hint-events: ((:USE R2PS-ECDSA-SIGNING-SCALAR-EQUATION))
-Time:  0.16 seconds (prove: 0.16, print: 0.00, other: 0.00)
+Time:  0.13 seconds (prove: 0.13, print: 0.00, other: 0.00)
 Prover steps counted:  24559
 (:DEFTHMD R2PS-ECDSA-SCALAR-OF-SIGN-WITH-K)
 Goal'
@@ -390,10 +390,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "ecdsa-conditional-proof" ...)
 Rules: NIL
-Time:  0.82 seconds (prove: 0.19, print: 0.00, other: 0.63)
+Time:  0.73 seconds (prove: 0.17, print: 0.00, other: 0.56)
 Prover steps counted:  35065
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.82 seconds realtime, 0.82 seconds runtime
-; (329,124,464 bytes allocated).
+; 0.73 seconds realtime, 0.73 seconds runtime
+; (329,098,288 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 53883 Dec 13 13:23 ecdsa-conditional-proof.cert
+-rw-rw-r-- 1 peter peter 53883 Dec 13 18:21 ecdsa-conditional-proof.cert

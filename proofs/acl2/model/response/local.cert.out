@@ -99,7 +99,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "trace" ...)
 Rules: NIL
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/response/trace.lisp"
 
 Summary
@@ -200,7 +200,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION RA-SIGNED-P)
         (:TYPE-PRESCRIPTION RA-WIRE-PEER))
 Hint-events: ((:USE RA-OPEN-EVIDENCE))
-Time:  0.22 seconds (prove: 0.22, print: 0.00, other: 0.00)
+Time:  0.21 seconds (prove: 0.21, print: 0.00, other: 0.00)
 Prover steps counted:  156657
 RA-CLIENT-EVIDENCE
 Goal'
@@ -365,10 +365,10 @@ RA-ACCEPTED-ERROR
 Summary
 Form:  (CERTIFY-BOOK "local" ...)
 Rules: NIL
-Time:  0.33 seconds (prove: 0.31, print: 0.00, other: 0.02)
+Time:  0.32 seconds (prove: 0.31, print: 0.00, other: 0.02)
 Prover steps counted:  212249
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.33 seconds realtime, 0.33 seconds runtime
-; (75,423,504 bytes allocated).
+; 0.32 seconds realtime, 0.32 seconds runtime
+; (75,419,104 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 5500 Dec 13 13:22 local.cert
+-rw-rw-r-- 1 peter peter 5500 Dec 13 18:21 local.cert

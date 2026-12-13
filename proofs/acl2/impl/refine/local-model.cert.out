@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "cut" ...)
 Rules: NIL
-Time:  1.06 seconds (prove: 0.00, print: 0.00, other: 1.06)
+Time:  0.96 seconds (prove: 0.00, print: 0.00, other: 0.96)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/cut.lisp"
 
 Summary
@@ -559,10 +559,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "local-model" ...)
 Rules: NIL
-Time:  1.35 seconds (prove: 0.27, print: 0.00, other: 1.08)
+Time:  1.25 seconds (prove: 0.26, print: 0.00, other: 0.99)
 Prover steps counted:  270676
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.35 seconds realtime, 1.35 seconds runtime
-; (590,326,144 bytes allocated).
+; 1.25 seconds realtime, 1.25 seconds runtime
+; (590,232,816 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 104868 Dec 13 13:23 local-model.cert
+-rw-rw-r-- 1 peter peter 104868 Dec 13 18:22 local-model.cert

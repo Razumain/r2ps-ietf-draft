@@ -298,7 +298,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "generator-annihilation" ...)
 Rules: NIL
-Time:  0.54 seconds (prove: 0.00, print: 0.00, other: 0.53)
+Time:  0.52 seconds (prove: 0.00, print: 0.00, other: 0.52)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/generator-annihilation.lisp"
 
 Summary
@@ -316,7 +316,7 @@ Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/arithmetic-light/mod" ...)
 Rules: NIL
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 "/home/peter/acl2/books/kestrel/arithmetic-light/mod.lisp"
 
 Summary
@@ -421,7 +421,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION R2PS-EC-ORDER-POSP))
 Hint-events: ((:USE R2PS-EC-GENERATOR-ANNIHILATED-BY-ORDER)
               (:USE R2PS-EC-MUL-COMPOSE-UNDER-ASSOCIATIVITY))
-Time:  0.96 seconds (prove: 0.96, print: 0.00, other: 0.00)
+Time:  0.95 seconds (prove: 0.95, print: 0.00, other: 0.00)
 Prover steps counted:  427
 (:DEFTHMD R2PS-EC-GENERATOR-MUL-MULTIPLE-OF-ORDER-UNDER-ASSOCIATIVITY)
 Goal'
@@ -513,10 +513,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "scalar-periodicity" ...)
 Rules: NIL
-Time:  1.55 seconds (prove: 0.98, print: 0.00, other: 0.57)
+Time:  1.53 seconds (prove: 0.97, print: 0.00, other: 0.56)
 Prover steps counted:  5181
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.55 seconds realtime, 1.55 seconds runtime
-; (1,925,566,000 bytes allocated).
+; 1.53 seconds realtime, 1.53 seconds runtime
+; (1,925,482,016 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 51468 Dec 13 13:22 scalar-periodicity.cert
+-rw-rw-r-- 1 peter peter 51468 Dec 13 18:21 scalar-periodicity.cert

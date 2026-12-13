@@ -302,10 +302,10 @@ R7-MODEL-WRITE
 Summary
 Form:  (CERTIFY-BOOK "install" ...)
 Rules: NIL
-Time:  0.09 seconds (prove: 0.06, print: 0.00, other: 0.03)
+Time:  0.10 seconds (prove: 0.07, print: 0.00, other: 0.03)
 Prover steps counted:  100264
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.09 seconds realtime, 0.09 seconds runtime
-; (35,150,448 bytes allocated).
+; 0.10 seconds realtime, 0.10 seconds runtime
+; (35,150,608 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 5087 Dec 13 13:23 install.cert
+-rw-rw-r-- 1 peter peter 5087 Dec 13 18:21 install.cert

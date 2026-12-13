@@ -99,7 +99,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "observations" ...)
 Rules: NIL
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/spike/observations.lisp"
 
 Summary
@@ -247,7 +247,7 @@ Rules: ((:DEFINITION ATOM)
         (:REWRITE SP-MEMBER-APPEND)
         (:TYPE-PRESCRIPTION MEMBER-EQUAL)
         (:TYPE-PRESCRIPTION SP-VIEWS))
-Time:  0.03 seconds (prove: 0.03, print: 0.00, other: 0.00)
+Time:  0.04 seconds (prove: 0.04, print: 0.00, other: 0.00)
 Prover steps counted:  60824
 SP-NO-ABILITY
 Subgoal *1/2
@@ -402,7 +402,7 @@ Rules: ((:DEFINITION ATOM)
         (:REWRITE SP-MEMBER-APPEND)
         (:TYPE-PRESCRIPTION MEMBER-EQUAL)
         (:TYPE-PRESCRIPTION SP-FIND))
-Time:  0.25 seconds (prove: 0.25, print: 0.00, other: 0.00)
+Time:  0.28 seconds (prove: 0.28, print: 0.00, other: 0.00)
 Prover steps counted:  562846
 SP-SIGNATURE-SOURCE
 Goal'
@@ -448,10 +448,10 @@ SP-ORIGIN
 Summary
 Form:  (CERTIFY-BOOK "origin" ...)
 Rules: NIL
-Time:  0.30 seconds (prove: 0.29, print: 0.00, other: 0.02)
+Time:  0.35 seconds (prove: 0.33, print: 0.00, other: 0.02)
 Prover steps counted:  626332
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.30 seconds realtime, 0.30 seconds runtime
-; (74,569,184 bytes allocated).
+; 0.35 seconds realtime, 0.35 seconds runtime
+; (74,571,456 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 3755 Dec 13 13:22 origin.cert
+-rw-rw-r-- 1 peter peter 3755 Dec 13 18:21 origin.cert

@@ -1121,10 +1121,10 @@ H-SETTLED
 Summary
 Form:  (CERTIFY-BOOK "effects" ...)
 Rules: NIL
-Time:  1.11 seconds (prove: 0.18, print: 0.00, other: 0.92)
+Time:  1.10 seconds (prove: 0.18, print: 0.00, other: 0.92)
 Prover steps counted:  235034
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.11 seconds realtime, 1.11 seconds runtime
-; (542,922,448 bytes allocated).
+; 1.10 seconds realtime, 1.11 seconds runtime
+; (542,870,544 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 95170 Dec 13 13:23 effects.cert
+-rw-rw-r-- 1 peter peter 95170 Dec 13 18:21 effects.cert

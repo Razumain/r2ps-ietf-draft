@@ -204,10 +204,10 @@ FI-AGREEMENT-BOUND
 Summary
 Form:  (CERTIFY-BOOK "evidence" ...)
 Rules: NIL
-Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.05 seconds (prove: 0.01, print: 0.00, other: 0.04)
 Prover steps counted:  3207
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.04 seconds realtime, 0.04 seconds runtime
-; (22,098,128 bytes allocated).
+; 0.05 seconds realtime, 0.05 seconds runtime
+; (22,100,912 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 5950 Dec 13 13:22 evidence.cert
+-rw-rw-r-- 1 peter peter 5950 Dec 13 18:21 evidence.cert

@@ -254,7 +254,7 @@ Rules: ((:DEFINITION EQ)
         (:REWRITE CDR-CONS)
         (:REWRITE NTH-ADD1)
         (:TYPE-PRESCRIPTION R5-CONFORM))
-Time:  0.10 seconds (prove: 0.10, print: 0.00, other: 0.00)
+Time:  0.09 seconds (prove: 0.09, print: 0.00, other: 0.00)
 Prover steps counted:  75272
 WO-POLICY
 
@@ -324,7 +324,7 @@ Hint-events: ((:USE H-ACCOUNT-SUCCESS-ONCE)
               (:USE WO-LEDGER)
               (:USE WO-POLICY)
               (:USE WO-PROTOCOL))
-Time:  0.10 seconds (prove: 0.10, print: 0.00, other: 0.00)
+Time:  0.10 seconds (prove: 0.09, print: 0.00, other: 0.00)
 Prover steps counted:  103928
 WO-SETTLEMENT
 Goal'
@@ -401,10 +401,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "oa-step" ...)
 Rules: NIL
-Time:  0.26 seconds (prove: 0.21, print: 0.00, other: 0.04)
+Time:  0.25 seconds (prove: 0.21, print: 0.00, other: 0.04)
 Prover steps counted:  200238
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.25 seconds realtime, 0.26 seconds runtime
-; (90,918,288 bytes allocated).
+; 0.25 seconds realtime, 0.25 seconds runtime
+; (90,916,112 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 5112 Dec 13 13:22 oa-step.cert
+-rw-rw-r-- 1 peter peter 5112 Dec 13 18:21 oa-step.cert

@@ -613,10 +613,10 @@ MI-JOIN-PRESERVES
 Summary
 Form:  (CERTIFY-BOOK "mi-joined" ...)
 Rules: NIL
-Time:  0.14 seconds (prove: 0.09, print: 0.00, other: 0.05)
+Time:  0.14 seconds (prove: 0.09, print: 0.00, other: 0.04)
 Prover steps counted:  174696
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.14 seconds realtime, 0.14 seconds runtime
-; (51,745,040 bytes allocated).
+; (51,744,400 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 8557 Dec 13 13:23 mi-joined.cert
+-rw-rw-r-- 1 peter peter 8557 Dec 13 18:21 mi-joined.cert

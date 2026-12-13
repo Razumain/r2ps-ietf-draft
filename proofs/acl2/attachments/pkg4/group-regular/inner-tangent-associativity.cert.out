@@ -116,7 +116,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -260,7 +260,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "outer-tangent-associativity" ...)
 Rules: NIL
-Time:  0.63 seconds (prove: 0.00, print: 0.00, other: 0.63)
+Time:  0.66 seconds (prove: 0.00, print: 0.00, other: 0.66)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group-regular/outer-tangent-associativity.lisp"
 
 Summary
@@ -325,7 +325,7 @@ Hint-events: ((:USE R2PS-SW-CANCEL-TWO-CHORD-FACTORS)
               (:USE R2PS-SW-SLOPE-DIFFERENCE-AT-THIRD-POINT)
               (:USE R2PS-SW-SLOPE-SUM-AT-THIRD-POINT)
               (:USE R2PS-SW-SQUARE-DIFFERENCE))
-Time:  0.14 seconds (prove: 0.14, print: 0.00, other: 0.00)
+Time:  0.13 seconds (prove: 0.13, print: 0.00, other: 0.00)
 Prover steps counted:  14807
 (:DEFTHMD R2PS-SW-INNER-TANGENT-SLOPE-PRODUCT-WHEN-OUTER-SECANT)
 Subgoal 2
@@ -667,10 +667,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "inner-tangent-associativity" ...)
 Rules: NIL
-Time:  1.06 seconds (prove: 0.39, print: 0.00, other: 0.66)
+Time:  1.08 seconds (prove: 0.39, print: 0.00, other: 0.69)
 Prover steps counted:  140084
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.06 seconds realtime, 1.06 seconds runtime
-; (415,598,896 bytes allocated).
+; 1.08 seconds realtime, 1.08 seconds runtime
+; (415,583,312 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 52665 Dec 13 13:23 inner-tangent-associativity.cert
+-rw-rw-r-- 1 peter peter 52665 Dec 13 18:21 inner-tangent-associativity.cert

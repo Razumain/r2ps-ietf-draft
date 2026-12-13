@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "install" ...)
 Rules: NIL
-Time:  0.82 seconds (prove: 0.00, print: 0.00, other: 0.82)
+Time:  0.84 seconds (prove: 0.00, print: 0.00, other: 0.84)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/handlers/install.lisp"
 
 Summary
@@ -327,9 +327,9 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "handlers" ...)
 Rules: NIL
-Time:  0.85 seconds (prove: 0.00, print: 0.00, other: 0.85)
+Time:  0.87 seconds (prove: 0.00, print: 0.00, other: 0.87)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.85 seconds realtime, 0.85 seconds runtime
-; (490,877,200 bytes allocated).
+; 0.87 seconds realtime, 0.87 seconds runtime
+; (490,883,360 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 97821 Dec 13 13:23 handlers.cert
+-rw-rw-r-- 1 peter peter 97821 Dec 13 18:21 handlers.cert

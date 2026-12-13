@@ -464,10 +464,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "nk-block" ...)
 Rules: NIL
-Time:  1.24 seconds (prove: 0.29, print: 0.00, other: 0.95)
+Time:  1.23 seconds (prove: 0.28, print: 0.00, other: 0.95)
 Prover steps counted:  170847
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.24 seconds realtime, 1.24 seconds runtime
-; (588,544,688 bytes allocated).
+; 1.23 seconds realtime, 1.23 seconds runtime
+; (588,510,560 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 101087 Dec 13 13:23 nk-block.cert
+-rw-rw-r-- 1 peter peter 101087 Dec 13 18:22 nk-block.cert

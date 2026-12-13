@@ -129,7 +129,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "schema" ...)
 Rules: NIL
-Time:  0.22 seconds (prove: 0.00, print: 0.00, other: 0.22)
+Time:  0.23 seconds (prove: 0.00, print: 0.00, other: 0.23)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/w59/schema.lisp"
 
 Summary
@@ -286,10 +286,10 @@ TX-NATIVE-CANONICAL
 Summary
 Form:  (CERTIFY-BOOK "native" ...)
 Rules: NIL
-Time:  0.23 seconds (prove: 0.01, print: 0.00, other: 0.23)
+Time:  0.25 seconds (prove: 0.01, print: 0.00, other: 0.24)
 Prover steps counted:  1954
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.23 seconds realtime, 0.23 seconds runtime
-; (124,506,192 bytes allocated).
+; 0.25 seconds realtime, 0.25 seconds runtime
+; (124,537,280 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 30086 Dec 13 13:22 native.cert
+-rw-rw-r-- 1 peter peter 30086 Dec 13 18:21 native.cert

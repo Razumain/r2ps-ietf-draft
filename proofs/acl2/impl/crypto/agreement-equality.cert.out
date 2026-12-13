@@ -271,7 +271,7 @@ Summary
 Form:  ( INCLUDE-BOOK "../../attachments/pkg4/ec/ecdsa-concrete-proof"
 ...)
 Rules: NIL
-Time:  0.64 seconds (prove: 0.00, print: 0.00, other: 0.63)
+Time:  0.72 seconds (prove: 0.00, print: 0.00, other: 0.72)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdsa-concrete-proof.lisp"
 
 Summary
@@ -289,7 +289,7 @@ IO-PAIRS-LENIENCE-TABLE
 Summary
 Form:  ( INCLUDE-BOOK "agreement" ...)
 Rules: NIL
-Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
+Time:  0.06 seconds (prove: 0.00, print: 0.00, other: 0.06)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/crypto/agreement.lisp"
 DM::PRIMEP
 
@@ -308,7 +308,7 @@ IO-PAIRS-LENIENCE-TABLE
 Summary
 Form:  ( PROGN (PUSH-IO-PAIRS-LENIENCE DM::PRIMEP) ...)
 Rules: NIL
-Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
+Time:  0.07 seconds (prove: 0.00, print: 0.00, other: 0.07)
 Prover steps counted:  379
 IO-PAIRS-LENIENCE-TABLE
 
@@ -405,10 +405,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "agreement-equality" ...)
 Rules: NIL
-Time:  0.71 seconds (prove: 0.01, print: 0.00, other: 0.70)
+Time:  0.82 seconds (prove: 0.02, print: 0.00, other: 0.80)
 Prover steps counted:  2461
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.71 seconds realtime, 0.71 seconds runtime
-; (368,854,256 bytes allocated).
+; 0.82 seconds realtime, 0.82 seconds runtime
+; (368,847,360 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 69712 Dec 13 13:23 agreement-equality.cert
+-rw-rw-r-- 1 peter peter 69712 Dec 13 18:21 agreement-equality.cert

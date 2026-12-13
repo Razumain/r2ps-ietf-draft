@@ -274,7 +274,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "bytes" ...)
 Rules: NIL
-Time:  1.75 seconds (prove: 0.00, print: 0.00, other: 1.75)
+Time:  1.77 seconds (prove: 0.00, print: 0.00, other: 1.77)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/managed/bytes.lisp"
 
 Summary
@@ -305,7 +305,7 @@ Rules: ((:DEFINITION NOT)
         (:REWRITE TAKE-OF-1)
         (:TYPE-PRESCRIPTION R2PS-COMPACT-PARTS-P)
         (:TYPE-PRESCRIPTION R2PS-COMPACT-SPLIT))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  1875
 UM-SEGMENTS
 Goal'
@@ -336,7 +336,7 @@ Rules: ((:DEFINITION NOT)
         (:EXECUTABLE-COUNTERPART CONSP)
         (:TYPE-PRESCRIPTION UM-BYTE-COMPLETE))
 Hint-events: ((:USE UM-BYTE-CHECKED))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  811
 UM-EMITTED
 Goal'
@@ -414,10 +414,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "binding" ...)
 Rules: NIL
-Time:  2.07 seconds (prove: 0.19, print: 0.00, other: 1.87)
+Time:  2.09 seconds (prove: 0.20, print: 0.00, other: 1.89)
 Prover steps counted:  26210
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 2.07 seconds realtime, 2.07 seconds runtime
-; (2,160,778,208 bytes allocated).
+; 2.09 seconds realtime, 2.09 seconds runtime
+; (2,160,790,848 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 109616 Dec 13 13:24 binding.cert
+-rw-rw-r-- 1 peter peter 109616 Dec 13 18:22 binding.cert

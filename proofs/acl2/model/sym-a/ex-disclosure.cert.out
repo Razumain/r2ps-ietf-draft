@@ -1,0 +1,399 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/r2ps-ietf-draft/proofs/acl2/model/sym-a
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "../opa-g5o.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "ex-disclosure" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/model/sym-a/ex-disclosure
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "../opa-g5o" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+"/home/peter/r2ps-ietf-draft/proofs/acl2/model/opa-g5o.lisp"
+
+Summary
+Form:  ( DEFUN EX-SNAPSHOT-CLASS ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+EX-SNAPSHOT-CLASS
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 3.3
+Subgoal 3.2
+Subgoal 3.1
+Subgoal 2
+Subgoal 1
+Subgoal 1.3
+Subgoal 1.3.3
+Subgoal 1.3.2
+Subgoal 1.3.2'
+Subgoal 1.3.2''
+Subgoal 1.3.1
+Subgoal 1.3.1'
+Subgoal 1.3.1''
+Subgoal 1.2
+Subgoal 1.2.3
+Subgoal 1.2.2
+Subgoal 1.2.2'
+Subgoal 1.2.2''
+Subgoal 1.2.1
+Subgoal 1.2.1'
+Subgoal 1.2.1''
+Subgoal 1.1
+Subgoal 1.1.3
+Subgoal 1.1.2
+Subgoal 1.1.2'
+Subgoal 1.1.2''
+Subgoal 1.1.1
+Subgoal 1.1.1'
+Subgoal 1.1.1''
+
+Summary
+Form:  ( DEFTHM EX-SNAPSHOT-CLASSES ...)
+Rules: ((:DEFINITION EX-SNAPSHOT-CLASS)
+        (:DEFINITION NFIX)
+        (:DEFINITION NTH)
+        (:DEFINITION OA-EXPOSURE)
+        (:DEFINITION OA-GEN)
+        (:DEFINITION OA-ID)
+        (:DEFINITION OA-KEY)
+        (:DEFINITION OA-RUN)
+        (:ELIM CAR-CDR-ELIM)
+        (:EXECUTABLE-COUNTERPART <)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART INTEGERP)
+        (:EXECUTABLE-COUNTERPART NFIX)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE CONS-EQUAL)
+        (:REWRITE DEFAULT-CAR)
+        (:REWRITE DEFAULT-CDR)
+        (:REWRITE NTH-ADD1))
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  9968
+EX-SNAPSHOT-CLASSES
+Goal'
+
+Summary
+Form:  ( DEFTHM EX-SAME-SEED-AFFECTS-OTHER-SUBJECT ...)
+Rules: ((:DEFINITION EX-SNAPSHOT-CLASS)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  134
+EX-SAME-SEED-AFFECTS-OTHER-SUBJECT
+Goal'
+
+Summary
+Form:  ( DEFTHM EX-SCOPED-KEY-AFFECTS-ONLY-MATCHING-KEY ...)
+Rules: ((:DEFINITION EX-SNAPSHOT-CLASS)
+        (:DEFINITION NFIX)
+        (:DEFINITION NOT)
+        (:DEFINITION OA-GEN)
+        (:DEFINITION OA-ID)
+        (:DEFINITION OA-KEY)
+        (:DEFINITION OA-RUN)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE CONS-EQUAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  4920
+EX-SCOPED-KEY-AFFECTS-ONLY-MATCHING-KEY
+
+Summary
+Form:  ( DEFUN EX-PROJECT-EVENT ...)
+Rules: ((:TYPE-PRESCRIPTION OA-EXPOSURE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+EX-PROJECT-EVENT
+
+Summary
+Form:  ( DEFUN EX-PROJECT ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+EX-PROJECT
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 5915)
+Subgoal *1/2
+Subgoal *1/2.4
+Subgoal *1/2.4'
+Subgoal *1/2.3
+Subgoal *1/2.2
+Subgoal *1/2.1
+Subgoal *1/1
+
+Summary
+Form:  ( DEFTHM EX-PROJECT-AT ...)
+Rules: ((:COMPOUND-RECOGNIZER ZP-COMPOUND-RECOGNIZER)
+        (:DEFINITION EX-PROJECT)
+        (:DEFINITION EX-PROJECT-EVENT)
+        (:DEFINITION NTHCDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION NTHCDR)
+        (:REWRITE CDR-CONS)
+        (:REWRITE COMMUTATIVITY-OF-+)
+        (:REWRITE DEFAULT-CDR))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  2104
+EX-PROJECT-AT
+Subgoal *1/2
+Subgoal *1/1
+
+Summary
+Form:  ( DEFTHM EX-PROJECT-LENGTH ...)
+Rules: ((:DEFINITION EX-PROJECT)
+        (:DEFINITION EX-PROJECT-EVENT)
+        (:DEFINITION LEN)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION EX-PROJECT)
+        (:INDUCTION LEN)
+        (:REWRITE CDR-CONS))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  254
+EX-PROJECT-LENGTH
+Subgoal 2
+Subgoal 2'
+Subgoal 1
+Subgoal 1'
+Subgoal 1.3
+Subgoal 1.2
+Subgoal 1.1
+
+Summary
+Form:  ( DEFTHM EX-PROJECT-ACCEPTED-EVENT ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION EX-PROJECT-EVENT)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NATP)
+        (:DEFINITION NFIX)
+        (:DEFINITION NOT)
+        (:DEFINITION OA-DEVICE-REF)
+        (:DEFINITION OA-GEN)
+        (:DEFINITION OA-ID)
+        (:DEFINITION OA-KEY)
+        (:DEFINITION OA-NEXT)
+        (:DEFINITION OA-REG-EVAL)
+        (:DEFINITION OA-REG-FINAL)
+        (:DEFINITION OA-REPLACEMENT)
+        (:DEFINITION OA-RUN)
+        (:DEFINITION OA-SUBJECT)
+        (:DEFINITION OA-TRANSITION)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NFIX)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE NTH-0-CONS)
+        (:REWRITE NTH-ADD1))
+Hint-events: ((:USE EX-SNAPSHOT-CLASSES))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  9125
+EX-PROJECT-ACCEPTED-EVENT
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM EX-PROJECT-LEGACY ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION EX-PROJECT)
+        (:DEFINITION NOT)
+        (:DEFINITION OA-PROTOCOL-P)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION EX-PROJECT)
+        (:REWRITE CONS-CAR-CDR)
+        (:REWRITE EX-PROJECT-ACCEPTED-EVENT)
+        (:TYPE-PRESCRIPTION OA-TRANSITION))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  292
+EX-PROJECT-LEGACY
+Goal'
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM EX-PASSIVE-COUNTERS ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION EX-PROJECT)
+        (:DEFINITION EX-PROJECT-EVENT)
+        (:DEFINITION FIX)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION OA-CHARGES)
+        (:DEFINITION OA-COUNT)
+        (:DEFINITION OA-EXPOSURE)
+        (:DEFINITION OA-H)
+        (:DEFINITION OA-HISTORY)
+        (:DEFINITION OA-I)
+        (:DEFINITION OA-RELEASE)
+        (:DEFINITION OA-RELEASES)
+        (:DEFINITION OA-REOPEN)
+        (:DEFINITION OA-RESERVE)
+        (:DEFINITION OA-SUCCESS)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART OA-RELEASE)
+        (:EXECUTABLE-COUNTERPART OA-REOPEN)
+        (:EXECUTABLE-COUNTERPART OA-RESERVE)
+        (:EXECUTABLE-COUNTERPART OA-SUCCESS)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE UNICITY-OF-0)
+        (:TYPE-PRESCRIPTION OA-H)
+        (:TYPE-PRESCRIPTION OA-I))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  10837
+EX-PASSIVE-COUNTERS
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM EX-G5O-AT ...)
+Rules: ((:DEFINITION NOT)
+        (:REWRITE EX-PROJECT-AT))
+Hint-events: ((:USE OA-G5O-AT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  141
+EX-G5O-AT
+
+Summary
+Form:  ( INCLUDE-BOOK "ex-disclosure" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "ex-disclosure" ...)
+Rules: NIL
+Time:  0.06 seconds (prove: 0.03, print: 0.00, other: 0.02)
+Prover steps counted:  37775
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.05 seconds realtime, 0.05 seconds runtime
+; (23,932,608 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 4979 Dec 13 18:21 ex-disclosure.cert

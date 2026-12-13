@@ -417,7 +417,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION RA-WIRE-PEER))
 Hint-events: ((:USE MI-RESPONSE-OPERATIONS)
               (:USE RA-G4A))
-Time:  1.01 seconds (prove: 1.00, print: 0.00, other: 0.00)
+Time:  0.99 seconds (prove: 0.99, print: 0.00, other: 0.00)
 Prover steps counted:  428416
 MI-G4A-WIRE
 
@@ -426,10 +426,10 @@ MI-G4A-WIRE
 Summary
 Form:  (CERTIFY-BOOK "mi-replies" ...)
 Rules: NIL
-Time:  1.05 seconds (prove: 1.00, print: 0.00, other: 0.04)
+Time:  1.03 seconds (prove: 0.99, print: 0.00, other: 0.04)
 Prover steps counted:  428755
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.05 seconds realtime, 1.05 seconds runtime
-; (263,239,440 bytes allocated).
+; 1.03 seconds realtime, 1.03 seconds runtime
+; (263,234,528 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 7470 Dec 13 13:23 mi-replies.cert
+-rw-rw-r-- 1 peter peter 7470 Dec 13 18:21 mi-replies.cert

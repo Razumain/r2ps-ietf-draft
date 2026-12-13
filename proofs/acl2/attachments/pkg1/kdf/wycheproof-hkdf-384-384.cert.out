@@ -167,9 +167,9 @@ Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
 Summary
 Form:  (CERTIFY-BOOK "wycheproof-hkdf-384-384" ...)
 Rules: NIL
-Time:  0.09 seconds (prove: 0.00, print: 0.00, other: 0.09)
+Time:  0.10 seconds (prove: 0.00, print: 0.00, other: 0.10)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.09 seconds realtime, 0.09 seconds runtime
-; (105,523,024 bytes allocated).
+; 0.10 seconds realtime, 0.10 seconds runtime
+; (105,523,184 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 28088 Dec 13 13:22 wycheproof-hkdf-384-384.cert
+-rw-rw-r-- 1 peter peter 28088 Dec 13 18:21 wycheproof-hkdf-384-384.cert

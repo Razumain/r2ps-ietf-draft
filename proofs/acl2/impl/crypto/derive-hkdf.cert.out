@@ -123,7 +123,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -256,7 +256,7 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  ( INCLUDE-BOOK "../../wire/pkg2/lp-fields" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg2/lp-fields.lisp"
 
 Summary
@@ -687,17 +687,17 @@ CI-D-FIDO-INSTANCE
 Summary
 Form:  ( INCLUDE-BOOK "derive-hkdf" ...)
 Rules: NIL
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 
 
 
 Summary
 Form:  (CERTIFY-BOOK "derive-hkdf" ...)
 Rules: NIL
-Time:  0.15 seconds (prove: 0.02, print: 0.00, other: 0.13)
+Time:  0.17 seconds (prove: 0.02, print: 0.00, other: 0.14)
 Prover steps counted:  9076
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.15 seconds realtime, 0.15 seconds runtime
-; (88,404,320 bytes allocated).
+; 0.17 seconds realtime, 0.17 seconds runtime
+; (88,404,688 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 36621 Dec 13 13:22 derive-hkdf.cert
+-rw-rw-r-- 1 peter peter 36621 Dec 13 18:21 derive-hkdf.cert

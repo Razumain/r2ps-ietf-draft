@@ -401,13 +401,13 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "install-transfer" ...)
 Rules: NIL
-Time:  0.89 seconds (prove: 0.00, print: 0.00, other: 0.89)
+Time:  0.91 seconds (prove: 0.00, print: 0.00, other: 0.91)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/install-transfer.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "../handlers/registration-tests" ...)
 Rules: NIL
-Time:  0.53 seconds (prove: 0.00, print: 0.00, other: 0.53)
+Time:  0.54 seconds (prove: 0.00, print: 0.00, other: 0.54)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/handlers/registration-tests.lisp"
 
 Summary
@@ -435,9 +435,9 @@ R7-ROUND
 Summary
 Form:  (CERTIFY-BOOK "install-tests" ...)
 Rules: NIL
-Time:  7.28 seconds (prove: 0.00, print: 0.00, other: 7.28)
+Time:  7.34 seconds (prove: 0.00, print: 0.00, other: 7.34)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 7.28 seconds realtime, 7.28 seconds runtime
-; (14,385,813,664 bytes allocated).
+; 7.34 seconds realtime, 7.34 seconds runtime
+; (14,385,831,936 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 95361 Dec 13 13:23 install-tests.cert
+-rw-rw-r-- 1 peter peter 95361 Dec 13 18:22 install-tests.cert

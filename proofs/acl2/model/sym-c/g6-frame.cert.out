@@ -1,0 +1,1042 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/r2ps-ietf-draft/proofs/acl2/model/sym-c
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "g6-contract.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "g6-frame" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/model/sym-c/g6-frame
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "g6-contract" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+"/home/peter/r2ps-ietf-draft/proofs/acl2/model/sym-c/g6-contract.lisp"
+
+Summary
+Form:  ( DEFUN SC6-OBSERVE ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION CP-VIEW))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SC6-OBSERVE
+
+Summary
+Form:  ( DEFUN SC6-FRAME ...)
+Rules: ((:TYPE-PRESCRIPTION BINARY-APPEND)
+        (:TYPE-PRESCRIPTION CP-INITIAL)
+        (:TYPE-PRESCRIPTION TRUE-LISTP-APPEND))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SC6-FRAME
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM SC6-SHARED-REDUCTION ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION CP-FRAME)
+        (:DEFINITION NOT)
+        (:DEFINITION SC6-FRAME)
+        (:DEFINITION SC6-OBSERVE)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION SC6-FRAME))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  376
+SC6-SHARED-REDUCTION
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2.3
+Subgoal *1/2.2
+Subgoal *1/2.1
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM SC6-FRAME-READY ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION NOT)
+        (:DEFINITION SC6-FRAME)
+        (:DEFINITION SC6-OBSERVE)
+        (:INDUCTION SC6-FRAME)
+        (:REWRITE CP-INITIAL-READY)
+        (:REWRITE CP-VIEW-READY)
+        (:REWRITE SP-READY-APPEND)
+        (:TYPE-PRESCRIPTION DS-ALL-READY))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  302
+SC6-FRAME-READY
+
+Summary
+Form:  ( DEFUN SC6-SECRET ...)
+Rules: ((:TYPE-PRESCRIPTION MEMBER-EQUAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SC6-SECRET
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2.3
+Subgoal *1/2.2
+Subgoal *1/2.1
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM SC6-INITIAL-PRIVATE ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION CP-EFFECTIVE)
+        (:DEFINITION CP-EFFECTIVE-AT)
+        (:DEFINITION CP-INITIAL)
+        (:DEFINITION CP-SCOPE)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION SC6-SECRET)
+        (:DEFINITION SP-PUB)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION CP-INITIAL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION CP-INITIAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1634
+SC6-INITIAL-PRIVATE
+Goal'
+Subgoal 27
+Subgoal 27'
+Subgoal 26
+Subgoal 25
+Subgoal 25'
+Subgoal 24
+Subgoal 24.3
+Subgoal 24.2
+Subgoal 24.1
+Subgoal 23
+Subgoal 23'
+Subgoal 22
+Subgoal 22'
+Subgoal 21
+Subgoal 20
+Subgoal 20'
+Subgoal 19
+Subgoal 18
+Subgoal 18'
+Subgoal 17
+Subgoal 16
+Subgoal 16'
+Subgoal 15
+Subgoal 15.3
+Subgoal 15.2
+Subgoal 15.1
+Subgoal 14
+Subgoal 14'
+Subgoal 13
+Subgoal 13'
+Subgoal 12
+Subgoal 11
+Subgoal 11'
+Subgoal 10
+Subgoal 9
+Subgoal 9'
+Subgoal 8
+Subgoal 7
+Subgoal 7'
+Subgoal 6
+Subgoal 6.3
+Subgoal 6.2
+Subgoal 6.1
+Subgoal 5
+Subgoal 5'
+Subgoal 4
+Subgoal 4'
+Subgoal 3
+Subgoal 2
+Subgoal 2'
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM SC6-OBSERVE-PRIVATE ...)
+Rules: ((:DEFINITION CP-CHANNEL-AT)
+        (:DEFINITION CP-EFFECTIVE-AT)
+        (:DEFINITION CP-SCOPE)
+        (:DEFINITION CP-SNAPSHOT)
+        (:DEFINITION CP-TRAFFIC)
+        (:DEFINITION CP-VIEW)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION SC6-OBSERVE)
+        (:DEFINITION SC6-SECRET)
+        (:DEFINITION SP-CAP)
+        (:DEFINITION SP-PUB)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  12010
+SC6-OBSERVE-PRIVATE
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 5683)
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM SC6-FRAME-PRIVATE ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION NOT)
+        (:DEFINITION SC6-FRAME)
+        (:INDUCTION SC6-FRAME)
+        (:REWRITE SC6-INITIAL-PRIVATE)
+        (:REWRITE SC6-OBSERVE-PRIVATE)
+        (:REWRITE SP-MEMBER-APPEND)
+        (:TYPE-PRESCRIPTION SC6-SECRET))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  314
+SC6-FRAME-PRIVATE
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2.18
+Subgoal *1/2.18'
+Subgoal *1/2.18.4
+Subgoal *1/2.18.3
+Subgoal *1/2.18.3'
+Subgoal *1/2.18.3''
+Subgoal *1/2.18.3'''
+Subgoal *1/2.18.2
+Subgoal *1/2.18.2'
+Subgoal *1/2.18.2''
+Subgoal *1/2.18.2'''
+Subgoal *1/2.18.1
+Subgoal *1/2.18.1'
+Subgoal *1/2.18.1''
+Subgoal *1/2.18.1'''
+Subgoal *1/2.17
+Subgoal *1/2.17'
+Subgoal *1/2.17.4
+Subgoal *1/2.17.3
+Subgoal *1/2.17.3'
+Subgoal *1/2.17.3''
+Subgoal *1/2.17.3'''
+Subgoal *1/2.17.2
+Subgoal *1/2.17.2'
+Subgoal *1/2.17.2''
+Subgoal *1/2.17.2'''
+Subgoal *1/2.17.1
+Subgoal *1/2.17.1'
+Subgoal *1/2.17.1''
+Subgoal *1/2.17.1'''
+Subgoal *1/2.16
+Subgoal *1/2.16'
+Subgoal *1/2.16.4
+Subgoal *1/2.16.3
+Subgoal *1/2.16.3'
+Subgoal *1/2.16.3''
+Subgoal *1/2.16.2
+Subgoal *1/2.16.2'
+Subgoal *1/2.16.2''
+Subgoal *1/2.16.1
+Subgoal *1/2.16.1'
+Subgoal *1/2.16.1''
+Subgoal *1/2.15
+Subgoal *1/2.15'
+Subgoal *1/2.15.4
+Subgoal *1/2.15.3
+Subgoal *1/2.15.3'
+Subgoal *1/2.15.3''
+Subgoal *1/2.15.2
+Subgoal *1/2.15.2'
+Subgoal *1/2.15.2''
+Subgoal *1/2.15.1
+Subgoal *1/2.15.1'
+Subgoal *1/2.15.1''
+Subgoal *1/2.14
+Subgoal *1/2.14.2
+Subgoal *1/2.14.2.4
+Subgoal *1/2.14.2.3
+Subgoal *1/2.14.2.3'
+Subgoal *1/2.14.2.3.2
+Subgoal *1/2.14.2.3.2'
+Subgoal *1/2.14.2.3.1
+Subgoal *1/2.14.2.2
+Subgoal *1/2.14.2.2'
+Subgoal *1/2.14.2.2.2
+Subgoal *1/2.14.2.2.2'
+Subgoal *1/2.14.2.2.1
+Subgoal *1/2.14.2.1
+Subgoal *1/2.14.2.1'
+Subgoal *1/2.14.2.1.2
+Subgoal *1/2.14.2.1.2'
+Subgoal *1/2.14.2.1.1
+Subgoal *1/2.14.1
+Subgoal *1/2.14.1.4
+Subgoal *1/2.14.1.3
+Subgoal *1/2.14.1.3'
+Subgoal *1/2.14.1.3''
+Subgoal *1/2.14.1.2
+Subgoal *1/2.14.1.2'
+Subgoal *1/2.14.1.2''
+Subgoal *1/2.14.1.1
+Subgoal *1/2.14.1.1'
+Subgoal *1/2.14.1.1.3
+Subgoal *1/2.14.1.1.3'
+Subgoal *1/2.14.1.1.2
+Subgoal *1/2.14.1.1.2'
+Subgoal *1/2.14.1.1.1
+Subgoal *1/2.13
+Subgoal *1/2.13'
+Subgoal *1/2.13.4
+Subgoal *1/2.13.3
+Subgoal *1/2.13.3'
+Subgoal *1/2.13.3.2
+Subgoal *1/2.13.3.2'
+Subgoal *1/2.13.3.1
+Subgoal *1/2.13.2
+Subgoal *1/2.13.2'
+Subgoal *1/2.13.2.2
+Subgoal *1/2.13.2.2'
+Subgoal *1/2.13.2.1
+Subgoal *1/2.13.1
+Subgoal *1/2.13.1'
+Subgoal *1/2.13.1.2
+Subgoal *1/2.13.1.2'
+Subgoal *1/2.13.1.1
+Subgoal *1/2.12
+Subgoal *1/2.12'
+Subgoal *1/2.12.4
+Subgoal *1/2.12.3
+Subgoal *1/2.12.3'
+Subgoal *1/2.12.3''
+Subgoal *1/2.12.3'''
+Subgoal *1/2.12.2
+Subgoal *1/2.12.2'
+Subgoal *1/2.12.2''
+Subgoal *1/2.12.2'''
+Subgoal *1/2.12.1
+Subgoal *1/2.12.1'
+Subgoal *1/2.12.1''
+Subgoal *1/2.12.1'''
+Subgoal *1/2.11
+Subgoal *1/2.11'
+Subgoal *1/2.11.4
+Subgoal *1/2.11.3
+Subgoal *1/2.11.3'
+Subgoal *1/2.11.3''
+Subgoal *1/2.11.3'''
+Subgoal *1/2.11.2
+Subgoal *1/2.11.2'
+Subgoal *1/2.11.2''
+Subgoal *1/2.11.2'''
+Subgoal *1/2.11.1
+Subgoal *1/2.11.1'
+Subgoal *1/2.11.1''
+Subgoal *1/2.11.1'''
+Subgoal *1/2.10
+Subgoal *1/2.10'
+Subgoal *1/2.10.4
+Subgoal *1/2.10.3
+Subgoal *1/2.10.3'
+Subgoal *1/2.10.3''
+Subgoal *1/2.10.3'''
+Subgoal *1/2.10.2
+Subgoal *1/2.10.2'
+Subgoal *1/2.10.2''
+Subgoal *1/2.10.2'''
+Subgoal *1/2.10.1
+Subgoal *1/2.10.1'
+Subgoal *1/2.10.1''
+Subgoal *1/2.10.1'''
+Subgoal *1/2.9
+Subgoal *1/2.9'
+Subgoal *1/2.9.4
+Subgoal *1/2.9.3
+Subgoal *1/2.9.3'
+Subgoal *1/2.9.3''
+Subgoal *1/2.9.3'''
+Subgoal *1/2.9.2
+Subgoal *1/2.9.2'
+Subgoal *1/2.9.2''
+Subgoal *1/2.9.2'''
+Subgoal *1/2.9.1
+Subgoal *1/2.9.1'
+Subgoal *1/2.9.1''
+Subgoal *1/2.9.1'''
+Subgoal *1/2.8
+Subgoal *1/2.8'
+Subgoal *1/2.8.4
+Subgoal *1/2.8.3
+Subgoal *1/2.8.3'
+Subgoal *1/2.8.3.4
+Subgoal *1/2.8.3.3
+Subgoal *1/2.8.3.2
+Subgoal *1/2.8.3.1
+Subgoal *1/2.8.3.1'
+Subgoal *1/2.8.2
+Subgoal *1/2.8.2'
+Subgoal *1/2.8.2.4
+Subgoal *1/2.8.2.3
+Subgoal *1/2.8.2.2
+Subgoal *1/2.8.2.1
+Subgoal *1/2.8.2.1'
+Subgoal *1/2.8.1
+Subgoal *1/2.8.1'
+Subgoal *1/2.8.1.4
+Subgoal *1/2.8.1.3
+Subgoal *1/2.8.1.2
+Subgoal *1/2.8.1.1
+Subgoal *1/2.8.1.1'
+Subgoal *1/2.7
+Subgoal *1/2.7'
+Subgoal *1/2.7.4
+Subgoal *1/2.7.3
+Subgoal *1/2.7.3'
+Subgoal *1/2.7.3.4
+Subgoal *1/2.7.3.4'
+Subgoal *1/2.7.3.3
+Subgoal *1/2.7.3.3'
+Subgoal *1/2.7.3.2
+Subgoal *1/2.7.3.2'
+Subgoal *1/2.7.3.1
+Subgoal *1/2.7.3.1'
+Subgoal *1/2.7.2
+Subgoal *1/2.7.2'
+Subgoal *1/2.7.2.4
+Subgoal *1/2.7.2.4'
+Subgoal *1/2.7.2.3
+Subgoal *1/2.7.2.3'
+Subgoal *1/2.7.2.2
+Subgoal *1/2.7.2.2'
+Subgoal *1/2.7.2.1
+Subgoal *1/2.7.2.1'
+Subgoal *1/2.7.1
+Subgoal *1/2.7.1'
+Subgoal *1/2.7.1.4
+Subgoal *1/2.7.1.4'
+Subgoal *1/2.7.1.3
+Subgoal *1/2.7.1.3'
+Subgoal *1/2.7.1.2
+Subgoal *1/2.7.1.2'
+Subgoal *1/2.7.1.1
+Subgoal *1/2.7.1.1'
+Subgoal *1/2.6
+Subgoal *1/2.6'
+Subgoal *1/2.6.4
+Subgoal *1/2.6.3
+Subgoal *1/2.6.3'
+Subgoal *1/2.6.3.4
+Subgoal *1/2.6.3.4'
+Subgoal *1/2.6.3.3
+Subgoal *1/2.6.3.3'
+Subgoal *1/2.6.3.2
+Subgoal *1/2.6.3.2'
+Subgoal *1/2.6.3.1
+Subgoal *1/2.6.3.1'
+Subgoal *1/2.6.2
+Subgoal *1/2.6.2'
+Subgoal *1/2.6.2.4
+Subgoal *1/2.6.2.4'
+Subgoal *1/2.6.2.3
+Subgoal *1/2.6.2.3'
+Subgoal *1/2.6.2.2
+Subgoal *1/2.6.2.2'
+Subgoal *1/2.6.2.1
+Subgoal *1/2.6.2.1'
+Subgoal *1/2.6.1
+Subgoal *1/2.6.1'
+Subgoal *1/2.6.1.4
+Subgoal *1/2.6.1.4'
+Subgoal *1/2.6.1.3
+Subgoal *1/2.6.1.3'
+Subgoal *1/2.6.1.2
+Subgoal *1/2.6.1.2'
+Subgoal *1/2.6.1.1
+Subgoal *1/2.6.1.1'
+Subgoal *1/2.5
+Subgoal *1/2.5'
+Subgoal *1/2.5.4
+Subgoal *1/2.5.3
+Subgoal *1/2.5.3'
+Subgoal *1/2.5.3.4
+Subgoal *1/2.5.3.3
+Subgoal *1/2.5.3.2
+Subgoal *1/2.5.3.1
+Subgoal *1/2.5.3.1'
+Subgoal *1/2.5.2
+Subgoal *1/2.5.2'
+Subgoal *1/2.5.2.4
+Subgoal *1/2.5.2.3
+Subgoal *1/2.5.2.2
+Subgoal *1/2.5.2.1
+Subgoal *1/2.5.2.1'
+Subgoal *1/2.5.1
+Subgoal *1/2.5.1'
+Subgoal *1/2.5.1.4
+Subgoal *1/2.5.1.3
+Subgoal *1/2.5.1.2
+Subgoal *1/2.5.1.1
+Subgoal *1/2.5.1.1'
+Subgoal *1/2.4
+Subgoal *1/2.4'
+Subgoal *1/2.4.4
+Subgoal *1/2.4.3
+Subgoal *1/2.4.3'
+Subgoal *1/2.4.3.4
+Subgoal *1/2.4.3.3
+Subgoal *1/2.4.3.2
+Subgoal *1/2.4.3.1
+Subgoal *1/2.4.3.1'
+Subgoal *1/2.4.2
+Subgoal *1/2.4.2'
+Subgoal *1/2.4.2.4
+Subgoal *1/2.4.2.3
+Subgoal *1/2.4.2.2
+Subgoal *1/2.4.2.1
+Subgoal *1/2.4.2.1'
+Subgoal *1/2.4.1
+Subgoal *1/2.4.1'
+Subgoal *1/2.4.1.4
+Subgoal *1/2.4.1.3
+Subgoal *1/2.4.1.2
+Subgoal *1/2.4.1.1
+Subgoal *1/2.4.1.1'
+Subgoal *1/2.3
+Subgoal *1/2.3'
+Subgoal *1/2.3.4
+Subgoal *1/2.3.3
+Subgoal *1/2.3.3'
+Subgoal *1/2.3.3.4
+Subgoal *1/2.3.3.4'
+Subgoal *1/2.3.3.3
+Subgoal *1/2.3.3.3'
+Subgoal *1/2.3.3.2
+Subgoal *1/2.3.3.2'
+Subgoal *1/2.3.3.1
+Subgoal *1/2.3.3.1'
+Subgoal *1/2.3.2
+Subgoal *1/2.3.2'
+Subgoal *1/2.3.2.4
+Subgoal *1/2.3.2.4'
+Subgoal *1/2.3.2.3
+Subgoal *1/2.3.2.3'
+Subgoal *1/2.3.2.2
+Subgoal *1/2.3.2.2'
+Subgoal *1/2.3.2.1
+Subgoal *1/2.3.2.1'
+Subgoal *1/2.3.1
+Subgoal *1/2.3.1'
+Subgoal *1/2.3.1.4
+Subgoal *1/2.3.1.4'
+Subgoal *1/2.3.1.3
+Subgoal *1/2.3.1.3'
+Subgoal *1/2.3.1.2
+Subgoal *1/2.3.1.2'
+Subgoal *1/2.3.1.1
+Subgoal *1/2.3.1.1'
+Subgoal *1/2.2
+Subgoal *1/2.2'
+Subgoal *1/2.2.4
+Subgoal *1/2.2.3
+Subgoal *1/2.2.3'
+Subgoal *1/2.2.3.4
+Subgoal *1/2.2.3.4'
+Subgoal *1/2.2.3.3
+Subgoal *1/2.2.3.3'
+Subgoal *1/2.2.3.2
+Subgoal *1/2.2.3.2'
+Subgoal *1/2.2.3.1
+Subgoal *1/2.2.3.1'
+Subgoal *1/2.2.2
+Subgoal *1/2.2.2'
+Subgoal *1/2.2.2.4
+Subgoal *1/2.2.2.4'
+Subgoal *1/2.2.2.3
+Subgoal *1/2.2.2.3'
+Subgoal *1/2.2.2.2
+Subgoal *1/2.2.2.2'
+Subgoal *1/2.2.2.1
+Subgoal *1/2.2.2.1'
+Subgoal *1/2.2.1
+Subgoal *1/2.2.1'
+Subgoal *1/2.2.1.4
+Subgoal *1/2.2.1.4'
+Subgoal *1/2.2.1.3
+Subgoal *1/2.2.1.3'
+Subgoal *1/2.2.1.2
+Subgoal *1/2.2.1.2'
+Subgoal *1/2.2.1.1
+Subgoal *1/2.2.1.1'
+Subgoal *1/2.1
+Subgoal *1/2.1'
+Subgoal *1/2.1.4
+Subgoal *1/2.1.3
+Subgoal *1/2.1.3'
+Subgoal *1/2.1.3.4
+Subgoal *1/2.1.3.3
+Subgoal *1/2.1.3.2
+Subgoal *1/2.1.3.1
+Subgoal *1/2.1.3.1'
+Subgoal *1/2.1.2
+Subgoal *1/2.1.2'
+Subgoal *1/2.1.2.4
+Subgoal *1/2.1.2.3
+Subgoal *1/2.1.2.2
+Subgoal *1/2.1.2.1
+Subgoal *1/2.1.2.1'
+Subgoal *1/2.1.1
+Subgoal *1/2.1.1'
+Subgoal *1/2.1.1.4
+Subgoal *1/2.1.1.3
+Subgoal *1/2.1.1.2
+Subgoal *1/2.1.1.1
+Subgoal *1/2.1.1.1'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM SC6-SNAPSHOT-INSIDE ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION CP-LEAK)
+        (:DEFINITION CP-SNAPSHOT)
+        (:DEFINITION CP-TRAFFIC)
+        (:DEFINITION CP-VIEW)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION SC6-FRAME)
+        (:DEFINITION SC6-OBSERVE)
+        (:DEFINITION SP-CAP)
+        (:DEFINITION SP-PUB)
+        (:ELIM CAR-CDR-ELIM)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION SC6-FRAME)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE CONS-EQUAL)
+        (:REWRITE DEFAULT-CAR)
+        (:REWRITE DEFAULT-CDR)
+        (:REWRITE SP-MEMBER-APPEND)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL))
+Time:  0.09 seconds (prove: 0.08, print: 0.00, other: 0.00)
+Prover steps counted:  123802
+SC6-SNAPSHOT-INSIDE
+Goal'
+Subgoal 17
+Subgoal 16
+Subgoal 15
+Subgoal 14
+Subgoal 13
+Subgoal 12
+Subgoal 11
+Subgoal 10
+Subgoal 9
+Subgoal 8
+Subgoal 8.2
+Subgoal 8.1
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 5'
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM SC6-ONE-EFFECTIVE ...)
+Rules: ((:DEFINITION CP-ALIAS)
+        (:DEFINITION CP-CHANNEL-AT)
+        (:DEFINITION CP-EFFECTIVE)
+        (:DEFINITION CP-EFFECTIVE-AT)
+        (:DEFINITION CP-KEY)
+        (:DEFINITION CP-RAW)
+        (:DEFINITION CP-SCOPE)
+        (:DEFINITION CP-SNAPSHOT)
+        (:DEFINITION CP-TRAFFIC)
+        (:DEFINITION CP-VIEW)
+        (:DEFINITION EQ)
+        (:DEFINITION IFF)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NTH)
+        (:DEFINITION SC6-OBSERVE)
+        (:DEFINITION SP-CAP)
+        (:DEFINITION SP-PUB)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE DEFAULT-CAR)
+        (:REWRITE DEFAULT-CDR))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  11740
+SC6-ONE-EFFECTIVE
+Goal'
+Subgoal 17
+Subgoal 16
+Subgoal 15
+Subgoal 14
+Subgoal 13
+Subgoal 12
+Subgoal 11
+Subgoal 10
+Subgoal 9
+Subgoal 9.2
+Subgoal 9.1
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 5'
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM SC6-ONE-CHANNEL ...)
+Rules: ((:DEFINITION CP-ALIAS)
+        (:DEFINITION CP-CHANNEL)
+        (:DEFINITION CP-CHANNEL-AT)
+        (:DEFINITION CP-EFFECTIVE-AT)
+        (:DEFINITION CP-KEY)
+        (:DEFINITION CP-RAW)
+        (:DEFINITION CP-SCOPE)
+        (:DEFINITION CP-SNAPSHOT)
+        (:DEFINITION CP-TRAFFIC)
+        (:DEFINITION CP-VIEW)
+        (:DEFINITION EQ)
+        (:DEFINITION IFF)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NTH)
+        (:DEFINITION SC6-OBSERVE)
+        (:DEFINITION SP-CAP)
+        (:DEFINITION SP-PUB)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE DEFAULT-CAR)
+        (:REWRITE DEFAULT-CDR))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  11104
+SC6-ONE-CHANNEL
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2.3
+Subgoal *1/2.2
+Subgoal *1/2.1
+Subgoal *1/2.1'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM SC6-EFFECTIVE-SOURCE ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION CP-CALLS)
+        (:DEFINITION EQ)
+        (:DEFINITION IFF)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION SC6-FRAME)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION SC6-FRAME)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE CP-PRIOR-MEMBER)
+        (:REWRITE SC6-ONE-EFFECTIVE)
+        (:REWRITE SP-MEMBER-APPEND)
+        (:TYPE-PRESCRIPTION CP-ALIAS)
+        (:TYPE-PRESCRIPTION CP-CALLS)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  3361
+SC6-EFFECTIVE-SOURCE
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM SC6-CHANNEL-INITIAL ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION CP-CHANNEL)
+        (:DEFINITION CP-CHANNEL-AT)
+        (:DEFINITION CP-EFFECTIVE)
+        (:DEFINITION CP-EFFECTIVE-AT)
+        (:DEFINITION CP-INITIAL)
+        (:DEFINITION CP-SCOPE)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION SP-PUB)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION CP-INITIAL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION CP-INITIAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  552
+SC6-CHANNEL-INITIAL
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2.3
+Subgoal *1/2.2
+Subgoal *1/2.1
+Subgoal *1/2.1'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM SC6-CHANNEL-SOURCE ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION CP-CALLS)
+        (:DEFINITION EQ)
+        (:DEFINITION IFF)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION SC6-FRAME)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION SC6-FRAME)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE SC6-CHANNEL-INITIAL)
+        (:REWRITE SC6-ONE-CHANNEL)
+        (:REWRITE SP-MEMBER-APPEND)
+        (:TYPE-PRESCRIPTION CP-ALIAS)
+        (:TYPE-PRESCRIPTION CP-CALLS)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  2942
+SC6-CHANNEL-SOURCE
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 5685)
+Goal'
+
+Summary
+Form:  ( DEFTHM SC6-RAW-HIDDEN ...)
+Rules: ((:DEFINITION CP-RAW)
+        (:DEFINITION NOT)
+        (:DEFINITION SC6-SECRET)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:REWRITE CAR-CONS))
+Hint-events: ((:USE SC6-FRAME-PRIVATE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  102
+SC6-RAW-HIDDEN
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM SC6-PROTECTED-EFFECTIVE ...)
+Rules: ((:DEFINITION CP-EFFECTIVE)
+        (:DEFINITION CP-EFFECTIVE-AT)
+        (:DEFINITION CP-RAW)
+        (:DEFINITION CP-SCOPE)
+        (:DEFINITION DS-OP)
+        (:DEFINITION SC6-PROTECTED)
+        (:DEFINITION SP-PUB)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION SC6-PROTECTED))
+Hint-events: ((:USE SC6-RAW-HIDDEN))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  276
+SC6-PROTECTED-EFFECTIVE
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM SC6-PROTECTED-CHANNEL ...)
+Rules: ((:DEFINITION CP-CHANNEL)
+        (:DEFINITION CP-CHANNEL-AT)
+        (:DEFINITION CP-RAW)
+        (:DEFINITION CP-SCOPE)
+        (:DEFINITION DS-OP)
+        (:DEFINITION SC6-PROTECTED)
+        (:DEFINITION SP-PUB)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION SC6-PROTECTED))
+Hint-events: ((:USE SC6-RAW-HIDDEN))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  260
+SC6-PROTECTED-CHANNEL
+Goal'
+
+Summary
+Form:  ( DEFTHM SC6-PROTECTED-SECRET ...)
+Rules: ((:DEFINITION DS-OP)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION SC6-PROTECTED)
+        (:DEFINITION SC6-SECRET)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION SC6-PROTECTED))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  176
+SC6-PROTECTED-SECRET
+
+Summary
+Form:  ( DEFTHM SC6-IMPLEMENTS ...)
+Rules: ((:DEFINITION SC6-CONTRACT)
+        (:REWRITE SC6-CHANNEL-SOURCE)
+        (:REWRITE SC6-EFFECTIVE-SOURCE)
+        (:REWRITE SC6-FRAME-PRIVATE)
+        (:REWRITE SC6-FRAME-READY)
+        (:REWRITE SC6-PROTECTED-CHANNEL)
+        (:REWRITE SC6-PROTECTED-EFFECTIVE)
+        (:REWRITE SC6-PROTECTED-SECRET)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL)
+        (:TYPE-PRESCRIPTION SC6-SECRET))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  330
+SC6-IMPLEMENTS
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "g6-frame" ...)
+Rules: NIL
+Time:  0.13 seconds (prove: 0.11, print: 0.00, other: 0.02)
+Prover steps counted:  169281
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.13 seconds realtime, 0.13 seconds runtime
+; (55,588,928 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 5097 Dec 13 18:21 g6-frame.cert

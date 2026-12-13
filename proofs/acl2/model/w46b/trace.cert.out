@@ -204,7 +204,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION RB-CLIENT)
         (:TYPE-PRESCRIPTION RB-EMISSION)
         (:TYPE-PRESCRIPTION RB-REQUEST-P))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  5965
 RB-VALID-A7B
 Subgoal *1/3
@@ -251,10 +251,10 @@ RB-SERVER-STEP
 Summary
 Form:  (CERTIFY-BOOK "trace" ...)
 Rules: NIL
-Time:  0.05 seconds (prove: 0.01, print: 0.00, other: 0.04)
+Time:  0.04 seconds (prove: 0.01, print: 0.00, other: 0.04)
 Prover steps counted:  7656
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.05 seconds realtime, 0.05 seconds runtime
-; (28,823,552 bytes allocated).
+; 0.04 seconds realtime, 0.04 seconds runtime
+; (28,789,024 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 6931 Dec 13 13:22 trace.cert
+-rw-rw-r-- 1 peter peter 6931 Dec 13 18:21 trace.cert

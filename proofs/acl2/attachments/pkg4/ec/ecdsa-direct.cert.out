@@ -173,7 +173,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "ecdsa-group-proof" ...)
 Rules: NIL
-Time:  0.79 seconds (prove: 0.00, print: 0.00, other: 0.79)
+Time:  0.77 seconds (prove: 0.00, print: 0.00, other: 0.77)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdsa-group-proof.lisp"
 Goal'
 
@@ -296,10 +296,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "ecdsa-direct" ...)
 Rules: NIL
-Time:  0.82 seconds (prove: 0.01, print: 0.00, other: 0.80)
+Time:  0.80 seconds (prove: 0.01, print: 0.00, other: 0.79)
 Prover steps counted:  3047
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.81 seconds realtime, 0.81 seconds runtime
-; (323,844,272 bytes allocated).
+; 0.80 seconds realtime, 0.80 seconds runtime
+; (323,845,920 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 60774 Dec 13 13:23 ecdsa-direct.cert
+-rw-rw-r-- 1 peter peter 60774 Dec 13 18:21 ecdsa-direct.cert

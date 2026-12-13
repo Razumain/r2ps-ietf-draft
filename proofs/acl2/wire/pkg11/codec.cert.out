@@ -141,7 +141,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../pkg7/header" ...)
 Rules: NIL
-Time:  0.28 seconds (prove: 0.00, print: 0.00, other: 0.28)
+Time:  0.27 seconds (prove: 0.00, print: 0.00, other: 0.27)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg7/header.lisp"
 
 Summary
@@ -384,10 +384,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "codec" ...)
 Rules: NIL
-Time:  0.32 seconds (prove: 0.02, print: 0.00, other: 0.30)
+Time:  0.31 seconds (prove: 0.02, print: 0.00, other: 0.29)
 Prover steps counted:  16634
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.32 seconds realtime, 0.32 seconds runtime
-; (172,246,544 bytes allocated).
+; 0.31 seconds realtime, 0.31 seconds runtime
+; (172,210,912 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 40714 Dec 13 13:22 codec.cert
+-rw-rw-r-- 1 peter peter 40714 Dec 13 18:21 codec.cert

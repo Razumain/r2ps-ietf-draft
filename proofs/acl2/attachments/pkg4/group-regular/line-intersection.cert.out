@@ -187,7 +187,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../group/affine-addition" ...)
 Rules: NIL
-Time:  0.53 seconds (prove: 0.00, print: 0.00, other: 0.53)
+Time:  0.49 seconds (prove: 0.00, print: 0.00, other: 0.49)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/affine-addition.lisp"
 
 Summary
@@ -437,7 +437,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION PFIELD::FEP)
         (:TYPE-PRESCRIPTION PFIELD::NATP-OF-ADD)
         (:TYPE-PRESCRIPTION PFIELD::NATP-OF-MUL))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1489
 (:DEFTHMD R2PS-SW-LINE-QUOTIENT-DIFFERENCE)
 Goal'
@@ -539,10 +539,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "line-intersection" ...)
 Rules: NIL
-Time:  0.67 seconds (prove: 0.04, print: 0.00, other: 0.63)
+Time:  0.61 seconds (prove: 0.03, print: 0.00, other: 0.58)
 Prover steps counted:  8582
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.67 seconds realtime, 0.67 seconds runtime
-; (310,803,680 bytes allocated).
+; 0.61 seconds realtime, 0.61 seconds runtime
+; (310,787,696 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 53798 Dec 13 13:22 line-intersection.cert
+-rw-rw-r-- 1 peter peter 53798 Dec 13 18:21 line-intersection.cert

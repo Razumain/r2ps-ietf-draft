@@ -171,7 +171,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "messages" ...)
 Rules: NIL
-Time:  1.11 seconds (prove: 0.00, print: 0.00, other: 1.11)
+Time:  1.12 seconds (prove: 0.00, print: 0.00, other: 1.12)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/crypto/messages.lisp"
 
 Summary
@@ -212,9 +212,9 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "rejections" ...)
 Rules: NIL
-Time:  2.11 seconds (prove: 0.00, print: 0.00, other: 2.11)
+Time:  2.14 seconds (prove: 0.00, print: 0.00, other: 2.14)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 2.11 seconds realtime, 2.11 seconds runtime
-; (3,171,284,288 bytes allocated).
+; 2.14 seconds realtime, 2.14 seconds runtime
+; (3,171,283,520 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 89617 Dec 13 13:23 rejections.cert
+-rw-rw-r-- 1 peter peter 89617 Dec 13 18:21 rejections.cert

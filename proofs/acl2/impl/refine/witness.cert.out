@@ -525,7 +525,7 @@ Time:  1.09 seconds (prove: 0.00, print: 0.00, other: 1.09)
 Summary
 Form:  ( INCLUDE-BOOK "../handlers/development" ...)
 Rules: NIL
-Time:  0.46 seconds (prove: 0.00, print: 0.00, other: 0.46)
+Time:  0.47 seconds (prove: 0.00, print: 0.00, other: 0.47)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/handlers/development.lisp"
 
 Summary
@@ -613,9 +613,9 @@ R-CHECK
 Summary
 Form:  (CERTIFY-BOOK "witness" ...)
 Rules: NIL
-Time:  1.73 seconds (prove: 0.00, print: 0.00, other: 1.73)
+Time:  1.74 seconds (prove: 0.00, print: 0.00, other: 1.74)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.73 seconds realtime, 1.73 seconds runtime
-; (1,423,430,384 bytes allocated).
+; 1.74 seconds realtime, 1.74 seconds runtime
+; (1,423,439,952 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 104930 Dec 13 13:23 witness.cert
+-rw-rw-r-- 1 peter peter 104930 Dec 13 18:21 witness.cert

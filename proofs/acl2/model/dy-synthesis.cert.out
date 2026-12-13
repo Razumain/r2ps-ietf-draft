@@ -630,10 +630,10 @@ DY-SYNTH-SOUND
 Summary
 Form:  (CERTIFY-BOOK "dy-synthesis" ...)
 Rules: NIL
-Time:  0.11 seconds (prove: 0.09, print: 0.00, other: 0.02)
+Time:  0.11 seconds (prove: 0.10, print: 0.00, other: 0.02)
 Prover steps counted:  107689
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.11 seconds realtime, 0.11 seconds runtime
-; (46,827,136 bytes allocated).
+; (46,822,992 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 3090 Dec 13 13:22 dy-synthesis.cert
+-rw-rw-r-- 1 peter peter 3090 Dec 13 18:21 dy-synthesis.cert

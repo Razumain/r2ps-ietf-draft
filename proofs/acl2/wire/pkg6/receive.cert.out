@@ -96,7 +96,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -229,10 +229,10 @@ R2PS-P-DATA-OBJECT-UNIQUE
 Summary
 Form:  (CERTIFY-BOOK "receive" ...)
 Rules: NIL
-Time:  0.08 seconds (prove: 0.00, print: 0.00, other: 0.08)
+Time:  0.09 seconds (prove: 0.00, print: 0.00, other: 0.08)
 Prover steps counted:  2229
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.08 seconds realtime, 0.08 seconds runtime
-; (48,892,448 bytes allocated).
+; 0.09 seconds realtime, 0.09 seconds runtime
+; (48,892,848 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 23930 Dec 13 13:22 receive.cert
+-rw-rw-r-- 1 peter peter 23930 Dec 13 18:21 receive.cert

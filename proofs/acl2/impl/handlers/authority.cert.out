@@ -208,7 +208,7 @@ Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
 Summary
 Form:  ( INCLUDE-BOOK "transport" ...)
 Rules: NIL
-Time:  0.79 seconds (prove: 0.00, print: 0.00, other: 0.79)
+Time:  0.78 seconds (prove: 0.00, print: 0.00, other: 0.78)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/handlers/transport.lisp"
 
 Summary
@@ -344,10 +344,10 @@ H-AUTHORITY-DIRECT
 Summary
 Form:  (CERTIFY-BOOK "authority" ...)
 Rules: NIL
-Time:  0.86 seconds (prove: 0.00, print: 0.00, other: 0.85)
+Time:  0.84 seconds (prove: 0.00, print: 0.00, other: 0.84)
 Prover steps counted:  380
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.86 seconds realtime, 0.86 seconds runtime
-; (475,164,272 bytes allocated).
+; 0.84 seconds realtime, 0.85 seconds runtime
+; (475,156,224 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 97621 Dec 13 13:23 authority.cert
+-rw-rw-r-- 1 peter peter 97621 Dec 13 18:21 authority.cert

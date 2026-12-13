@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "simulation" ...)
 Rules: NIL
-Time:  1.27 seconds (prove: 0.00, print: 0.00, other: 1.27)
+Time:  1.06 seconds (prove: 0.00, print: 0.00, other: 1.06)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/reopen/simulation.lisp"
 
 Summary
@@ -266,7 +266,7 @@ Rules: ((:DEFINITION EQ)
         (:TYPE-PRESCRIPTION H-FINAL)
         (:TYPE-PRESCRIPTION H-LOGIN)
         (:TYPE-PRESCRIPTION H-OPAQUE))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  996
 WC-USE-IFF
 
@@ -333,7 +333,7 @@ Rules: ((:DEFINITION NOT)
         (:FAKE-RUNE-FOR-TYPE-SET NIL)
         (:TYPE-PRESCRIPTION WC-ORDER))
 Hint-events: ((:USE WC-SERVICE))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  212
 WC-TIME
 Subgoal *1/2
@@ -398,7 +398,7 @@ Rules: ((:DEFINITION EQ)
         (:REWRITE LEN-OF-APPEND)
         (:REWRITE UNICITY-OF-0)
         (:TYPE-PRESCRIPTION LEN))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  480
 WC-SIZE-STEP
 Subgoal *1/2
@@ -479,10 +479,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "tickets" ...)
 Rules: NIL
-Time:  1.41 seconds (prove: 0.11, print: 0.00, other: 1.30)
+Time:  1.16 seconds (prove: 0.08, print: 0.00, other: 1.08)
 Prover steps counted:  44240
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.41 seconds realtime, 1.41 seconds runtime
-; (605,832,672 bytes allocated).
+; 1.16 seconds realtime, 1.16 seconds runtime
+; (605,876,000 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 109135 Dec 13 13:24 tickets.cert
+-rw-rw-r-- 1 peter peter 109135 Dec 13 18:22 tickets.cert

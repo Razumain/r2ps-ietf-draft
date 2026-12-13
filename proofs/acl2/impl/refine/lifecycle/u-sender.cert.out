@@ -274,7 +274,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "u-source" ...)
 Rules: NIL
-Time:  1.20 seconds (prove: 0.00, print: 0.00, other: 1.20)
+Time:  1.22 seconds (prove: 0.00, print: 0.00, other: 1.21)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/lifecycle/u-source.lisp"
 
 The event ( INCLUDE-BOOK "../direct" ...) is redundant.  See :DOC redundant-
@@ -505,10 +505,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "u-sender" ...)
 Rules: NIL
-Time:  1.32 seconds (prove: 0.09, print: 0.00, other: 1.22)
+Time:  1.33 seconds (prove: 0.09, print: 0.00, other: 1.24)
 Prover steps counted:  45402
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.32 seconds realtime, 1.32 seconds runtime
-; (572,370,960 bytes allocated).
+; 1.33 seconds realtime, 1.33 seconds runtime
+; (572,365,616 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 103530 Dec 13 13:24 u-sender.cert
+-rw-rw-r-- 1 peter peter 103530 Dec 13 18:22 u-sender.cert

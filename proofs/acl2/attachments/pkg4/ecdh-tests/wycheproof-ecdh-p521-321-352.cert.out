@@ -181,9 +181,9 @@ Time:  0.56 seconds (prove: 0.00, print: 0.00, other: 0.56)
 Summary
 Form:  (CERTIFY-BOOK "wycheproof-ecdh-p521-321-352" ...)
 Rules: NIL
-Time:  9.49 seconds (prove: 0.00, print: 0.00, other: 9.49)
+Time:  9.43 seconds (prove: 0.00, print: 0.00, other: 9.43)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 9.49 seconds realtime, 9.50 seconds runtime
-; (16,384,111,312 bytes allocated).
+; 9.43 seconds realtime, 9.43 seconds runtime
+; (16,384,165,808 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 52650 Dec 13 13:23 wycheproof-ecdh-p521-321-352.cert
+-rw-rw-r-- 1 peter peter 52650 Dec 13 18:21 wycheproof-ecdh-p521-321-352.cert

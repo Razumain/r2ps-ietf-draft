@@ -447,10 +447,10 @@ G7-RETIRED-SESSION
 Summary
 Form:  (CERTIFY-BOOK "g7-binding" ...)
 Rules: NIL
-Time:  0.32 seconds (prove: 0.30, print: 0.00, other: 0.02)
+Time:  0.31 seconds (prove: 0.30, print: 0.00, other: 0.01)
 Prover steps counted:  184928
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.32 seconds realtime, 0.32 seconds runtime
-; (101,300,000 bytes allocated).
+; 0.31 seconds realtime, 0.32 seconds runtime
+; (101,298,064 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 3256 Dec 13 13:23 g7-binding.cert
+-rw-rw-r-- 1 peter peter 3256 Dec 13 18:21 g7-binding.cert

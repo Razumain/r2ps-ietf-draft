@@ -221,13 +221,13 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "view" ...)
 Rules: NIL
-Time:  0.14 seconds (prove: 0.00, print: 0.00, other: 0.14)
+Time:  0.15 seconds (prove: 0.00, print: 0.00, other: 0.15)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/w59/view.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "../../wire/pkg6/receive" ...)
 Rules: NIL
-Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
+Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg6/receive.lisp"
 
 Summary
@@ -488,10 +488,10 @@ TX-EXPORT-FAITHFUL
 Summary
 Form:  (CERTIFY-BOOK "schema" ...)
 Rules: NIL
-Time:  0.24 seconds (prove: 0.01, print: 0.00, other: 0.23)
+Time:  0.26 seconds (prove: 0.01, print: 0.00, other: 0.25)
 Prover steps counted:  3813
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.24 seconds realtime, 0.24 seconds runtime
-; (138,605,872 bytes allocated).
+; 0.26 seconds realtime, 0.26 seconds runtime
+; (138,608,160 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 38348 Dec 13 13:22 schema.cert
+-rw-rw-r-- 1 peter peter 38348 Dec 13 18:21 schema.cert

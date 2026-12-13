@@ -118,7 +118,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -130,7 +130,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -178,6 +178,6 @@ Rules: NIL
 Time:  0.11 seconds (prove: 0.00, print: 0.00, other: 0.11)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.11 seconds realtime, 0.11 seconds runtime
-; (130,917,696 bytes allocated).
+; (130,917,856 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 28088 Dec 13 13:22 wycheproof-hkdf-512-256.cert
+-rw-rw-r-- 1 peter peter 28088 Dec 13 18:21 wycheproof-hkdf-512-256.cert

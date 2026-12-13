@@ -187,7 +187,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "outer-vertical" ...)
 Rules: NIL
-Time:  0.55 seconds (prove: 0.00, print: 0.00, other: 0.55)
+Time:  0.59 seconds (prove: 0.00, print: 0.00, other: 0.59)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/outer-vertical.lisp"
 
 Summary
@@ -304,10 +304,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "assoc-exceptional" ...)
 Rules: NIL
-Time:  0.66 seconds (prove: 0.02, print: 0.00, other: 0.65)
+Time:  0.73 seconds (prove: 0.02, print: 0.00, other: 0.71)
 Prover steps counted:  8773
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.66 seconds realtime, 0.67 seconds runtime
-; (296,335,712 bytes allocated).
+; 0.73 seconds realtime, 0.73 seconds runtime
+; (296,329,584 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 52104 Dec 13 13:23 assoc-exceptional.cert
+-rw-rw-r-- 1 peter peter 52104 Dec 13 18:21 assoc-exceptional.cert

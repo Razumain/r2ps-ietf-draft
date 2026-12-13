@@ -96,7 +96,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -108,7 +108,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -141,7 +141,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "trace" ...)
 Rules: NIL
-Time:  0.47 seconds (prove: 0.00, print: 0.00, other: 0.47)
+Time:  0.37 seconds (prove: 0.00, print: 0.00, other: 0.37)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/l1ext/trace.lisp"
 
 Summary
@@ -242,7 +242,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION RA-SIGNED-P)
         (:TYPE-PRESCRIPTION RA-WIRE-PEER))
 Hint-events: ((:USE RA-OPEN-EVIDENCE))
-Time:  0.32 seconds (prove: 0.32, print: 0.00, other: 0.00)
+Time:  0.31 seconds (prove: 0.30, print: 0.00, other: 0.00)
 Prover steps counted:  156813
 RX-CLIENT-EVIDENCE
 Goal'
@@ -258,7 +258,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:FAKE-RUNE-FOR-TYPE-SET NIL)
         (:TYPE-PRESCRIPTION RA-A7B))
 Hint-events: ((:USE RA-PENDING-UNIQUE))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  799
 RX-ONLY-ELIGIBLE
 
@@ -341,7 +341,7 @@ Hint-events: ((:USE RA-AT-INDEX)
               (:USE RX-CLIENT-EVIDENCE)
               (:USE RX-ONLY-ELIGIBLE)
               (:USE RX-VALID-A7B))
-Time:  0.13 seconds (prove: 0.12, print: 0.00, other: 0.00)
+Time:  0.12 seconds (prove: 0.12, print: 0.00, other: 0.00)
 Prover steps counted:  51183
 RX-G4A
 Goal'
@@ -360,7 +360,7 @@ Rules: ((:DEFINITION EQ)
 Hint-events: ((:USE RA-CLOSED-OCCURRENCE)
               (:USE RX-G4A)
               (:USE RX-VALID-OCCURRENCE))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1520
 RX-G4A-OCCURRENCE
 Goal'
@@ -377,7 +377,7 @@ Rules: ((:DEFINITION EQ)
         (:EXECUTABLE-COUNTERPART NOT)
         (:TYPE-PRESCRIPTION RX-STEP))
 Hint-events: ((:USE RX-ACCEPT-STEP))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  874
 RX-LIVE-ENTRY-AND-DELIVERY
 Goal'
@@ -398,24 +398,24 @@ Rules: ((:DEFINITION EQ)
         (:TYPE-PRESCRIPTION RX-STEP))
 Hint-events: ((:USE RX-ACCEPT-STEP)
               (:USE RX-SCHEMA-ERROR-EXACT))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1110
 RX-ACCEPTED-ERROR
 
 Summary
 Form:  ( INCLUDE-BOOK "local" ...)
 Rules: NIL
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 
 
 
 Summary
 Form:  (CERTIFY-BOOK "local" ...)
 Rules: NIL
-Time:  0.96 seconds (prove: 0.46, print: 0.00, other: 0.50)
+Time:  0.83 seconds (prove: 0.44, print: 0.00, other: 0.40)
 Prover steps counted:  212299
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.96 seconds realtime, 0.96 seconds runtime
-; (281,401,392 bytes allocated).
+; 0.83 seconds realtime, 0.83 seconds runtime
+; (281,397,616 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 50146 Dec 13 13:23 local.cert
+-rw-rw-r-- 1 peter peter 50146 Dec 13 18:21 local.cert

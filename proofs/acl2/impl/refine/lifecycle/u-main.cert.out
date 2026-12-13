@@ -601,7 +601,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "u-opening" ...)
 Rules: NIL
-Time:  1.15 seconds (prove: 0.00, print: 0.00, other: 1.15)
+Time:  1.07 seconds (prove: 0.00, print: 0.00, other: 1.07)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/lifecycle/u-opening.lisp"
 
 Summary
@@ -613,7 +613,7 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  ( INCLUDE-BOOK "u-expired" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/lifecycle/u-expired.lisp"
 
 Summary
@@ -707,7 +707,7 @@ Hint-events: ((:USE UL-CONCRETE-FINAL)
               (:USE UL-PAID-OPENING)
               (:USE UL-SENDER)
               (:USE UL-TIME-TYPE))
-Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Time:  0.03 seconds (prove: 0.03, print: 0.00, other: 0.00)
 Prover steps counted:  11484
 UL-MAIN-FIELDS
 
@@ -786,7 +786,7 @@ Hint-events: ((:USE UL-LIFECYCLE)
               (:USE UL-SIMULATION)
               (:USE UL-SINGLE-EPOCH)
               (:USE UL-SINGLE-HISTORY))
-Time:  0.56 seconds (prove: 0.56, print: 0.00, other: 0.00)
+Time:  0.62 seconds (prove: 0.62, print: 0.00, other: 0.00)
 Prover steps counted:  329539
 UL-MAIN-SIMULATION
 
@@ -800,10 +800,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "u-main" ...)
 Rules: NIL
-Time:  1.80 seconds (prove: 0.59, print: 0.00, other: 1.21)
+Time:  1.79 seconds (prove: 0.66, print: 0.00, other: 1.14)
 Prover steps counted:  343811
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.80 seconds realtime, 1.80 seconds runtime
-; (717,667,632 bytes allocated).
+; 1.79 seconds realtime, 1.79 seconds runtime
+; (717,708,496 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 110423 Dec 13 13:24 u-main.cert
+-rw-rw-r-- 1 peter peter 110423 Dec 13 18:22 u-main.cert

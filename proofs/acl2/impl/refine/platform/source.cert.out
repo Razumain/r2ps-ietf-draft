@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "spine" ...)
 Rules: NIL
-Time:  1.20 seconds (prove: 0.00, print: 0.00, other: 1.20)
+Time:  1.01 seconds (prove: 0.00, print: 0.00, other: 1.00)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/platform/spine.lisp"
 
 Summary
@@ -199,7 +199,7 @@ Rules: ((:DEFINITION ALISTP)
         (:REWRITE CAR-CONS)
         (:REWRITE CDR-CONS)
         (:TYPE-PRESCRIPTION ALISTP))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  384
 UF-ACCESS
 Subgoal 6
@@ -814,7 +814,7 @@ Rules: ((:DEFINITION ALISTP)
         (:REWRITE UNICITY-OF-0)
         (:TYPE-PRESCRIPTION H-CURRENT-ID)
         (:TYPE-PRESCRIPTION H-OPAQUE))
-Time:  2.01 seconds (prove: 2.00, print: 0.01, other: 0.00)
+Time:  1.98 seconds (prove: 1.97, print: 0.01, other: 0.00)
 Prover steps counted:  2529176
 UF-COMPONENTS
 
@@ -1123,7 +1123,7 @@ Rules: ((:DEFINITION EQ)
         (:TYPE-PRESCRIPTION H-ALLOWED)
         (:TYPE-PRESCRIPTION H-AUTHORITY-ERROR)
         (:TYPE-PRESCRIPTION UNSIGNED-BYTE-LISTP))
-Time:  0.02 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
 Prover steps counted:  13108
 UF-ISSUE-FIELD
 Goal'
@@ -1158,10 +1158,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "source" ...)
 Rules: NIL
-Time:  3.33 seconds (prove: 2.10, print: 0.01, other: 1.22)
+Time:  3.10 seconds (prove: 2.07, print: 0.01, other: 1.03)
 Prover steps counted:  2607228
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 3.33 seconds realtime, 3.33 seconds runtime
-; (862,208,304 bytes allocated).
+; 3.10 seconds realtime, 3.10 seconds runtime
+; (862,175,664 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 106725 Dec 13 13:24 source.cert
+-rw-rw-r-- 1 peter peter 106725 Dec 13 18:22 source.cert

@@ -141,7 +141,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "annotate" ...)
 Rules: NIL
-Time:  0.43 seconds (prove: 0.00, print: 0.00, other: 0.43)
+Time:  0.44 seconds (prove: 0.00, print: 0.00, other: 0.44)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/ec/annotate.lisp"
 
 Summary
@@ -265,10 +265,10 @@ EC-DUAL
 Summary
 Form:  (CERTIFY-BOOK "dual" ...)
 Rules: NIL
-Time:  0.47 seconds (prove: 0.02, print: 0.00, other: 0.45)
+Time:  0.49 seconds (prove: 0.02, print: 0.00, other: 0.46)
 Prover steps counted:  4680
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.47 seconds realtime, 0.47 seconds runtime
-; (273,813,824 bytes allocated).
+; 0.49 seconds realtime, 0.49 seconds runtime
+; (273,816,960 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 63779 Dec 13 13:23 dual.cert
+-rw-rw-r-- 1 peter peter 63779 Dec 13 18:21 dual.cert

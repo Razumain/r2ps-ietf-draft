@@ -96,7 +96,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "transfer" ...)
 Rules: NIL
-Time:  1.01 seconds (prove: 0.00, print: 0.00, other: 1.01)
+Time:  1.16 seconds (prove: 0.00, print: 0.00, other: 1.16)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/transfer.lisp"
 
 Summary
@@ -260,7 +260,7 @@ Rules: ((:DEFINITION FI-CREATED)
         (:REWRITE NTH-ADD1)
         (:REWRITE R-FI-APPEND)
         (:TYPE-PRESCRIPTION R-FI-ONLY))
-Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Time:  0.03 seconds (prove: 0.02, print: 0.00, other: 0.00)
 Prover steps counted:  14069
 R-FI-LOGIN-ONLY
 Subgoal 21
@@ -431,10 +431,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "profile" ...)
 Rules: NIL
-Time:  1.11 seconds (prove: 0.08, print: 0.00, other: 1.03)
+Time:  1.27 seconds (prove: 0.08, print: 0.00, other: 1.19)
 Prover steps counted:  35952
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.11 seconds realtime, 1.11 seconds runtime
-; (534,759,664 bytes allocated).
+; 1.27 seconds realtime, 1.27 seconds runtime
+; (534,823,216 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 99774 Dec 13 13:23 profile.cert
+-rw-rw-r-- 1 peter peter 99774 Dec 13 18:22 profile.cert

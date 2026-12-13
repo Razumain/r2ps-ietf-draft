@@ -262,7 +262,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "route" ...)
 Rules: NIL
-Time:  0.84 seconds (prove: 0.00, print: 0.00, other: 0.84)
+Time:  0.81 seconds (prove: 0.00, print: 0.00, other: 0.81)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/crypto/route.lisp"
 
 Summary
@@ -478,9 +478,9 @@ CI-TEST-TRIP
 Summary
 Form:  (CERTIFY-BOOK "messages" ...)
 Rules: NIL
-Time:  1.92 seconds (prove: 0.00, print: 0.00, other: 1.92)
+Time:  1.90 seconds (prove: 0.00, print: 0.00, other: 1.90)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.92 seconds realtime, 1.92 seconds runtime
-; (2,458,757,776 bytes allocated).
+; 1.90 seconds realtime, 1.90 seconds runtime
+; (2,458,806,752 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 90246 Dec 13 13:23 messages.cert
+-rw-rw-r-- 1 peter peter 90246 Dec 13 18:21 messages.cert

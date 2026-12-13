@@ -136,7 +136,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !>>Bye.
  :EOF
@@ -184,6 +184,6 @@ Rules: NIL
 Time:  0.08 seconds (prove: 0.00, print: 0.00, other: 0.08)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.08 seconds realtime, 0.08 seconds runtime
-; (71,732,032 bytes allocated).
+; (71,732,848 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 28744 Dec 13 13:22 rfc9380-field-vectors.cert
+-rw-rw-r-- 1 peter peter 28744 Dec 13 18:21 rfc9380-field-vectors.cert

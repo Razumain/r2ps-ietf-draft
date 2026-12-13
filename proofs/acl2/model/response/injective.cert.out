@@ -231,7 +231,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
 Hint-events: ((:USE RA-DISTINCT-SCOPE)
               (:USE RA-G4B-ORIGIN)
               (:USE RA-PREVIOUS-RESPONSE))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  3851
 RA-G4-INJECTIVE
 
@@ -244,6 +244,6 @@ Time:  0.03 seconds (prove: 0.02, print: 0.00, other: 0.01)
 Prover steps counted:  15806
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.03 seconds realtime, 0.03 seconds runtime
-; (16,369,168 bytes allocated).
+; (16,369,104 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 3832 Dec 13 13:22 injective.cert
+-rw-rw-r-- 1 peter peter 3832 Dec 13 18:21 injective.cert

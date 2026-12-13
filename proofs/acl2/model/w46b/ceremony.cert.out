@@ -96,7 +96,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -141,7 +141,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "setup" ...)
 Rules: NIL
-Time:  0.44 seconds (prove: 0.00, print: 0.00, other: 0.44)
+Time:  0.35 seconds (prove: 0.00, print: 0.00, other: 0.35)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/w46b/setup.lisp"
 
 Summary
@@ -245,10 +245,10 @@ FW-G5EXPIRED
 Summary
 Form:  (CERTIFY-BOOK "ceremony" ...)
 Rules: NIL
-Time:  0.49 seconds (prove: 0.00, print: 0.00, other: 0.49)
+Time:  0.39 seconds (prove: 0.00, print: 0.00, other: 0.39)
 Prover steps counted:  18
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.49 seconds realtime, 0.48 seconds runtime
-; (220,399,920 bytes allocated).
+; 0.39 seconds realtime, 0.39 seconds runtime
+; (220,403,696 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 58336 Dec 13 13:23 ceremony.cert
+-rw-rw-r-- 1 peter peter 58336 Dec 13 18:21 ceremony.cert

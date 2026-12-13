@@ -171,7 +171,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "client" ...)
 Rules: NIL
-Time:  1.47 seconds (prove: 0.00, print: 0.00, other: 1.47)
+Time:  1.77 seconds (prove: 0.00, print: 0.00, other: 1.77)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/l1ext/client.lisp"
 
 Summary
@@ -206,7 +206,7 @@ Hint-events: ((:USE R4-C2-OCTETS)
               (:USE R4-EMISSION-CHECKED)
               (:USE RX-EVIDENCE)
               (:USE WP-ALPHA-PAYLOAD))
-Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Time:  0.03 seconds (prove: 0.02, print: 0.00, other: 0.00)
 Prover steps counted:  9204
 RX-EXACT-REPLY
 Goal'
@@ -262,7 +262,7 @@ Rules: ((:DEFINITION H-PENDING)
         (:TYPE-PRESCRIPTION WP-SERVICE-ERROR))
 Hint-events: ((:USE R4-EMISSION-CHECKED)
               (:USE RX-ROUTE-FROM-DATA))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  3236
 RX-SERVER-DATA
 Goal'
@@ -325,7 +325,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
 Hint-events: ((:USE RX-SERVER-DATA)
               (:USE RX-SERVER-INPUTS)
               (:USE RX-SHAPE))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  2601
 RX-SERVER-SHAPE
 
@@ -339,10 +339,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "server" ...)
 Rules: NIL
-Time:  1.55 seconds (prove: 0.06, print: 0.00, other: 1.49)
+Time:  1.87 seconds (prove: 0.08, print: 0.00, other: 1.79)
 Prover steps counted:  27214
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.55 seconds realtime, 1.55 seconds runtime
-; (1,450,987,440 bytes allocated).
+; 1.87 seconds realtime, 1.87 seconds runtime
+; (1,450,985,072 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 103468 Dec 13 13:23 server.cert
+-rw-rw-r-- 1 peter peter 103468 Dec 13 18:22 server.cert

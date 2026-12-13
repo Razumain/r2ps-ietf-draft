@@ -141,7 +141,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "witnesses" ...)
 Rules: NIL
-Time:  0.48 seconds (prove: 0.00, print: 0.00, other: 0.48)
+Time:  0.42 seconds (prove: 0.00, print: 0.00, other: 0.42)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/w59/witnesses.lisp"
 
 Summary
@@ -344,7 +344,7 @@ Rules: ((:DEFINITION ATOM)
         (:REWRITE NTH-ADD1)
         (:TYPE-PRESCRIPTION MOD)
         (:TYPE-PRESCRIPTION TX-FLOW-EVENTS))
-Time:  0.37 seconds (prove: 0.37, print: 0.00, other: 0.00)
+Time:  0.40 seconds (prove: 0.40, print: 0.00, other: 0.00)
 Prover steps counted:  205477
 TX-FLOW-PROJECTION
 Goal'
@@ -399,7 +399,7 @@ Rules: ((:DEFINITION NOT)
         (:REWRITE REVERSE-REMOVAL)
         (:REWRITE TX-EXPORT-ERASES)
         (:TYPE-PRESCRIPTION TX-SYMBOLS))
-Time:  3.35 seconds (prove: 3.35, print: 0.00, other: 0.00)
+Time:  3.31 seconds (prove: 3.31, print: 0.00, other: 0.00)
 Prover steps counted:  1064719
 TX-CX-EXACT
 
@@ -408,10 +408,10 @@ TX-CX-EXACT
 Summary
 Form:  (CERTIFY-BOOK "flow" ...)
 Rules: NIL
-Time:  4.23 seconds (prove: 3.72, print: 0.00, other: 0.51)
+Time:  4.16 seconds (prove: 3.71, print: 0.00, other: 0.45)
 Prover steps counted:  1270196
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 4.23 seconds realtime, 4.23 seconds runtime
-; (574,145,344 bytes allocated).
+; 4.16 seconds realtime, 4.16 seconds runtime
+; (574,138,336 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 60298 Dec 13 13:23 flow.cert
+-rw-rw-r-- 1 peter peter 60298 Dec 13 18:21 flow.cert

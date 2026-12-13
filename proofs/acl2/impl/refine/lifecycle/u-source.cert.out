@@ -274,7 +274,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "u-service" ...)
 Rules: NIL
-Time:  0.97 seconds (prove: 0.00, print: 0.00, other: 0.97)
+Time:  1.07 seconds (prove: 0.00, print: 0.00, other: 1.07)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/lifecycle/u-service.lisp"
 
 Summary
@@ -484,7 +484,7 @@ Rules: ((:CONGRUENCE NAT-EQUIV-IMPLIES-EQUAL-NFIX-1)
         (:REWRITE-QUOTED-CONSTANT NFIX-UNDER-NAT-EQUIV)
         (:TYPE-PRESCRIPTION ALISTP)
         (:TYPE-PRESCRIPTION NFIX))
-Time:  0.78 seconds (prove: 0.78, print: 0.00, other: 0.00)
+Time:  0.83 seconds (prove: 0.83, print: 0.00, other: 0.00)
 Prover steps counted:  470951
 UL-CLIENT-FIELDS
 
@@ -693,7 +693,7 @@ Rules: ((:DEFINITION EQ)
 Hint-events: ((:USE R-REAL-PROJECTIONS)
               (:USE RH-COMPLETION)
               (:USE UL-FINISH-FIELDS))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.02 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  11323
 UL-REAL-FINISH
 Subgoal *1/3
@@ -721,7 +721,7 @@ Rules: ((:DEFINITION ATOM)
         (:TYPE-PRESCRIPTION MEMBER-EQUAL)
         (:TYPE-PRESCRIPTION UL-KIND)
         (:TYPE-PRESCRIPTION UL-SPINE))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  1382
 UL-SELECTED
 Goal'
@@ -814,10 +814,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "u-source" ...)
 Rules: NIL
-Time:  1.88 seconds (prove: 0.85, print: 0.00, other: 1.02)
+Time:  2.05 seconds (prove: 0.92, print: 0.00, other: 1.12)
 Prover steps counted:  532952
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.88 seconds realtime, 1.88 seconds runtime
-; (786,942,736 bytes allocated).
+; 2.05 seconds realtime, 2.05 seconds runtime
+; (786,916,528 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 103933 Dec 13 13:24 u-source.cert
+-rw-rw-r-- 1 peter peter 103933 Dec 13 18:22 u-source.cert

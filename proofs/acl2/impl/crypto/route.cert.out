@@ -335,7 +335,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "bridge" ...)
 Rules: NIL
-Time:  0.86 seconds (prove: 0.00, print: 0.00, other: 0.86)
+Time:  0.86 seconds (prove: 0.00, print: 0.00, other: 0.85)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/crypto/bridge.lisp"
 
 Summary
@@ -427,7 +427,7 @@ Rules: ((:DEFINITION CI-PROCESS)
         (:REWRITE CDR-CONS))
 Hint-events: ((:USE CI-RECEIVE-EVIDENCE)
               (:USE CI-RECEIVE-TYPED))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  3221
 CI-PROCESS-CHECKED
 
@@ -440,6 +440,6 @@ Time:  0.90 seconds (prove: 0.01, print: 0.00, other: 0.89)
 Prover steps counted:  3972
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.90 seconds realtime, 0.90 seconds runtime
-; (457,910,464 bytes allocated).
+; (457,920,544 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 90799 Dec 13 13:23 route.cert
+-rw-rw-r-- 1 peter peter 90799 Dec 13 18:21 route.cert

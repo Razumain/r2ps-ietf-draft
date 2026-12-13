@@ -1,0 +1,6 @@
+10 records, 62 payloads and all source locations match
+165 theorems, 59 definitions, Counter({'propext': 132, 'propext, Quot.sound': 40, '': 31, 'propext, Classical.choice, Quot.sound': 21})
+51 manifest rows, 178 distinct ordered keys, line-number-only index change
+0b535fa95fb8f232ca6a099f671713cfd8643bf8126e3256ac9ccbbc88f67429 ../../report/w1.8/witness-index.psv
+10abc5eeec1f6f146bfc15b212af3887eb835f3898f16c0231a9489ce56affb1 .lake/w19-axioms.log
+1ccec35532093672dd061fcf8a6eb266b8b70d61403ed91d757d74893666d108 .lake/w19-list.log

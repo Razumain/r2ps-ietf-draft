@@ -106,7 +106,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -181,7 +181,7 @@ Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
 Summary
 Form:  ( INCLUDE-BOOK "rows" ...)
 Rules: NIL
-Time:  0.96 seconds (prove: 0.00, print: 0.00, other: 0.95)
+Time:  0.94 seconds (prove: 0.00, print: 0.00, other: 0.94)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/rows.lisp"
 
 Summary
@@ -391,10 +391,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "ledger-transfer" ...)
 Rules: NIL
-Time:  1.05 seconds (prove: 0.05, print: 0.00, other: 1.00)
+Time:  1.03 seconds (prove: 0.05, print: 0.00, other: 0.99)
 Prover steps counted:  31637
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.05 seconds realtime, 1.04 seconds runtime
-; (519,870,144 bytes allocated).
+; 1.03 seconds realtime, 1.03 seconds runtime
+; (519,833,120 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 97618 Dec 13 13:23 ledger-transfer.cert
+-rw-rw-r-- 1 peter peter 97618 Dec 13 18:21 ledger-transfer.cert

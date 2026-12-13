@@ -135,7 +135,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -344,10 +344,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "ecdsa-concrete-proof" ...)
 Rules: NIL
-Time:  0.80 seconds (prove: 0.00, print: 0.00, other: 0.79)
+Time:  0.80 seconds (prove: 0.01, print: 0.00, other: 0.79)
 Prover steps counted:  331
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.80 seconds realtime, 0.80 seconds runtime
-; (335,899,024 bytes allocated).
+; (335,939,568 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 63482 Dec 13 13:23 ecdsa-concrete-proof.cert
+-rw-rw-r-- 1 peter peter 63482 Dec 13 18:21 ecdsa-concrete-proof.cert

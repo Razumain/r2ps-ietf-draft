@@ -185,7 +185,7 @@ Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Summary
 Form:  ( INCLUDE-BOOK "arithmetic-3/top" ...)
 Rules: NIL
-Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
+Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
 "/home/peter/acl2/books/arithmetic-3/top.lisp"
 Goal'
 Goal''
@@ -447,10 +447,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "swu-square-root" ...)
 Rules: NIL
-Time:  0.10 seconds (prove: 0.02, print: 0.00, other: 0.08)
+Time:  0.10 seconds (prove: 0.02, print: 0.00, other: 0.09)
 Prover steps counted:  4155
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.10 seconds realtime, 0.10 seconds runtime
-; (63,940,512 bytes allocated).
+; (63,937,824 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 24093 Dec 13 13:22 swu-square-root.cert
+-rw-rw-r-- 1 peter peter 24093 Dec 13 18:21 swu-square-root.cert

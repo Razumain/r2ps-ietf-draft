@@ -102,7 +102,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -114,7 +114,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -129,7 +129,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../../attachments/pkg3/gcm-guards" ...)
 Rules: NIL
-Time:  0.09 seconds (prove: 0.00, print: 0.00, other: 0.09)
+Time:  0.10 seconds (prove: 0.00, print: 0.00, other: 0.10)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg3/gcm-guards.lisp"
 
 Summary
@@ -307,7 +307,7 @@ CI-OPEN-OWN
 Summary
 Form:  ( ENCAPSULATE (((CI-SEAL * ...) ...) ...) ...)
 Rules: NIL
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1088
 (CI-SEAL CI-OPEN)
 Goal'
@@ -354,10 +354,10 @@ CI-AEAD-ATTACHED
 Summary
 Form:  (CERTIFY-BOOK "aead" ...)
 Rules: NIL
-Time:  0.12 seconds (prove: 0.02, print: 0.00, other: 0.10)
+Time:  0.13 seconds (prove: 0.02, print: 0.00, other: 0.11)
 Prover steps counted:  7390
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.12 seconds realtime, 0.12 seconds runtime
-; (72,741,216 bytes allocated).
+; 0.13 seconds realtime, 0.13 seconds runtime
+; (72,741,888 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 36942 Dec 13 13:22 aead.cert
+-rw-rw-r-- 1 peter peter 36942 Dec 13 18:21 aead.cert

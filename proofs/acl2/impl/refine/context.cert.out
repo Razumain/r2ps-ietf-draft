@@ -533,10 +533,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "context" ...)
 Rules: NIL
-Time:  1.03 seconds (prove: 0.05, print: 0.00, other: 0.98)
+Time:  1.03 seconds (prove: 0.05, print: 0.00, other: 0.97)
 Prover steps counted:  46719
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 1.03 seconds realtime, 1.03 seconds runtime
-; (512,210,976 bytes allocated).
+; (512,218,704 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 94474 Dec 13 13:23 context.cert
+-rw-rw-r-- 1 peter peter 94474 Dec 13 18:21 context.cert

@@ -97,7 +97,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -184,10 +184,10 @@ W17-G8B
 Summary
 Form:  (CERTIFY-BOOK "change" ...)
 Rules: NIL
-Time:  0.43 seconds (prove: 0.00, print: 0.00, other: 0.42)
+Time:  0.43 seconds (prove: 0.00, print: 0.00, other: 0.43)
 Prover steps counted:  2
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.43 seconds realtime, 0.43 seconds runtime
-; (202,626,512 bytes allocated).
+; (202,618,784 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 50197 Dec 13 13:23 change.cert
+-rw-rw-r-- 1 peter peter 50197 Dec 13 18:21 change.cert

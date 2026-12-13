@@ -362,7 +362,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
 Hint-events: ((:USE OA-ACTION-FACTS)
               (:USE OA-STATE-OK)
               (:USE PO-ACCOUNTING))
-Time:  0.07 seconds (prove: 0.07, print: 0.00, other: 0.00)
+Time:  0.06 seconds (prove: 0.06, print: 0.00, other: 0.00)
 Prover steps counted:  31363
 OA-STEP-COUNTS
 
@@ -454,10 +454,10 @@ OA-COUNTS-AGREE
 Summary
 Form:  (CERTIFY-BOOK "opa-policy" ...)
 Rules: NIL
-Time:  0.12 seconds (prove: 0.09, print: 0.00, other: 0.03)
+Time:  0.10 seconds (prove: 0.07, print: 0.00, other: 0.03)
 Prover steps counted:  46108
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.12 seconds realtime, 0.12 seconds runtime
-; (46,846,272 bytes allocated).
+; 0.10 seconds realtime, 0.10 seconds runtime
+; (46,845,184 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 6273 Dec 13 13:22 opa-policy.cert
+-rw-rw-r-- 1 peter peter 6273 Dec 13 18:21 opa-policy.cert

@@ -115,7 +115,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -187,7 +187,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../ec/ec-key" ...)
 Rules: NIL
-Time:  0.52 seconds (prove: 0.00, print: 0.00, other: 0.52)
+Time:  0.54 seconds (prove: 0.00, print: 0.00, other: 0.54)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ec-key.lisp"
 
 Summary
@@ -532,10 +532,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "affine-addition" ...)
 Rules: NIL
-Time:  0.66 seconds (prove: 0.12, print: 0.00, other: 0.54)
+Time:  0.67 seconds (prove: 0.12, print: 0.00, other: 0.55)
 Prover steps counted:  21759
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.66 seconds realtime, 0.66 seconds runtime
-; (308,505,264 bytes allocated).
+; 0.67 seconds realtime, 0.67 seconds runtime
+; (308,471,600 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 52081 Dec 13 13:22 affine-addition.cert
+-rw-rw-r-- 1 peter peter 52081 Dec 13 18:21 affine-addition.cert

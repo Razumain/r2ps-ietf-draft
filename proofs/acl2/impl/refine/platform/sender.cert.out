@@ -274,7 +274,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "spine" ...)
 Rules: NIL
-Time:  1.14 seconds (prove: 0.00, print: 0.00, other: 1.14)
+Time:  1.19 seconds (prove: 0.00, print: 0.00, other: 1.19)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/platform/spine.lisp"
 
 The event ( INCLUDE-BOOK "../direct" ...) is redundant.  See :DOC redundant-
@@ -503,7 +503,7 @@ Rules: ((:DEFINITION R-LABEL)
         (:REWRITE NTH-0-CONS)
         (:REWRITE NTH-ADD1)
         (:REWRITE TAKE-OF-1))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  745
 UF-SID-LABEL
 Goal'
@@ -559,10 +559,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "sender" ...)
 Rules: NIL
-Time:  1.27 seconds (prove: 0.11, print: 0.00, other: 1.16)
+Time:  1.32 seconds (prove: 0.11, print: 0.00, other: 1.21)
 Prover steps counted:  56473
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.27 seconds realtime, 1.27 seconds runtime
-; (592,636,336 bytes allocated).
+; 1.32 seconds realtime, 1.32 seconds runtime
+; (592,605,216 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 106140 Dec 13 13:24 sender.cert
+-rw-rw-r-- 1 peter peter 106140 Dec 13 18:22 sender.cert

@@ -274,13 +274,13 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "oa-path" ...)
 Rules: NIL
-Time:  1.21 seconds (prove: 0.00, print: 0.00, other: 1.21)
+Time:  1.27 seconds (prove: 0.00, print: 0.00, other: 1.27)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/reopen/oa-path.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "fixture" ...)
 Rules: NIL
-Time:  0.43 seconds (prove: 0.00, print: 0.00, other: 0.43)
+Time:  0.41 seconds (prove: 0.00, print: 0.00, other: 0.41)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/reopen/fixture.lisp"
 
 Summary
@@ -302,9 +302,9 @@ W7.4c G5o through failure, expiry, reopening and completion :DONE
 Summary
 Form:  (CERTIFY-BOOK "oa-tests" ...)
 Rules: NIL
-Time:  8.32 seconds (prove: 0.00, print: 0.00, other: 8.32)
+Time:  8.43 seconds (prove: 0.00, print: 0.00, other: 8.43)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 8.32 seconds realtime, 8.31 seconds runtime
-; (15,843,375,488 bytes allocated).
+; 8.43 seconds realtime, 8.44 seconds runtime
+; (15,843,453,760 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 108988 Dec 13 13:24 oa-tests.cert
+-rw-rw-r-- 1 peter peter 108988 Dec 13 18:22 oa-tests.cert

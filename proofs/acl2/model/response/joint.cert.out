@@ -182,10 +182,10 @@ RA-V1-EXAMPLE
 Summary
 Form:  (CERTIFY-BOOK "joint" ...)
 Rules: NIL
-Time:  0.35 seconds (prove: 0.00, print: 0.00, other: 0.35)
+Time:  0.36 seconds (prove: 0.00, print: 0.00, other: 0.35)
 Prover steps counted:  205
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.35 seconds realtime, 0.35 seconds runtime
-; (178,131,984 bytes allocated).
+; (178,129,232 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 49661 Dec 13 13:23 joint.cert
+-rw-rw-r-- 1 peter peter 49661 Dec 13 18:21 joint.cert

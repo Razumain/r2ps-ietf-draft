@@ -96,7 +96,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "u-state" ...)
 Rules: NIL
-Time:  1.26 seconds (prove: 0.00, print: 0.00, other: 1.26)
+Time:  0.96 seconds (prove: 0.00, print: 0.00, other: 0.96)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/lifecycle/u-state.lisp"
 
 Summary
@@ -252,7 +252,7 @@ Rules: ((:CONGRUENCE IFF-IMPLIES-EQUAL-NOT)
         (:TYPE-PRESCRIPTION MEMBER-EQUAL)
         (:TYPE-PRESCRIPTION UL-NO-IV)
         (:TYPE-PRESCRIPTION UL-USED))
-Time:  0.03 seconds (prove: 0.03, print: 0.00, other: 0.00)
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
 Prover steps counted:  10725
 UL-NEW-ID
 Subgoal *1/3
@@ -277,7 +277,7 @@ Rules: ((:DEFINITION ATOM)
         (:INDUCTION UL-NO-IV)
         (:REWRITE UL-NEW-ID)
         (:TYPE-PRESCRIPTION SP-UNUSED-IV))
-Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  4155
 UL-NEW-IV
 Subgoal *1/3
@@ -308,7 +308,7 @@ Rules: ((:DEFINITION ATOM)
         (:TYPE-PRESCRIPTION MEMBER-EQUAL)
         (:TYPE-PRESCRIPTION SP-UNUSED-EPK)
         (:TYPE-PRESCRIPTION UL-LABELS))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1756
 UL-NEW-EPK
 Subgoal *1/3
@@ -346,7 +346,7 @@ Rules: ((:DEFINITION ATOM)
         (:REWRITE OA-SUBSET-MORE)
         (:TYPE-PRESCRIPTION MEMBER-EQUAL)
         (:TYPE-PRESCRIPTION UL-CACHE))
-Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  4736
 UL-NEW-NONCE
 
@@ -402,10 +402,10 @@ UL-CURRENT
 Summary
 Form:  (CERTIFY-BOOK "u-index" ...)
 Rules: NIL
-Time:  1.38 seconds (prove: 0.08, print: 0.00, other: 1.30)
+Time:  1.03 seconds (prove: 0.05, print: 0.00, other: 0.98)
 Prover steps counted:  22250
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.38 seconds realtime, 1.38 seconds runtime
-; (544,060,096 bytes allocated).
+; 1.03 seconds realtime, 1.03 seconds runtime
+; (544,113,856 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 102775 Dec 13 13:23 u-index.cert
+-rw-rw-r-- 1 peter peter 102775 Dec 13 18:22 u-index.cert

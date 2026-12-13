@@ -280,7 +280,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "reply-local" ...)
 Rules: NIL
-Time:  1.11 seconds (prove: 0.00, print: 0.00, other: 1.11)
+Time:  1.20 seconds (prove: 0.00, print: 0.00, other: 1.20)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/reply-local.lisp"
 
 Summary
@@ -485,7 +485,7 @@ Hint-events: ((:USE R4-C2-OCTETS)
               (:USE R4-DELIVERY-EVIDENCE)
               (:USE R4-EMISSION-CHECKED)
               (:USE WP-ALPHA-PAYLOAD))
-Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Time:  0.03 seconds (prove: 0.03, print: 0.00, other: 0.00)
 Prover steps counted:  10222
 R4-EXACT-REPLY
 
@@ -643,24 +643,24 @@ Hint-events: ((:USE R4-AGREEMENT)
               (:USE R4-DELIVERY-EVIDENCE)
               (:USE R4-LINK)
               (:USE R4-PROJECTION))
-Time:  1.10 seconds (prove: 1.09, print: 0.00, other: 0.00)
+Time:  1.11 seconds (prove: 1.11, print: 0.00, other: 0.00)
 Prover steps counted:  470851
 R4-G4B
 
 Summary
 Form:  ( INCLUDE-BOOK "reply" ...)
 Rules: NIL
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 
 
 
 Summary
 Form:  (CERTIFY-BOOK "reply" ...)
 Rules: NIL
-Time:  2.37 seconds (prove: 1.19, print: 0.00, other: 1.18)
+Time:  2.49 seconds (prove: 1.22, print: 0.00, other: 1.27)
 Prover steps counted:  538226
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 2.37 seconds realtime, 2.37 seconds runtime
-; (1,425,729,040 bytes allocated).
+; 2.49 seconds realtime, 2.49 seconds runtime
+; (1,425,766,000 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 101924 Dec 13 13:23 reply.cert
+-rw-rw-r-- 1 peter peter 101924 Dec 13 18:21 reply.cert

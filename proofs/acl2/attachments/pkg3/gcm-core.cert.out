@@ -122,7 +122,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -586,17 +586,17 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  ( INCLUDE-BOOK "gcm-core" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
 
 
 
 Summary
 Form:  (CERTIFY-BOOK "gcm-core" ...)
 Rules: NIL
-Time:  0.17 seconds (prove: 0.00, print: 0.00, other: 0.16)
+Time:  0.18 seconds (prove: 0.00, print: 0.00, other: 0.18)
 Prover steps counted:  665
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.17 seconds realtime, 0.17 seconds runtime
-; (111,162,480 bytes allocated).
+; 0.18 seconds realtime, 0.18 seconds runtime
+; (111,217,072 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 38902 Dec 13 13:22 gcm-core.cert
+-rw-rw-r-- 1 peter peter 38902 Dec 13 18:21 gcm-core.cert

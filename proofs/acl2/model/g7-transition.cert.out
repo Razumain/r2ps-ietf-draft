@@ -137,7 +137,7 @@ Rules: ((:TYPE-PRESCRIPTION G7-CLOSE-ATTEMPT)
         (:TYPE-PRESCRIPTION G7-RESERVE)
         (:TYPE-PRESCRIPTION G7-START-WORK)
         (:TYPE-PRESCRIPTION G7-UNLOCK))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 (:DEFUND G7-PROGRESS)
 
 Summary
@@ -203,6 +203,6 @@ Rules: NIL
 Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.04 seconds realtime, 0.04 seconds runtime
-; (27,499,472 bytes allocated).
+; (27,502,560 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 7943 Dec 13 13:22 g7-transition.cert
+-rw-rw-r-- 1 peter peter 7943 Dec 13 18:21 g7-transition.cert

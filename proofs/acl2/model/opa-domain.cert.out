@@ -377,10 +377,10 @@ OA-SAME-TICKET-SAME-BINDING
 Summary
 Form:  (CERTIFY-BOOK "opa-domain" ...)
 Rules: NIL
-Time:  0.06 seconds (prove: 0.04, print: 0.00, other: 0.02)
+Time:  0.06 seconds (prove: 0.03, print: 0.00, other: 0.02)
 Prover steps counted:  52362
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.06 seconds realtime, 0.06 seconds runtime
-; (27,319,632 bytes allocated).
+; (27,321,168 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 7131 Dec 13 13:22 opa-domain.cert
+-rw-rw-r-- 1 peter peter 7131 Dec 13 18:21 opa-domain.cert

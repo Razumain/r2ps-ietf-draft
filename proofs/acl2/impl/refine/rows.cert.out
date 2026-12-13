@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "core" ...)
 Rules: NIL
-Time:  0.91 seconds (prove: 0.00, print: 0.00, other: 0.91)
+Time:  0.93 seconds (prove: 0.00, print: 0.00, other: 0.92)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/core.lisp"
 Goal'
 Subgoal 2
@@ -300,10 +300,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "rows" ...)
 Rules: NIL
-Time:  0.98 seconds (prove: 0.06, print: 0.00, other: 0.92)
+Time:  1.00 seconds (prove: 0.06, print: 0.00, other: 0.93)
 Prover steps counted:  48792
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.98 seconds realtime, 0.98 seconds runtime
-; (535,691,952 bytes allocated).
+; 1.00 seconds realtime, 1.00 seconds runtime
+; (535,649,536 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 92694 Dec 13 13:23 rows.cert
+-rw-rw-r-- 1 peter peter 92694 Dec 13 18:21 rows.cert

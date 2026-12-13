@@ -322,7 +322,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:COMPOUND-RECOGNIZER POSP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION NK-B)
         (:TYPE-PRESCRIPTION NK-BUDGET-NATURAL))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 (:DEFUND H-LEDGER-P)
 
 Summary
@@ -436,10 +436,10 @@ Prover steps counted:  37
 Summary
 Form:  (CERTIFY-BOOK "policy" ...)
 Rules: NIL
-Time:  0.06 seconds (prove: 0.00, print: 0.00, other: 0.06)
+Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
 Prover steps counted:  1334
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.06 seconds realtime, 0.06 seconds runtime
-; (35,348,416 bytes allocated).
+; 0.05 seconds realtime, 0.05 seconds runtime
+; (35,319,008 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 6740 Dec 13 13:22 policy.cert
+-rw-rw-r-- 1 peter peter 6740 Dec 13 18:21 policy.cert

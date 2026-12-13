@@ -512,10 +512,10 @@ MI-RESPONSE-SECRECY
 Summary
 Form:  (CERTIFY-BOOK "mi-secrecy" ...)
 Rules: NIL
-Time:  0.21 seconds (prove: 0.17, print: 0.00, other: 0.05)
+Time:  0.22 seconds (prove: 0.17, print: 0.00, other: 0.05)
 Prover steps counted:  262534
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.21 seconds realtime, 0.21 seconds runtime
-; (72,153,520 bytes allocated).
+; 0.22 seconds realtime, 0.21 seconds runtime
+; (72,147,760 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 8033 Dec 13 13:23 mi-secrecy.cert
+-rw-rw-r-- 1 peter peter 8033 Dec 13 18:21 mi-secrecy.cert

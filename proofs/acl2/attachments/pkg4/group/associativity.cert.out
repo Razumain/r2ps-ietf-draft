@@ -99,7 +99,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
-Time:  0.07 seconds (prove: 0.00, print: 0.00, other: 0.07)
+Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
  "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -117,7 +117,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -360,7 +360,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "assoc-exceptional" ...)
 Rules: NIL
-Time:  0.60 seconds (prove: 0.00, print: 0.00, other: 0.60)
+Time:  0.62 seconds (prove: 0.00, print: 0.00, other: 0.62)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/assoc-exceptional.lisp"
 
 Summary
@@ -456,7 +456,7 @@ Hint-events: ((:USE R2PS-SW-ADD-CANCEL-RIGHT)
               (:USE R2PS-SW-ASSOCIATIVE-WHEN-RIGHT-INNER-VERTICAL)
               (:USE R2PS-SW-OUTER-VERTICAL-LEFT)
               (:USE R2PS-SW-OUTER-VERTICAL-RIGHT))
-Time:  0.34 seconds (prove: 0.34, print: 0.00, other: 0.00)
+Time:  0.35 seconds (prove: 0.35, print: 0.00, other: 0.00)
 Prover steps counted:  367449
 (:DEFTHMD R2PS-SW-ASSOCIATIVE-WHEN-ANY-SUM-VERTICAL)
 Goal'
@@ -474,7 +474,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION DM::PRIMEP))
 Hint-events: ((:USE R2PS-SW-ADD-CANCEL-RIGHT)
               (:USE R2PS-SW-ASSOCIATIVE-WHEN-EQUAL-ENDPOINT-X))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1529
 (:DEFTHMD R2PS-SW-ASSOCIATIVE-WHEN-MATCHING-ENDPOINTS)
 Goal'
@@ -644,10 +644,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "associativity" ...)
 Rules: NIL
-Time:  1.04 seconds (prove: 0.40, print: 0.00, other: 0.64)
+Time:  1.07 seconds (prove: 0.41, print: 0.00, other: 0.66)
 Prover steps counted:  393206
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.04 seconds realtime, 1.04 seconds runtime
-; (455,580,000 bytes allocated).
+; 1.07 seconds realtime, 1.07 seconds runtime
+; (455,611,856 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 54652 Dec 13 13:23 associativity.cert
+-rw-rw-r-- 1 peter peter 54652 Dec 13 18:21 associativity.cert

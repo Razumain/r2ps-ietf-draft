@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "effects" ...)
 Rules: NIL
-Time:  0.96 seconds (prove: 0.00, print: 0.00, other: 0.96)
+Time:  0.97 seconds (prove: 0.00, print: 0.00, other: 0.97)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/handlers/effects.lisp"
 Goal'
 Subgoal 2
@@ -302,7 +302,7 @@ Rules: ((:DEFINITION ALISTP)
         (:TYPE-PRESCRIPTION H-INSTALL-AUTHORITY)
         (:TYPE-PRESCRIPTION H-LIVE-CEREMONY)
         (:TYPE-PRESCRIPTION H-RECORD-MATCH))
-Time:  0.11 seconds (prove: 0.11, print: 0.00, other: 0.00)
+Time:  0.12 seconds (prove: 0.12, print: 0.00, other: 0.00)
 Prover steps counted:  107055
 H-INSTALLATION-PRECONDITIONS
 Goal'
@@ -330,7 +330,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:FAKE-RUNE-FOR-TYPE-SET NIL)
         (:REWRITE UNSIGNED-BYTE-LISTP-WHEN-UNSIGNED-BYTE-LISTP-AND-<=)
         (:TYPE-PRESCRIPTION UNSIGNED-BYTE-LISTP))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  964
 H-INSTALLATION-PREDECESSOR
 Subgoal 5
@@ -546,7 +546,7 @@ Rules: ((:CONGRUENCE STR::CHARLISTEQV-IMPLIES-CHARLISTEQV-CONS-2)
         (:REWRITE STR::MAKE-CHARACTER-LIST-IS-IDENTITY-UNDER-CHARLISTEQV)
         (:TYPE-PRESCRIPTION BINARY-APPEND)
         (:TYPE-PRESCRIPTION TRUE-LISTP-APPEND))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  6440
 (:DEFTHMD H-ASSERTION-NO-INSTALL)
 Goal'
@@ -986,10 +986,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "atomic" ...)
 Rules: NIL
-Time:  1.19 seconds (prove: 0.21, print: 0.00, other: 0.98)
+Time:  1.20 seconds (prove: 0.21, print: 0.00, other: 0.98)
 Prover steps counted:  230423
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.19 seconds realtime, 1.19 seconds runtime
-; (562,964,288 bytes allocated).
+; 1.20 seconds realtime, 1.20 seconds runtime
+; (562,949,936 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 93785 Dec 13 13:23 atomic.cert
+-rw-rw-r-- 1 peter peter 93785 Dec 13 18:21 atomic.cert

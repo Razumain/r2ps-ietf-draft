@@ -98,7 +98,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
-Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
+Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
  "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -116,7 +116,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -233,7 +233,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../ec/ecdh" ...)
 Rules: NIL
-Time:  0.53 seconds (prove: 0.00, print: 0.00, other: 0.53)
+Time:  0.51 seconds (prove: 0.00, print: 0.00, other: 0.51)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdh.lisp"
 
 Summary
@@ -260,9 +260,9 @@ R2PS-ECDH-KAT
 Summary
 Form:  (CERTIFY-BOOK "wycheproof-ecdh-support" ...)
 Rules: NIL
-Time:  0.63 seconds (prove: 0.00, print: 0.00, other: 0.63)
+Time:  0.60 seconds (prove: 0.00, print: 0.00, other: 0.60)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.63 seconds realtime, 0.63 seconds runtime
-; (291,219,552 bytes allocated).
+; 0.60 seconds realtime, 0.60 seconds runtime
+; (291,227,776 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 52817 Dec 13 13:22 wycheproof-ecdh-support.cert
+-rw-rw-r-- 1 peter peter 52817 Dec 13 18:21 wycheproof-ecdh-support.cert

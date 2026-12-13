@@ -1,0 +1,570 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/r2ps-ietf-draft/proofs/acl2/model/sym-a
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "ga-store.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "ga-checked" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/model/sym-a/ga-checked
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "ga-store" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+"/home/peter/r2ps-ietf-draft/proofs/acl2/model/sym-a/ga-store.lisp"
+
+Summary
+Form:  ( DEFUN GA-BEGIN ...)
+Rules: ((:TYPE-PRESCRIPTION G7-BEGIN))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+GA-BEGIN
+
+Summary
+Form:  ( DEFUN GA-INPUT ...)
+Rules: ((:TYPE-PRESCRIPTION UPDATE-NTH))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+GA-INPUT
+
+Summary
+Form:  ( DEFUN GA-STEP ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+GA-STEP
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 6021)
+Goal'
+
+Summary
+Form:  ( DEFTHM GA-BEGIN-RESERVES ...)
+Rules: ((:DEFINITION GA-BEGIN)
+        (:DEFINITION GA-INPUT)
+        (:DEFINITION GA-STEP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:REWRITE CDR-CONS)
+        (:REWRITE GA-FRESH-ISSUE-BOUND)
+        (:TYPE-PRESCRIPTION G7-BEGIN)
+        (:TYPE-PRESCRIPTION G7-CURRENT)
+        (:TYPE-PRESCRIPTION G7-OPAQUE)
+        (:TYPE-PRESCRIPTION GA-FRESH))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  312
+GA-BEGIN-RESERVES
+Goal'
+Goal''
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM GA-RESERVATION-SURVIVES-STEP ...)
+Rules: ((:DEFINITION GA-STEP)
+        (:DEFINITION NOT)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION GA-BOUND))
+Hint-events: ((:USE GA-RESERVATION-STABLE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  469
+GA-RESERVATION-SURVIVES-STEP
+Goal'
+Goal''
+Goal'''
+Goal'4'
+
+Summary
+Form:  ( DEFTHM GA-ADMITTED-IS-ORIGINAL ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION G7-OLD)
+        (:DEFINITION G7-SPENT)
+        (:DEFINITION G7-TARGET)
+        (:DEFINITION G7-UNTIL)
+        (:DEFINITION GA-INPUT)
+        (:DEFINITION NOT)
+        (:DEFINITION UPDATE-NTH)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART G7-MODE)
+        (:EXECUTABLE-COUNTERPART NFIX)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE NTH-ADD1)
+        (:REWRITE NTH-UPDATE-NTH)
+        (:TYPE-PRESCRIPTION G7-OPAQUE)
+        (:TYPE-PRESCRIPTION GA-FRESH)
+        (:TYPE-PRESCRIPTION GA-STORE-RECORDP))
+Hint-events: ((:USE GG-PRECONDITIONS))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  6978
+GA-ADMITTED-IS-ORIGINAL
+Goal'
+Goal''
+Subgoal 12
+Subgoal 11
+Subgoal 10
+Subgoal 9
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 6'
+Subgoal 6.4
+Subgoal 6.3
+Subgoal 6.2
+Subgoal 6.1
+Subgoal 6.1'
+Subgoal 6.1''
+Subgoal 6.1.5
+Subgoal 6.1.5'
+Subgoal 6.1.5''
+Subgoal 6.1.5'''
+Subgoal 6.1.5'4'
+Subgoal 6.1.5'5'
+Subgoal 6.1.5'6'
+Subgoal 6.1.5'7'
+Subgoal 6.1.5'8'
+Subgoal 6.1.5'9'
+Subgoal 6.1.4
+Subgoal 6.1.4'
+Subgoal 6.1.4''
+Subgoal 6.1.4'''
+Subgoal 6.1.4'4'
+Subgoal 6.1.4'5'
+Subgoal 6.1.4'6'
+Subgoal 6.1.4'7'
+Subgoal 6.1.4'8'
+Subgoal 6.1.4'9'
+Subgoal 6.1.4'10'
+Subgoal 6.1.4'11'
+Subgoal 6.1.4'12'
+Subgoal 6.1.3
+Subgoal 6.1.3'
+Subgoal 6.1.3''
+Subgoal 6.1.3'''
+Subgoal 6.1.3'4'
+Subgoal 6.1.3'5'
+Subgoal 6.1.3'6'
+Subgoal 6.1.3'7'
+Subgoal 6.1.3'8'
+Subgoal 6.1.3'9'
+Subgoal 6.1.3'10'
+Subgoal 6.1.3'11'
+Subgoal 6.1.3'12'
+Subgoal 6.1.2
+Subgoal 6.1.2'
+Subgoal 6.1.2''
+Subgoal 6.1.2'''
+Subgoal 6.1.2'4'
+Subgoal 6.1.2'5'
+Subgoal 6.1.2'6'
+Subgoal 6.1.2'7'
+Subgoal 6.1.2'8'
+Subgoal 6.1.2'9'
+Subgoal 6.1.2'10'
+Subgoal 6.1.2'11'
+Subgoal 6.1.2'12'
+Subgoal 6.1.1
+Subgoal 6.1.1'
+Subgoal 6.1.1''
+Subgoal 6.1.1'''
+Subgoal 6.1.1'4'
+Subgoal 6.1.1'5'
+Subgoal 6.1.1'6'
+Subgoal 6.1.1'7'
+Subgoal 6.1.1'8'
+Subgoal 6.1.1'9'
+Subgoal 6.1.1'10'
+Subgoal 6.1.1'11'
+Subgoal 6.1.1'12'
+Subgoal 5
+Subgoal 5'
+Subgoal 5.4
+Subgoal 5.3
+Subgoal 5.2
+Subgoal 5.1
+Subgoal 5.1'
+Subgoal 5.1''
+Subgoal 5.1.5
+Subgoal 5.1.5'
+Subgoal 5.1.5''
+Subgoal 5.1.5'''
+Subgoal 5.1.5'4'
+Subgoal 5.1.5'5'
+Subgoal 5.1.5'6'
+Subgoal 5.1.5'7'
+Subgoal 5.1.5'8'
+Subgoal 5.1.5'9'
+Subgoal 5.1.4
+Subgoal 5.1.4'
+Subgoal 5.1.4''
+Subgoal 5.1.4'''
+Subgoal 5.1.4'4'
+Subgoal 5.1.4'5'
+Subgoal 5.1.4'6'
+Subgoal 5.1.4'7'
+Subgoal 5.1.4'8'
+Subgoal 5.1.4'9'
+Subgoal 5.1.4'10'
+Subgoal 5.1.4'11'
+Subgoal 5.1.4'12'
+Subgoal 5.1.3
+Subgoal 5.1.3'
+Subgoal 5.1.3''
+Subgoal 5.1.3'''
+Subgoal 5.1.3'4'
+Subgoal 5.1.3'5'
+Subgoal 5.1.3'6'
+Subgoal 5.1.3'7'
+Subgoal 5.1.3'8'
+Subgoal 5.1.3'9'
+Subgoal 5.1.3'10'
+Subgoal 5.1.3'11'
+Subgoal 5.1.3'12'
+Subgoal 5.1.2
+Subgoal 5.1.2'
+Subgoal 5.1.2''
+Subgoal 5.1.2'''
+Subgoal 5.1.2'4'
+Subgoal 5.1.2'5'
+Subgoal 5.1.2'6'
+Subgoal 5.1.2'7'
+Subgoal 5.1.2'8'
+Subgoal 5.1.2'9'
+Subgoal 5.1.2'10'
+Subgoal 5.1.2'11'
+Subgoal 5.1.2'12'
+Subgoal 5.1.1
+Subgoal 5.1.1'
+Subgoal 5.1.1''
+Subgoal 5.1.1'''
+Subgoal 5.1.1'4'
+Subgoal 5.1.1'5'
+Subgoal 5.1.1'6'
+Subgoal 5.1.1'7'
+Subgoal 5.1.1'8'
+Subgoal 5.1.1'9'
+Subgoal 5.1.1'10'
+Subgoal 5.1.1'11'
+Subgoal 5.1.1'12'
+Subgoal 4
+Subgoal 4'
+Subgoal 4.4
+Subgoal 4.3
+Subgoal 4.2
+Subgoal 4.1
+Subgoal 4.1'
+Subgoal 4.1''
+Subgoal 4.1.5
+Subgoal 4.1.5'
+Subgoal 4.1.5''
+Subgoal 4.1.5'''
+Subgoal 4.1.5'4'
+Subgoal 4.1.5'5'
+Subgoal 4.1.5'6'
+Subgoal 4.1.5'7'
+Subgoal 4.1.5'8'
+Subgoal 4.1.5'9'
+Subgoal 4.1.4
+Subgoal 4.1.4'
+Subgoal 4.1.4''
+Subgoal 4.1.4'''
+Subgoal 4.1.4'4'
+Subgoal 4.1.4'5'
+Subgoal 4.1.4'6'
+Subgoal 4.1.4'7'
+Subgoal 4.1.4'8'
+Subgoal 4.1.4'9'
+Subgoal 4.1.4'10'
+Subgoal 4.1.4'11'
+Subgoal 4.1.4'12'
+Subgoal 4.1.3
+Subgoal 4.1.3'
+Subgoal 4.1.3''
+Subgoal 4.1.3'''
+Subgoal 4.1.3'4'
+Subgoal 4.1.3'5'
+Subgoal 4.1.3'6'
+Subgoal 4.1.3'7'
+Subgoal 4.1.3'8'
+Subgoal 4.1.3'9'
+Subgoal 4.1.3'10'
+Subgoal 4.1.3'11'
+Subgoal 4.1.3'12'
+Subgoal 4.1.2
+Subgoal 4.1.2'
+Subgoal 4.1.2''
+Subgoal 4.1.2'''
+Subgoal 4.1.2'4'
+Subgoal 4.1.2'5'
+Subgoal 4.1.2'6'
+Subgoal 4.1.2'7'
+Subgoal 4.1.2'8'
+Subgoal 4.1.2'9'
+Subgoal 4.1.2'10'
+Subgoal 4.1.2'11'
+Subgoal 4.1.2'12'
+Subgoal 4.1.1
+Subgoal 4.1.1'
+Subgoal 4.1.1''
+Subgoal 4.1.1'''
+Subgoal 4.1.1'4'
+Subgoal 4.1.1'5'
+Subgoal 4.1.1'6'
+Subgoal 4.1.1'7'
+Subgoal 4.1.1'8'
+Subgoal 4.1.1'9'
+Subgoal 4.1.1'10'
+Subgoal 4.1.1'11'
+Subgoal 4.1.1'12'
+Subgoal 3
+Subgoal 3'
+Subgoal 3.4
+Subgoal 3.3
+Subgoal 3.2
+Subgoal 3.1
+Subgoal 3.1'
+Subgoal 3.1''
+Subgoal 3.1.5
+Subgoal 3.1.5'
+Subgoal 3.1.5''
+Subgoal 3.1.5'''
+Subgoal 3.1.5'4'
+Subgoal 3.1.5'5'
+Subgoal 3.1.5'6'
+Subgoal 3.1.5'7'
+Subgoal 3.1.5'8'
+Subgoal 3.1.5'9'
+Subgoal 3.1.4
+Subgoal 3.1.4'
+Subgoal 3.1.4''
+Subgoal 3.1.4'''
+Subgoal 3.1.4'4'
+Subgoal 3.1.4'5'
+Subgoal 3.1.4'6'
+Subgoal 3.1.4'7'
+Subgoal 3.1.4'8'
+Subgoal 3.1.4'9'
+Subgoal 3.1.4'10'
+Subgoal 3.1.4'11'
+Subgoal 3.1.4'12'
+Subgoal 3.1.3
+Subgoal 3.1.3'
+Subgoal 3.1.3''
+Subgoal 3.1.3'''
+Subgoal 3.1.3'4'
+Subgoal 3.1.3'5'
+Subgoal 3.1.3'6'
+Subgoal 3.1.3'7'
+Subgoal 3.1.3'8'
+Subgoal 3.1.3'9'
+Subgoal 3.1.3'10'
+Subgoal 3.1.3'11'
+Subgoal 3.1.3'12'
+Subgoal 3.1.2
+Subgoal 3.1.2'
+Subgoal 3.1.2''
+Subgoal 3.1.2'''
+Subgoal 3.1.2'4'
+Subgoal 3.1.2'5'
+Subgoal 3.1.2'6'
+Subgoal 3.1.2'7'
+Subgoal 3.1.2'8'
+Subgoal 3.1.2'9'
+Subgoal 3.1.2'10'
+Subgoal 3.1.2'11'
+Subgoal 3.1.2'12'
+Subgoal 3.1.1
+Subgoal 3.1.1'
+Subgoal 3.1.1''
+Subgoal 3.1.1'''
+Subgoal 3.1.1'4'
+Subgoal 3.1.1'5'
+Subgoal 3.1.1'6'
+Subgoal 3.1.1'7'
+Subgoal 3.1.1'8'
+Subgoal 3.1.1'9'
+Subgoal 3.1.1'10'
+Subgoal 3.1.1'11'
+Subgoal 3.1.1'12'
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM GA-OBSERVED-INSTALL-IS-BOUND ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION G7-CHECK)
+        (:DEFINITION G7-OLD)
+        (:DEFINITION G7-SPENT)
+        (:DEFINITION G7-TARGET)
+        (:DEFINITION G7-UNTIL)
+        (:DEFINITION GA-CELL-VALUE)
+        (:DEFINITION GA-STEP)
+        (:DEFINITION GA-STORE-RECORDP)
+        (:DEFINITION GG-WRITE)
+        (:DEFINITION HIDE)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:ELIM CAR-CDR-ELIM)
+        (:EXECUTABLE-COUNTERPART <)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART G7-G)
+        (:EXECUTABLE-COUNTERPART G7-MODE)
+        (:EXECUTABLE-COUNTERPART G7-REVOKED)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART SYMBOLP)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE DEFAULT-CAR)
+        (:REWRITE DEFAULT-CDR)
+        (:REWRITE GG-GENERATION-LAW)
+        (:REWRITE NTH-ADD1)
+        (:TYPE-PRESCRIPTION G7-G)
+        (:TYPE-PRESCRIPTION G7-MODE)
+        (:TYPE-PRESCRIPTION G7-OPAQUE)
+        (:TYPE-PRESCRIPTION GA-BOUND)
+        (:TYPE-PRESCRIPTION GG-AUTHORIZED))
+Hint-events: ((:USE GA-ADMITTED-IS-ORIGINAL)
+              (:USE GG-COMMIT-STATE)
+              (:USE GG-NO-INSTALL)
+              (:USE GG-PRECONDITIONS))
+Time:  0.79 seconds (prove: 0.79, print: 0.00, other: 0.00)
+Prover steps counted:  571382
+GA-OBSERVED-INSTALL-IS-BOUND
+Goal'
+Goal''
+Subgoal 2
+Subgoal 2'
+Subgoal 1
+Subgoal 1'
+
+Summary
+Form:  ( DEFTHM GA-MISMATCH-PRESERVES-RECORD ...)
+Rules: ((:DEFINITION G7-SPENT)
+        (:DEFINITION GA-STEP)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE GG-GENERATION-LAW)
+        (:TYPE-PRESCRIPTION GA-STORE-RECORDP))
+Hint-events: ((:USE GA-ADMITTED-IS-ORIGINAL)
+              (:USE GG-NO-INSTALL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  2662
+GA-MISMATCH-PRESERVES-RECORD
+
+Summary
+Form:  ( INCLUDE-BOOK "ga-checked" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "ga-checked" ...)
+Rules: NIL
+Time:  0.83 seconds (prove: 0.80, print: 0.00, other: 0.03)
+Prover steps counted:  581803
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.83 seconds realtime, 0.83 seconds runtime
+; (238,766,048 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 5195 Dec 13 18:21 ga-checked.cert

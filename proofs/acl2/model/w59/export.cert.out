@@ -287,7 +287,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "store" ...)
 Rules: NIL
-Time:  0.39 seconds (prove: 0.00, print: 0.00, other: 0.39)
+Time:  0.40 seconds (prove: 0.00, print: 0.00, other: 0.40)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/w59/store.lisp"
 
 Summary
@@ -361,10 +361,10 @@ TX-FILE-TOTAL
 Summary
 Form:  (CERTIFY-BOOK "export" ...)
 Rules: NIL
-Time:  0.42 seconds (prove: 0.00, print: 0.00, other: 0.41)
+Time:  0.42 seconds (prove: 0.00, print: 0.00, other: 0.42)
 Prover steps counted:  535
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.42 seconds realtime, 0.42 seconds runtime
-; (247,206,816 bytes allocated).
+; (247,237,648 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 69355 Dec 13 13:23 export.cert
+-rw-rw-r-- 1 peter peter 69355 Dec 13 18:21 export.cert

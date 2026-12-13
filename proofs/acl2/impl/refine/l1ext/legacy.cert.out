@@ -141,7 +141,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "conservative" ...)
 Rules: NIL
-Time:  0.36 seconds (prove: 0.00, print: 0.00, other: 0.35)
+Time:  0.43 seconds (prove: 0.00, print: 0.00, other: 0.43)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/l1ext/conservative.lisp"
 Goal'
 Goal''
@@ -218,7 +218,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
 Hint-events: ((:USE RA-CREATED-SUCCESS)
               (:USE RX-REQUEST-RESTRICTION)
               (:USE RX-SCHEMA-RESTRICTION))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  858
 RX-CREATED-SUCCESS
 Goal'
@@ -239,7 +239,7 @@ Rules: ((:DEFINITION NOT)
 Hint-events: ((:USE RA-SIGNED-SUCCESS)
               (:USE RX-REQUEST-RESTRICTION)
               (:USE RX-SCHEMA-RESTRICTION))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  563
 RX-SIGNED-SUCCESS
 
@@ -343,10 +343,10 @@ RX-V1-EXAMPLE
 Summary
 Form:  (CERTIFY-BOOK "legacy" ...)
 Rules: NIL
-Time:  0.39 seconds (prove: 0.02, print: 0.00, other: 0.37)
+Time:  0.48 seconds (prove: 0.03, print: 0.00, other: 0.45)
 Prover steps counted:  8934
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.39 seconds realtime, 0.39 seconds runtime
-; (215,441,872 bytes allocated).
+; 0.48 seconds realtime, 0.48 seconds runtime
+; (215,422,672 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 57257 Dec 13 13:23 legacy.cert
+-rw-rw-r-- 1 peter peter 57257 Dec 13 18:21 legacy.cert

@@ -221,3 +221,15 @@ Peter said "Approve plan" for the symbolic proof plan, then: "use @gemini-helper
 | Review | gemini-helper | Independent review of W1.9 fix (3) and of each package. Claude also reviews all of them. |
 
 All packages start from `integrate/w19fix` `382b7e1`, the three W1.9 fixes trial-merged. Work is local on the 9950, on side branches. Merges into `formal-proof` need Peter's direct confirmation. Computational claims, deployment choices and the W2.6 freeze stay out of scope. The briefs are in the review folder under `symbolic/`.
+
+## Merge of the W1.9 fixes and Packages A and C (Peter, directly in Claude's session, 13 December 2026)
+
+Peter answered "Yes, merge" to merging the W1.9 statement fixes and symbolic Packages A and C into `formal-proof` and recertifying. `formal-proof` was fast-forwarded from `63c2c93` to `3ec7e12`, the trial branch `integrate/sym-ac`, and recertified at the canonical path. The results are in CERTIFICATION.md §5.7.
+
+| Merged | Source |
+|---|---|
+| W1.9 fixes (1) to (3) | `integrate/w19fix` `67e6de0` (`09c8ab8`, `37696a4`) |
+| Package C | `codex/sym-c` `c191bae` (`codex-p-verify-work`) |
+| Package A | `codex/sym-a` `18f6b23` (`codex-helper-1`) |
+
+Package B is not included and waits for Peter's scope confirmation. Local only; nothing was pushed.

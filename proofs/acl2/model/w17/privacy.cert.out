@@ -97,7 +97,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -214,7 +214,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "contexts" ...)
 Rules: NIL
-Time:  0.42 seconds (prove: 0.00, print: 0.00, other: 0.42)
+Time:  0.39 seconds (prove: 0.00, print: 0.00, other: 0.39)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/w17/contexts.lisp"
 
 Summary
@@ -286,10 +286,10 @@ W17-G3TERM-RESPONSE
 Summary
 Form:  (CERTIFY-BOOK "privacy" ...)
 Rules: NIL
-Time:  0.45 seconds (prove: 0.00, print: 0.00, other: 0.45)
+Time:  0.42 seconds (prove: 0.00, print: 0.00, other: 0.41)
 Prover steps counted:  12
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.45 seconds realtime, 0.45 seconds runtime
-; (210,721,856 bytes allocated).
+; 0.42 seconds realtime, 0.42 seconds runtime
+; (210,741,664 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 51531 Dec 13 13:23 privacy.cert
+-rw-rw-r-- 1 peter peter 51531 Dec 13 18:21 privacy.cert

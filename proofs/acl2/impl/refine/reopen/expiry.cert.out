@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "rows" ...)
 Rules: NIL
-Time:  1.00 seconds (prove: 0.00, print: 0.00, other: 1.00)
+Time:  1.03 seconds (prove: 0.00, print: 0.00, other: 1.03)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/reopen/rows.lisp"
 Subgoal 2
 Subgoal 1
@@ -442,10 +442,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "expiry" ...)
 Rules: NIL
-Time:  1.08 seconds (prove: 0.06, print: 0.00, other: 1.02)
+Time:  1.11 seconds (prove: 0.06, print: 0.00, other: 1.04)
 Prover steps counted:  60074
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.08 seconds realtime, 1.08 seconds runtime
-; (583,689,296 bytes allocated).
+; 1.11 seconds realtime, 1.11 seconds runtime
+; (583,725,888 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 106077 Dec 13 13:23 expiry.cert
+-rw-rw-r-- 1 peter peter 106077 Dec 13 18:22 expiry.cert

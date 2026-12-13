@@ -370,7 +370,7 @@ Rules: ((:DEFINITION ATOM)
         (:REWRITE CAR-CONS)
         (:REWRITE CDR-CONS)
         (:REWRITE SP-MEMBER-APPEND))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  5069
 CP-NO-PRIVATE-IN-LATE
 
@@ -382,7 +382,7 @@ Rules: NIL
 Time:  0.24 seconds (prove: 0.20, print: 0.00, other: 0.04)
 Prover steps counted:  349248
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.23 seconds realtime, 0.23 seconds runtime
-; (69,508,256 bytes allocated).
+; 0.24 seconds realtime, 0.24 seconds runtime
+; (69,506,768 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 6581 Dec 13 13:22 schedule.cert
+-rw-rw-r-- 1 peter peter 6581 Dec 13 18:21 schedule.cert

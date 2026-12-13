@@ -140,7 +140,7 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  ( INCLUDE-BOOK "../pkg2/base64url" ...)
 Rules: NIL
-Time:  0.19 seconds (prove: 0.00, print: 0.00, other: 0.19)
+Time:  0.21 seconds (prove: 0.00, print: 0.00, other: 0.21)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg2/base64url.lisp"
 Goal'
 Goal''
@@ -175,7 +175,7 @@ Rules: ((:DEFINITION ACL2-COUNT)
         (:TYPE-PRESCRIPTION ACL2-COUNT)
         (:TYPE-PRESCRIPTION CHARACTER-LIST-LISTP)
         (:TYPE-PRESCRIPTION TRUE-LIST-LISTP))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1005
 R2PS-JOIN-CHARS
 Subgoal *1/3
@@ -772,7 +772,7 @@ Rules: NIL
 Time:  0.29 seconds (prove: 0.05, print: 0.00, other: 0.24)
 Prover steps counted:  31900
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.29 seconds realtime, 0.29 seconds runtime
-; (124,890,960 bytes allocated).
+; 0.29 seconds realtime, 0.28 seconds runtime
+; (124,859,520 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 22919 Dec 13 13:22 compact.cert
+-rw-rw-r-- 1 peter peter 22919 Dec 13 18:21 compact.cert

@@ -117,7 +117,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -333,7 +333,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "chord-reversal" ...)
 Rules: NIL
-Time:  0.67 seconds (prove: 0.00, print: 0.00, other: 0.67)
+Time:  0.58 seconds (prove: 0.00, print: 0.00, other: 0.58)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/chord-reversal.lisp"
 
 Summary
@@ -606,7 +606,7 @@ Hint-events: ((:USE R2PS-SW-FINITE-ADD-IS-LINE-SUM)
               (:USE R2PS-SW-REVERSE-SECANT-SLOPE)
               (:USE R2PS-SW-REVERSE-TANGENT-SLOPE)
               (:USE R2PS-SW-SUM-WITH-ANCHOR-ABSCISSA))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
 Prover steps counted:  5852
 (:DEFTHMD R2PS-SW-REVERSED-CHORD-SLOPE)
 Goal'
@@ -732,10 +732,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "affine-cancellation" ...)
 Rules: NIL
-Time:  0.91 seconds (prove: 0.21, print: 0.00, other: 0.70)
+Time:  0.82 seconds (prove: 0.21, print: 0.00, other: 0.61)
 Prover steps counted:  29400
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.91 seconds realtime, 0.91 seconds runtime
-; (328,207,792 bytes allocated).
+; 0.82 seconds realtime, 0.82 seconds runtime
+; (328,199,392 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 51486 Dec 13 13:23 affine-cancellation.cert
+-rw-rw-r-- 1 peter peter 51486 Dec 13 18:21 affine-cancellation.cert
