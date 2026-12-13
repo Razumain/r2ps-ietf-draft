@@ -82,6 +82,20 @@
                (tx-event "Observation" "client" c (list "network" start nil)
                          nil "ok" nil (cadr r) nil)))))
 
+;; WB-CHECK checks a symbolic CX envelope. Compare the delivered signer
+;; label to CX's independently provisioned role even on the failure path.
+;; This observer does not claim that CX ran the full G9 wire decoder.
+(defun wb-signer-failure (r rx)
+  (let* ((receipt (nth 9 r)) (inner (caddr (cdr receipt)))
+         (actual (caddr inner)) (expected (cx-role-suite :csk)))
+    (and receipt (not (nth 10 r)) (symbolp actual) actual
+         (not (eq actual expected))
+         (list (wb-event r "SuiteChecked"
+                  (list rx 1 "CSK" (symbol-name actual) (symbol-name expected) :false)
+                  (list "operation" "VERIFY"
+                        "bound" (tx-bool (equal (cadr inner)
+                            (cx-signing t (wb-context (caddr r)) (wb-client (caddr r)))))))))))
+
 (defun wb-server (r rx)
   (let* ((q (caddr r)) (x (cadddr r)) (e (car x)) (m (cadr x)) (s (j-required e *j-map*))
          (peer (if (equal (car q) *wb-peer2*) 2 1))
@@ -89,6 +103,7 @@
          (service (eq (car e) :service)) (req (nth 9 r)) (i (cadr r)))
     (append
      (and req (list (wb-event r "RequestReceived" (list "server0" ctx nil) nil)))
+     (wb-signer-failure r rx)
      (and req x
           (list (wb-event r "EnvelopeChecked" (list rx 1 peer (wb-mode-label m)
                                        (and (eq m :2fa) (nth 4 (j-old q (nth 5 r)))) nil :true) nil)
@@ -100,10 +115,10 @@
           (list (wb-event r "ReplayRecorded" (list rx ctx (wb-client q) id (nth 3 x) (nth 4 r)) nil)))
      (and x (wb-life r rx))
      (and req (if (j-ok tag)
-                  (append (and service
-                               (list (wb-event r "Dispatch" (list rx ctx (symbol-name tag)) nil)))
-                          (list (wb-event r "ServiceAccepted" (list rx id (and (eq m :2fa) 1)
-                                                                    (nth 4 r)) nil)))
+                  (and service
+                       (list (wb-event r "Dispatch" (list rx ctx (symbol-name tag)) nil)
+                             (wb-event r "ServiceAccepted"
+                                       (list rx id (and (eq m :2fa) 1) (nth 4 r)) nil)))
                 (list (wb-rejected r rx "server"
                        (cond ((not x) "protection") ((not s) "unknown")
                              ((not (eq m s)) "wrong-mode") (t "refused"))))))

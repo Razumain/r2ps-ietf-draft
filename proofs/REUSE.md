@@ -279,3 +279,7 @@ Search before new proofs on `ae42e4c` for serialized handler writes, delivery hi
 - Searched Kestrel and Community Books for prefix, subsequence, deduction and privacy support. The list prefix and subsequence books do not implement per-owner indices. Use existing ACL2 list recursion and the model's trace and frame lemmas.
 - Checked the [W1.1 survey](report/reuse/W1.1-reuse.md) and [W3.1 inventory](report/reuse/W3.1-dsym-reuse.md) for Cryptis OPAQUE and WebAuthn. Neither surveyed result supplies a WSCA application handoff or the R2PS observer projection.
 - Reuse Package C's G3 publication, G4 consumption and G6 role results, W5.10a's serialized policy, and the certified handler reply, dispatch and client facts. Keep actual output production independent of secrecy conclusions.
+
+## 2026-12-13 · W5.10b review corrections
+
+Revisited the W5.10b search above. VCVio's game interfaces and the surveyed PAKE and WebAuthn models do not supply a proof over these JSONL histories. Kestrel's lookup lemmas and the LeanDY and DyLean trace libraries do not carry the W1.9 projections. Reused the certified W5.10a policy and Package B channel, replay12's canonical reader, typed event map, unlock and lifecycle generators, and G5.Sample.allPrefixes. The source binding and branch declarations run in Lean for each supported key.
