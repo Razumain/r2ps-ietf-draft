@@ -1,0 +1,32 @@
+; W7.4b. W7.3 protected S384 fixtures, actual attached N/K policy.
+; The two early replay rejections are genuine extra concrete receipts.
+; A local provider supplies the deterministic KE2/KE3 observations.
+(in-package "ACL2")
+(include-book "nk-single")
+(include-book "../witness")
+
+(assert-event
+ (let* ((st (hd-init)) (client *ci-client*) (p (h-get :params st))
+        (xs (r-hd-loop '(1 2 3) st nil nil))
+        (first (cadr (nth 6 xs))) (final (cadr (nth 3 xs)))
+        (send (cadr (nth 2 xs))) (row (cadr (nth 1 xs)))
+        (tr (r-alpha "opaque" client :c1 nil xs))
+        (prefix (nthcdr 7 tr))
+        (before (sp-nk-state :c1 (cdr prefix) p))
+        (after (sp-nk-state :c1 prefix p)))
+   (and (equal p '(3 . 6))
+        (equal (len xs) 8)
+        (eq (h-get :op (cadr (nth 0 xs))) :early)
+        (eq (h-get :op (cadr (nth 5 xs))) :early)
+        (ul-single st client (cddr xs) first final send row)
+        (ul-epoch-ok :start first) (ul-epoch-ok :finish final)
+        (ul-history st client nil xs)
+        (ul-epoch-zero client xs)
+        (equal tr (r-alpha "opaque" client :c1 nil (cdr xs)))
+        (equal (len tr) 10)
+        (sp-nk-valid tr p)
+        (ul-nk-sync (ul-fold client xs) tr p)
+        (equal (sp-action (car prefix)) '(:release 0 1 t))
+        (equal (po-u before) 1) (equal (po-u after) 0)
+        (equal (po-c before) 1) (equal (po-c after) 1)
+        (equal (sp-nk-state :c1 tr p) '(1 0 0 0 (0 0 1 nil))))))

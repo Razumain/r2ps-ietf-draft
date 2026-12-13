@@ -54,9 +54,11 @@
       (cons (list :close sid) block)
     block))
 
+;; W7.4b. The SP policy needs a positive, strictly increasing run
+;; label. The NK reopening epoch is distinct from the success interval.
 (defun r-opaque-start (row c clock tr)
   (let* ((n (r-n row clock)) (run (h-get :args (h-get :plan row)))
-         (serial (len tr)) (epoch (po-i (h-ledger (h-get :before row) (h-get :req row)))))
+         (serial (+ 1 (len tr))) (epoch (nk-epoch (h-ledger (h-get :before row) (h-get :req row)))))
     (list (list :response c (list :reply (r-header (h-get :reply row)) (h-get :id run)) n)
           (list :account c (list :release epoch serial t))
           (list :account c (list :evaluate-request epoch serial t))
@@ -66,7 +68,7 @@
   (let* ((plan (h-get :plan row)) (session (h-get :session (h-get :args plan)))
          (run (h-pending (h-get :before row) (h-get :req row)))
          (sid (h-get :sid run)) (phase (sp-phase c tr)) (serial (caddr phase))
-         (epoch (po-i (h-get :ledger run))))
+         (epoch (nk-epoch (h-get :ledger run))))
     (if session
         (r-task-view session sid
           (list (list :establish c sid :sign (h-get :expires session)
@@ -105,7 +107,7 @@
   (let* ((req (h-get :req row)) (run (h-pending (h-get :pre row) req)))
     (if (and run (not (h-pending (h-get :before row) req)))
         (if (equal mech "opaque")
-            (list (list :account c (list :expire (po-i (h-get :ledger run))
+            (list (list :account c (list :expire (nk-epoch (h-get :ledger run))
                                         (caddr (sp-phase c tr)) t)))
           (list (list :fi-cancel c (h-get :challenge run)
                       (cadddr (car (fi-slot c tr))))))
