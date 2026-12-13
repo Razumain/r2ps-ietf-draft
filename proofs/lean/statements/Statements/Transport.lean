@@ -1,0 +1,195 @@
+import Statements.Base
+
+/-! W1.4 L680–704 and 741–749. Statements only. State, alias, local
+    interpretation and trust projections belong to the selected variant.
+    They are indexed by receipt or commit, never supplied by a delivery. -/
+namespace Statements.Transport
+
+structure View where
+  receiver : Index → Occurrence → Server
+  serverOK : Index → Server → Prop
+  clientOK : Index → Client → Prop
+  trusted : Index → Peer → Prop
+  independentSigning : Index → Peer → KeyRef → Bytes → Prop
+  honestSend : Occurrence → Prop
+  honestReply : Occurrence → Prop
+  sskProtected : Index → Peer → KeyRef → Prop
+  signerRole : Direction → KeyRole
+  registered : Index → Peer → KeyRole → KeyRef
+  digest : Bytes → Bytes
+  W : Nat
+  S : Nat
+  live : Index → Peer → Session → Prop
+  current : Index → Subject → Prop
+  liveRun : Index → Subject → Run → Prop
+  allows : Task → TypeId → Prop
+  assertionProfile : Occurrence → Subject → Challenge → KeyRef → Origin → RpId → Prop
+  record : Endpoint → Index → Session → Option Binding
+  localClient : Peer → Endpoint
+  localServer : Peer → Endpoint
+  interpret : Index → Occurrence → Request → Prop
+  config : Index → Ctx → Version
+  modes : Version → Ctx → TypeId → Option (Finset Mode)
+  handler : Version → Ctx → TypeId → Option HandlerId
+  pending : Index → Pending → Prop
+  responseSchema : TypeId → Response → Prop
+  finalAllowed : Index → Pending → Response → Prop
+  consumed : Index → Entry → Prop
+  identifies : Occurrence → Pending → Prop
+  binds : Occurrence → Occurrence → Prop
+  effectContract : Occurrence → Operation → Prop
+  deriving Inhabited
+
+def AtOrBefore (t : History) (j : Index) (e : Event) :=
+  ∃ i id, i ≤ j ∧ Has t i id e
+
+structure Acceptance where
+  idx : Index
+  id : Occurrence
+  rx : Occurrence
+  q : Request
+  task : Option Task
+  now : Time
+  deriving Inhabited, DecidableEq
+
+def ServerAnte (v : View) (t : History) (a : Acceptance) :=
+  Has t a.idx a.id (.ServiceAccepted a.rx a.q a.task a.now) ∧
+  a.q.mode = .two ∧ v.serverOK a.idx a.q.peer.server ∧ v.trusted a.idx a.q.peer
+
+def OriginAnte (v : View) (t : History) (a : Acceptance) :=
+  ServerAnte v t a ∧ v.clientOK a.idx a.q.peer.client ∧
+  ¬ v.independentSigning a.idx a.q.peer a.q.csk a.q.signingInput
+
+/-- L684 omits iat as an independent field. The signed input fixes it.
+    Present session is a conclusion, never a filter on acceptances. -/
+def SameQ (q q' : Request) :=
+  q.peer = q'.peer ∧ q.csk = q'.csk ∧ (∃ s, q.session = some s ∧ q'.session = some s) ∧
+  q.mode = q'.mode ∧ q.type = q'.type ∧ q.nonce = q'.nonce ∧ q.data = q'.data ∧
+  q.headerHash = q'.headerHash ∧ q.signingInput = q'.signingInput
+
+def Verified (v : View) (t : History) (a : Acceptance) :=
+  let q := a.q
+  let ver := v.config a.idx q.peer.ctx
+  (∃ i route wire, i ≤ a.idx ∧ Has t i a.rx (.RequestReceived q.peer.server route wire)) ∧
+  (∃ header, AtOrBefore t a.idx (.EnvelopeChecked a.rx ver (some q.peer)
+    (some q.mode) q.session header true) ∧ v.digest header = q.headerHash) ∧
+  q.csk = v.registered a.idx q.peer (v.signerRole .request) ∧
+  AtOrBefore t a.idx (.SigVerified a.rx q.peer (v.signerRole .request) q.csk q.signingInput true)
+
+def G1a (v : View) (t : History) : Prop :=
+  ∃ f : {a : Acceptance // OriginAnte v t a} → Occurrence,
+    (∀ x y, f x = f y → x = y) ∧
+    ∀ x, let a := x.val
+         Verified v t a ∧ v.honestSend (f x) ∧
+         ∃ i q hdr wire s b, i < a.idx ∧ Has t i (f x) (.ClientSend q hdr wire) ∧
+           SameQ q a.q ∧ q.session = some s ∧
+           v.record (v.localClient q.peer) i s = some b ∧
+           v.record (v.localServer a.q.peer) a.idx s = some b
+
+def Factor (v : View) (t : History) (i : Index) (b : Binding) : Prop :=
+  ∃ j id, j ≤ i ∧ Has t j id (.FactorCompleted b.subject b.run b.task b.transcript) ∧
+  v.liveRun j b.subject b.run ∧
+  match b.subject.slot.mechanism with
+  | .opq => AtOrBefore t j (.KE3Checked b.subject b.run true)
+  | .fido => ∃ rx ch key origin rp tok expiry,
+      AtOrBefore t j (.ChallengeIssued b.subject b.run ch tok expiry) ∧
+      AtOrBefore t j (.AssertionAccepted rx b.subject b.run ch key origin rp true true) ∧
+      v.assertionProfile rx b.subject ch key origin rp
+
+def Replay (v : View) (t : History) (a : Acceptance) :=
+  let q := a.q
+  ∃ i id now, i ≤ a.idx ∧
+    Has t i id (.ReplayRecorded a.rx q.peer.ctx q.peer.client q.nonce q.iat now) ∧
+    now.val ≤ q.iat.val + v.W ∧ q.iat.val ≤ now.val + v.S ∧
+    (∀ j oid iat stamp, Has t j oid (.ReplayRecorded a.rx q.peer.ctx q.peer.client
+      q.nonce iat stamp) → id = oid) ∧
+    (∀ j oid rx iat stamp, i ≤ j → stamp.val ≤ q.iat.val + v.W →
+      Has t j oid (.ReplayRecorded rx q.peer.ctx q.peer.client q.nonce iat stamp) → id = oid)
+
+def G1b (v : View) (t : History) : Prop :=
+  ∀ a, ServerAnte v t a → Verified v t a ∧ Replay v t a ∧
+    (∃ s i id b, a.q.session = some s ∧ s.ctx = a.q.peer.ctx ∧
+      i < a.idx ∧ Has t i id (.SessionCreated s b) ∧ b.subject.peer = a.q.peer ∧
+      b.subject.slot.ctx = a.q.peer.ctx ∧ b.subject.slot.client = a.q.peer.client ∧
+      v.record (v.localServer a.q.peer) a.idx s = some b ∧ Factor v t i b ∧
+      v.live a.idx a.q.peer s ∧ v.current a.idx b.subject ∧ a.now < b.expires ∧
+      a.task = some b.task ∧ v.allows b.task a.q.type ∧
+      ∃ modes, v.modes (v.config a.idx a.q.peer.ctx) a.q.peer.ctx a.q.type = some modes ∧
+        Mode.two ∈ modes) ∧
+    ∀ other, ServerAnte v t other → a.q.peer = other.q.peer →
+      a.q.signingInput = other.q.signingInput → a.id = other.id
+
+/-- Optional A2 extension (L616, L690, L846). Existence is separate
+    from the at-most-once property. -/
+def G1effect (v : View) (t : History) : Prop :=
+  ∀ a op, ServerAnte v t a → v.effectContract a.id op →
+    ∀ i j x y e e', Has t i x (.Effect a.id op e) → Has t j y (.Effect a.id op e') → x = y
+
+def Permitted (v : View) (t : History) (j : Index) (rx : Occurrence)
+    (ctx : Ctx) (h : HandlerId) : Prop :=
+  let ver := v.config j ctx
+  ∃ q modes, v.interpret j rx q ∧ (∀ q', v.interpret j rx q' → q = q') ∧
+    q.peer.ctx = ctx ∧ q.peer.server = v.receiver j rx ∧ v.handler ver ctx q.type = some h ∧
+    v.modes ver ctx q.type = some modes ∧ q.mode ∈ modes ∧
+    AtOrBefore t j (.ModeChecked rx ctx ver q.type (some modes) q.mode true) ∧
+    (∃ hdr, AtOrBefore t j (.EnvelopeChecked rx ver (some q.peer)
+      (some q.mode) q.session hdr true)) ∧
+    (q.mode = .two → ∃ s, q.session = some s ∧ v.live j q.peer s)
+
+def Receipt (t : History) (j : Index) (r : Occurrence) (server : Server) :=
+  ∃ i route wire, i ≤ j ∧ Has t i r (.RequestReceived server route wire)
+
+def G2 (v : View) (t : History) : Prop :=
+  (∀ j id rx c h, Has t j id (.Dispatch rx c h) →
+    v.serverOK j (v.receiver j rx) →
+      Receipt t j rx (v.receiver j rx) ∧ Permitted v t j rx c h) ∧
+  (∀ j id rx q task now, Has t j id (.ServiceAccepted rx q task now) →
+    v.serverOK j q.peer.server → Receipt t j rx q.peer.server ∧
+    v.interpret j rx q ∧ ∃ h, Permitted v t j rx q.peer.ctx h)
+
+/-- G4 antecedents do not assume there was a pending entry. -/
+structure Consumption where
+  idx : Index
+  id : Occurrence
+  rx : Occurrence
+  entry : Entry
+  a : Response
+  now : Time
+  deriving Inhabited, DecidableEq
+
+def LocalAnte (v : View) (t : History) (x : Consumption) :=
+  Has t x.idx x.id (.ResponseAcceptedAndConsumed x.rx x.entry x.a x.now) ∧
+  v.clientOK x.idx x.a.peer.client ∧ v.trusted x.idx x.a.peer
+
+def Eligible (v : View) (t : History) (x : Consumption) (p : Pending) :=
+  v.pending x.idx p ∧ p.peer = x.a.peer ∧ p.mode = x.a.mode ∧ p.session = x.a.session ∧
+  p.nonce = x.a.nonce ∧ (∀ expiry, p.expires = some expiry → x.now < expiry) ∧
+  v.responseSchema p.type x.a ∧ v.finalAllowed x.idx p x.a ∧
+  ∃ i id j q hdr wire, i < x.idx ∧ Has t i id (.PendingCreated p) ∧
+    j ≤ i ∧ Has t j p.sent (.ClientSend q hdr wire) ∧
+    q.peer = p.peer ∧ q.mode = p.mode ∧ q.session = p.session ∧
+    q.nonce = p.nonce ∧ q.type = p.type
+
+def G4a (v : View) (t : History) : Prop :=
+  ∀ x, LocalAnte v t x →
+    (∃ i route wire, i ≤ x.idx ∧ Has t i x.rx (.ResponseReceived x.a.peer.client route wire)) ∧
+    (∃ p, Eligible v t x p ∧ x.entry = p.entry ∧ (∀ q, Eligible v t x q → p = q)) ∧
+    x.a.ssk = v.registered x.idx x.a.peer (v.signerRole .response) ∧
+    (∃ hdr, AtOrBefore t x.idx (.EnvelopeChecked x.rx (v.config x.idx x.a.peer.ctx)
+      (some x.a.peer) (some x.a.mode) x.a.session hdr true)) ∧
+    AtOrBefore t x.idx (.SigVerified x.rx x.a.peer (v.signerRole .response)
+      x.a.ssk x.a.signingInput true) ∧ v.consumed x.idx x.entry ∧
+    ∀ y, LocalAnte v t y → y.entry = x.entry → y.id = x.id
+
+def PeerAnte (v : View) (t : History) (x : Consumption) :=
+  LocalAnte v t x ∧ v.serverOK x.idx x.a.peer.server ∧ v.sskProtected x.idx x.a.peer x.a.ssk
+
+def G4b (v : View) (t : History) (full : Bool) : Prop :=
+  ∀ x, PeerAnte v t x →
+    ∃ i id request hdr wire, i < x.idx ∧ v.honestReply id ∧
+      Has t i id (.ServerResponseSent request x.a hdr wire) ∧
+      Receipt t i request x.a.peer.server ∧ request ≠ x.rx ∧
+      (full = true → ∃ p, Eligible v t x p ∧ p.entry = x.entry ∧
+        v.identifies x.rx p ∧ v.binds request p.sent)
+
+end Statements.Transport

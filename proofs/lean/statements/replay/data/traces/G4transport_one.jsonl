@@ -1,0 +1,3 @@
+{"schema":"r2ps-trace-1","layer":"L1","case":"G4transport/one"}
+{"view":0,"internal":{"at":1,"id":1,"event":"PendingCreated","actor":"client","ctx":"c0","outcome":"ok","reason":null,"fields":{"p":1},"facts":{"live":true,"expires":102}}}
+{"view":0,"internal":{"at":2,"id":2,"event":"TrustChecked","actor":"client","ctx":"c0","outcome":"local","reason":"transport","fields":{"endpoint":"client0","contract":"local-transport","target":1,"evidence":1,"ok":false},"facts":{"closed":true,"accepts":0}}}
