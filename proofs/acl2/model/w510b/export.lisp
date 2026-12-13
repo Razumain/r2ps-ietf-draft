@@ -105,3 +105,43 @@
 (defthm wb-two-worlds
   (and (equal (len *wb-pairs*) 14) (wb-paired-cases *wb-pairs*))
   :rule-classes nil)
+(defun wb-named (tag rows)
+  (if (atom rows) nil
+    (if (equal (caar rows) tag)
+        (cons (car rows) (wb-named tag (cdr rows)))
+      (wb-named tag (cdr rows)))))
+
+;; The indexed schedules, including the two denied parses and the signed
+;; mismatch, are run through the same gate as the positive calls.
+(defthm wb-mode-executions
+  (let* ((one (wb-by-key "G2one/one")) (two (wb-by-key "G2two/opq"))
+         (unknown (car (wb-by-key "G2unknown/one")))
+         (wrong (car (wb-by-key "G2forbidden/one")))
+         (bad (car (wb-by-key "G9reject/one"))))
+    (and (equal (wb-tags one) '(:public))
+         (equal (wb-tags two) '(:reserve :open :private))
+         (equal (len (wb-named "ServiceAccepted" (wb-events two 1))) 1)
+         (equal (len (wb-named "Dispatch" (wb-events two 1))) 1)
+         (equal (len (wb-named "ServiceAccepted" (wb-events one 1))) 1)
+         (nth 10 unknown) (nth 10 wrong)
+         (not (j-required (car (cadddr unknown)) *j-map*))
+         (equal (j-required (car (cadddr wrong)) *j-map*) :2fa)
+         (equal (cadr (cadddr wrong)) :1fa)
+         (not (nth 7 unknown)) (not (nth 7 wrong))
+         (not (nth 10 bad)) (not (nth 7 bad)) (wb-signer-failure bad 4)
+         (not (wb-named "ServiceAccepted" (wb-events (list wrong unknown bad) 1)))
+         (not (wb-named "Dispatch" (wb-events (list wrong unknown bad) 1)))))
+  :rule-classes nil)
+
+(defun wb-lift-observed (key)
+  (let* ((rows (wb-by-key key)) (events (wb-events rows 1)))
+    (and (equal (wb-tags rows) '(:reserve :close :reserve :close :unlock))
+         (equal (wb-budget-at 4 rows) '(0 2 0))
+         (equal (wb-budget-at 5 rows) '(0 2 1))
+         (equal (len (wb-named "Lock" events)) 1)
+         (equal (len (wb-named "AdminUnlock" events)) 1)
+         (equal (len (wb-named "BudgetReopened" events)) 1)
+         (not (wb-named "ServiceAccepted" events)))))
+(defthm wb-lift-executions
+  (and (wb-lift-observed "G5unlock/opq") (wb-lift-observed "G7unlock/opq"))
+  :rule-classes nil)
