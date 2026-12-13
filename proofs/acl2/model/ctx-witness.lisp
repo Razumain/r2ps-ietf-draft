@@ -1,0 +1,103 @@
+; W4.3 provisional G8 paired contexts. Local names, runs, request
+; nonces, local kids and payload labels intentionally coincide.
+(in-package "ACL2")
+(include-book "ctx-isolation")
+(defconst *cx-a* "alpha")
+(defconst *cx-b* "beta")
+(defconst *cx-x* "client")
+(defconst *cx-s* "sid1")
+(defconst *cx-run* :run1)
+
+(defun cx-enroll (c f db)
+  (cx-commit c
+    (list (cons (cx-cell :registration *cx-x*) (cx-binding c *cx-x*))
+          (cons (cx-cell :credential *cx-x*) (cx-credential c *cx-x* f))
+          (cons (cx-cell :policy *cx-x*) :allow)
+          (cons (cx-cell :reservation *cx-x*) *cx-run*)
+          (cons (cx-cell :challenge *cx-x*) *cx-run*)) db))
+(defun cx-open-writes (c f db)
+  (cx-establish c *cx-x* *cx-s* f *cx-run*
+                (cx-factor c *cx-x* f *cx-run*) db))
+(defun cx-wait (c f m n db)
+  (cx-commit c
+    (list (cons (cx-cell :pending n)
+                (cx-pending c *cx-x* m *cx-s* f *cx-run* n))) db))
+(defun cx-deliver (c f m kind n db)
+  (let* ((e (list :ephemeral c kind n))
+         (data (list :data kind))
+         (p (cx-envelope m kind c *cx-x* *cx-s* f *cx-run* e n data)))
+    (cx-receive c *cx-x* m kind *cx-s* f *cx-run* e n data p db)))
+
+; Interleave receipts A, B, B, A. Require every write set to be
+; nonempty. Check that the first receipt leaves the other peer pending.
+(defun cx-dual (f m n a-kind b-kind db)
+  (let* ((start (cx-wait *cx-b* f m n (cx-wait *cx-a* f m n db)))
+         (a (cx-deliver *cx-a* f m :request n start))
+         (one (cx-commit *cx-a* a start))
+         (b (cx-deliver *cx-b* f m :request n one))
+         (two (cx-commit *cx-b* b one))
+         (br (cx-deliver *cx-b* f m b-kind n two))
+         (three (cx-commit *cx-b* br two))
+         (ar (cx-deliver *cx-a* f m a-kind n three))
+         (end (cx-commit *cx-a* ar three)))
+    (and a b br ar
+         (equal (cx-project *cx-b* one) (cx-project *cx-b* start))
+         (cx-read *cx-a* (cx-cell :pending n) three)
+         (not (cx-read *cx-b* (cx-cell :pending n) three))
+         (not (cx-read *cx-a* (cx-cell :pending n) end))
+         (eq (cx-read *cx-a* (cx-cell :replay n) end) :consumed)
+         (eq (cx-read *cx-b* (cx-cell :replay n) end) :consumed)
+         end)))
+
+(defun cx-paired (f)
+  (let* ((init (cx-enroll *cx-a* f (cx-enroll *cx-b* f nil)))
+         (first (cx-dual f :1fa :n1 :success :success init))
+         (a (cx-open-writes *cx-a* f first))
+         (one (cx-commit *cx-a* a first))
+         (b (cx-open-writes *cx-b* f one))
+         (both (cx-commit *cx-b* b one))
+         (normal (cx-dual f :2fa :n2 :success :success both))
+         (err (cx-dual f :2fa :n3 :error :error normal))
+         (last (cx-dual f :1fa :n4 :error :error err)))
+    (and first a b normal err last
+         (cx-live *cx-a* *cx-x* *cx-s* f *cx-run* last)
+         (cx-live *cx-b* *cx-x* *cx-s* f *cx-run* last)
+         (not (equal (cx-read *cx-a* (cx-cell :session *cx-s*) last)
+                     (cx-read *cx-b* (cx-cell :session *cx-s*) last)))
+         last)))
+(defconst *cx-opaque* (cx-paired :opaque))
+(defconst *cx-fido* (cx-paired :fido2))
+(defthm cx-dual-witness
+  (and (consp *cx-opaque*) (consp *cx-fido*)
+       (equal (cx-party t *cx-a* *cx-x*) '("Y2xpZW50" "YWxwaGE"))
+       (equal (cx-party nil *cx-b* *cx-x*) '("YmV0YQ" "Y2xpZW50"))
+       (equal (cx-digest :2fa *cx-a* *cx-x* *cx-s* nil)
+              (cx-digest :2fa *cx-b* *cx-x* *cx-s* nil))
+       (not (equal (cx-cek *cx-a* *cx-x* :opaque *cx-run*)
+                   (cx-cek *cx-b* *cx-x* :opaque *cx-run*))))
+  :rule-classes nil)
+
+; Separate local actions at the same time. Revocation and displacement
+; are projected writes. Their authorization belongs to PI-O2/PI-O3.
+(defun cx-endings (f db)
+  (let* ((change (cx-change *cx-a* *cx-x* *cx-s* f *cx-run*
+                            (cx-grant *cx-a* *cx-x* f *cx-run*) db))
+         (drop (list (cons (cx-cell :session *cx-s*) nil)))
+         (revoke (cons (cons (cx-cell :registration *cx-x*) nil) drop))
+         (changed (cx-commit *cx-a* change db))
+         (revoked (cx-commit *cx-a* revoke db))
+         (displaced (cx-commit *cx-a* drop db))
+         (before (cx-project *cx-b* db)))
+    (and change before
+         (not (cx-live *cx-a* *cx-x* *cx-s* f *cx-run* changed))
+         (not (cx-ready *cx-a* *cx-x* revoked))
+         (not (cx-live *cx-a* *cx-x* *cx-s* f *cx-run* displaced))
+         (equal before (cx-project *cx-b* changed))
+         (equal before (cx-project *cx-b* revoked))
+         (equal before (cx-project *cx-b* displaced))
+         (cx-live *cx-b* *cx-x* *cx-s* f *cx-run* changed)
+         (cx-live *cx-b* *cx-x* *cx-s* f *cx-run* revoked)
+         (cx-live *cx-b* *cx-x* *cx-s* f *cx-run* displaced))))
+(defthm cx-endings-witness
+  (and (cx-endings :opaque *cx-opaque*) (cx-endings :fido2 *cx-fido*))
+  :rule-classes nil)
