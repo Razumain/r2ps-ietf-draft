@@ -279,3 +279,9 @@ Search before new proofs on `ae42e4c` for serialized handler writes, delivery hi
 - Searched Kestrel and Community Books for prefix, subsequence, deduction and privacy support. The list prefix and subsequence books do not implement per-owner indices. Use existing ACL2 list recursion and the model's trace and frame lemmas.
 - Checked the [W1.1 survey](report/reuse/W1.1-reuse.md) and [W3.1 inventory](report/reuse/W3.1-dsym-reuse.md) for Cryptis OPAQUE and WebAuthn. Neither surveyed result supplies a WSCA application handoff or the R2PS observer projection.
 - Reuse Package C's G3 publication, G4 consumption and G6 role results, W5.10a's serialized policy, and the certified handler reply, dispatch and client facts. Keep actual output production independent of secrecy conclusions.
+
+## 2026-12-13 · DyLean W1.9 cross-check
+
+- Searched the local VCVio audit tree and LeanDY and DyLean sources for replay, erasure, key compromise, mode enforcement and attacker knowledge. LeanDY has another attacker representation. DyLean supplies the byte knowledge and trace machinery already instantiated by the spike. The computational audit does not supply a WSCA receipt rule.
+- Searched Kestrel and Community Books for replay and suffix support. The JVM and utility facts do not represent the receiver. Use Lean core lists and arithmetic.
+- Reviewed the [published model survey](report/reuse/W1.1-reuse.md), [symbolic inventory](report/reuse/W3.1-dsym-reuse.md) and [V1 report](report/reuse/2026-12-13-w3.3-dylean-spike.md). Use the pinned spike terms, packet origin and knowledge proofs. Compare the receiver and observer to Packages B and C without importing their conclusions.
