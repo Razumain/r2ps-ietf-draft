@@ -1,0 +1,3 @@
+{"schema":"r2ps-trace-1","layer":"L1","case":"G7fail/platform/recovery"}
+{"view":0,"internal":{"at":1,"id":1,"event":"ChangeStarted","actor":"server","ctx":"c0","outcome":"ok","reason":null,"fields":{"peer":1,"slot":1,"run":1,"operation":"RECOVER","expected":1,"authority":null},"facts":{"generation":1,"blocked":true,"mode":"1fa","task":false,"now":100,"expires":110,"offer":true}}}
+{"view":0,"internal":{"at":2,"id":2,"event":"ChangeClosed","actor":"server","ctx":"c0","outcome":"local","reason":"cancelled","fields":{"peer":1,"slot":1,"run":1,"operation":"RECOVER","outcome":"no-install"},"facts":{"generation":1,"notice":false,"write":false,"authorized":false,"consumed":0,"sameRecord":true,"sameBudget":true,"otherStable":true,"offer":false}}}
