@@ -118,3 +118,21 @@ Peter answered "13a 14a 15a". These cover symbolic accounting only. No probabili
 | 20 (G7, gap 3) | **A.** One authorization covers a complete multi-round update on the same slot. The installed record must match the verified record. Recovery only after permanent blocking. |
 
 HANDOVER 17 (G6, gap 8b) is open. Peter is leaning towards 17B.
+
+## A4 · HANDOVER 17 (G6, gap 8b), approved as reframed (relayed by `codex-p-verify-work`, 13 December 2026)
+
+**Approved generic goal.** G6 is stated over one role-separation contract:
+- a DE-PWD effective value is derivable only if it was a prior permitted output or the subject of an actual DE-PWD device call;
+- a 1FA channel value is derivable only from an actual key-agreement call;
+- role keys and intermediates are non-exportable, and aliases and prior outputs are completely inventoried.
+
+**Realizations.**
+- **B, reference proof profile:** a dedicated 1FA CAK and a separate DE-PWD device key. The contract follows from key distinctness. The reference profile does not require dedicated keys in every deployment.
+- **A, permitted:** a shared CAK. This needs evidence of cryptographic and operational separation (the four gap 8b conditions) on the real device API, and a joint-security argument for any computational claim.
+
+**Existing proof versus approved goal.** `cp-g6a` (`model/compromise/bound.lisp`, via `cp-gap8b-effective` and `cp-gap8b-channel`) proves the **shared-key realization A only**. Every alias maps to one canonical CAK (`cp-key`), and separation comes from disjoint KDF labels (`cp-domain-separation`). The four conditions are structural in the model. Still to do:
+- prove the generic goal over an encapsulated contract;
+- instantiate that contract with the existing proof (A);
+- add a dedicated-key instance (B).
+
+HANDOVER 21 (roles) and 30 (slot serialization) are next and open.
