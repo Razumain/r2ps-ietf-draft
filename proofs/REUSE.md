@@ -283,3 +283,10 @@ Search before new proofs on `ae42e4c` for serialized handler writes, delivery hi
 ## 2026-12-13 · W5.10b review corrections
 
 Revisited the W5.10b search above. VCVio's game interfaces and the surveyed PAKE and WebAuthn models do not supply a proof over these JSONL histories. Kestrel's lookup lemmas and the LeanDY and DyLean trace libraries do not carry the W1.9 projections. Reused the certified W5.10a policy and Package B channel, replay12's canonical reader, typed event map, unlock and lifecycle generators, and G5.Sample.allPrefixes. The source binding and branch declarations run in Lean for each supported key.
+
+## 2026-12-13 · W5.10c C1
+
+- Reviewed the local VCVio audit (W8.1), the published OPAQUE and WebAuthn models in W1.1 and the W3.1 symbolic comparison. The authentication interfaces separate signing authority from agreement. They do not model these pending, effect or registration stores.
+- Searched DyLean Trace and TraceRuntime and LeanDY SimpleAuth and TraceOperations. Reused the repository's typed histories and replay12 source binding since they already represent the W1.9 predicates and the exact exports.
+- Searched Community Books projects and Kestrel alists-light for lookup and replay results. Used the certified Package B cache and first-completion lemmas for the actual scoped receiver. Used the existing G9 public framing fixtures with a separate provider schedule.
+- Inspected Phase 4 P at 08e399f for cp-history, cp-linked-accept, cp-consumed-once and cp-local-disposition. Transfer of the continuous client history remains an explicit dependency. No Phase 4 files changed.
