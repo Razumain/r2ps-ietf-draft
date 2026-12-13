@@ -87,3 +87,15 @@ Peter agrees to **24A and 25A as reference proof profiles only.**
 - **Out of scope here:** broader specification, placement (gap 11) and capability-schema (gap 18) decisions stay with the editors.
 
 This is not a specification amendment.
+
+## A4 · HANDOVER 10, 11 and 16 (relayed by `codex-p-verify-work`, 13 December 2026)
+
+Peter chose **A** for all three. These are statement decisions, not spec amendments.
+
+| # | Decision |
+|---|---|
+| 10 (G8, gap 15) | Allow overlapping local client and session identifiers across contexts. Prove scoped lookups and unchanged unrelated state, with A2 credited for freshness. |
+| 11 (G4, gap 8a) | Prove a unique eligible pending entry and signed server origin. Authenticate the response header and check the mode. Claim exact historical request correspondence only with sufficient authenticated binding, or with justified nonce uniqueness across delayed deliveries and request provenance. |
+| 16 (K1, A8) | A method-specific authenticator contract for local FIDO2 limits, covering retries, reset, recovery and authorization reuse. Prove server challenge handling and expiry separately. No unconditional local guarantee. |
+
+HANDOVER 13–15 are next and still open.
