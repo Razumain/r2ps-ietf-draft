@@ -236,3 +236,13 @@ Search before proof work on `7cee244`. The reuse target is a typed, observer-pre
 - Compared event and trace support in the [pinned LeanDY and DyLean survey](report/reuse/W3.1-dsym-reuse.md) and the [DyLean spike](report/reuse/2026-12-13-w3.3-dylean-spike.md). Neither supplies this format or the W1.8 payload map.
 - Searched the [published model inventory](report/reuse/W1.1-reuse.md) for OPAQUE and WebAuthn witnesses. Their completion properties do not identify R2PS ledger transitions or receipt IDs.
 - Reuse the local `w59` row renderer and observer projection, `ec` capture and edge checks, the W1.7 fixture drivers, Package A lifecycle and accounting facts where applicable, and `replay11` checks. Distinguish observed transitions from external evidence throughout.
+
+## 2026-12-13 · Phase 4 H · Handler histories
+
+Search before new proofs on `ae42e4c` for serialized handler writes, delivery history, accounting, routing and reply order.
+
+- Searched the [VCVio inventory](report/reuse/W8.1-vcvio-audit.md) for freshness and accounting. Wire freshness transfer assumes an injective map. It cannot supply the provider's actual cross-scope ID contract.
+- Searched Kestrel and Community Books for reservation, ledger, session and list or lookup facts. Reuse ACL2 list induction and the existing certified store lookup and update facts. No matching R2PS handler invariant was identified.
+- Compared [LeanDY and DyLean](report/reuse/W3.1-dsym-reuse.md) and [the DyLean spike](report/reuse/2026-12-13-w3.3-dylean-spike.md). Strict prior histories and earlier charge witnesses are useful. Neither interprets these handler state writes.
+- Searched the [published model survey](report/reuse/W1.1-reuse.md) for credential replacement and OPAQUE accounting. Model-level registration results do not prove R2PS dispatch or retirement order.
+- Use Package A's ga-handler, sa-adapter, sa-interval, sa-delivery and sa-measured families, the reopen simulation and existing handler lemmas. Separate observed changes from external inputs, especially provider independence and A7a.
