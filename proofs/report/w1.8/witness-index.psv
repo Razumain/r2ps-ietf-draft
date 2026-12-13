@@ -1,0 +1,179 @@
+line|key|steps|antecedent|requested_projection|observation_counts|signature_check|reference_check|statement_evidence|model_reachability
+844|G1a/opq|OPEN PAIR|two-accepts|distinct-sends|25|true|true|Statements.Transport.Example.pairAnte|open
+844|G1a/platform|OPEN PAIR|two-accepts|distinct-sends|25|true|true|Statements.Transport.Example.pairAnte|open
+844|G1a/managed|OPEN PAIR|two-accepts|distinct-sends|25|true|true|Statements.Transport.Example.pairAnte|open
+845|G1b/opq|OPEN ONE|accepted|live-factor|14|true|true|Statements.Transport.Example.serverAnte|open
+845|G1b/platform|OPEN ONE|accepted|live-factor|14|true|true|Statements.Transport.Example.serverAnte|open
+845|G1b/managed|OPEN ONE|accepted|live-factor|14|true|true|Statements.Transport.Example.serverAnte|open
+846|G1effect/opq|OPEN ONE EFFECT|external-commit|one-effect|15|true|true|Statements.Transport.Example.effectAnte|open
+847|G2one/one|PUBLIC|dispatch|mode-1|5|true|true|Statements.Transport.Example.publicAnte|open
+848|G2two/opq|OPEN ONE|dispatch|mode-2|14|true|true|Statements.Transport.Example.privateMode|open
+848|G2two/platform|OPEN ONE|dispatch|mode-2|14|true|true|Statements.Transport.Example.privateMode|open
+848|G2two/managed|OPEN ONE|dispatch|mode-2|14|true|true|Statements.Transport.Example.privateMode|open
+849|G2unknown/one|UNKNOWN|receipt|no-dispatch|3|true|true|Statements.Transport.Example.modeControls|open
+850|G2forbidden/one|WRONGMODE|receipt|no-dispatch|3|true|true|Statements.Transport.Example.modeControls|open
+851|G3key/opq|OPEN ONE|matched|secret-session|13|true|true|Statements.Privacy.Witness.sessionAntecedents|open
+851|G3key/platform|OPEN ONE|matched|secret-session|17|true|true|Statements.Privacy.Witness.sessionAntecedents|open
+851|G3key/managed|OPEN ONE|matched|secret-session|17|true|true|Statements.Privacy.Witness.sessionAntecedents|open
+852|G3cek/one/request|START FLOW|protected|secret-cek|9|true|true|Statements.Privacy.Witness.dataAndCekAntecedents|open
+852|G3cek/one/response|START FLOW|protected|secret-cek|9|true|true|Statements.Privacy.Witness.dataAndCekAntecedents|open
+852|G3cek/opq/request|START FLOW|protected|secret-cek|13|true|true|Statements.Privacy.Witness.dataAndCekAntecedents|open
+852|G3cek/opq/response|START FLOW|protected|secret-cek|13|true|true|Statements.Privacy.Witness.dataAndCekAntecedents|open
+852|G3cek/platform/request|START FLOW|protected|secret-cek|17|true|true|Statements.Privacy.Witness.dataAndCekAntecedents|open
+852|G3cek/platform/response|START FLOW|protected|secret-cek|17|true|true|Statements.Privacy.Witness.dataAndCekAntecedents|open
+852|G3cek/managed/request|START FLOW|protected|secret-cek|17|true|true|Statements.Privacy.Witness.dataAndCekAntecedents|open
+852|G3cek/managed/response|START FLOW|protected|secret-cek|17|true|true|Statements.Privacy.Witness.dataAndCekAntecedents|open
+853|G3term/one/request|START FLOW|protected|secret-data|9|true|true|Statements.Privacy.Witness.dataAndCekAntecedents|open
+853|G3term/one/response|START FLOW|protected|secret-data|9|true|true|Statements.Privacy.Witness.dataAndCekAntecedents|open
+853|G3term/opq/request|START FLOW|protected|secret-data|13|true|true|Statements.Privacy.Witness.dataAndCekAntecedents|open
+853|G3term/opq/response|START FLOW|protected|secret-data|13|true|true|Statements.Privacy.Witness.dataAndCekAntecedents|open
+853|G3term/platform/request|START FLOW|protected|secret-data|17|true|true|Statements.Privacy.Witness.dataAndCekAntecedents|open
+853|G3term/platform/response|START FLOW|protected|secret-data|17|true|true|Statements.Privacy.Witness.dataAndCekAntecedents|open
+853|G3term/managed/request|START FLOW|protected|secret-data|17|true|true|Statements.Privacy.Witness.dataAndCekAntecedents|open
+853|G3term/managed/response|START FLOW|protected|secret-data|17|true|true|Statements.Privacy.Witness.dataAndCekAntecedents|open
+854|G3p/one/request/left|START SELECT FLOW FOLLOW|challenge-sent|paired-view|20|true|true|Statements.Privacy.Witness.bothWorlds|open
+854|G3p/one/request/right|START SELECT FLOW FOLLOW|challenge-sent|paired-view|20|true|true|Statements.Privacy.Witness.bothWorlds|open
+854|G3p/one/response/left|START SELECT FLOW FOLLOW|challenge-sent|paired-view|20|true|true|Statements.Privacy.Witness.bothWorlds|open
+854|G3p/one/response/right|START SELECT FLOW FOLLOW|challenge-sent|paired-view|20|true|true|Statements.Privacy.Witness.bothWorlds|open
+854|G3p/opq/request/left|START SELECT FLOW FOLLOW|challenge-sent|paired-view|24|true|true|Statements.Privacy.Witness.bothWorlds|open
+854|G3p/opq/request/right|START SELECT FLOW FOLLOW|challenge-sent|paired-view|24|true|true|Statements.Privacy.Witness.bothWorlds|open
+854|G3p/opq/response/left|START SELECT FLOW FOLLOW|challenge-sent|paired-view|24|true|true|Statements.Privacy.Witness.bothWorlds|open
+854|G3p/opq/response/right|START SELECT FLOW FOLLOW|challenge-sent|paired-view|24|true|true|Statements.Privacy.Witness.bothWorlds|open
+854|G3p/platform/request/left|START SELECT FLOW FOLLOW|challenge-sent|paired-view|28|true|true|Statements.Privacy.Witness.bothWorlds|open
+854|G3p/platform/request/right|START SELECT FLOW FOLLOW|challenge-sent|paired-view|28|true|true|Statements.Privacy.Witness.bothWorlds|open
+854|G3p/platform/response/left|START SELECT FLOW FOLLOW|challenge-sent|paired-view|28|true|true|Statements.Privacy.Witness.bothWorlds|open
+854|G3p/platform/response/right|START SELECT FLOW FOLLOW|challenge-sent|paired-view|28|true|true|Statements.Privacy.Witness.bothWorlds|open
+854|G3p/managed/request/left|START SELECT FLOW FOLLOW|challenge-sent|paired-view|28|true|true|Statements.Privacy.Witness.bothWorlds|open
+854|G3p/managed/request/right|START SELECT FLOW FOLLOW|challenge-sent|paired-view|28|true|true|Statements.Privacy.Witness.bothWorlds|open
+854|G3p/managed/response/left|START SELECT FLOW FOLLOW|challenge-sent|paired-view|28|true|true|Statements.Privacy.Witness.bothWorlds|open
+854|G3p/managed/response/right|START SELECT FLOW FOLLOW|challenge-sent|paired-view|28|true|true|Statements.Privacy.Witness.bothWorlds|open
+855|G3err/one/left|START SELECT ERROR FOLLOW|challenge-sent|paired-error|20|true|true|Statements.Privacy.Witness.errorAntecedents|open
+855|G3err/one/right|START SELECT ERROR FOLLOW|challenge-sent|paired-error|20|true|true|Statements.Privacy.Witness.errorAntecedents|open
+855|G3err/opq/left|START SELECT ERROR FOLLOW|challenge-sent|paired-error|24|true|true|Statements.Privacy.Witness.errorAntecedents|open
+855|G3err/opq/right|START SELECT ERROR FOLLOW|challenge-sent|paired-error|24|true|true|Statements.Privacy.Witness.errorAntecedents|open
+855|G3err/platform/left|START SELECT ERROR FOLLOW|challenge-sent|paired-error|28|true|true|Statements.Privacy.Witness.errorAntecedents|open
+855|G3err/platform/right|START SELECT ERROR FOLLOW|challenge-sent|paired-error|28|true|true|Statements.Privacy.Witness.errorAntecedents|open
+855|G3err/managed/left|START SELECT ERROR FOLLOW|challenge-sent|paired-error|28|true|true|Statements.Privacy.Witness.errorAntecedents|open
+855|G3err/managed/right|START SELECT ERROR FOLLOW|challenge-sent|paired-error|28|true|true|Statements.Privacy.Witness.errorAntecedents|open
+856|G3later1/one/request|START FLOW ERASE LATE1|erased|secret-data|13|true|true|Statements.Privacy.Witness.laterAntecedents|open
+856|G3later1/one/response|START FLOW ERASE LATE1|erased|secret-data|13|true|true|Statements.Privacy.Witness.laterAntecedents|open
+857|G3later2/opq/request|START FLOW END ERASE LATE2|erased|secret-data|21|true|true|Statements.Privacy.Witness.laterAntecedents|open
+857|G3later2/opq/response|START FLOW END ERASE LATE2|erased|secret-data|21|true|true|Statements.Privacy.Witness.laterAntecedents|open
+857|G3later2/platform/request|START FLOW END ERASE LATE2|erased|secret-data|25|true|true|Statements.Privacy.Witness.laterAntecedents|open
+857|G3later2/platform/response|START FLOW END ERASE LATE2|erased|secret-data|25|true|true|Statements.Privacy.Witness.laterAntecedents|open
+857|G3later2/managed/request|START FLOW END ERASE LATE2|erased|secret-data|25|true|true|Statements.Privacy.Witness.laterAntecedents|open
+857|G3later2/managed/response|START FLOW END ERASE LATE2|erased|secret-data|25|true|true|Statements.Privacy.Witness.laterAntecedents|open
+858|G3policy/opq/left|OPEN SELECT ONE DISPLACE ERASE|displaced|terminal-view|24|true|true|Statements.Privacy.Witness.bothTerminalWorlds|open
+858|G3policy/opq/right|OPEN SELECT ONE DISPLACE ERASE|displaced|terminal-view|24|true|true|Statements.Privacy.Witness.bothTerminalWorlds|open
+859|G3revoke/opq/left|OPEN SELECT ONE REVOKE ERASE|revoked|terminal-view|20|true|true|Statements.Privacy.Witness.bothTerminalWorlds|open
+859|G3revoke/opq/right|OPEN SELECT ONE REVOKE ERASE|revoked|terminal-view|20|true|true|Statements.Privacy.Witness.bothTerminalWorlds|open
+860|G4a/one/success|START REPLY|response-accepted|one-entry|8|true|true|Statements.Transport.Example.replyAnte|open
+860|G4a/one/error|START REPLY|response-accepted|one-entry|8|true|true|Statements.Transport.Example.replyAnte|open
+860|G4a/opq/success|START REPLY|response-accepted|one-entry|8|true|true|Statements.Transport.Example.replyAnte|open
+860|G4a/opq/error|START REPLY|response-accepted|one-entry|8|true|true|Statements.Transport.Example.replyAnte|open
+860|G4a/platform/success|START REPLY|response-accepted|one-entry|8|true|true|Statements.Transport.Example.replyAnte|open
+860|G4a/platform/error|START REPLY|response-accepted|one-entry|8|true|true|Statements.Transport.Example.replyAnte|open
+860|G4a/managed/success|START REPLY|response-accepted|one-entry|8|true|true|Statements.Transport.Example.replyAnte|open
+860|G4a/managed/error|START REPLY|response-accepted|one-entry|8|true|true|Statements.Transport.Example.replyAnte|open
+861|G4b/one/success|START REPLY|response-accepted|server-origin|8|true|true|Statements.Transport.Example.replyAnte|open
+861|G4b/one/error|START REPLY|response-accepted|server-origin|8|true|true|Statements.Transport.Example.replyAnte|open
+861|G4b/opq/success|START REPLY|response-accepted|server-origin|8|true|true|Statements.Transport.Example.replyAnte|open
+861|G4b/opq/error|START REPLY|response-accepted|server-origin|8|true|true|Statements.Transport.Example.replyAnte|open
+861|G4b/platform/success|START REPLY|response-accepted|server-origin|8|true|true|Statements.Transport.Example.replyAnte|open
+861|G4b/platform/error|START REPLY|response-accepted|server-origin|8|true|true|Statements.Transport.Example.replyAnte|open
+861|G4b/managed/success|START REPLY|response-accepted|server-origin|8|true|true|Statements.Transport.Example.replyAnte|open
+861|G4b/managed/error|START REPLY|response-accepted|server-origin|8|true|true|Statements.Transport.Example.replyAnte|open
+862|G4update/opq|UPDATE|final-response|one-entry|15|true|true|Statements.Transport.Example.finalAnte|open
+862|G4update/platform|UPDATE|final-response|one-entry|15|true|true|Statements.Transport.Example.finalAnte|open
+862|G4update/managed|UPDATE|final-response|one-entry|15|true|true|Statements.Transport.Example.finalAnte|open
+863|G4transport/one|TRANSPORT|transport-error|no-accept|2|true|true|Statements.Transport.Example.controls|open
+864|G4expired/one|START DELAY|expired-pending|no-accept|6|true|true|Statements.Transport.Example.controls|open
+864|G4expired/opq|START DELAY|expired-pending|no-accept|6|true|true|Statements.Transport.Example.controls|open
+864|G4expired/platform|START DELAY|expired-pending|no-accept|6|true|true|Statements.Transport.Example.controls|open
+864|G4expired/managed|START DELAY|expired-pending|no-accept|6|true|true|Statements.Transport.Example.controls|open
+865|G5o/opq|ACCOUNT|charged|all-prefixes|18|true|true|Statements.G5.Sample.G5o_antecedent|open
+866|G5p/opq|ACCOUNT|intervals|mass-input|18|true|true|Statements.G5.Sample.G5p_antecedent|open
+867|G5free/opq|FREE|closed|budget-stable|3|true|true|Statements.G5.Sample.G5free|open
+868|G5unlock/opq|ADMIN|reopened|one-lift|9|true|true|Statements.G5.Sample.G5unlock|open
+869|G5auto/opq|AUTO|reopened|one-lift|9|true|true|Statements.G5.Sample.G5auto|open
+870|G5block/opq|BLOCK|blocked|final-closed|16|true|true|Statements.G5.Sample.G5block|open
+871|G5last/opq|LASTOK|at-limit|reset-once|17|true|true|Statements.G5.Sample.G5last|open
+872|G5cancel/opq|CANCELFIRST|pending-limit|cancelled|11|true|true|Statements.G5.Sample.G5cancel|open
+873|G5finish/opq|FINISHFIRST|pending-limit|reset-once|11|true|true|Statements.G5.Sample.G5finish|open
+874|G5down/opq|DOWN|reopen-request|limit-preserved|10|true|true|Statements.G5.Sample.G5down|open
+875|G5other/opq/independent|OTHER|registration-decision|key-scope|1|true|true|Statements.G5.Sample.G5other|open
+875|G5other/opq/charged|OTHER|registration-decision|key-scope|2|true|true|Statements.G5.Sample.G5other|open
+875|G5other/opq/refused|OTHER|registration-decision|key-scope|3|true|true|Statements.G5.Sample.G5other|open
+876|G5f/platform|OPEN ONE|assertion|local-bound|10|true|true|Statements.G5.Sample.G5f_antecedent|open
+876|G5f/managed|OPEN ONE|assertion|local-bound|10|true|true|Statements.G5.Sample.G5f_antecedent|open
+877|G5token/platform|TOKEN|scoped-authorization|token-scope|8|true|true|Statements.G5.Sample.G5token|open
+877|G5token/managed|TOKEN|scoped-authorization|token-scope|8|true|true|Statements.G5.Sample.G5token|open
+878|G5expired/platform|EXPIRE|expired|terminal-challenge|5|true|true|Statements.G5.Sample.G5expired|open
+878|G5expired/managed|EXPIRE|expired|terminal-challenge|5|true|true|Statements.G5.Sample.G5expired|open
+879|G6a/opq|SNAPSHOT|passive-disclosure|device-scope|4|true|true|Statements.Privacy.Witness.snapshotAntecedent|open
+880|G6b/opq|DEVICEVIEW|passive-disclosure|device-bound-input|8|true|true|Statements.Privacy.Witness.deviceExperimentAntecedent|open
+881|G7first/opq|ENROL|first-commit|install|8|true|true|Statements.W789.Witness.install_antecedents|open
+881|G7first/platform|ENROL|first-commit|install|8|true|true|Statements.W789.Witness.install_antecedents|open
+881|G7first/managed|ENROL|first-commit|install|8|true|true|Statements.W789.Witness.install_antecedents|open
+882|G7update/opq|UPDATE|update-commit|replace|8|true|true|Statements.W789.Witness.install_antecedents|open
+882|G7update/platform|UPDATE|update-commit|replace|8|true|true|Statements.W789.Witness.install_antecedents|open
+882|G7update/managed|UPDATE|update-commit|replace|8|true|true|Statements.W789.Witness.install_antecedents|open
+883|G7recover/opq|RECOVER|recovery-commit|replace|8|true|true|Statements.W789.Witness.install_antecedents|open
+883|G7recover/platform|RECOVER|recovery-commit|replace|8|true|true|Statements.W789.Witness.install_antecedents|open
+883|G7recover/managed|RECOVER|recovery-commit|replace|8|true|true|Statements.W789.Witness.install_antecedents|open
+884|G7fail/opq/first|ABANDON|no-commit|unchanged|8|true|true|Statements.W789.Witness.failure_antecedent|open
+884|G7fail/opq/update|ABANDON|no-commit|unchanged|8|true|true|Statements.W789.Witness.failure_antecedent|open
+884|G7fail/opq/recovery|ABANDON|no-commit|unchanged|8|true|true|Statements.W789.Witness.failure_antecedent|open
+884|G7fail/platform/first|ABANDON|no-commit|unchanged|8|true|true|Statements.W789.Witness.failure_antecedent|open
+884|G7fail/platform/update|ABANDON|no-commit|unchanged|8|true|true|Statements.W789.Witness.failure_antecedent|open
+884|G7fail/platform/recovery|ABANDON|no-commit|unchanged|8|true|true|Statements.W789.Witness.failure_antecedent|open
+884|G7fail/managed/first|ABANDON|no-commit|unchanged|8|true|true|Statements.W789.Witness.failure_antecedent|open
+884|G7fail/managed/update|ABANDON|no-commit|unchanged|8|true|true|Statements.W789.Witness.failure_antecedent|open
+884|G7fail/managed/recovery|ABANDON|no-commit|unchanged|8|true|true|Statements.W789.Witness.failure_antecedent|open
+885|G7unlock/opq|ADMIN|reopened|same-generation|3|true|true|Statements.W789.Witness.optional_antecedents|open
+886|G7revoke/opq|OPEN REVOKE|revoked|registration-ended|3|true|true|Statements.W789.Witness.optional_antecedents|open
+886|G7revoke/platform|OPEN REVOKE|revoked|registration-ended|3|true|true|Statements.W789.Witness.optional_antecedents|open
+886|G7revoke/managed|OPEN REVOKE|revoked|registration-ended|3|true|true|Statements.W789.Witness.optional_antecedents|open
+887|G7displace/opq|OPEN DISPLACE|displaced|same-generation|4|true|true|Statements.W789.Witness.optional_antecedents|open
+887|G7displace/platform|OPEN DISPLACE|displaced|same-generation|4|true|true|Statements.W789.Witness.optional_antecedents|open
+887|G7displace/managed|OPEN DISPLACE|displaced|same-generation|4|true|true|Statements.W789.Witness.optional_antecedents|open
+888|G8a/one/success|DUAL|paired-contexts|scoped-lookups|8|true|true|Statements.W789.Witness.paired_contexts|open
+888|G8a/one/error|DUAL|paired-contexts|scoped-lookups|8|true|true|Statements.W789.Witness.paired_contexts|open
+888|G8a/opq/success|DUAL|paired-contexts|scoped-lookups|8|true|true|Statements.W789.Witness.paired_contexts|open
+888|G8a/opq/error|DUAL|paired-contexts|scoped-lookups|8|true|true|Statements.W789.Witness.paired_contexts|open
+888|G8a/platform/success|DUAL|paired-contexts|scoped-lookups|8|true|true|Statements.W789.Witness.paired_contexts|open
+888|G8a/platform/error|DUAL|paired-contexts|scoped-lookups|8|true|true|Statements.W789.Witness.paired_contexts|open
+888|G8a/managed/success|DUAL|paired-contexts|scoped-lookups|8|true|true|Statements.W789.Witness.paired_contexts|open
+888|G8a/managed/error|DUAL|paired-contexts|scoped-lookups|8|true|true|Statements.W789.Witness.paired_contexts|open
+889|G8b/opq|DUAL CHANGE|update-commit|other-unchanged|9|true|true|Statements.W789.Witness.context_state|open
+889|G8b/platform|DUAL CHANGE|update-commit|other-unchanged|9|true|true|Statements.W789.Witness.context_state|open
+889|G8b/managed|DUAL CHANGE|update-commit|other-unchanged|9|true|true|Statements.W789.Witness.context_state|open
+890|G8revoke/opq|DUAL REVOKE|revoked|other-unchanged|10|true|true|Statements.W789.Witness.context_state|open
+890|G8revoke/platform|DUAL REVOKE|revoked|other-unchanged|10|true|true|Statements.W789.Witness.context_state|open
+890|G8revoke/managed|DUAL REVOKE|revoked|other-unchanged|10|true|true|Statements.W789.Witness.context_state|open
+891|G8displace/opq|DUAL DISPLACE|displaced|other-unchanged|11|true|true|Statements.W789.Witness.context_state|open
+891|G8displace/platform|DUAL DISPLACE|displaced|other-unchanged|11|true|true|Statements.W789.Witness.context_state|open
+891|G8displace/managed|DUAL DISPLACE|displaced|other-unchanged|11|true|true|Statements.W789.Witness.context_state|open
+892|G9envelope/one/success/s384|START REPLY|response-accepted|role-map|5+5|true|true|Statements.W789.Witness.envelope_antecedents|open
+892|G9envelope/one/success/mixed|START REPLY|response-accepted|role-map|5+5|true|true|Statements.W789.Witness.envelope_antecedents|open
+892|G9envelope/one/error/s384|START REPLY|response-accepted|role-map|5+5|true|true|Statements.W789.Witness.envelope_antecedents|open
+892|G9envelope/one/error/mixed|START REPLY|response-accepted|role-map|5+5|true|true|Statements.W789.Witness.envelope_antecedents|open
+892|G9envelope/opq/success/s384|START REPLY|response-accepted|role-map|5+5|true|true|Statements.W789.Witness.envelope_antecedents|open
+892|G9envelope/opq/success/mixed|START REPLY|response-accepted|role-map|5+5|true|true|Statements.W789.Witness.envelope_antecedents|open
+892|G9envelope/opq/error/s384|START REPLY|response-accepted|role-map|5+5|true|true|Statements.W789.Witness.envelope_antecedents|open
+892|G9envelope/opq/error/mixed|START REPLY|response-accepted|role-map|5+5|true|true|Statements.W789.Witness.envelope_antecedents|open
+892|G9envelope/platform/success/s384|START REPLY|response-accepted|role-map|5+5|true|true|Statements.W789.Witness.envelope_antecedents|open
+892|G9envelope/platform/success/mixed|START REPLY|response-accepted|role-map|5+5|true|true|Statements.W789.Witness.envelope_antecedents|open
+892|G9envelope/platform/error/s384|START REPLY|response-accepted|role-map|5+5|true|true|Statements.W789.Witness.envelope_antecedents|open
+892|G9envelope/platform/error/mixed|START REPLY|response-accepted|role-map|5+5|true|true|Statements.W789.Witness.envelope_antecedents|open
+892|G9envelope/managed/success/s384|START REPLY|response-accepted|role-map|5+5|true|true|Statements.W789.Witness.envelope_antecedents|open
+892|G9envelope/managed/success/mixed|START REPLY|response-accepted|role-map|5+5|true|true|Statements.W789.Witness.envelope_antecedents|open
+892|G9envelope/managed/error/s384|START REPLY|response-accepted|role-map|5+5|true|true|Statements.W789.Witness.envelope_antecedents|open
+892|G9envelope/managed/error/mixed|START REPLY|response-accepted|role-map|5+5|true|true|Statements.W789.Witness.envelope_antecedents|open
+893|G9factor/opq/s384|ENROL OPEN ONE|accepted|role-map|6+6|true|true|Statements.W789.Witness.factor_antecedents|open
+893|G9factor/opq/mixed|ENROL OPEN ONE|accepted|role-map|6+6|true|true|Statements.W789.Witness.factor_antecedents|open
+893|G9factor/platform/s384|ENROL OPEN ONE|accepted|role-map|6+6|true|true|Statements.W789.Witness.factor_antecedents|open
+893|G9factor/platform/mixed|ENROL OPEN ONE|accepted|role-map|6+6|true|true|Statements.W789.Witness.factor_antecedents|open
+893|G9factor/managed/s384|ENROL OPEN ONE|accepted|role-map|6+6|true|true|Statements.W789.Witness.factor_antecedents|open
+893|G9factor/managed/mixed|ENROL OPEN ONE|accepted|role-map|6+6|true|true|Statements.W789.Witness.factor_antecedents|open
+894|G9reject/one|MISMATCH|receipt|no-dispatch|3|true|true|Statements.W789.Witness.mismatch_antecedent|open
