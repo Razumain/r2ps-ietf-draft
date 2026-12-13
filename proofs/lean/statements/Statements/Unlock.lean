@@ -100,10 +100,19 @@ theorem splitUnlockFails (p : Policy) (on : p.opaqueEnabled (subject .opq) = tru
 theorem expiryOnlyCovered (ext : PolicyFacts) :
     ¬ Policy.Conforms (expiryPolicy ext) expiredOnly := by
   intro c
-  have u := c.unlockLayer (.inr rfl)
+  have u := c.unlockLayer
   obtain ⟨r, reason, a, b, h, -⟩ := u.counted ⟨1⟩ ⟨1⟩ (subject .opq) ⟨1⟩ rfl
     (.inr ⟨⟨102⟩, by simp [Has, expiredOnly, expire]⟩)
   simp [Has, expiredOnly, lockOpq, expire] at h
+
+/-- Neither form offered: an observed expiry alone makes the history
+    nonconforming, before any question of reopening. -/
+theorem noFormRejectsExpiry (ext : PolicyFacts) :
+    ¬ Policy.Conforms { expiryPolicy ext with automatic := false } expiredOnly := by
+  intro c
+  have := (c.unlockLayer.timed ⟨1⟩ ⟨1⟩ (subject .opq) ⟨1⟩ ⟨102⟩
+    (by simp [Has, expiredOnly, expire])).1
+  simp at this
 
 /-- An administrator unlock needs the administrator feature, even when
     expiry is offered. -/

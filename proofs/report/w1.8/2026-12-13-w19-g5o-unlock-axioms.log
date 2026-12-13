@@ -42,6 +42,7 @@
 'Statements.UnlockWitness.splitUnlockFails' depends on axioms: [propext]
 'Statements.UnlockWitness.expiryOnlyCovered' depends on axioms: [propext]
 'Statements.UnlockWitness.adminNeedsFeature' depends on axioms: [propext]
+'Statements.UnlockWitness.noFormRejectsExpiry' depends on axioms: [propext]
 'Statements.G5.Sample.unchargedCut' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Statements.G5.Sample.h_le_lifts' depends on axioms: [propext]
 'Statements.G5.Sample.G5o_antecedent' depends on axioms: [propext, Classical.choice, Quot.sound]

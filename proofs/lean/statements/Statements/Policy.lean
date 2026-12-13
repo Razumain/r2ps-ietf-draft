@@ -194,9 +194,11 @@ structure Conforms (p : Policy) (t : History) : Prop where
   core : Core p t
   opaqueLayer : ∀ s, p.opaqueEnabled s = true → Opaque p t s
   fidoLayer : ∀ s, p.fidoEnabled s = true → Fido p t s
-  -- PI-O1 is offered when either form of temporary unlock is offered,
-  -- including a policy that permits automatic expiry only.
-  unlockLayer : p.unlock = true ∨ p.automatic = true → Unlock p t
+  -- PI-O1 holds unconditionally. Every obligation has an unlock or expiry
+  -- event as premise, so it is vacuous without them. An event whose form is
+  -- not offered fails admin or timed, covering expiry-only policies and
+  -- policies offering neither form.
+  unlockLayer : Unlock p t
   revocationLayer : p.revoke = true → Revocation p t
   displacementLayer : p.displace = true → Displacement p t
 
@@ -252,6 +254,6 @@ theorem recommended_conformance (obs : PolicyFacts) (t : History)
     (d : Policy.Displacement (recommended obs) t)
     (g : Policy.Confidential (recommended obs) t) :
     (recommended obs).Conforms t ∧ (recommended obs).Confidential t :=
-  ⟨⟨c, o, f, fun _ => u, fun _ => r, fun _ => d⟩, g⟩
+  ⟨⟨c, o, f, u, fun _ => r, fun _ => d⟩, g⟩
 
 end Statements

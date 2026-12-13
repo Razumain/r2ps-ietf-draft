@@ -45,6 +45,7 @@ import Statements
 #print axioms Statements.UnlockWitness.splitUnlockFails
 #print axioms Statements.UnlockWitness.expiryOnlyCovered
 #print axioms Statements.UnlockWitness.adminNeedsFeature
+#print axioms Statements.UnlockWitness.noFormRejectsExpiry
 #print axioms Statements.G5.Sample.unchargedCut
 #print axioms Statements.G5.Sample.h_le_lifts
 #print axioms Statements.G5.Sample.G5o_antecedent
