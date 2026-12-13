@@ -289,3 +289,8 @@ Search before new proofs on `ae42e4c` for serialized handler writes, delivery hi
 ## 2026-12-13 · W5.10b review corrections
 
 Revisited the W5.10b search above. VCVio's game interfaces and the surveyed PAKE and WebAuthn models do not supply a proof over these JSONL histories. Kestrel's lookup lemmas and the LeanDY and DyLean trace libraries do not carry the W1.9 projections. Reused the certified W5.10a policy and Package B channel, replay12's canonical reader, typed event map, unlock and lifecycle generators, and G5.Sample.allPrefixes. The source binding and branch declarations run in Lean for each supported key.
+
+## 2026-12-13 · W5.10d · Joint lifecycle and replay
+
+- Searched the [VCVio audit](report/reuse/W8.1-vcvio-audit.md), [LeanDY and DyLean review](report/reuse/W3.1-dsym-reuse.md), [DyLean spike](report/reuse/2026-12-13-w3.3-dylean-spike.md) and [protocol models](report/reuse/W1.1-reuse.md) for change, expiry and lifecycle transition support. These sources do not implement this registration state or replay schedule.
+- Checked Kestrel and Community Books reuse notes for list and event-order facts. Use Lean Std lists with the existing Joint membership and ordered-observer lemmas. Reuse W5.10a decisions, W5.10b fixed accounting evidence, and trace 1.2 readers. The ACL2 handler projections in C2 are a comparison boundary, external to this base.
