@@ -136,3 +136,14 @@ HANDOVER 17 (G6, gap 8b) is open. Peter is leaning towards 17B.
 - add a dedicated-key instance (B).
 
 HANDOVER 21 (roles) and 30 (slot serialization) are next and open.
+
+## A4 · HANDOVER 21 and 30, symbolic scope only (relayed by `codex-p-verify-work`, 13 December 2026)
+
+Peter answered "21a 30a". This concludes his symbolic choices.
+
+| # | Decision |
+|---|---|
+| 21 (G9, gap 10) | **A.** Configured algorithms and key roles are enforced independently at each successful stage (`g9-each-success`, `g9-no-downgrade`). Suite parameters are not decided here. |
+| 30 (deployment) | **A, serialization only.** Attempts are serialized per credential slot (context, client, mechanism). Client-wide serialization is not required. No other deployment decisions are taken. |
+
+**Next step.** Prepare the W1.9 revised goals and threat model. They must include the 8A scope note, the 17 generic G6 contract with dedicated keys as the reference profile, and all decisions in this record. Peter's approval of the exact text, the freeze and any merges remain separate.
