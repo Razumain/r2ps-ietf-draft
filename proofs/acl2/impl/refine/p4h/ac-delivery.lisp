@@ -1,0 +1,57 @@
+;; Derive, rather than assume, the consistency used by Package A.
+(in-package "ACL2")
+(include-book "ac-archive")
+(defun ph-results (slot initial xs g a)
+  (sa-delivered (ph-occ :reserve g a (ph-stream slot initial xs))
+                (ph-pairs slot initial xs)))
+(local
+ (defthm ph-match-member
+   (implies (and (ph-matches pairs book) (member-equal pair pairs))
+            (and (consp pair) (equal pair (assoc-equal (car pair) book))))
+   :hints (("Goal" :induct (ph-matches pairs book)))
+   :rule-classes nil))
+(defthm ph-bin-pair
+  (implies (ph-bin id ops) (consp (ph-bin id ops)))
+  :hints (("Goal" :induct (ph-bin id ops))))
+(defthm ph-owns
+  (let* ((book (ph-archive slot initial xs)) (pairs (ph-pairs slot initial xs))
+         (ops (ph-stream slot initial xs)) (bin (ph-bin (car pair) ops)))
+    (implies (member-equal pair pairs)
+             (and (consp bin)
+                  (equal pair (assoc-equal (car pair) book))
+                  (member-equal (car pair) (ph-occ :reserve (car bin) (cdr bin) ops)))))
+  :hints (("Goal" :use ((:instance ph-matched-history)
+                         (:instance ph-archive-issued (id (car pair)))
+                         (:instance ph-bin-pair (id (car pair)) (ops (ph-stream slot initial xs)))
+                         (:instance ph-match-member (pairs (ph-pairs slot initial xs))
+                                    (book (ph-archive slot initial xs))))
+           :in-theory (disable ph-bin-pair ph-archive-issued ph-matched-history ph-archive ph-pairs ph-stream ph-occ)))
+  :rule-classes nil)
+(defthm ph-delivery-limit
+  (let* ((xs (nthcdr j commands)) (ops (ph-stream slot initial xs))
+         (delivered (ph-results slot initial xs g a)))
+    (implies (ph-initial slot initial)
+             (and (no-duplicatesp-equal delivered)
+                  (<= (len delivered) (ph-count :reserve g a ops))
+                  (<= (ph-count :reserve g a ops)
+                      (h-cap (ph-count :unlock g a ops) (h-get :params initial))))))
+  :hints (("Goal" :use (ph-arbitrary-history
+                  (:instance oa-injection-count
+                     (a (ph-results slot initial (nthcdr j commands) g a))
+                     (b (ph-occ :reserve g a (ph-stream slot initial (nthcdr j commands))))))
+           :in-theory (disable ph-occ ph-stream ph-pairs ph-at ph-run sa-consistent sa-delivered)))
+  :rule-classes nil)
+;; Delivery is an observer action. Its input is an occurrence reference.
+(defthm ph-late
+  (let* ((ys (cons (list :deliver id) xs)) (pair (assoc-equal id (ph-archive slot initial xs))))
+    (and (equal (ph-run initial ys) (ph-run initial xs))
+         (equal (ph-archive slot initial ys) (ph-archive slot initial xs))
+         (equal (ph-pairs slot initial ys)
+                (if pair (cons pair (ph-pairs slot initial xs)) (ph-pairs slot initial xs)))
+         (equal (ph-occ k g a (ph-stream slot initial ys))
+                (if (and (not k) (equal (ph-gen (ph-stream slot initial xs)) g)
+                         (equal (ph-int (ph-stream slot initial xs)) a))
+                    (cons (len xs) (ph-occ k g a (ph-stream slot initial xs)))
+                  (ph-occ k g a (ph-stream slot initial xs))))))
+  :hints (("Goal" :in-theory (enable ph-post ph-observe ph-offer)))
+  :rule-classes nil)
