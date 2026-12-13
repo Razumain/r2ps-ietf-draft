@@ -246,3 +246,12 @@ Search before proof work on `7cee244`. The reuse target is a typed, observer-pre
 - Compared event and trace support in the [pinned LeanDY and DyLean survey](report/reuse/W3.1-dsym-reuse.md) and the [DyLean spike](report/reuse/2026-12-13-w3.3-dylean-spike.md). Neither supplies this format or the W1.8 payload map.
 - Searched the [published model inventory](report/reuse/W1.1-reuse.md) for OPAQUE and WebAuthn witnesses. Their completion properties do not identify R2PS ledger transitions or receipt IDs.
 - Reuse the local `w59` row renderer and observer projection, `ec` capture and edge checks, the W1.7 fixture drivers, Package A lifecycle and accounting facts where applicable, and `replay11` checks. Distinguish observed transitions from external evidence throughout.
+
+## 2026-12-13 · W5.10a · Joint policy
+
+Searched before proving the joint step at `4d910aa`.
+
+- Searched VCVio for WSCA, OPRF, WebAuthn, reopening, rate limits, termination and query bounds. Example query bounds do not supply a serialized installation, release or unlock rule.
+- The same policy terms in LeanDY and DyLean produced no matching Lean source. The [symbolic inventory](report/reuse/W3.1-dsym-reuse.md) and [published-model survey](report/reuse/W1.1-reuse.md) cover Cryptis OPAQUE and WebAuthn. Neither surveyed result combines both credentials with R2PS admission and revocation.
+- Searched Kestrel and Community Books filenames for credentials, OPAQUE, WebAuthn, revocation and update-nth. The list update libraries do not provide this cross-slot transition. Keep the existing G7 accessors and ACL2 list operations.
+- Reuse the checked substitutions in `w510-layers`, pkg9 and pkg10, the FIDO log, G7 and Package A's run table, and the Package C response fixture. Keep provider approval, sampling and erasure contracts separate.
