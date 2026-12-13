@@ -1,0 +1,43 @@
+import replay510c2.G5Cases
+import replay510c2.G7Cases
+
+#print axioms C2.G5auto_opq.ledger
+#print axioms C2.G5block_opq.ledger
+#print axioms C2.G5cancel_opq.ledger
+#print axioms C2.G5down_opq.ledger
+#print axioms C2.G5expired_managed.server
+#print axioms C2.G5expired_platform.server
+#print axioms C2.G5f_managed.server
+#print axioms C2.G5f_platform.server
+#print axioms C2.G5finish_opq.ledger
+#print axioms C2.G5free_opq.ledger
+#print axioms C2.G5last_opq.ledger
+#print axioms C2.G5o_opq.ledger
+#print axioms C2.G5other_opq_charged.ledger
+#print axioms C2.G5other_opq_independent.ledger
+#print axioms C2.G5other_opq_refused.ledger
+#print axioms C2.G5p_opq.ledger
+#print axioms C2.G5token_managed.server
+#print axioms C2.G5token_platform.server
+#print axioms C2.G5unlock_opq.ledger
+#print axioms C2.absent
+#print axioms C2.account
+#print axioms C2.challenge
+#print axioms C2.emptyBucket
+#print axioms C2.inputs
+#print axioms C2.laws
+#print axioms Replay510c2.G7.casesChecked
+#print axioms Replay510c2.G7.certifiedStatement
+#print axioms Replay510c2.G7.changeAt_event
+#print axioms Replay510c2.G7.commitHasUniqueWrite
+#print axioms Replay510c2.G7.failedChanges
+#print axioms Replay510c2.G7.hasFocus
+#print axioms Replay510c2.G7.lifeOf_event
+#print axioms Replay510c2.G7.lifecycle
+#print axioms Replay510c2.G7.loadedLiteral
+#print axioms Replay510c2.G7.observedTrigger
+#print axioms Replay510c2.G7.projectProof
+#print axioms Replay510c2.G7.relevant_change
+#print axioms Replay510c2.G7.relevant_life
+#print axioms Replay510c2.G7.replayProof
+#print axioms Replay510c2.G7.writeHasUniqueCommit

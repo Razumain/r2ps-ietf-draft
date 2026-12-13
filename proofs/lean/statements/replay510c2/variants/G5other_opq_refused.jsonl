@@ -1,0 +1,11 @@
+{"schema":"r2ps-trace-1.2","layer":"L1","case":"G5other/opq/refused"}
+{"view":1,"internal":{"at":1,"id":1,"event":"ClientSend","actor":"client","ctx":"c0","outcome":"ok","reason":null,"fields":{"q":1,"header":null,"wire":null},"facts":{}}}
+{"view":0,"internal":{"at":1,"id":2,"event":"PendingCreated","actor":"client","ctx":"c0","outcome":"ok","reason":null,"fields":{"p":1},"facts":{"sent":1,"live":true,"expires":102}}}
+{"view":0,"internal":{"at":1,"id":3,"event":"Observation","actor":"client","ctx":"c0","outcome":"ok","reason":null,"fields":{"observer":"network","source":1,"value":null},"facts":{}}}
+{"view":0,"internal":{"at":1,"id":4,"event":"RequestReceived","actor":"server","ctx":"c0","outcome":"ok","reason":null,"fields":{"server":"server0","route":"c0","wire":null},"facts":{}}}
+{"view":0,"internal":{"at":1,"id":5,"event":"EnvelopeChecked","actor":"server","ctx":"c0","outcome":"ok","reason":null,"fields":{"rx":4,"version":1,"peer":1,"mode":"1fa","session":null,"header":null,"ok":true},"facts":{}}}
+{"view":0,"internal":{"at":1,"id":6,"event":"SigVerified","actor":"server","ctx":"c0","outcome":"ok","reason":null,"fields":{"rx":4,"peer":1,"role":"CSK","key":1,"signingInput":null,"ok":true},"facts":{}}}
+{"view":0,"internal":{"at":1,"id":7,"event":"ModeChecked","actor":"server","ctx":"c0","outcome":"ok","reason":null,"fields":{"rx":4,"ctx":"c0","version":1,"type":"REGISTRATION-EVALUATE","allowed":"1fa","actual":"1fa","ok":true},"facts":{}}}
+{"view":0,"internal":{"at":1,"id":8,"event":"ReplayRecorded","actor":"server","ctx":"c0","outcome":"ok","reason":null,"fields":{"rx":4,"ctx":"c0","client":"client0","nonce":1,"iat":100,"now":100},"facts":{}}}
+{"view":0,"internal":{"at":1,"id":9,"event":"Rejected","actor":"server","ctx":"c0","outcome":"rejected","reason":"refused","fields":{"rx":4,"stage":"decision","reason":"refused"},"facts":{}}}
+{"view":0,"internal":{"at":1,"id":10,"event":"TrustChecked","actor":"server","ctx":"c0","outcome":"ok","reason":null,"fields":{"endpoint":"server0","contract":"provider","target":1,"evidence":1,"ok":false},"facts":{"operation":"REGISTRATION-EVALUATE","class":"REFUSED","sameBudget":true,"released":0,"verified":false,"interval":0,"charged":0,"lifts":0,"short":0,"epoch":0,"busy":false,"now":100,"expires":0,"beforeGeneration":1,"generation":1,"sameRecord":true,"otherStable":true}}}
