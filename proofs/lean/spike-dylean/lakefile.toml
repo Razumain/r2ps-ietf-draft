@@ -1,0 +1,11 @@
+name = "spikeDylean"
+version = "0.1.0"
+defaultTargets = ["Spike"]
+
+[[require]]
+name = "dylean"
+git = "https://github.com/BobDyLean/dylean.git"
+rev = "066c6f9abc263a819cbfe0ce927bcc9c10988720"
+
+[[lean_lib]]
+name = "Spike"
