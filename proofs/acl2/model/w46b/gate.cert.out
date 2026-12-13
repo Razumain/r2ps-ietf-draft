@@ -1,0 +1,834 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/w46b-dev/final.jbd09TcX/stage/proofs/acl2/model/w46b
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
+ACL2=/home/peter/receipts/w46b-dev/final.jbd09TcX/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "injective.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "../g9-history.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "gate" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/model/w46b/gate
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/mi-dev/books/std/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/mi-dev/books/cowles/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/mi-dev/books/data-structures/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/mi-dev/books/centaur/fty/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/mi-dev/books/kestrel/crypto/sha-2/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/mi-dev/books/kestrel/crypto/padding/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/mi-dev/books/std/typed-lists/portcullis.lisp"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "injective" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+"/home/peter/receipts/w46b-dev/final.jbd09TcX/stage/proofs/acl2/model/w46b/injective.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "../g9-history" ...)
+Rules: NIL
+Time:  0.27 seconds (prove: 0.00, print: 0.00, other: 0.27)
+"/home/peter/receipts/w46b-dev/final.jbd09TcX/stage/proofs/acl2/model/g9-history.lisp"
+
+Summary
+Form:  ( DEFUN RB-RESOLVE ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RB-RESOLVE
+
+Summary
+Form:  ( DEFUN RB-ROLE-MAP ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RB-ROLE-MAP
+
+Summary
+Form:  ( DEFUN RB-ALG ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RB-ALG
+
+Summary
+Form:  ( DEFUN RB-OBSERVE ...)
+Rules: ((:TYPE-PRESCRIPTION G9-DISPATCH))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RB-OBSERVE
+
+Summary
+Form:  ( DEFUN RB-REPLY-ID ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RB-REPLY-ID
+
+Summary
+Form:  ( DEFUN RB-PRESENTED ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RB-PRESENTED
+
+Summary
+Form:  ( DEFUN RB-ADMIT ...)
+Rules: ((:TYPE-PRESCRIPTION RB-OBSERVE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RB-ADMIT
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 8290)
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM RB-G4A-GATED ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION NOT)
+        (:DEFINITION RB-ADMIT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION RB-LOCAL-RESULT)
+        (:TYPE-PRESCRIPTION RB-VALID))
+Hint-events: ((:USE RB-G4A))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  635
+RB-G4A-GATED
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM RB-G4B-GATED ...)
+Rules: ((:DEFINITION NOT)
+        (:DEFINITION RB-ADMIT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION RB-C2)
+        (:TYPE-PRESCRIPTION RB-SAFE)
+        (:TYPE-PRESCRIPTION RB-VALID))
+Hint-events: ((:USE RB-G4B-ORIGIN))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  449
+RB-G4B-GATED
+
+Summary
+Form:  ( DEFTHM RB-MAP-RANGE ...)
+Rules: ((:DEFINITION LEN)
+        (:DEFINITION RB-AUTHORITY)
+        (:DEFINITION RB-LABEL-P)
+        (:DEFINITION RB-PEER-P)
+        (:DEFINITION RB-RESOLVE)
+        (:DEFINITION RB-ROLE-MAP)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART G9-SUITE)
+        (:EXECUTABLE-COUNTERPART LEN)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  655
+RB-MAP-RANGE
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM RB-OBSERVATION ...)
+Rules: ((:DEFINITION G9-JWS-FIELDS)
+        (:DEFINITION NOT)
+        (:DEFINITION RB-OBSERVE)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION G9-DISPATCH)
+        (:TYPE-PRESCRIPTION G9-INNER-OK)
+        (:TYPE-PRESCRIPTION G9-OUTER-OK)
+        (:TYPE-PRESCRIPTION G9-ROUTE))
+Hint-events: ((:USE G9-INNER-PROJECTION)
+              (:USE G9-NO-DOWNGRADE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  633
+RB-OBSERVATION
+
+Summary
+Form:  ( DEFTHM RB-REPLY-SIGNER ...)
+Rules: ((:DEFINITION G9-REQ)
+        (:DEFINITION G9-SIGNER)
+        (:DEFINITION RB-CLASS)
+        (:DEFINITION RB-REPLY-ID)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  159
+RB-REPLY-SIGNER
+Goal'
+Goal''
+Subgoal 149
+Subgoal 148
+Subgoal 147
+Subgoal 146
+Subgoal 145
+Subgoal 144
+Subgoal 143
+Subgoal 142
+Subgoal 141
+Subgoal 140
+Subgoal 139
+Subgoal 138
+Subgoal 137
+Subgoal 136
+Subgoal 135
+Subgoal 134
+Subgoal 133
+Subgoal 132
+Subgoal 131
+Subgoal 130
+Subgoal 129
+Subgoal 128
+Subgoal 127
+Subgoal 126
+Subgoal 125
+Subgoal 125.8
+Subgoal 125.7
+Subgoal 125.6
+Subgoal 125.5
+Subgoal 125.4
+Subgoal 125.3
+Subgoal 125.2
+Subgoal 125.1
+Subgoal 124
+Subgoal 123
+Subgoal 123.36
+Subgoal 123.35
+Subgoal 123.34
+Subgoal 123.33
+Subgoal 123.32
+Subgoal 123.31
+Subgoal 123.30
+Subgoal 123.29
+Subgoal 123.28
+Subgoal 123.27
+Subgoal 123.26
+Subgoal 123.25
+Subgoal 123.24
+Subgoal 123.23
+Subgoal 123.22
+Subgoal 123.21
+Subgoal 123.20
+Subgoal 123.19
+Subgoal 123.18
+Subgoal 123.17
+Subgoal 123.16
+Subgoal 123.15
+Subgoal 123.14
+Subgoal 123.13
+Subgoal 123.12
+Subgoal 123.11
+Subgoal 123.10
+Subgoal 123.9
+Subgoal 123.8
+Subgoal 123.7
+Subgoal 123.6
+Subgoal 123.5
+Subgoal 123.4
+Subgoal 123.3
+Subgoal 123.2
+Subgoal 123.1
+Subgoal 122
+Subgoal 121
+Subgoal 121.8
+Subgoal 121.7
+Subgoal 121.6
+Subgoal 121.5
+Subgoal 121.4
+Subgoal 121.3
+Subgoal 121.2
+Subgoal 121.1
+Subgoal 120
+Subgoal 119
+Subgoal 119.8
+Subgoal 119.7
+Subgoal 119.6
+Subgoal 119.5
+Subgoal 119.4
+Subgoal 119.3
+Subgoal 119.2
+Subgoal 119.1
+Subgoal 118
+Subgoal 117
+Subgoal 117.48
+Subgoal 117.47
+Subgoal 117.46
+Subgoal 117.45
+Subgoal 117.44
+Subgoal 117.43
+Subgoal 117.42
+Subgoal 117.41
+Subgoal 117.40
+Subgoal 117.39
+Subgoal 117.38
+Subgoal 117.37
+Subgoal 117.36
+Subgoal 117.35
+Subgoal 117.34
+Subgoal 117.33
+Subgoal 117.32
+Subgoal 117.31
+Subgoal 117.30
+Subgoal 117.29
+Subgoal 117.28
+Subgoal 117.27
+Subgoal 117.26
+Subgoal 117.25
+Subgoal 117.24
+Subgoal 117.23
+Subgoal 117.22
+Subgoal 117.21
+Subgoal 117.20
+Subgoal 117.19
+Subgoal 117.18
+Subgoal 117.17
+Subgoal 117.16
+Subgoal 117.15
+Subgoal 117.14
+Subgoal 117.13
+Subgoal 117.12
+Subgoal 117.11
+Subgoal 117.10
+Subgoal 117.9
+Subgoal 117.8
+Subgoal 117.7
+Subgoal 117.6
+Subgoal 117.5
+Subgoal 117.4
+Subgoal 117.3
+Subgoal 117.2
+Subgoal 117.1
+Subgoal 116
+Subgoal 115
+Subgoal 115.48
+Subgoal 115.47
+Subgoal 115.46
+Subgoal 115.45
+Subgoal 115.44
+Subgoal 115.43
+Subgoal 115.42
+Subgoal 115.41
+Subgoal 115.40
+Subgoal 115.39
+Subgoal 115.38
+Subgoal 115.37
+Subgoal 115.36
+Subgoal 115.35
+Subgoal 115.34
+Subgoal 115.33
+Subgoal 115.32
+Subgoal 115.31
+Subgoal 115.30
+Subgoal 115.29
+Subgoal 115.28
+Subgoal 115.27
+Subgoal 115.26
+Subgoal 115.25
+Subgoal 115.24
+Subgoal 115.23
+Subgoal 115.22
+Subgoal 115.21
+Subgoal 115.20
+Subgoal 115.19
+Subgoal 115.18
+Subgoal 115.17
+Subgoal 115.16
+Subgoal 115.15
+Subgoal 115.14
+Subgoal 115.13
+Subgoal 115.12
+Subgoal 115.11
+Subgoal 115.10
+Subgoal 115.9
+Subgoal 115.8
+Subgoal 115.7
+Subgoal 115.6
+Subgoal 115.5
+Subgoal 115.4
+Subgoal 115.3
+Subgoal 115.2
+Subgoal 115.1
+Subgoal 114
+Subgoal 113
+Subgoal 113.8
+Subgoal 113.7
+Subgoal 113.6
+Subgoal 113.5
+Subgoal 113.4
+Subgoal 113.3
+Subgoal 113.2
+Subgoal 113.1
+Subgoal 112
+Subgoal 111
+Subgoal 111.36
+Subgoal 111.35
+Subgoal 111.34
+Subgoal 111.33
+Subgoal 111.32
+Subgoal 111.31
+Subgoal 111.30
+Subgoal 111.29
+Subgoal 111.28
+Subgoal 111.27
+Subgoal 111.26
+Subgoal 111.25
+Subgoal 111.24
+Subgoal 111.23
+Subgoal 111.22
+Subgoal 111.21
+Subgoal 111.20
+Subgoal 111.19
+Subgoal 111.18
+Subgoal 111.17
+Subgoal 111.16
+Subgoal 111.15
+Subgoal 111.14
+Subgoal 111.13
+Subgoal 111.12
+Subgoal 111.11
+Subgoal 111.10
+Subgoal 111.9
+Subgoal 111.8
+Subgoal 111.7
+Subgoal 111.6
+Subgoal 111.5
+Subgoal 111.4
+Subgoal 111.3
+Subgoal 111.2
+Subgoal 111.1
+Subgoal 110
+Subgoal 109
+Subgoal 109.8
+Subgoal 109.7
+Subgoal 109.6
+Subgoal 109.5
+Subgoal 109.4
+Subgoal 109.3
+Subgoal 109.2
+Subgoal 109.1
+Subgoal 108
+Subgoal 107
+Subgoal 107.8
+Subgoal 107.7
+Subgoal 107.6
+Subgoal 107.5
+Subgoal 107.4
+Subgoal 107.3
+Subgoal 107.2
+Subgoal 107.1
+Subgoal 106
+Subgoal 105
+Subgoal 105.48
+Subgoal 105.47
+Subgoal 105.46
+Subgoal 105.45
+Subgoal 105.44
+Subgoal 105.43
+Subgoal 105.42
+Subgoal 105.41
+Subgoal 105.40
+Subgoal 105.39
+Subgoal 105.38
+Subgoal 105.37
+Subgoal 105.36
+Subgoal 105.35
+Subgoal 105.34
+Subgoal 105.33
+Subgoal 105.32
+Subgoal 105.31
+Subgoal 105.30
+Subgoal 105.29
+Subgoal 105.28
+Subgoal 105.27
+Subgoal 105.26
+Subgoal 105.25
+Subgoal 105.24
+Subgoal 105.23
+Subgoal 105.22
+Subgoal 105.21
+Subgoal 105.20
+Subgoal 105.19
+Subgoal 105.18
+Subgoal 105.17
+Subgoal 105.16
+Subgoal 105.15
+Subgoal 105.14
+Subgoal 105.13
+Subgoal 105.12
+Subgoal 105.11
+Subgoal 105.10
+Subgoal 105.9
+Subgoal 105.8
+Subgoal 105.7
+Subgoal 105.6
+Subgoal 105.5
+Subgoal 105.4
+Subgoal 105.3
+Subgoal 105.2
+Subgoal 105.1
+Subgoal 104
+Subgoal 103
+Subgoal 103.48
+Subgoal 103.47
+Subgoal 103.46
+Subgoal 103.45
+Subgoal 103.44
+Subgoal 103.43
+Subgoal 103.42
+Subgoal 103.41
+Subgoal 103.40
+Subgoal 103.39
+Subgoal 103.38
+Subgoal 103.37
+Subgoal 103.36
+Subgoal 103.35
+Subgoal 103.34
+Subgoal 103.33
+Subgoal 103.32
+Subgoal 103.31
+Subgoal 103.30
+Subgoal 103.29
+Subgoal 103.28
+Subgoal 103.27
+Subgoal 103.26
+Subgoal 103.25
+Subgoal 103.24
+Subgoal 103.23
+Subgoal 103.22
+Subgoal 103.21
+Subgoal 103.20
+Subgoal 103.19
+Subgoal 103.18
+Subgoal 103.17
+Subgoal 103.16
+Subgoal 103.15
+Subgoal 103.14
+Subgoal 103.13
+Subgoal 103.12
+Subgoal 103.11
+Subgoal 103.10
+Subgoal 103.9
+Subgoal 103.8
+Subgoal 103.7
+Subgoal 103.6
+Subgoal 103.5
+Subgoal 103.4
+Subgoal 103.3
+Subgoal 103.2
+Subgoal 103.1
+Subgoal 102
+Subgoal 101
+Subgoal 100
+Subgoal 99
+Subgoal 98
+Subgoal 98.24
+Subgoal 98.23
+Subgoal 98.22
+Subgoal 98.21
+Subgoal 98.20
+Subgoal 98.19
+Subgoal 98.18
+Subgoal 98.17
+Subgoal 98.16
+Subgoal 98.15
+Subgoal 98.14
+Subgoal 98.13
+Subgoal 98.12
+Subgoal 98.11
+Subgoal 98.10
+Subgoal 98.9
+Subgoal 98.8
+Subgoal 98.7
+Subgoal 98.6
+Subgoal 98.5
+Subgoal 98.4
+Subgoal 98.3
+Subgoal 98.2
+Subgoal 98.1
+Subgoal 97
+Subgoal 96
+Subgoal 95
+Subgoal 95.2
+Subgoal 95.1
+Subgoal 94
+Subgoal 93
+Subgoal 92
+Subgoal 91
+Subgoal 90
+Subgoal 89
+Subgoal 88
+Subgoal 87
+Subgoal 86
+Subgoal 85
+Subgoal 84
+Subgoal 83
+Subgoal 82
+Subgoal 81
+Subgoal 80
+Subgoal 79
+Subgoal 78
+Subgoal 77
+Subgoal 76
+Subgoal 75
+Subgoal 74
+Subgoal 73
+Subgoal 72
+Subgoal 71
+Subgoal 70
+Subgoal 69
+Subgoal 68
+Subgoal 67
+Subgoal 66
+Subgoal 65
+Subgoal 64
+Subgoal 63
+Subgoal 62
+Subgoal 61
+Subgoal 60
+Subgoal 59
+Subgoal 58
+Subgoal 57
+Subgoal 56
+Subgoal 55
+Subgoal 54
+Subgoal 53
+Subgoal 52
+Subgoal 51
+Subgoal 50
+Subgoal 49
+Subgoal 48
+Subgoal 47
+Subgoal 46
+Subgoal 45
+Subgoal 44
+Subgoal 43
+Subgoal 42
+Subgoal 41
+Subgoal 40
+Subgoal 39
+Subgoal 38
+Subgoal 37
+Subgoal 36
+Subgoal 35
+Subgoal 34
+Subgoal 33
+Subgoal 32
+Subgoal 31
+Subgoal 30
+Subgoal 29
+Subgoal 28
+Subgoal 27
+Subgoal 26
+Subgoal 25
+Subgoal 24
+Subgoal 23
+Subgoal 22
+Subgoal 21
+Subgoal 20
+Subgoal 19
+Subgoal 18
+Subgoal 17
+Subgoal 16
+Subgoal 15
+Subgoal 14
+Subgoal 13
+Subgoal 12
+Subgoal 11
+Subgoal 10
+Subgoal 9
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM RB-G9-GATED ...)
+Rules: ((:DEFINITION NOT)
+        (:DEFINITION RB-ADMIT)
+        (:DEFINITION RB-OBSERVE)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART G9-SUITE)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION G9-DISPATCH)
+        (:TYPE-PRESCRIPTION G9-INNER-OK)
+        (:TYPE-PRESCRIPTION G9-OUTER-OK)
+        (:TYPE-PRESCRIPTION G9-ROUTE)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL))
+Hint-events: ((:USE G9-ALL-AT-DISPATCH)
+              (:USE G9-FIXED-REQUIREMENTS)
+              (:USE RB-MAP-RANGE)
+              (:USE RB-OBSERVATION)
+              (:USE RB-REPLY-SIGNER))
+Time:  0.48 seconds (prove: 0.48, print: 0.00, other: 0.00)
+Prover steps counted:  335334
+RB-G9-GATED
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM RB-G9-SERVER-ALGORITHM ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION G9-SUITE)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION RB-ADMIT))
+Hint-events: ((:USE RB-G9-GATED))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  760
+RB-G9-SERVER-ALGORITHM
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "gate" ...)
+Rules: NIL
+Time:  0.80 seconds (prove: 0.49, print: 0.00, other: 0.30)
+Prover steps counted:  338625
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.80 seconds realtime, 0.80 seconds runtime
+; (294,307,344 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 47300 Dec 13 03:28 gate.cert

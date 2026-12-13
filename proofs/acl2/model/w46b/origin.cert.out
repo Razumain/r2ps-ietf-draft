@@ -1,0 +1,317 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/w46b-dev/final.jbd09TcX/stage/proofs/acl2/model/w46b
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
+ACL2=/home/peter/receipts/w46b-dev/final.jbd09TcX/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "local.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "../response/history.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "origin" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/model/w46b/origin
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "local" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+"/home/peter/receipts/w46b-dev/final.jbd09TcX/stage/proofs/acl2/model/w46b/local.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "../response/history" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+"/home/peter/receipts/w46b-dev/final.jbd09TcX/stage/proofs/acl2/model/response/history.lisp"
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 5612)
+Goal'
+Goal''
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM RB-ADDRESSED ...)
+Rules: ((:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:DEFINITION RB-CONFIGURED)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART RB-SSK)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE DEFAULT-CAR)
+        (:TYPE-PRESCRIPTION RB-PROFILE))
+Hint-events: ((:USE RB-SIGNED-BINDING)
+              (:USE RB-SIGNED-ROUTING))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1452
+RB-ADDRESSED
+
+Summary
+Form:  ( DEFUN RB-EMITTED ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RB-EMITTED
+Goal'
+Goal''
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM RB-EMISSION-RECORD ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION EQ)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION RB-EMISSION)
+        (:DEFINITION RB-EMITTED)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION RB-CONFIGURED)
+        (:TYPE-PRESCRIPTION RB-MATCH)
+        (:TYPE-PRESCRIPTION RB-PROFILE)
+        (:TYPE-PRESCRIPTION RB-STEP)
+        (:TYPE-PRESCRIPTION RB-VALID))
+Hint-events: ((:USE RA-AT-INDEX)
+              (:USE RA-PRIOR-AT)
+              (:USE RB-SERVER-STEP)
+              (:USE RB-VALID-OCCURRENCE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  2780
+RB-EMISSION-RECORD
+Goal'
+Goal''
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM RB-SIGNED-ORIGIN ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION EQ)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION RB-CHECKED)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART RB-WIRE-PEER)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE RA-AT-FRESH)
+        (:TYPE-PRESCRIPTION RB-C2)
+        (:TYPE-PRESCRIPTION RB-ORIGIN)
+        (:TYPE-PRESCRIPTION RB-SAFE))
+Hint-events: ((:USE RB-SOURCE-BEFORE-RECEIPT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  3828
+RB-SIGNED-ORIGIN
+
+Summary
+Form:  ( DEFUN RB-PEER-RESULT ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RB-PEER-RESULT
+Goal'
+Goal''
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM RB-G4B-ORIGIN ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:DEFINITION RB-CHECKED)
+        (:DEFINITION RB-EMITTED)
+        (:DEFINITION RB-LOCAL-RESULT)
+        (:DEFINITION RB-MATCH)
+        (:DEFINITION RB-PEER-RESULT)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART EQ)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE RA-AT-NO-NIL)
+        (:REWRITE RA-CONSUMED)
+        (:TYPE-PRESCRIPTION RB-C2)
+        (:TYPE-PRESCRIPTION RB-CONFIGURED)
+        (:TYPE-PRESCRIPTION RB-ELIGIBLE)
+        (:TYPE-PRESCRIPTION RB-ORIGIN)
+        (:TYPE-PRESCRIPTION RB-PROFILE)
+        (:TYPE-PRESCRIPTION RB-SAFE)
+        (:TYPE-PRESCRIPTION RB-SCHEMA-BOOLEAN)
+        (:TYPE-PRESCRIPTION RB-SIGNED-P)
+        (:TYPE-PRESCRIPTION RB-STEP)
+        (:TYPE-PRESCRIPTION RB-VALID))
+Hint-events: ((:USE RB-ADDRESSED)
+              (:USE RB-EMISSION-RECORD)
+              (:USE RB-G4A)
+              (:USE RB-SIGNED-ORIGIN))
+Time:  0.06 seconds (prove: 0.06, print: 0.00, other: 0.00)
+Prover steps counted:  17874
+RB-G4B-ORIGIN
+
+Summary
+Form:  ( DEFUN RB-SAME-REQUEST ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RB-SAME-REQUEST
+Goal'
+Goal''
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM RB-G4B-FULL ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:DEFINITION RB-EMITTED)
+        (:DEFINITION RB-LOCAL-RESULT)
+        (:DEFINITION RB-PEER-RESULT)
+        (:DEFINITION RB-SAME-REQUEST)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE RA-CONSUMED)
+        (:TYPE-PRESCRIPTION RA-REQUEST-AUTH)
+        (:TYPE-PRESCRIPTION RA-UNIQUE)
+        (:TYPE-PRESCRIPTION RB-C2)
+        (:TYPE-PRESCRIPTION RB-CHECKED)
+        (:TYPE-PRESCRIPTION RB-ELIGIBLE)
+        (:TYPE-PRESCRIPTION RB-ORIGIN)
+        (:TYPE-PRESCRIPTION RB-SAFE)
+        (:TYPE-PRESCRIPTION RB-SCHEMA-BOOLEAN)
+        (:TYPE-PRESCRIPTION RB-STEP)
+        (:TYPE-PRESCRIPTION RB-VALID))
+Hint-events: ((:USE RA-EXACT-HISTORY)
+              (:USE RA-EXACT-ORDER)
+              (:USE RB-G4B-ORIGIN))
+Time:  0.03 seconds (prove: 0.03, print: 0.00, other: 0.00)
+Prover steps counted:  10914
+RB-G4B-FULL
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "origin" ...)
+Rules: NIL
+Time:  0.13 seconds (prove: 0.10, print: 0.00, other: 0.03)
+Prover steps counted:  36848
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.13 seconds realtime, 0.13 seconds runtime
+; (36,879,392 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 6076 Dec 13 03:27 origin.cert

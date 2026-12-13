@@ -1,0 +1,30 @@
+; FI non-vacuity on its own commit clock. Provider rows are explicit
+; at the two ceremony calls and at the selected service send.
+(in-package "ACL2")
+(include-book "agreement")
+(defun fp-example (p)
+  (let* ((c :c1) (ch :ch1) (tok (fi-token c ch 1))
+         (a (fi-assertion c ch (fi-uv c ch)))
+         (service (sp-input c "fid" :doc '(8 :service)))
+         (close (fi-outer c :finalize (list tok (take 9 a)) '(4 :finish)))
+         (begin (fi-outer c :challenge :fido '(1 :begin))))
+    (list nil (list 8 (fp-call p c service)) nil nil nil
+          (list 4 (fp-call p c close)) nil nil (list 1 (fp-call p c begin)) nil)))
+(defun fp-positive (p)
+  (let* ((rows (fp-example p)) (tr *fi-receipt*) (e *fi-accept*)
+         (r (sp-record "fid" tr)) (data (nth 5 (car r))))
+    (and (fp-valid p tr rows) (fp-valid p *fi-run* (cons nil rows))
+         (fi-step e tr) (sp-target e tr) (eq (car e) :accept)
+         (fi-created (car r)) (fi-checked :c1 :ch1 (nth 5 data))
+         (not (equal (fi-credential :c1) (fi-csk :c1)))
+         (equal (len (sp-map *fi-run*)) 1)
+         (fp-agreement p e tr rows) (fp-server p e tr rows)
+         (not (fp-valid (if (eq p :platform) :managed :platform) tr rows)))))
+(defthm fp-platform-nonvacuous
+  (and (fp-positive :platform)
+       (eq (caadr (cadr (fp-example :platform))) :platform-direct))
+  :rule-classes nil)
+(defthm fp-managed-nonvacuous
+  (and (fp-positive :managed)
+       (eq (caadr (cadr (fp-example :managed))) :webauthn-sign-extension))
+  :rule-classes nil)

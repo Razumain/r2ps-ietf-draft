@@ -1,0 +1,22 @@
+; Immutable scope descriptor (server-id server-suite device-suite).
+; Bound by trusted peer selection. Only the two SSK suites are admitted.
+(in-package "ACL2")
+(defun rb-authority (d)
+  (declare (xargs :guard t))
+  (and (true-listp d) (equal (len d) 3) (symbolp (car d)) (car d)
+       (or (eq (cadr d) :s384) (eq (cadr d) :s521))
+       (or (eq (caddr d) :s256) (eq (caddr d) :s384) (eq (caddr d) :s521))))
+(defund rb-server-alg (peer)
+  (declare (xargs :guard t))
+  (and (consp peer) (rb-authority (car peer))
+       (if (eq (cadar peer) :s384) "ES384" "ES512")))
+(defund rb-client-alg (peer)
+  (declare (xargs :guard t))
+  (and (consp peer) (rb-authority (car peer))
+       (case (caddar peer) (:s256 "ES256") (:s384 "ES384") (otherwise "ES512"))))
+(defthm rb-server-range
+  (implies (and (consp peer) (rb-authority (car peer)))
+           (or (equal (rb-server-alg peer) "ES384")
+               (equal (rb-server-alg peer) "ES512")))
+  :hints (("Goal" :in-theory (enable rb-server-alg)))
+  :rule-classes nil)

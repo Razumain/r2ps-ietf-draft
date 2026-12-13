@@ -1,0 +1,865 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/w59-dev/final.vRmPSGwa/stage/proofs/acl2/model/w59
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
+ACL2=/home/peter/receipts/w59-dev/final.vRmPSGwa/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "schema.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "../w17/snapshot.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "../w17/recover.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "../w17/change.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "../w46b/change.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "../w46b/privacy.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "../w46b/cases.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "witnesses" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/model/w59/witnesses
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/mi-dev/books/std/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/mi-dev/books/cowles/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/mi-dev/books/data-structures/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/mi-dev/books/centaur/fty/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/mi-dev/books/std/typed-lists/portcullis.lisp"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+The event ( INCLUDE-BOOK "std/portcullis" ...) is redundant.  See :DOC
+redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "std/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "cowles/portcullis" ...) is redundant.  See
+:DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "data-structures/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "centaur/fty/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/mi-dev/books/kestrel/crypto/sha-2/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/mi-dev/books/kestrel/crypto/padding/portcullis.lisp"
+ACL2 !>>
+The event ( INCLUDE-BOOK "std/typed-lists/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+The event ( INCLUDE-BOOK "std/portcullis" ...) is redundant.  See :DOC
+redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "std/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "cowles/portcullis" ...) is redundant.  See
+:DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "data-structures/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "centaur/fty/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...) is
+redundant.  See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...) is
+redundant.  See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "std/typed-lists/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+The event ( INCLUDE-BOOK "std/portcullis" ...) is redundant.  See :DOC
+redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "std/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "cowles/portcullis" ...) is redundant.  See
+:DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "data-structures/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "centaur/fty/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...) is
+redundant.  See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...) is
+redundant.  See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "std/typed-lists/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+The event ( INCLUDE-BOOK "std/portcullis" ...) is redundant.  See :DOC
+redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "std/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "cowles/portcullis" ...) is redundant.  See
+:DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "data-structures/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "centaur/fty/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...) is
+redundant.  See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...) is
+redundant.  See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "std/typed-lists/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "schema" ...)
+Rules: NIL
+Time:  0.21 seconds (prove: 0.00, print: 0.00, other: 0.21)
+"/home/peter/receipts/w59-dev/final.vRmPSGwa/stage/proofs/acl2/model/w59/schema.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "../w17/snapshot" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+"/home/peter/receipts/w59-dev/final.vRmPSGwa/stage/proofs/acl2/model/w17/snapshot.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "../w17/recover" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+"/home/peter/receipts/w59-dev/final.vRmPSGwa/stage/proofs/acl2/model/w17/recover.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "../w17/change" ...)
+Rules: NIL
+Time:  0.13 seconds (prove: 0.00, print: 0.00, other: 0.13)
+"/home/peter/receipts/w59-dev/final.vRmPSGwa/stage/proofs/acl2/model/w17/change.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "../w46b/change" ...)
+Rules: NIL
+Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
+"/home/peter/receipts/w59-dev/final.vRmPSGwa/stage/proofs/acl2/model/w46b/change.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "../w46b/privacy" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+"/home/peter/receipts/w59-dev/final.vRmPSGwa/stage/proofs/acl2/model/w46b/privacy.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "../w46b/cases" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+"/home/peter/receipts/w59-dev/final.vRmPSGwa/stage/proofs/acl2/model/w46b/cases.lisp"
+
+Summary
+Form:  ( DEFUN TX-REF-W17-G2ONE ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-W17-G2ONE
+
+Summary
+Form:  ( DEFUN TX-REF-W17-G2TWO-OPQ ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-W17-G2TWO-OPQ
+
+Summary
+Form:  ( DEFUN TX-REF-RW-G2TWO ...)
+Rules: ((:TYPE-PRESCRIPTION RW-SERVICE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-RW-G2TWO
+
+Summary
+Form:  ( DEFUN TX-REF-W17-G2UNKNOWN ...)
+Rules: ((:TYPE-PRESCRIPTION W17-MODE-CONTROL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-W17-G2UNKNOWN
+
+Summary
+Form:  ( DEFUN TX-REF-W17-G2FORBIDDEN ...)
+Rules: ((:TYPE-PRESCRIPTION W17-MODE-CONTROL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-W17-G2FORBIDDEN
+
+Summary
+Form:  ( DEFUN TX-REF-W17-G3CEK-REQUEST ...)
+Rules: ((:TYPE-PRESCRIPTION W17-PRIVATE-FLOW))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-W17-G3CEK-REQUEST
+
+Summary
+Form:  ( DEFUN TX-REF-W17-G3CEK-RESPONSE ...)
+Rules: ((:TYPE-PRESCRIPTION W17-PRIVATE-FLOW))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-W17-G3CEK-RESPONSE
+
+Summary
+Form:  ( DEFUN TX-REF-FW-G3CEK-REQUEST ...)
+Rules: ((:TYPE-PRESCRIPTION FW-PRIVATE-FLOW))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-FW-G3CEK-REQUEST
+
+Summary
+Form:  ( DEFUN TX-REF-FW-G3CEK-RESPONSE ...)
+Rules: ((:TYPE-PRESCRIPTION FW-PRIVATE-FLOW))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-FW-G3CEK-RESPONSE
+
+Summary
+Form:  ( DEFUN TX-REF-W17-G3TERM-REQUEST ...)
+Rules: ((:TYPE-PRESCRIPTION W17-PRIVATE-FLOW))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-W17-G3TERM-REQUEST
+
+Summary
+Form:  ( DEFUN TX-REF-W17-G3TERM-RESPONSE ...)
+Rules: ((:TYPE-PRESCRIPTION W17-PRIVATE-FLOW))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-W17-G3TERM-RESPONSE
+
+Summary
+Form:  ( DEFUN TX-REF-FW-G3TERM-REQUEST ...)
+Rules: ((:TYPE-PRESCRIPTION FW-PRIVATE-FLOW))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-FW-G3TERM-REQUEST
+
+Summary
+Form:  ( DEFUN TX-REF-FW-G3TERM-RESPONSE ...)
+Rules: ((:TYPE-PRESCRIPTION FW-PRIVATE-FLOW))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-FW-G3TERM-RESPONSE
+
+Summary
+Form:  ( DEFUN TX-REF-RW-ENVELOPE-ONE-SUCCESS ...)
+Rules: ((:TYPE-PRESCRIPTION RW-OBSERVED))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-RW-ENVELOPE-ONE-SUCCESS
+
+Summary
+Form:  ( DEFUN TX-REF-RW-ENVELOPE-ONE-ERROR ...)
+Rules: ((:TYPE-PRESCRIPTION RW-OBSERVED))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-RW-ENVELOPE-ONE-ERROR
+
+Summary
+Form:  ( DEFUN TX-REF-RW-ENVELOPE-OPQ-SUCCESS ...)
+Rules: ((:TYPE-PRESCRIPTION RW-OBSERVED))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-RW-ENVELOPE-OPQ-SUCCESS
+
+Summary
+Form:  ( DEFUN TX-REF-RW-ENVELOPE-OPQ-ERROR ...)
+Rules: ((:TYPE-PRESCRIPTION RW-OBSERVED))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-RW-ENVELOPE-OPQ-ERROR
+
+Summary
+Form:  ( DEFUN TX-REF-RW-ENVELOPE-PLATFORM-SUCCESS ...)
+Rules: ((:TYPE-PRESCRIPTION RW-OBSERVED))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-RW-ENVELOPE-PLATFORM-SUCCESS
+
+Summary
+Form:  ( DEFUN TX-REF-RW-ENVELOPE-PLATFORM-ERROR ...)
+Rules: ((:TYPE-PRESCRIPTION RW-OBSERVED))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-RW-ENVELOPE-PLATFORM-ERROR
+
+Summary
+Form:  ( DEFUN TX-REF-RW-ENVELOPE-MANAGED-SUCCESS ...)
+Rules: ((:TYPE-PRESCRIPTION RW-OBSERVED))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-RW-ENVELOPE-MANAGED-SUCCESS
+
+Summary
+Form:  ( DEFUN TX-REF-RW-ENVELOPE-MANAGED-ERROR ...)
+Rules: ((:TYPE-PRESCRIPTION RW-OBSERVED))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-RW-ENVELOPE-MANAGED-ERROR
+
+Summary
+Form:  ( DEFUN TX-REF-RW-TRANSPORT ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-RW-TRANSPORT
+
+Summary
+Form:  ( DEFUN TX-REF-RW-DELAY-ONE ...)
+Rules: ((:TYPE-PRESCRIPTION RW-OBSERVED))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-RW-DELAY-ONE
+
+Summary
+Form:  ( DEFUN TX-REF-RW-DELAY-OPQ ...)
+Rules: ((:TYPE-PRESCRIPTION RW-OBSERVED))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-RW-DELAY-OPQ
+
+Summary
+Form:  ( DEFUN TX-REF-RW-DELAY-PLATFORM ...)
+Rules: ((:TYPE-PRESCRIPTION RW-OBSERVED))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-RW-DELAY-PLATFORM
+
+Summary
+Form:  ( DEFUN TX-REF-RW-DELAY-MANAGED ...)
+Rules: ((:TYPE-PRESCRIPTION RW-OBSERVED))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-RW-DELAY-MANAGED
+
+Summary
+Form:  ( DEFUN TX-REF-W17-G5O ...)
+Rules: ((:TYPE-PRESCRIPTION W17-ACCOUNT-OBSERVED))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-W17-G5O
+
+Summary
+Form:  ( DEFUN TX-REF-W17-G5P ...)
+Rules: ((:TYPE-PRESCRIPTION W17-MASS-INPUT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-W17-G5P
+
+Summary
+Form:  ( DEFUN TX-REF-W17-G5FREE ...)
+Rules: ((:TYPE-PRESCRIPTION W17-FREE-OBSERVED))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-W17-G5FREE
+
+Summary
+Form:  ( DEFUN TX-REF-W17-G5UNLOCK ...)
+Rules: ((:TYPE-PRESCRIPTION W17-ADMIN-OBSERVED))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-W17-G5UNLOCK
+
+Summary
+Form:  ( DEFUN TX-REF-W17-G5BLOCK ...)
+Rules: ((:TYPE-PRESCRIPTION W17-LIMIT-RESULT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-W17-G5BLOCK
+
+Summary
+Form:  ( DEFUN TX-REF-W17-G5LAST ...)
+Rules: ((:TYPE-PRESCRIPTION W17-LIMIT-RESULT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-W17-G5LAST
+
+Summary
+Form:  ( DEFUN TX-REF-W17-G5CANCEL ...)
+Rules: ((:TYPE-PRESCRIPTION W17-ORDER))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-W17-G5CANCEL
+
+Summary
+Form:  ( DEFUN TX-REF-W17-G5FINISH ...)
+Rules: ((:TYPE-PRESCRIPTION W17-ORDER))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-W17-G5FINISH
+
+Summary
+Form:  ( DEFUN TX-REF-W17-G5OTHER-INDEPENDENT ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-W17-G5OTHER-INDEPENDENT
+
+Summary
+Form:  ( DEFUN TX-REF-RW-G5F ...)
+Rules: ((:TYPE-PRESCRIPTION FW-OPEN-OK))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-RW-G5F
+
+Summary
+Form:  ( DEFUN TX-REF-FW-G5TOKEN ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-FW-G5TOKEN
+
+Summary
+Form:  ( DEFUN TX-REF-FW-G5EXPIRED ...)
+Rules: ((:TYPE-PRESCRIPTION FW-EXPIRE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-FW-G5EXPIRED
+
+Summary
+Form:  ( DEFUN TX-REF-W17-G6A ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-W17-G6A
+
+Summary
+Form:  ( DEFUN TX-REF-W17-G6B ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-W17-G6B
+
+Summary
+Form:  ( DEFUN TX-REF-W17-G7FIRST ...)
+Rules: ((:TYPE-PRESCRIPTION W17-ENROL-CASE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-W17-G7FIRST
+
+Summary
+Form:  ( DEFUN TX-REF-FW-G7FIRST ...)
+Rules: ((:TYPE-PRESCRIPTION FW-ENROL-CASE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-FW-G7FIRST
+
+Summary
+Form:  ( DEFUN TX-REF-W17-G7UPDATE ...)
+Rules: ((:TYPE-PRESCRIPTION W17-UPDATE-CASE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-W17-G7UPDATE
+
+Summary
+Form:  ( DEFUN TX-REF-FW-G7UPDATE ...)
+Rules: ((:TYPE-PRESCRIPTION FW-UPDATE-CASE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-FW-G7UPDATE
+
+Summary
+Form:  ( DEFUN TX-REF-W17-G7RECOVER ...)
+Rules: ((:TYPE-PRESCRIPTION W17-RECOVER-CASE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-W17-G7RECOVER
+
+Summary
+Form:  ( DEFUN TX-REF-FW-G7RECOVER ...)
+Rules: ((:TYPE-PRESCRIPTION FW-RECOVERY-CASE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-FW-G7RECOVER
+
+Summary
+Form:  ( DEFUN TX-REF-W17-G7FAIL-FIRST ...)
+Rules: ((:TYPE-PRESCRIPTION W17-ENROL-CASE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-W17-G7FAIL-FIRST
+
+Summary
+Form:  ( DEFUN TX-REF-W17-G7FAIL-UPDATE ...)
+Rules: ((:TYPE-PRESCRIPTION W17-UPDATE-CASE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-W17-G7FAIL-UPDATE
+
+Summary
+Form:  ( DEFUN TX-REF-W17-G7FAIL-RECOVERY ...)
+Rules: ((:TYPE-PRESCRIPTION W17-RECOVER-CASE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-W17-G7FAIL-RECOVERY
+
+Summary
+Form:  ( DEFUN TX-REF-FW-G7FAIL-FIRST ...)
+Rules: ((:TYPE-PRESCRIPTION FW-ENROL-CASE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-FW-G7FAIL-FIRST
+
+Summary
+Form:  ( DEFUN TX-REF-FW-G7FAIL-UPDATE ...)
+Rules: ((:TYPE-PRESCRIPTION FW-UPDATE-CASE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-FW-G7FAIL-UPDATE
+
+Summary
+Form:  ( DEFUN TX-REF-FW-G7FAIL-RECOVERY ...)
+Rules: ((:TYPE-PRESCRIPTION FW-RECOVERY-CASE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-FW-G7FAIL-RECOVERY
+
+Summary
+Form:  ( DEFUN TX-REF-W17-G7UNLOCK ...)
+Rules: ((:TYPE-PRESCRIPTION W17-ADMIN-LINK))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-W17-G7UNLOCK
+
+Summary
+Form:  ( DEFUN TX-REF-W17-G8A-ONE-SUCCESS ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-W17-G8A-ONE-SUCCESS
+
+Summary
+Form:  ( DEFUN TX-REF-W17-G8A-ONE-ERROR ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-W17-G8A-ONE-ERROR
+
+Summary
+Form:  ( DEFUN TX-REF-W17-G8A-OPQ-SUCCESS ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-W17-G8A-OPQ-SUCCESS
+
+Summary
+Form:  ( DEFUN TX-REF-W17-G8A-OPQ-ERROR ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-W17-G8A-OPQ-ERROR
+
+Summary
+Form:  ( DEFUN TX-REF-FW-G8A-SUCCESS ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-FW-G8A-SUCCESS
+
+Summary
+Form:  ( DEFUN TX-REF-FW-G8A-ERROR ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-FW-G8A-ERROR
+
+Summary
+Form:  ( DEFUN TX-REF-W17-G8B ...)
+Rules: ((:TYPE-PRESCRIPTION W17-G8-CHANGE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-W17-G8B
+
+Summary
+Form:  ( DEFUN TX-REF-FW-G8B ...)
+Rules: ((:TYPE-PRESCRIPTION FW-G8-CHANGE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-FW-G8B
+
+Summary
+Form:  ( DEFUN TX-REF-W17-G9REJECT ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+TX-REF-W17-G9REJECT
+
+Summary
+Form:  ( DEFUN TX-WITNESS ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+TX-WITNESS
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "witnesses" ...)
+Rules: NIL
+Time:  0.50 seconds (prove: 0.00, print: 0.00, other: 0.50)
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.50 seconds realtime, 0.50 seconds runtime
+; (296,700,032 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 83005 Dec 13 03:50 witnesses.cert

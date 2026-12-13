@@ -1,0 +1,527 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/w46b-dev/final.jbd09TcX/stage/proofs/acl2/model/w46b
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
+ACL2=/home/peter/receipts/w46b-dev/final.jbd09TcX/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "profile.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "agreement" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/model/w46b/agreement
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/mi-dev/books/std/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/mi-dev/books/cowles/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/mi-dev/books/data-structures/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/mi-dev/books/centaur/fty/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/mi-dev/books/kestrel/crypto/sha-2/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/mi-dev/books/kestrel/crypto/padding/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/mi-dev/books/std/typed-lists/portcullis.lisp"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "profile" ...)
+Rules: NIL
+Time:  0.30 seconds (prove: 0.00, print: 0.00, other: 0.30)
+"/home/peter/receipts/w46b-dev/final.jbd09TcX/stage/proofs/acl2/model/w46b/profile.lisp"
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 8952)
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM FP-SENDER ...)
+Rules: ((:DEFINITION DY-SEAL)
+        (:DEFINITION DY-SIGN)
+        (:DEFINITION EQ)
+        (:DEFINITION MI-CEK)
+        (:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:DEFINITION SP-CAP)
+        (:DEFINITION SP-CEK)
+        (:DEFINITION SP-EVENT-Q)
+        (:DEFINITION SP-H2)
+        (:DEFINITION SP-HASH)
+        (:DEFINITION SP-INPUT)
+        (:DEFINITION SP-PUB)
+        (:DEFINITION SP-SELECT)
+        (:DEFINITION SP-TARGET)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART SP-PUB)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE DY-SP-BOX)
+        (:REWRITE MI-FI-SHAPES)
+        (:TYPE-PRESCRIPTION DS-CHECK)
+        (:TYPE-PRESCRIPTION FI-STEP)
+        (:TYPE-PRESCRIPTION FI-VALID)
+        (:TYPE-PRESCRIPTION SP-ACCEPT-OK)
+        (:TYPE-PRESCRIPTION SP-FIND)
+        (:TYPE-PRESCRIPTION SP-PROTECTED))
+Hint-events: ((:USE FI-ACCEPT-STEP)
+              (:USE MI-FI-SHAPES)
+              (:USE SP-ACCEPT-VERIFIED)
+              (:USE SP-UNFORGEABLE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1500
+FP-SENDER
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM FP-SELECTED ...)
+Rules: ((:DEFINITION DY-SEAL)
+        (:DEFINITION DY-SIGN)
+        (:DEFINITION EQ)
+        (:DEFINITION MI-CEK)
+        (:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:DEFINITION SP-CAP)
+        (:DEFINITION SP-CEK)
+        (:DEFINITION SP-H2)
+        (:DEFINITION SP-HASH)
+        (:DEFINITION SP-INPUT)
+        (:DEFINITION SP-PUB)
+        (:DEFINITION SP-SELECT)
+        (:DEFINITION SP-TARGET)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART SP-PUB)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE DY-SP-BOX)
+        (:TYPE-PRESCRIPTION FI-STEP)
+        (:TYPE-PRESCRIPTION FI-VALID)
+        (:TYPE-PRESCRIPTION SP-ACCEPT-OK)
+        (:TYPE-PRESCRIPTION SP-FIND)
+        (:TYPE-PRESCRIPTION SP-OCCURS)
+        (:TYPE-PRESCRIPTION SP-PROTECTED))
+Hint-events: ((:USE FI-ACCEPT-STEP)
+              (:USE FP-SENDER)
+              (:USE SP-ACCEPT-VERIFIED)
+              (:USE SP-FIND-EXACT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1783
+FP-SELECTED
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 8952)
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM FP-FRESH ...)
+Rules: ((:DEFINITION DY-SEAL)
+        (:DEFINITION DY-SIGN)
+        (:DEFINITION EQ)
+        (:DEFINITION MI-CEK)
+        (:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:DEFINITION SP-CAP)
+        (:DEFINITION SP-CEK)
+        (:DEFINITION SP-H2)
+        (:DEFINITION SP-HASH)
+        (:DEFINITION SP-INPUT)
+        (:DEFINITION SP-PUB)
+        (:DEFINITION SP-TARGET)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART SP-PUB)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE DY-SP-BOX)
+        (:TYPE-PRESCRIPTION FI-STEP)
+        (:TYPE-PRESCRIPTION FI-VALID)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL)
+        (:TYPE-PRESCRIPTION SP-ACCEPT-OK)
+        (:TYPE-PRESCRIPTION SP-NEW)
+        (:TYPE-PRESCRIPTION SP-PROTECTED)
+        (:TYPE-PRESCRIPTION SP-SELECT))
+Hint-events: ((:USE FI-ACCEPT-STEP)
+              (:USE FP-SENDER)
+              (:USE SP-ACCEPT-VERIFIED)
+              (:USE SP-FRESH-INPUT)
+              (:USE SP-PRIOR-USE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1274
+FP-FRESH
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM FP-INJECTIVE ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION FI-VALID)
+        (:DEFINITION NO-DUPLICATESP-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION SP-MAP)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART NO-DUPLICATESP-EQUAL)
+        (:EXECUTABLE-COUNTERPART SP-MAP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION SP-MAP)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE FP-FRESH)
+        (:TYPE-PRESCRIPTION FI-STEP)
+        (:TYPE-PRESCRIPTION FI-VALID)
+        (:TYPE-PRESCRIPTION NO-DUPLICATESP-EQUAL)
+        (:TYPE-PRESCRIPTION SP-MAP)
+        (:TYPE-PRESCRIPTION SP-TARGET))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  594
+FP-INJECTIVE
+Goal'
+
+Summary
+Form:  ( DEFTHM FP-SEND-STEP ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION FI-AUTHENTICATED)
+        (:DEFINITION FI-CREATED)
+        (:DEFINITION FI-SPIKE-STEP)
+        (:DEFINITION FI-STEP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  131
+FP-SEND-STEP
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM FP-THROUGH ...)
+Rules: ((:DEFINITION NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CONS-CAR-CDR)
+        (:TYPE-PRESCRIPTION FI-STEP)
+        (:TYPE-PRESCRIPTION FI-VALID)
+        (:TYPE-PRESCRIPTION SP-OCCURS)
+        (:TYPE-PRESCRIPTION SP-RECORD))
+Hint-events: ((:USE FI-AT-OCCURRENCE)
+              (:USE FI-RECORD-PERSISTS)
+              (:USE FI-RECORD-STABLE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  527
+FP-THROUGH
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM FP-MATCHING-RECORD ...)
+Rules: ((:DEFINITION DY-SEAL)
+        (:DEFINITION DY-SIGN)
+        (:DEFINITION EQ)
+        (:DEFINITION MI-CEK)
+        (:DEFINITION NOT)
+        (:DEFINITION SP-CAP)
+        (:DEFINITION SP-CEK)
+        (:DEFINITION SP-EVENT-Q)
+        (:DEFINITION SP-Q)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE CONS-EQUAL)
+        (:REWRITE DY-SP-BOX)
+        (:TYPE-PRESCRIPTION FI-STEP)
+        (:TYPE-PRESCRIPTION FI-VALID)
+        (:TYPE-PRESCRIPTION SP-OCCURS)
+        (:TYPE-PRESCRIPTION SP-RECORD)
+        (:TYPE-PRESCRIPTION SP-SELECT)
+        (:TYPE-PRESCRIPTION SP-STEP-P)
+        (:TYPE-PRESCRIPTION SP-TARGET))
+Hint-events: ((:USE FI-AT-OCCURRENCE)
+              (:USE FP-SELECTED)
+              (:USE FP-SEND-STEP)
+              (:USE FP-THROUGH)
+              (:USE SP-SEND-HAS-RECORD))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  3124
+FP-MATCHING-RECORD
+
+Summary
+Form:  ( DEFUN FP-AGREEMENT ...)
+Rules: ((:TYPE-PRESCRIPTION NO-DUPLICATESP-EQUAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+FP-AGREEMENT
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM FP-G1A ...)
+Rules: ((:DEFINITION DY-SEAL)
+        (:DEFINITION DY-SIGN)
+        (:DEFINITION FP-AGREEMENT)
+        (:DEFINITION FP-PROFILE)
+        (:DEFINITION FP-VALID)
+        (:DEFINITION MI-CEK)
+        (:DEFINITION NO-DUPLICATESP-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION SP-CAP)
+        (:DEFINITION SP-CEK)
+        (:DEFINITION SP-H2)
+        (:DEFINITION SP-HASH)
+        (:DEFINITION SP-INPUT)
+        (:DEFINITION SP-MAP)
+        (:DEFINITION SP-PUB)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART SP-PUB)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE DY-SP-BOX)
+        (:REWRITE FP-FRESH)
+        (:REWRITE FP-INJECTIVE)
+        (:REWRITE FP-NONEMPTY)
+        (:TYPE-PRESCRIPTION FI-STEP)
+        (:TYPE-PRESCRIPTION FI-VALID)
+        (:TYPE-PRESCRIPTION FP-CONTRACT)
+        (:TYPE-PRESCRIPTION FP-OBSERVED)
+        (:TYPE-PRESCRIPTION SP-MAP)
+        (:TYPE-PRESCRIPTION SP-OCCURS)
+        (:TYPE-PRESCRIPTION SP-RECORD)
+        (:TYPE-PRESCRIPTION SP-SELECT)
+        (:TYPE-PRESCRIPTION SP-TARGET))
+Hint-events: ((:USE FP-AT)
+              (:USE FP-MATCHING-RECORD)
+              (:USE FP-SELECTED))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1671
+FP-G1A
+Goal'
+Goal''
+Goal'''
+
+Summary
+Form:  ( DEFTHM FP-RECORD-EVIDENCE ...)
+Rules: ((:DEFINITION FI-CHAIN)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE FP-NONEMPTY)
+        (:TYPE-PRESCRIPTION FI-CREATED)
+        (:TYPE-PRESCRIPTION FP-CONTRACT))
+Hint-events: ((:USE FP-AT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  966
+FP-RECORD-EVIDENCE
+
+Summary
+Form:  ( DEFUN FP-SERVER ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+FP-SERVER
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM FP-G1B-FIDO2 ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION FP-PROFILE)
+        (:DEFINITION FP-SERVER)
+        (:DEFINITION FP-VALID)
+        (:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE DY-REFLEXIVE)
+        (:REWRITE OA-MEMBER-SUBSET)
+        (:TYPE-PRESCRIPTION DS-CHECK)
+        (:TYPE-PRESCRIPTION FI-CHAIN)
+        (:TYPE-PRESCRIPTION FI-CREATED)
+        (:TYPE-PRESCRIPTION FI-STEP)
+        (:TYPE-PRESCRIPTION FI-VALID)
+        (:TYPE-PRESCRIPTION FP-CONTRACT)
+        (:TYPE-PRESCRIPTION FP-OBSERVED)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL)
+        (:TYPE-PRESCRIPTION SP-CURRENT)
+        (:TYPE-PRESCRIPTION SP-VERIFY))
+Hint-events: ((:USE FI-G1B-FIDO2)
+              (:USE FP-RECORD-EVIDENCE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1424
+FP-G1B-FIDO2
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 8957)
+
+Summary
+Form:  ( DEFTHM FP-G1A-PLATFORM ...)
+Rules: NIL
+Hint-events: ((:USE FP-G1A))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+FP-G1A-PLATFORM
+
+Summary
+Form:  ( DEFTHM FP-G1B-FIDO2-PLATFORM ...)
+Rules: NIL
+Hint-events: ((:USE FP-G1B-FIDO2))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+FP-G1B-FIDO2-PLATFORM
+
+Summary
+Form:  ( DEFTHM FP-G1A-MANAGED ...)
+Rules: NIL
+Hint-events: ((:USE FP-G1A))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+FP-G1A-MANAGED
+
+Summary
+Form:  ( DEFTHM FP-G1B-FIDO2-MANAGED ...)
+Rules: NIL
+Hint-events: ((:USE FP-G1B-FIDO2))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+FP-G1B-FIDO2-MANAGED
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "agreement" ...)
+Rules: NIL
+Time:  0.36 seconds (prove: 0.03, print: 0.00, other: 0.32)
+Prover steps counted:  12994
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.36 seconds realtime, 0.36 seconds runtime
+; (209,304,736 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 50844 Dec 13 03:28 agreement.cert
