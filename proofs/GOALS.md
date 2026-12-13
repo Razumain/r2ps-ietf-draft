@@ -808,3 +808,126 @@ For a fixed initial view `v`, let `Mass(v,q)` be the sum of the largest at most 
 **Statement.** Compute the required role set from trusted configuration and the service, mode, direction and mechanism independently of the fields supplied. For each required role require an earlier or simultaneous successful `SuiteChecked` for the same receipt and applicable version. The receiver’s actual algorithm, resolved key type, curve where applicable, content protection and derivation profile must equal the configured values. Validate protected header type, content type, key identifier, mode and required parameter presence and absence against the role profile. Reject before acceptance on ambiguity, unknown configuration, missing required information or mismatch. Check group compatibility for each individual agreement and enforce point validation for its selected group. No equality of curves across unrelated roles is required. A local configuration change cannot retroactively validate a prior failed receipt.
 
 **Conditions and observations.** The observer for this check is the receiver’s trace projection of actual validated fields, key roles, configured expectations and acceptance. Require A3a and honest checking through acceptance. Permit controlled senders, key disclosure and arbitrary offered inputs. PI-1 prevents waivers. A10 applies only for transfer. This is a check of the configured profile, with no assertion about suitability of a suite, regulatory eligibility, negotiation, secrecy or peer honesty. Draft L176–182, L200–278, L319–329, L469–489, L516–520, L565–598, L641–651 and L685–710. PLAN §§7.2–7.3. Gaps 7, 9–11 and profile-specific key-role choices remain open.
+
+## Sanity — W1.7 witness specifications, draft for Peter’s review
+
+**Non-vacuity.** For each claimed branch and enabled variant require a concrete finite trace from an admissible initial state under a named conforming policy, with the branch’s actual antecedent true at an identified position. Show that its conclusion holds there. For universal prefix invariants check every prefix and exhibit a nonempty relevant event set. For rejections record an actual receipt and completed handler decision. For games exhibit a legal test selection and both reachable worlds. Never discharge a missing premise by implication alone. Existential reachability for a supporting instance does not assert progress for every policy. A policy that declines every request cannot serve as the positive witness.
+
+### Portable input contract
+
+The fenced manifest is pipe-delimited ASCII. Split each row into five fields, then split axes and steps on spaces. Expand independent axes by Cartesian product in the order written. The identifier and selected axis values form a unique case key. Use the same input in ACL2 and Lean. The driver acts on model inputs and checks emitted events and actual state snapshots. It must never insert the expected event as a premise. W1.8 will supply the typed adapters. W5.10 owns certification. This is a specification and test inventory only.
+
+| Axis | Ordered domain |
+| --- | --- |
+| N / O | N is a single 1FA case without a session. O is a single OPAQUE case. These axis names are independent of accounting limits. |
+| A / F / T | A expands to FIDO2 platform, FIDO2 authenticator-managed CSK. F expands to OPAQUE followed by A. T expands to N followed by F. Use a distinct assertion key in both FIDO2 profiles. |
+| D / B / C | D chooses request or response. B chooses left or right. C chooses service success or protected service error. |
+| K / S | K chooses first enrolment, update or recovery. S chooses independently keyed registration, charged registration or refusal. |
+| U | Homogeneous S384 or mixed roles. For the mixed abstract fixture select P-256 for CSK, P-384 for server signing and both keys of each ECDH pair, and P-256 for the WebAuthn credential. Use an OPAQUE profile explicitly supporting the selected derivation. Real device feasibility is separate. |
+
+For a capability-dependent case, including a scoped authenticator token, use an explicitly supporting profile. Track unavailable profiles and undecided variants as open, never successful. Use a separate public test configuration for the profile choice. No device claim follows from a symbolic fixture.
+
+### Inputs shared by the two drivers
+
+1. Start each row afresh. Provision contexts `c0,c1`, scoped peers `client0,server0`, distinct registrations and disjoint keys under A3a. Repeat local client, service and session labels across contexts. Default to `c0`. Each selected factor has generation `g0` in an active slot, no session and zero charges, except the empty target for first enrolment. Other slots and one unrelated client are sentinels. Both endpoints and external providers follow their contracts. Use a named initial-state constructor for previously registered credentials and supply an independent ENROL trace reaching it. Initialize A5 server time at 100, `W=20`, `S=0`, lifetime 10 for runs and grants, 40 for sessions and 5 for update sessions. Use the issue time of each object. Take ordinary steps without clock advance, except explicit expiry transitions. Deadlines are exclusive.
+2. Model independent draws by fresh typed atoms indexed by case, role and counter, starting at zero. For paired privacy worlds use the same public fixture and draw schedule, independent of the bit. Use distinct draws across messages, including directions. A request at time `t` uses `iat=t`. Use distinct requests with fixed, valid schema. The reference handler `public` accepts only 1FA, `private` only 2FA, `unset` is absent. Provision registration and session creation as 1FA and update as 2FA. Permit two ordinary private calls in a reusable service task. Apply the same authenticated profile and single-valued parsing rules at each endpoint.
+3. For the baseline instance use the documented WSCA recommendations with test parameters `N=2, K=4, H=1`, one pending run per slot and explicit administrator authority. `B(h)=min(4,2(h+1))`. H bounds the measured experiment only. Use P1–P4 as labelled provisional choices. A8’s example contract permits three local attempts per fixed window with no reset during that window. No empirical biometric probability is assumed. The G3 fixture has fixed public shape, no policy access to the private field and equal public outcomes. A4 applies throughout ordinary honest runs.
+4. Instantiate real constructors of the selected model for sending, delivery, parsing, key selection, verification and state transitions. Receipt takes only route and wire. An exchange comprises the local send and pending creation, distinct receipt, receiver processing, protected reply and distinct receipt and processing at the client. A step ends at quiescence of that exchange unless a pause is specified. Project a result as `case key, variant, policy, seed, ordered action list, ordered commits, event IDs, antecedent indices, pre/post projections, verdict`. Compare modulo a single consistent renaming of fresh atoms preserving aliasing and allocation order. Do not compare signature randomness. Compare exact authenticated bytes where both sides implement the byte layer.
+
+### Case manifest
+
+```text
+id|axes|steps|antecedent|check
+G1a|F|OPEN PAIR|two-accepts|distinct-sends
+G1b|F|OPEN ONE|accepted|live-factor
+G1effect|O|OPEN ONE EFFECT|external-commit|one-effect
+G2one|N|PUBLIC|dispatch|mode-1
+G2two|F|OPEN ONE|dispatch|mode-2
+G2unknown|N|UNKNOWN|receipt|no-dispatch
+G2forbidden|N|WRONGMODE|receipt|no-dispatch
+G3key|F|OPEN ONE|matched|secret-session
+G3cek|T D|START FLOW|protected|secret-cek
+G3term|T D|START FLOW|protected|secret-data
+G3p|T D B|START SELECT FLOW FOLLOW|challenge-sent|paired-view
+G3err|T B|START SELECT ERROR FOLLOW|challenge-sent|paired-error
+G3later1|N D|START FLOW ERASE LATE1|erased|secret-data
+G3later2|F D|START FLOW END ERASE LATE2|erased|secret-data
+G3policy|O B|OPEN SELECT ONE DISPLACE ERASE|displaced|terminal-view
+G3revoke|O B|OPEN SELECT ONE REVOKE ERASE|revoked|terminal-view
+G4a|T C|START REPLY|response-accepted|one-entry
+G4b|T C|START REPLY|response-accepted|server-origin
+G4update|F|UPDATE|final-response|one-entry
+G4transport|N|TRANSPORT|transport-error|no-accept
+G5o|O|ACCOUNT|charged|all-prefixes
+G5p|O|ACCOUNT|intervals|mass-input
+G5unlock|O|ADMIN|reopened|one-lift
+G5auto|O|AUTO|reopened|one-lift
+G5block|O|BLOCK|blocked|final-closed
+G5last|O|LASTOK|at-limit|reset-once
+G5cancel|O|CANCELFIRST|pending-limit|cancelled
+G5finish|O|FINISHFIRST|pending-limit|reset-once
+G5down|O|DOWN|reopen-request|limit-preserved
+G5other|O S|OTHER|registration-decision|key-scope
+G5f|A|OPEN ONE|assertion|local-bound
+G5token|A|TOKEN|scoped-authorization|token-scope
+G5expired|A|EXPIRE|expired|terminal-challenge
+G6a|O|SNAPSHOT|passive-disclosure|device-scope
+G6b|O|DEVICEVIEW|passive-disclosure|device-bound-input
+G7first|F|ENROL|first-commit|install
+G7update|F|UPDATE|update-commit|replace
+G7recover|F|RECOVER|recovery-commit|replace
+G7fail|F K|ABANDON|no-commit|unchanged
+G7unlock|O|ADMIN|reopened|same-generation
+G7revoke|F|OPEN REVOKE|revoked|registration-ended
+G7displace|F|OPEN DISPLACE|displaced|same-generation
+G8a|T C|DUAL|paired-contexts|scoped-lookups
+G8b|F|DUAL CHANGE|update-commit|other-unchanged
+G8revoke|F|DUAL REVOKE|revoked|other-unchanged
+G8displace|F|DUAL DISPLACE|displaced|other-unchanged
+G9envelope|T C U|START REPLY|response-accepted|role-map
+G9factor|F U|ENROL OPEN ONE|accepted|role-map
+G9reject|N|MISMATCH|receipt|no-dispatch
+```
+
+### Step dictionary and expected projections
+
+**Transport and agreement**
+
+- `START` selects no session for N and performs `OPEN` otherwise. `OPEN` uses the chosen registered factor over 1FA. OPAQUE takes evaluate and finalize with verified KE3. FIDO2 takes challenge and finalize with a successful local verification and matching registered assertion. Check live binding, successful completion and admission before the next action. Use the same context and client for both phases.
+- `PUBLIC` sends an ordinary 1FA request. `ONE` sends one 2FA service request under the created session. `PAIR` uses two distinct request nonces under that session. Interleave an honest exchange by the sentinel client between the two request sends and complete pending exchanges in reverse send order. Require two target acceptances with distinct matching send occurrences, independent verified signed inputs, one live factor session and one replay insertion per target receipt. `EFFECT` invokes a separate effect-commit fixture keyed to the preceding acceptance and checks exactly one external commit for it.
+- `UNKNOWN`, `WRONGMODE` and `MISMATCH` submit, respectively, the absent type, the 2FA-only service in 1FA and an otherwise well-formed fixture carrying an algorithm outside its configured role map. Use the model’s typed conformance inputs. Require rejection of the actual receipt with no dispatch or acceptance. Positive mode cases check the independently recorded dispatch and map entry.
+- `REPLY` completes one selected-mode exchange with class C. `TRANSPORT` uses a local transport error instead of a protected response. Require no client acceptance for transport. For G4a require one matching pending entry consumed exactly once. For G4b reference the earlier honest server output on the same request and compare the authenticated response projection. G4update checks the single protected final reply and the pending entry before final client erasure. Mark protected error cases conditional on an agreed encoding.
+
+**Privacy and terminal state**
+
+- `SELECT` chooses one private service field with left and right byte values 0x41 and 0x42 respectively, encoded as single-character JSON strings in a fixed-size field. Keep public metadata, service, direction, outcome and authorized disclosure schedule fixed. For responses use one request whose service permits either response. `FLOW` performs one exchange and designates the D message. Without SELECT, use a fresh, initially private symbolic data atom instead. `ERROR` designates the protected service error response with the selected private field. `FOLLOW` performs another ordinary exchange of fixed public shape. Compare the allowed disclosure projection over both choices, record all observations and demonstrate reachable distinct choices. Do not equate randomized ciphertexts or infer indistinguishability from two runs.
+- For G3s select the established session key, selected message CEK or private data term as named by the check. Verify the model’s deduction predicate at each eligible prefix from creation. `END` closes the session and lets the client learn the end. `ERASE` completes the honest endpoint cleanup schedule and verifies both local observations for the selected material, including immediate erasures already performed. If there was no protected end notice, advance to the client’s independent timeout. `LATE1` permits only the named later sender signing-key disclosure, leaving the recipient agreement key protected. `LATE2` selects the G3f post-erasure snapshot of OPAQUE long-term AKE keys and registration database, or the FIDO2 credential, CSK and SSK signing authorities as applicable. Require matching completion, both erasure cutoffs and continuing secrecy of the private service term. Use no retained application copy. Record unproved profile premises as open.
+- `DISPLACE` admits an explicitly authorized exclusive replacement in the same slot using a fresh factor run. Configure the prior ordinary session as eligible for replacement. `REVOKE` applies authorized PI-O2 revocation to the target registration. Check simultaneous terminal state, erasure, context scope and lack of inherited session keys. G3policy and G3revoke require the observed lifecycle result to be independent of the private field. For those two rows SELECT applies to the request in ONE. G7 checks that displacement preserves the credential generation and that revocation never makes the old registration eligible again.
+
+**Accounting and local verification**
+
+Let `close` denote an honest authorized reservation and release followed by local cancellation before completion. Complete settlement. `pending` stops immediately after release. `success` performs a complete honest authentication with admission declined by fixture policy, so only the accounting interval changes. These inputs are deterministic abstract protocol actions. Write the expected projection as `(interval, charged, h)` starting at `(0,0,0)`. Check the actual release-to-charge association and `r ≤ charged ≤ B(h)` on every prefix. Keep a separate short-term count in the instance. Use the same pending generation and epoch until a committed transition changes it.
+
+| Step | Schedule and expected observation |
+| --- | --- |
+| ADMIN | Two closes reach `(0,2,0)` and a temporary lock. Apply one authorized unlock. Expect `(0,2,1)`, a new epoch, zero short-term count and unchanged generation. |
+| AUTO | Use a separate PI-O1 instance with automatic expiry at time 102, then run the same two closes. Advance to 102. Expect one applied lift with the ADMIN count projection and no administrator event. |
+| ACCOUNT | ADMIN, success, close. Require `(0,3,1)` before successful completion, `(1,0,0)` after, then `(1,1,0)` at the unfinished interval. For G5p use `J=2` and a fixed independent uniform abstract distribution of size 16. The predeclared cap is 8 and its mass input is 1/2. Check these inputs only. |
+| BLOCK / LASTOK | ADMIN, close, pending. At `(0,4,1)` no new reservation or unlock is available. For BLOCK let the pending run expire at its deadline, preserving the total and blocking the generation. For LASTOK complete it successfully before the deadline. Expect `(1,0,0)` once. |
+| CANCELFIRST / FINISHFIRST | Close, pending. At `(0,2,0)` order one authorized lift and one successful completion both ways under P3. Lift first gives `(0,2,1)` with cancellation and no old completion. Completion first gives `(1,0,0)` and no effective lift. |
+| DOWN | In a separate P1 fixture set `B(0)=2` and `B(i)=1` for positive `i`. After two closes propose a lift. Require refusal with unchanged `(0,2,0)`. |
+| OTHER | Select the S branch over an already occupied slot. The independent profile requires an independent key reference and its justification, the covered profile requires one corresponding charge before release, and refusal has no output. Stop before any registration commit. |
+| TOKEN / EXPIRE | TOKEN performs a successful local check and a permitted scoped token use for an honest ceremony. EXPIRE issues a challenge, then advances to its deadline. Check token permissions or terminal expiry as applicable. G5f requires a valid assertion, one consumed live challenge, and a local count within A8. |
+
+**Device, credential, context and suite projections**
+
+- `SNAPSHOT` observes the named passive database event after honest OPAQUE setup with no released device output to the observer. Check empty target coverage and absence of target effective input in the observer’s deduction closure. `DEVICEVIEW` uses a separate abstract provider contract with one scoped, labelled authorized output before the snapshot and one after it. Use two distinct references. Require exactly two declared entitlements, the same references across aliases, and no inferred extraction. This checks G6b’s experiment inputs only. No raw device keys or human secrets are test inputs.
+- `ENROL` starts empty and completes a fresh authorized 1FA registration. `UPDATE` starts with the active credential, opens a task-specific session using that slot and completes the whole update under 2FA. `RECOVER` starts with a blocked generation and uses a fresh recovery grant over 1FA. For OPAQUE, also reach the blocked predecessor via BLOCK. For FIDO2 use the explicit optional block transition in a supporting instance. Exercise both mechanism rounds for the selected change. Expect one fresh installation, correct consumable authority, permanent invalidation of the old generation where present and no unrelated state change. `ABANDON` follows the selected K branch until just before installation and cancels. Require an actual concluded attempt with no replacement, preserving independent accounting and expiration effects.
+- `DUAL` provisions the paired contexts, performs START and REPLY separately in each and interleaves their receipts while retaining the two scoped registration and key references. Use service success when C is absent. `CHANGE` opens the target update and commits as in UPDATE. Check G8a scoped resolution on both paths. For G8b and optional endings compare the other context’s complete protected-state projection before and after the target commit with no intervening time advance.
+- For G9 compare the complete configured role set against the actual validated suite observations at every applicable receipt. Expand U independently of the mechanism. Include client and server signing, the applicable agreement pair, 2FA direct wrapping, credential and ephemeral keys where applicable. A supported role must have a positive observation, even if its algorithm is constant throughout the sample.
+
+### Joint policy and review obligations
+
+Use one candidate instance across the positive cases with the same contract and state transition definitions. See [the witness matrix](WSCA-POLICY.md#candidate-witness-for-the-layered-contract). Instantiate both mechanisms, the three optional features, A8’s separate example and the G3 fixed-shape service. Additional AUTO, DOWN and OTHER variants have separate case labels. A reachability test for one combination does not establish joint conformance. Require the candidate to satisfy each of the twelve clauses on every applicable transition, including when decisions share records. Report any missing obligations individually. The accounting and challenge projections at `b26f0d5` do not certify the full combination.
+
+**Controls.** Repeat the G2 positive mode case with an independently absent map entry, G5 accounting with an ordinary closure that frees scheduling capacity at a fixed budget, and the G4 local case with an expired pending entry. Require actual recorded rejection or unchanged accounting as appropriate. These are checks of statement sensitivity on abstract data. A2 versus PI-1 for duplicate acceptance and PI-5 versus PI-O1 for generation stability are candidates for redundancy review. Distinguish a hypothesis unused by one proof from an interface requirement that still applies. W1.8 must record per-case reachability and matching projections. W5.10 must establish the designated proof obligations separately.
