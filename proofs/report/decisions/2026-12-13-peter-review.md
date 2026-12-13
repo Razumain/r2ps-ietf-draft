@@ -270,3 +270,14 @@ Work queue, in order:
 **Finding (codex-helper-1, trace 1.2).** The W1.8 race sample G5finish (`Statements/G5.lean` L1017–1029) expects a later receipt and rejection pair for the losing action. In the model, that action is a local administrator `:unlock` (`w17/limits.lisp` L8–16), not a network request. No receive path exists for it, and none of the 62 W1.8 constructors records a refused local unlock. The trace 1.2 books prove whole-state and ledger stutter when the loser executes. G5cancel and both G5expired variants now get a real receipt and terminal refusal through `g7-step`.
 
 **Provisional handling.** G5finish stays incomplete in trace 1.2, with that reason and the stutter proof as evidence. No event is invented and the approved text is unchanged. **For Peter:** decide whether the W1.8 sample should expect a local refusal (which would need a new event kind) or accept the stutter evidence. Nothing depends on this except the G5finish key.
+
+### Provisional P2 · Application copy held in the handler's `:dispatch` (unattended run, 13 December 2026)
+
+**Finding (codex-p-verify-work, Phase 4 P).** `impl/handlers/install.lisp` L57–66 `h-sign` passes the private service value to the application. `commit.lisp` L163 then keeps it in `:dispatch` after the session is deleted, as `dispatch.lisp` L42–53 `h-once-sign` proves. So the full post-erasure state is not equal to the no-retention state of `j-no-retention`. There is no evidence that the value reaches the network or a named exposure snapshot.
+
+**Provisional handling.** `:dispatch` is treated as the deliberate application handoff, which GOALS L724 places outside a channel-only claim, not as protocol retention. The handler is not changed. The proof will:
+- show the exact boundary (all other state equals the no-retention state, and `:dispatch` holds only the service tuple);
+- show that `:dispatch` is in no named exposure snapshot and is never sent;
+- state full-state equality under a visible premise that the application consumes the handoff and keeps no copy (L1338).
+
+**For Peter:** accept this boundary, or ask for the handler to clear `:dispatch` after handoff. That later change would affect only this theorem.
