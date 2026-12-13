@@ -169,3 +169,16 @@ Peter answered "AA" on the timing rows of candidate `92f9f79` (GOALS L145–146)
 | G9 | **A.** An honest receiver and an authenticated role map through each successful validation stage, even when a later stage rejects the message. The full applicable checks still apply at acceptance when it occurs. |
 
 This approves these two clarifications only. Approval of the exact text and hashes, the freeze and any merges remain separate.
+
+## W1.9 G5p shared-commit timing (relayed by `codex-p-verify-work`, 13 December 2026)
+
+Peter chose **A** for the G5p shared-commit rule (candidate `e96dcb9`, GOALS L767).
+
+| Item | Decision |
+|---|---|
+| Disclosures and server control | Each is recorded as a logical commit separate from any success, so neither can share a commit with an unauthorized success. |
+| Uncharged evaluation in the same commit as a success | The success is included in the G5p probability target. Its coverage by the bound still requires proof, and G5o still requires a charge for that evaluation. |
+
+The wording is in `codex/w1.2` at `246c21e` (GOALS blob `f4ac9c2`). Only the G5 hash changes, to `01dd954b941d66050aaa215df914c4819581eac748366c082b78240d76c96736`. The line ranges are unchanged. W1.8b needs one premise: no disclosure or server-control row shares a commit index with a success row. Its `measured` already keeps rows that share a commit index with an uncharged evaluation.
+
+Approval of the exact text and hashes, the freeze and any merges remain separate.
