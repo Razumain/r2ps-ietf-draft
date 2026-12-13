@@ -382,6 +382,9 @@ def rolePremises (d : DeviceBound) (s : DeviceScope) (h : History) : Prop :=
       s.aliases.items.all (fun k => !(s.agreementAliases.items.contains k)) = true ∧
       a.independentKeys s
   | .sharedA => s.agreementKey ∈ s.aliases ∧ s.key ∈ s.agreementAliases ∧
+      -- Compare full inventories extensionally. Finset uses list presentations.
+      s.aliases.items.all (fun k => s.agreementAliases.items.contains k) = true ∧
+      s.agreementAliases.items.all (fun k => s.aliases.items.contains k) = true ∧
       a.disjointScopedOneWayKDF s ∧ a.independentInsiderKeys s ∧
       h.rows.all (fun r => decide ((coveredCall d.api s r).length ≤ 1)) = true
 
@@ -1281,6 +1284,84 @@ theorem wrong_sender :
       ⟨11⟩ ⟨3⟩ ⟨12⟩ ⟨0⟩ := by
   rintro ⟨i,id,_,_,_,_,ev⟩
   simp [Has,cleanupSample,fixture,sender,Witness.flowChannel,Witness.channel,Class.direction] at ev
+
+/-- A fixture is provisioned for exactly one externally chosen scope,
+including its observer, prior information and horizon. All event checks,
+the device API and direct visibility are inherited from Witness.device. -/
+def fixtureScope (shared : Bool) : DeviceScope :=
+  if shared then Witness.sharedScope true else Witness.scope true
+
+def fixtureDevice (shared : Bool) : DeviceBound :=
+  { Witness.device with
+    installedHonestThroughLeak := fun s h =>
+      s = fixtureScope shared ∧ Witness.device.installedHonestThroughLeak s h }
+
+/-- Exercise the full G6a transfer for both profiles. The two released
+DE-PWD outputs straddle the snapshot. The agreement result is recorded
+by the provider but absent from the observer's view in this fixture. -/
+theorem g6a_fixture (shared : Bool) :
+    let d := fixtureDevice shared
+    let s := fixtureScope shared
+    let h := Witness.deviceTrace
+    deviceEligible d s h ∧
+    d.derives (view s.initial s.observer h s.horizon) ⟨120⟩ ∧
+    d.derives (view s.initial s.observer h s.horizon) ⟨121⟩ ∧
+    G6a d h := by
+  have eligible : deviceEligible Witness.device (fixtureScope shared) Witness.deviceTrace := by
+    cases shared
+    · exact Witness.deviceAntecedent
+    · exact Witness.sharedProfileInputs.2
+  have observed : view (fixtureScope shared).initial (fixtureScope shared).observer
+      Witness.deviceTrace (fixtureScope shared).horizon =
+        [⟨120⟩, ⟨70⟩, ⟨71⟩, ⟨121⟩] := by
+    cases shared <;> exact Witness.twoOutputs.2.2.2.2.2
+  refine ⟨⟨eligible.1, ⟨rfl,eligible.2.1⟩, eligible.2.2⟩, ?_, ?_, ?_⟩
+  · change (⟨120⟩ : Term) ∈ _
+    rw [observed]
+    decide
+  · change (⟨121⟩ : Term) ∈ _
+    rw [observed]
+    decide
+  apply g6a_by_roles _ _ (fun _ => [⟨120⟩, ⟨70⟩, ⟨71⟩, ⟨121⟩])
+  · intro s hs
+    have eq : s = fixtureScope shared := hs.2.1.1
+    subst s
+    intro v known _
+    rw [observed] at known
+    exact known
+  · intro s hs
+    have eq : s = fixtureScope shared := hs.2.1.1
+    subst s
+    refine ⟨?_, ?_, ?_⟩
+    · rintro ⟨n⟩ v ev mem
+      change v.val = n + 100 at ev
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at mem
+      rcases mem with rfl | rfl | rfl | rfl <;> simp only at ev
+      · have : n = 20 := by omega
+        subst n
+        exact .inr (Witness.providerInputs shared).2.1
+      · omega
+      · omega
+      · have : n = 21 := by omega
+        subst n
+        exact .inr (Witness.providerInputs shared).2.2
+    · rintro _ _ ⟨_,rfl⟩ mem
+      exact False.elim ((by decide : (⟨142⟩ : Term) ∉ [⟨120⟩, ⟨70⟩, ⟨71⟩, ⟨121⟩]) mem)
+    · intro v hidden mem
+      change v.val ≥ 200 at hidden
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at mem
+      rcases mem with rfl | rfl | rfl | rfl <;> simp only at hidden <;> omega
+
+theorem incomplete_shared_inventory :
+    ¬ rolePremises Witness.device
+      {Witness.sharedScope true with agreementAliases := ⟨[⟨50⟩]⟩} Witness.deviceTrace ∧
+    ¬ rolePremises Witness.device
+      {Witness.sharedScope true with agreementAliases := ⟨[⟨50⟩,⟨51⟩,⟨52⟩]⟩} Witness.deviceTrace ∧
+    rolePremises Witness.device
+      {Witness.sharedScope true with agreementAliases := ⟨[⟨51⟩,⟨50⟩]⟩} Witness.deviceTrace := by
+  unfold rolePremises
+  dsimp only [Witness.device,Witness.sharedScope,Witness.scope]
+  decide +kernel
 
 end Privacy.PackageC
 

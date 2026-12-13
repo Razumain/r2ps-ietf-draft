@@ -60,7 +60,7 @@
 
 ; Pointwise subset plus actual result provenance. Prior authorizations
 ; need not still be active. A channel never uses the prior exception.
-(defmacro sc6-g6a (d a prior tr r p z)
+(defmacro sc6-interface-result (d a prior tr r p z)
   `(let* ((f (sc6-frame ,d ,a ,prior ,tr))
           (effective (cp-effective ,d ,r))
           (channel (cp-channel ,a ,p))
@@ -88,7 +88,7 @@
 
 (defthm sc6-by-interface
   (implies (and (cp-snapshot-at d i tr) (sc6-secret z))
-           (sc6-g6a d a prior tr r p z))
+           (sc6-interface-result d a prior tr r p z))
   :hints (("Goal" :use (sc6-implements sc6-match-effective sc6-match-channel
                          sc6-snapshot-inside
                          (:instance cp-snapshot-in-history (s d) (d i))
@@ -100,23 +100,95 @@
                                     (agr (cp-calls a :agreement-op tr))))))
   :rule-classes nil)
 
-; B is the reference instance. No alias can belong to both roles.
-(defthm sc6-dedicated-b
-  (implies (and (sc6-domain d a i tr auth de-keys ag-keys outsiders)
-                (sc6-apart de-keys ag-keys)
-                (sc6-secret z))
-           (sc6-g6a d a prior tr r p z))
-  :hints (("Goal" :in-theory (enable sc6-domain)
-           :use sc6-by-interface))
+; G6a. Link the authorization and outsider inventories to the actual
+; occurrence returned for each non-prior output. The theorem below
+; does not need a choice of KDF labels.
+(defthm sc6-apart-excludes
+  (implies (and (sc6-apart xs ys) (member-equal x xs))
+           (not (member-equal x ys)))
+  :hints (("Goal" :induct (sc6-apart xs ys)
+           :in-theory (enable sc6-apart)))
   :rule-classes nil)
 
+(defthm sc6-occ-auth
+  (implies (and (sc6-authorized tr auth)
+                (member-eq method '(:depwd-op :agreement-op))
+                (member-equal r (cp-calls s method tr)))
+           (member-equal (len (cdr (sc6-occ s method r tr))) auth))
+  :hints (("Goal" :induct (sc6-occ s method r tr)
+           :in-theory (enable sc6-occ cp-calls sc6-authorized)))
+  :rule-classes nil)
+
+(defun sc6-permitted (s method r tr auth outsiders)
+  (let* ((occ (sc6-occ s method r tr)) (e (car occ)))
+    (and (consp occ) (member-equal e tr)
+         (equal (car e) method) (equal (caddr e) r)
+         (equal (cadddr e) :released)
+         (member-equal (len (cdr occ)) auth)
+         (member-equal (cadr e) (sc6-inventory s))
+         (not (member-equal (cadr e) outsiders)))))
+
+(defthm sc6-occ-permitted
+  (implies (and (sc6-authorized tr auth)
+                (sc6-apart (sc6-inventory s) outsiders)
+                (member-eq method '(:depwd-op :agreement-op))
+                (member-equal r (cp-calls s method tr)))
+           (sc6-permitted s method r tr auth outsiders))
+  :hints (("Goal" :use (sc6-call-occurrence sc6-occ-auth
+                         (:instance sc6-apart-excludes
+                          (x (cadr (car (sc6-occ s method r tr))))
+                          (xs (sc6-inventory s)) (ys outsiders)))
+           :in-theory (enable sc6-inventory cp-alias)))
+  :rule-classes nil)
+
+(in-theory (disable sc6-permitted))
+
+; A prior result does not need current authorization. An agreement
+; result always needs an actual authorized agreement operation.
+(defmacro sc6-authorized-results (d a prior tr r p f channel auth outsiders)
+  `(and (implies (and (ds-derives (cp-effective ,d ,r) ,f)
+                      (not (member-equal ,r ,prior)))
+                 (sc6-permitted ,d :depwd-op ,r ,tr ,auth ,outsiders))
+        (implies (ds-derives ,channel ,f)
+                 (sc6-permitted ,a :agreement-op ,p ,tr ,auth ,outsiders))))
+
+(defthm sc6-permitted-results
+  (implies (and (sc6-domain d a i tr auth de-keys ag-keys outsiders)
+                (sc6-contract f (cp-effective d r) channel z r p
+                              prior (cp-calls d :depwd-op tr)
+                              (cp-calls a :agreement-op tr)))
+           (sc6-authorized-results d a prior tr r p f channel auth outsiders))
+  :hints (("Goal" :in-theory (enable sc6-domain)
+           :use ((:instance sc6-generic (e (cp-effective d r))
+                             (c channel) (dep (cp-calls d :depwd-op tr))
+                             (agr (cp-calls a :agreement-op tr)))
+                 (:instance sc6-occ-permitted (s d) (method :depwd-op))
+                 (:instance sc6-occ-permitted (s a) (method :agreement-op) (r p)))))
+  :rule-classes nil)
+
+(defmacro sc6-g6a (d a prior tr r p z auth outsiders)
+  `(and (sc6-interface-result ,d ,a ,prior ,tr ,r ,p ,z)
+        (sc6-authorized-results ,d ,a ,prior ,tr ,r ,p
+          (sc6-frame ,d ,a ,prior ,tr) (cp-channel ,a ,p) ,auth ,outsiders)))
+
+(defthm sc6-labeled-roles
+  (implies (and (sc6-domain d a i tr auth de-keys ag-keys outsiders)
+                (sc6-secret z))
+           (sc6-g6a d a prior tr r p z auth outsiders))
+  :hints (("Goal" :in-theory (enable sc6-domain)
+           :use (sc6-by-interface sc6-implements
+                 (:instance sc6-permitted-results
+                  (f (sc6-frame d a prior tr)) (channel (cp-channel a p))))))
+  :rule-classes nil)
+
+; Independent key separation for profile B is in g6-dedicated.
 ; A requires a single complete canonical key inventory and all scoped
 ; interface obligations. Separation comes from the two protected KDF
 ; labels in cp-effective-at and cp-channel-at, not key inequality.
 (defthm sc6-shared-a
   (implies (and (sc6-domain d d i tr auth keys keys outsiders)
                 (sc6-secret z))
-           (sc6-g6a d d prior tr r p z))
+           (sc6-g6a d d prior tr r p z auth outsiders))
   :hints (("Goal" :in-theory (enable sc6-domain)
-           :use ((:instance sc6-by-interface (a d)))))
+           :use ((:instance sc6-labeled-roles (a d) (de-keys keys) (ag-keys keys)))))
   :rule-classes nil)

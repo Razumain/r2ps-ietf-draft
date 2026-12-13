@@ -178,3 +178,5 @@ import Statements
 #print axioms Statements.Privacy.PackageC.source_example
 #print axioms Statements.Privacy.PackageC.sender_example
 #print axioms Statements.Privacy.PackageC.wrong_sender
+#print axioms Statements.Privacy.PackageC.g6a_fixture
+#print axioms Statements.Privacy.PackageC.incomplete_shared_inventory

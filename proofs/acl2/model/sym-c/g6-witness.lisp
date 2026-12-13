@@ -1,6 +1,6 @@
 ; G6a. Finite subsets, a passive snapshot, both profiles and controls.
 (in-package "ACL2")
-(include-book "g6-profiles")
+(include-book "g6-dedicated")
 
 ; Knowledge is a second, separate calculation on a frame. The list
 ; being tested is arbitrary. No completeness assumption on it is used.
@@ -97,4 +97,38 @@
                           '(:de) '(:ag :ag-alias) '(:outsider)))
          (not (sc6-domain *sc6-de* *sc6-ag* 3 tr *sc6-auth*
                           '(:de :de-alias) '(:ag :ag-alias) '(:de-alias)))))
+  :rule-classes nil)
+
+; Same KDF label, same point and same scope. In the first control the
+; two canonical keys and inventories are disjoint. The agreement output
+; stays visible, but does not confer any further effective reference.
+(defthm sc6b-distinct-example
+  (let* ((d *sc6-de*) (a *sc6-ag*) (tr (sc6-history :ag-alias))
+         (f (sc6b-frame d a nil tr)) (p '(:h2c :other-input)))
+    (and (sc6-domain d a 3 tr *sc6-auth* (sc6-inventory d) (sc6-inventory a) '(:outsider))
+         (sc6b-separated d a)
+         (ds-check (sc6b-channel a p) f)
+         (sc6-permitted a :agreement-op p tr *sc6-auth* '(:outsider))
+         (sc6-permitted d :depwd-op :after tr *sc6-auth* '(:outsider))
+         (not (sc6-permitted a :agreement-op p tr '(1 5 6 8) '(:outsider)))
+         (not (ds-check (cp-effective d :other-input) f))))
+  :rule-classes nil)
+
+; Negative control for the common-label model only. Canonical IDs still
+; differ. An ambiguous alias alone suffices to falsify the subset property
+; while every sc6-domain premise holds. No deployment behavior is inferred.
+(defconst *sc6b-overlap* '(:ctx :c1 :gen :ag (:ag-alias :de-alias) :profile))
+(defthm sc6b-overlap-refutes-subset
+  (let* ((d *sc6-de*) (a *sc6b-overlap*) (tr (sc6-history :de-alias))
+         (f (sc6b-frame d a nil tr)) (x (cp-effective d :other-input)))
+    (and (sc6-domain d a 3 tr *sc6-auth* (sc6-inventory d) (sc6-inventory a) '(:outsider))
+         (sc6-secret '(:cak :de))
+         (not (equal (nth 3 d) (nth 3 a)))
+         (not (sc6-apart (sc6-inventory d) (sc6-inventory a)))
+         (ds-derives x f)
+         (not (member-equal :other-input (cp-entitled d nil tr)))))
+  :hints (("Goal" :use ((:instance ds-iff
+                          (x (cp-effective *sc6-de* :other-input))
+                          (frame (sc6b-frame *sc6-de* *sc6b-overlap*
+                                            nil (sc6-history :de-alias)))))))
   :rule-classes nil)

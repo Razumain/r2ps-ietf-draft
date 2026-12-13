@@ -163,3 +163,28 @@
                        (ra-before 10 xs)))
          (not (equal (sc4-id :client1 0) (sc4-id :client2 0)))))
   :rule-classes nil)
+
+; L747. Isolate the provenance premise in the abstract G4 service model.
+; The two request projections share a scope, but differ in their signed
+; timestamp. G4a and signed origin still hold. This finite control is
+; deliberately outside the request-authenticated branch.
+(defthm sc4-origin-without-provenance
+  (let* ((other (ra-request-at *ra-peer* :n3 :sign "sid1" :d1 13))
+         (xs (reverse (list (list :send *ra-q2* 3)
+                            (list :request other)
+                            (list :reply 1 *ra-a2* *ra-w2*)
+                            (list :deliver :c1 :route *ra-w2*)
+                            (list :accept 3 0 *ra-a2* 0))))
+         (e (ra-at 4 xs)) (tr (ra-before 4 xs))
+         (k (ra-scope (cadddr e))))
+    (and (ra-valid t *ra-cfg* xs)
+         (equal (car e) :accept)
+         (ra-c2 t tr) (ra-safe (car (cadddr e)) tr)
+         (ra-local-result t *ra-cfg* e tr)
+         (ra-peer-result *ra-cfg* e tr)
+         (equal (ra-origin t (cadr e) tr) 2)
+         (equal (ra-scope other) k) (ra-unique k tr)
+         (not (ra-request-auth k tr))
+         (not (equal (nth 9 other) (nth 9 *ra-q2*)))
+         (not (ra-same-request e tr))))
+  :rule-classes nil)
