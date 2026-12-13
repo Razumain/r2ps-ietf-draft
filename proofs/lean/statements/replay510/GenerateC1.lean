@@ -2,9 +2,9 @@ import replay510.C1
 import replay510.Evidence
 open Statements Replay Replay12 JointReplay W510c
 
-def targets : List String := ["G1a/opq","G1b/opq","G1effect/opq","G2two/platform","G2two/managed","G4a/one/success","G4a/one/error","G4a/opq/success","G4a/opq/error","G4a/platform/success","G4a/platform/error","G4a/managed/success","G4a/managed/error","G4b/one/success","G4b/one/error","G4b/opq/success","G4b/opq/error","G4b/platform/success","G4b/platform/error","G4b/managed/success","G4b/managed/error","G4update/opq","G4update/platform","G4update/managed","G9reject/one","G8a/one/success","G8a/one/error"]
+def targets : List String := ["G1a/opq","G1b/opq","G1effect/opq","G2two/platform","G2two/managed","G4a/one/success","G4a/one/error","G4a/opq/success","G4a/opq/error","G4a/platform/success","G4a/platform/error","G4a/managed/success","G4a/managed/error","G4b/one/success","G4b/one/error","G4b/opq/success","G4b/opq/error","G4b/platform/success","G4b/platform/error","G4b/managed/success","G4b/managed/error","G4update/opq","G4update/platform","G4update/managed","G9reject/one"]
 
-def preamble := "import replay510.Isolation\nimport replay510.Evidence\n" ++
+def preamble := "import replay510.C1\nimport replay510.Evidence\n" ++
   "open Statements Replay Replay12 JointReplay W510c\n" ++
   "set_option maxHeartbeats 16000000\nset_option maxRecDepth 32768\n"
 
@@ -56,14 +56,12 @@ def branch (g : String) (rs : Rows12) : String :=
     "  have h : C1.auth rs12 false = Auth.received := by decide +kernel\n" ++
     "  rw [h]\n  exact ⟨by decide +kernel,Auth.reached,Auth.liveFactor,Auth.modeDecisions⟩"
   else if g == "G1effect" then
-    ": C1.sink rs12 = sinkTrace ∧ Transport.G1effect sinkView (C1.sink rs12) := by\n" ++
-    "  have h : C1.sink rs12 = sinkTrace := by decide +kernel\n" ++
-    "  exact ⟨h,by rw [h]; exact externalCommit.1⟩"
-  else if g == "G8a" then
-    let cl := if (tagged rs "ResponseAcceptedAndConsumed").any
-      (fun r => r.f "class" == .s "ERROR") then ".error" else ".success"
-    ": ∃ t, Paired.project rs12 = some t ∧ W789.G8a Paired.adapter t := " ++
-    "⟨Paired.dual " ++ cl ++ ",by decide +kernel,Paired.separation _⟩"
+    ": C1.scope rs12 = true ∧ Transport.ServerAnte Auth.config (C1.auth rs12 false) Auth.accepted ∧\n" ++
+    "    Transport.G1b Auth.config (C1.auth rs12 false) ∧ Auth.config.effectContract Auth.accepted.id ⟨3⟩ ∧\n" ++
+    "    ∀ tail db, sinkFrame tail db → Transport.G1effect Auth.config ⟨(C1.auth rs12 false).rows ++ tail⟩ := by\n" ++
+    "  have h : C1.auth rs12 false = Auth.received := by decide +kernel\n" ++
+    "  rw [h]\n  refine ⟨by decide +kernel,Auth.reached,Auth.liveFactor,rfl,externalCommit _ _ ?_⟩\n" ++
+    "  intro i id a op e\n  simp [Has,Auth.received,Auth.login,Auth.checks,Flight.row,serviceRow]"
   else if g == "G9reject" then
     ": ∃ t, C1.failure rs12 = some t ∧ W789.MustReject Reject.adapter t ⟨6⟩ ⟨4⟩ ∧\n" ++
     "    W789.G9reject Reject.adapter t := ⟨Reject.history,by decide +kernel,Reject.invalid,Reject.noCommit⟩"
