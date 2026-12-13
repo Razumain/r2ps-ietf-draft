@@ -1,0 +1,368 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/g4-codex/final/stage/proofs/acl2/model/response
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/night2-dev/books
+ACL2=/home/peter/receipts/g4-codex/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "pending" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/model/response/pending
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( DEFUN RA-AT ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-AT
+
+Summary
+Form:  ( DEFUN RA-BEFORE ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-BEFORE
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/3''
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2''
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM RA-AT-INDEX ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION ATOM)
+        (:DEFINITION LEN)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION RA-AT)
+        (:DEFINITION RA-BEFORE)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION RA-AT)
+        (:TYPE-PRESCRIPTION LEN))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  866
+RA-AT-INDEX
+Goal'
+
+Summary
+Form:  ( DEFTHM RA-AT-NO-NIL ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER))
+Hint-events: ((:USE RA-AT-INDEX))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-AT-NO-NIL
+Goal'
+
+Summary
+Form:  ( DEFTHM RA-AT-FRESH ...)
+Rules: NIL
+Hint-events: ((:USE RA-AT-INDEX))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-AT-FRESH
+Goal'
+Goal''
+Goal'''
+
+Summary
+Form:  ( DEFTHM RA-AT-PRESERVED ...)
+Rules: ((:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION RA-AT)
+        (:FAKE-RUNE-FOR-LINEAR NIL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION LEN))
+Hint-events: ((:USE RA-AT-INDEX))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  537
+RA-AT-PRESERVED
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/3''
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2''
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM RA-PRIOR-AT ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION NOT)
+        (:DEFINITION RA-AT)
+        (:DEFINITION RA-BEFORE)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:FAKE-RUNE-FOR-LINEAR NIL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION RA-BEFORE)
+        (:REWRITE RA-AT-FRESH)
+        (:TYPE-PRESCRIPTION LEN))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1597
+RA-PRIOR-AT
+
+Summary
+Form:  ( DEFUN RA-CLOSED ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-CLOSED
+
+Summary
+Form:  ( DEFUN RA-SCOPE ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-SCOPE
+
+Summary
+Form:  ( DEFUN RA-LATEST ...)
+Rules: ((:TYPE-PRESCRIPTION LEN))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-LATEST
+
+Summary
+Form:  ( DEFUN RA-VACANT ...)
+Rules: ((:TYPE-PRESCRIPTION RA-CLOSED))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-VACANT
+
+Summary
+Form:  ( DEFUN RA-DISPOSITION ...)
+Rules: ((:TYPE-PRESCRIPTION RA-VACANT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-DISPOSITION
+
+Summary
+Form:  ( DEFUN RA-A7B ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-A7B
+
+Summary
+Form:  ( DEFUN RA-PENDING ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-PENDING
+
+Summary
+Form:  ( DEFTHM RA-RETIRED ...)
+Rules: ((:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION RA-CLOSED)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION RA-CLOSED))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  327
+RA-RETIRED
+
+Summary
+Form:  ( DEFTHM RA-CONSUMED ...)
+Rules: ((:DEFINITION RA-AT)
+        (:DEFINITION RA-CLOSED)
+        (:DEFINITION RA-PENDING)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION RA-CLOSED))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  647
+RA-CONSUMED
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2.4
+Subgoal *1/2.3
+Subgoal *1/2.3'
+Subgoal *1/2.2
+Subgoal *1/2.1
+Subgoal *1/2.1'
+Subgoal *1/2.1''
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM RA-PENDING-INDEX ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION ATOM)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION RA-A7B)
+        (:DEFINITION RA-AT)
+        (:DEFINITION RA-CLOSED)
+        (:DEFINITION RA-DISPOSITION)
+        (:DEFINITION RA-LATEST)
+        (:DEFINITION RA-PENDING)
+        (:DEFINITION RA-VACANT)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART RA-SCOPE)
+        (:FAKE-RUNE-FOR-LINEAR NIL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION RA-A7B)
+        (:REWRITE RA-AT-FRESH)
+        (:REWRITE RA-AT-NO-NIL)
+        (:TYPE-PRESCRIPTION LEN)
+        (:TYPE-PRESCRIPTION RA-CLOSED)
+        (:TYPE-PRESCRIPTION RA-LATEST))
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Prover steps counted:  28040
+RA-PENDING-INDEX
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM RA-PENDING-UNIQUE ...)
+Rules: ((:DEFINITION NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION RA-A7B)
+        (:TYPE-PRESCRIPTION RA-PENDING))
+Hint-events: ((:USE RA-PENDING-INDEX))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  432
+RA-PENDING-UNIQUE
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM RA-CLOSED-OCCURRENCE ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION RA-AT)
+        (:DEFINITION RA-CLOSED)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION RA-AT)
+        (:TYPE-PRESCRIPTION RA-CLOSED))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1018
+RA-CLOSED-OCCURRENCE
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM RA-NEVER-RECONSUME ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION RA-DISPOSITION)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION RA-CLOSED))
+Hint-events: ((:USE RA-CLOSED-OCCURRENCE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  701
+RA-NEVER-RECONSUME
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "pending" ...)
+Rules: NIL
+Time:  0.05 seconds (prove: 0.03, print: 0.00, other: 0.02)
+Prover steps counted:  34165
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.05 seconds realtime, 0.05 seconds runtime
+; (25,555,008 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 5101 Dec 13 02:25 pending.cert

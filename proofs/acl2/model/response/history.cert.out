@@ -1,0 +1,392 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/g4-codex/final/stage/proofs/acl2/model/response
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/night2-dev/books
+ACL2=/home/peter/receipts/g4-codex/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "pending.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "history" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/model/response/history
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "pending" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+"/home/peter/receipts/g4-codex/final/stage/proofs/acl2/model/response/pending.lisp"
+
+Summary
+Form:  ( DEFUN RA-UNIQUE ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-UNIQUE
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM RA-UNIQUE-SEND ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION NOT)
+        (:DEFINITION RA-AT)
+        (:DEFINITION RA-LATEST)
+        (:DEFINITION RA-UNIQUE)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART RA-SCOPE)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION RA-AT)
+        (:REWRITE RA-AT-NO-NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  3025
+RA-UNIQUE-SEND
+
+Summary
+Form:  ( DEFUN RA-SENT ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-SENT
+
+Summary
+Form:  ( DEFUN RA-REQUEST-AUTH ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-REQUEST-AUTH
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/3.2
+Subgoal *1/3.2.2
+Subgoal *1/3.2.1
+Subgoal *1/3.2.1'
+Subgoal *1/3.1
+Subgoal *1/3.1.3
+Subgoal *1/3.1.2
+Subgoal *1/3.1.1
+Subgoal *1/3.1.1'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2''
+Subgoal *1/2.3
+Subgoal *1/2.2
+Subgoal *1/2.2'
+Subgoal *1/2.1
+Subgoal *1/2.1'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM RA-AUTHENTICATED-REQUEST ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION NOT)
+        (:DEFINITION RA-AT)
+        (:DEFINITION RA-REQUEST-AUTH)
+        (:DEFINITION RA-SENT)
+        (:ELIM CAR-CDR-ELIM)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART RA-SCOPE)
+        (:EXECUTABLE-COUNTERPART SYMBOLP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION RA-AT)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE DEFAULT-CAR)
+        (:TYPE-PRESCRIPTION RA-REQUEST-AUTH)
+        (:TYPE-PRESCRIPTION RA-SENT))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  9712
+RA-AUTHENTICATED-REQUEST
+Subgoal *1/3
+Subgoal *1/2
+Subgoal *1/2.4
+Subgoal *1/2.3
+Subgoal *1/2.2
+Subgoal *1/2.1
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM RA-LATEST-INDEX ...)
+Rules: ((:DEFINITION LEN)
+        (:DEFINITION NOT)
+        (:DEFINITION RA-LATEST)
+        (:DEFINITION RA-SCOPE)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION LEN)
+        (:INDUCTION RA-LATEST)
+        (:TYPE-PRESCRIPTION LEN)
+        (:TYPE-PRESCRIPTION RA-LATEST))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1115
+RA-LATEST-INDEX
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/3.3
+Subgoal *1/3.2
+Subgoal *1/3.1
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM RA-SENT-AT-LATEST ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION EQ)
+        (:DEFINITION NOT)
+        (:DEFINITION RA-AT)
+        (:DEFINITION RA-LATEST)
+        (:DEFINITION RA-SENT)
+        (:DEFINITION RA-UNIQUE)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-LINEAR NIL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION RA-SENT)
+        (:LINEAR RA-LATEST-INDEX)
+        (:TYPE-PRESCRIPTION LEN)
+        (:TYPE-PRESCRIPTION RA-LATEST))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  5923
+RA-SENT-AT-LATEST
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM RA-EXACT-HISTORY ...)
+Rules: ((:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION RA-REQUEST-AUTH)
+        (:TYPE-PRESCRIPTION RA-SENT)
+        (:TYPE-PRESCRIPTION RA-UNIQUE))
+Hint-events: ((:USE RA-AUTHENTICATED-REQUEST)
+              (:USE RA-SENT-AT-LATEST)
+              (:USE RA-UNIQUE-SEND))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  854
+RA-EXACT-HISTORY
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM RA-UNIQUE-PREFIX ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION NOT)
+        (:DEFINITION RA-BEFORE)
+        (:DEFINITION RA-SCOPE)
+        (:DEFINITION RA-UNIQUE)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION RA-BEFORE)
+        (:TYPE-PRESCRIPTION RA-UNIQUE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  2643
+RA-UNIQUE-PREFIX
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/3''
+Subgoal *1/3'''
+Subgoal *1/3'4'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2''
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM RA-AUTHENTICATED-BEFORE ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION EQ)
+        (:DEFINITION NOT)
+        (:DEFINITION RA-AT)
+        (:DEFINITION RA-BEFORE)
+        (:DEFINITION RA-REQUEST-AUTH)
+        (:ELIM CAR-CDR-ELIM)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART RA-SCOPE)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION RA-AT)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION RA-REQUEST-AUTH)
+        (:TYPE-PRESCRIPTION RA-SENT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  4689
+RA-AUTHENTICATED-BEFORE
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/3.6
+Subgoal *1/3.5
+Subgoal *1/3.4
+Subgoal *1/3.3
+Subgoal *1/3.3'
+Subgoal *1/3.2
+Subgoal *1/3.1
+Subgoal *1/3.1'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM RA-EARLIER-SEND ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION EQ)
+        (:DEFINITION NOT)
+        (:DEFINITION RA-AT)
+        (:DEFINITION RA-LATEST)
+        (:DEFINITION RA-SENT)
+        (:DEFINITION RA-UNIQUE)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-LINEAR NIL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION RA-SENT)
+        (:LINEAR RA-LATEST-INDEX)
+        (:REWRITE RA-AT-NO-NIL)
+        (:TYPE-PRESCRIPTION LEN)
+        (:TYPE-PRESCRIPTION RA-LATEST))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  5484
+RA-EARLIER-SEND
+Goal'
+Goal''
+Goal'''
+
+Summary
+Form:  ( DEFTHM RA-EXACT-ORDER ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-LINEAR NIL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE RA-AT-FRESH)
+        (:TYPE-PRESCRIPTION RA-REQUEST-AUTH)
+        (:TYPE-PRESCRIPTION RA-SENT)
+        (:TYPE-PRESCRIPTION RA-UNIQUE))
+Hint-events: ((:USE RA-AT-INDEX)
+              (:USE RA-AUTHENTICATED-BEFORE)
+              (:USE RA-EARLIER-SEND)
+              (:USE RA-PRIOR-AT)
+              (:USE RA-SENT-AT-LATEST)
+              (:USE RA-UNIQUE-PREFIX)
+              (:USE RA-UNIQUE-SEND))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  3077
+RA-EXACT-ORDER
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "history" ...)
+Rules: NIL
+Time:  0.05 seconds (prove: 0.04, print: 0.00, other: 0.01)
+Prover steps counted:  36522
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.05 seconds realtime, 0.05 seconds runtime
+; (24,031,696 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 3622 Dec 13 02:25 history.cert
