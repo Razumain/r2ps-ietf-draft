@@ -1,0 +1,1193 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/r2ps-wt-policy/proofs/acl2/policy/pkg9
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "opaque" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/policy/pkg9/opaque
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( DEFUN PO-INIT ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+PO-INIT
+
+Summary
+Form:  ( DEFUN PO-I ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+PO-I
+
+Summary
+Form:  ( DEFUN PO-H ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+PO-H
+
+Summary
+Form:  ( DEFUN PO-C ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+PO-C
+
+Summary
+Form:  ( DEFUN PO-U ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+PO-U
+
+Summary
+Form:  ( DEFUN PO-DATA ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+PO-DATA
+
+Summary
+Form:  ( DEFUN PO-REOPEN ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+PO-REOPEN
+
+Summary
+Form:  ( DEFUN PO-MOVE ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+PO-MOVE
+
+Summary
+Form:  ( DEFUN PO-SHAPE ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+PO-SHAPE
+
+Summary
+Form:  ( DEFUN PO-B ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+PO-B
+
+Summary
+Form:  ( DEFUN PO-ADMIT ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+PO-ADMIT
+
+Summary
+Form:  ( DEFUN PO-UPDATE ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+PO-UPDATE
+
+Summary
+Form:  ( DEFUN PO-AUX-OK ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+PO-AUX-OK
+
+Summary
+Form:  ( DEFTHM PO-B-NAT ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:TYPE-PRESCRIPTION PO-B))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+PO-B-NAT
+
+Summary
+Form:  ( DEFTHM PO-ADMIT-BOOL ...)
+Rules: ((:COMPOUND-RECOGNIZER BOOLEANP-COMPOUND-RECOGNIZER)
+        (:TYPE-PRESCRIPTION PO-ADMIT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+PO-ADMIT-BOOL
+
+Summary
+Form:  ( DEFTHM PO-INITIAL-AUX ...)
+Rules: ((:TYPE-PRESCRIPTION PO-AUX-OK))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+PO-INITIAL-AUX
+
+Summary
+Form:  ( DEFTHM PO-PRESERVE-AUX ...)
+Rules: ((:TYPE-PRESCRIPTION PO-ADMIT)
+        (:TYPE-PRESCRIPTION PO-ADMIT-BOOL)
+        (:TYPE-PRESCRIPTION PO-AUX-OK))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+PO-PRESERVE-AUX
+
+Summary
+Form:  ( DEFTHM PO-ADMISSION ...)
+Rules: ((:TYPE-PRESCRIPTION PO-ADMIT)
+        (:TYPE-PRESCRIPTION PO-ADMIT-BOOL)
+        (:TYPE-PRESCRIPTION PO-AUX-OK))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+PO-ADMISSION
+
+Summary
+Form:  ( ENCAPSULATE (((PO-B * ...) ...) ...) ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(PO-B PO-ADMIT PO-UPDATE PO-AUX-OK)
+
+Summary
+Form:  ( DEFUN PO-STEP ...)
+Rules: ((:TYPE-PRESCRIPTION PO-MOVE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+PO-STEP
+
+Summary
+Form:  ( DEFUN PO-OK ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+PO-OK
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM PO-START ...)
+Rules: ((:DEFINITION NOT)
+        (:DEFINITION PO-OK)
+        (:EXECUTABLE-COUNTERPART PO-C)
+        (:EXECUTABLE-COUNTERPART PO-H)
+        (:EXECUTABLE-COUNTERPART PO-INIT)
+        (:EXECUTABLE-COUNTERPART PO-SHAPE)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION PO-B-NAT)
+        (:TYPE-PRESCRIPTION PO-OK))
+Hint-events: ((:USE PO-INITIAL-AUX))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  52
+PO-START
+Goal'
+Goal''
+Subgoal 12
+Subgoal 12.2
+Subgoal 12.1
+Subgoal 11
+Subgoal 10
+Subgoal 9
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 6'
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM PO-STEP-OK ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION EQ)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION PO-C)
+        (:DEFINITION PO-H)
+        (:DEFINITION PO-I)
+        (:DEFINITION PO-MOVE)
+        (:DEFINITION PO-OK)
+        (:DEFINITION PO-REOPEN)
+        (:DEFINITION PO-SHAPE)
+        (:DEFINITION PO-STEP)
+        (:DEFINITION PO-U)
+        (:EXECUTABLE-COUNTERPART <)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NATP)
+        (:FAKE-RUNE-FOR-LINEAR NIL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION PO-B-NAT)
+        (:TYPE-PRESCRIPTION PO-OK))
+Hint-events: ((:USE PO-ADMISSION)
+              (:USE PO-PRESERVE-AUX))
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Prover steps counted:  12524
+PO-STEP-OK
+Goal'
+Goal''
+Subgoal 18
+Subgoal 17
+Subgoal 16
+Subgoal 16'
+Subgoal 15
+Subgoal 14
+Subgoal 13
+Subgoal 12
+Subgoal 11
+Subgoal 10
+Subgoal 9
+Subgoal 8
+Subgoal 7
+Subgoal 7'
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 3'
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM PO-ACCOUNTING ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION EQ)
+        (:DEFINITION FIX)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION PO-C)
+        (:DEFINITION PO-H)
+        (:DEFINITION PO-I)
+        (:DEFINITION PO-MOVE)
+        (:DEFINITION PO-OK)
+        (:DEFINITION PO-REOPEN)
+        (:DEFINITION PO-SHAPE)
+        (:DEFINITION PO-STEP)
+        (:DEFINITION PO-U)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-LINEAR NIL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE COMMUTATIVITY-OF-+)
+        (:REWRITE UNICITY-OF-0)
+        (:TYPE-PRESCRIPTION PO-ADMIT-BOOL))
+Hint-events: ((:USE PO-ADMISSION))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  7844
+PO-ACCOUNTING
+
+Summary
+Form:  ( DEFUN PO-PEAK ...)
+Rules: ((:TYPE-PRESCRIPTION MAX)
+        (:TYPE-PRESCRIPTION PO-B-NAT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+PO-PEAK
+
+Summary
+Form:  ( DEFUN PO-RISING ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+PO-RISING
+Goal'
+Goal''
+Goal'''
+
+Summary
+Form:  ( DEFTHM PO-PEAK-COVERS ...)
+Rules: ((:COMPOUND-RECOGNIZER ZP-COMPOUND-RECOGNIZER)
+        (:DEFINITION MAX)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION PO-PEAK)
+        (:EXECUTABLE-COUNTERPART <)
+        (:EXECUTABLE-COUNTERPART INTEGERP)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-LINEAR NIL)
+        (:FAKE-RUNE-FOR-LINEAR-EQUALITIES NIL)
+        (:TYPE-PRESCRIPTION PO-B-NAT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  230
+PO-PEAK-COVERS
+Goal'
+Subgoal *1/6
+Subgoal *1/5
+Subgoal *1/5'
+Subgoal *1/4
+Subgoal *1/3
+Subgoal *1/2
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM PO-PEAK-RISING ...)
+Rules: ((:COMPOUND-RECOGNIZER ZP-COMPOUND-RECOGNIZER)
+        (:DEFINITION MAX)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION PO-PEAK)
+        (:DEFINITION PO-RISING)
+        (:EXECUTABLE-COUNTERPART <)
+        (:EXECUTABLE-COUNTERPART INTEGERP)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-LINEAR-EQUALITIES NIL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION PO-PEAK)
+        (:INDUCTION PO-RISING))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1110
+PO-PEAK-RISING
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2.3
+Subgoal *1/2.3'
+Subgoal *1/2.3''
+Subgoal *1/2.2
+Subgoal *1/2.2'
+Subgoal *1/2.2''
+Subgoal *1/2.1
+Subgoal *1/1
+Subgoal *1/1'
+Subgoal *1/1''
+
+Summary
+Form:  ( DEFTHM PO-PEAK-EXTENDS ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:COMPOUND-RECOGNIZER ZP-COMPOUND-RECOGNIZER)
+        (:DEFINITION MAX)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION PO-PEAK)
+        (:EXECUTABLE-COUNTERPART <)
+        (:EXECUTABLE-COUNTERPART INTEGERP)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-LINEAR NIL)
+        (:FAKE-RUNE-FOR-LINEAR-EQUALITIES NIL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION PO-PEAK)
+        (:TYPE-PRESCRIPTION PO-B-NAT)
+        (:TYPE-PRESCRIPTION PO-PEAK))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  5089
+PO-PEAK-EXTENDS
+
+Summary
+Form:  ( DEFMACRO PO-TRACE-DEF ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+PO-TRACE-DEF
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFUN PO-RUN ...)
+Rules: ((:DEFINITION ACL2-COUNT)
+        (:DEFINITION ATOM)
+        (:DEFINITION EQ)
+        (:DEFINITION NOT)
+        (:DEFINITION O-FINP)
+        (:DEFINITION O<)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION ACL2-COUNT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  388
+PO-RUN
+
+Summary
+Form:  ( DEFUN PO-COVERED ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+PO-COVERED
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 5497)
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM PO-ROW ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION PO-C)
+        (:DEFINITION PO-H)
+        (:DEFINITION PO-I)
+        (:DEFINITION PO-OK)
+        (:DEFINITION PO-SHAPE)
+        (:DEFINITION PO-U)
+        (:LINEAR PO-PEAK-COVERS)
+        (:TYPE-PRESCRIPTION PO-B-NAT)
+        (:TYPE-PRESCRIPTION PO-PEAK))
+Hint-events: ((:USE PO-PEAK-COVERS))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  461
+PO-ROW
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 5496)
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2''
+Subgoal *1/1
+Subgoal *1/1'
+Subgoal *1/1''
+
+Summary
+Form:  ( DEFTHM PO-RUN-COVERED ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION ATOM)
+        (:DEFINITION EQ)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION PO-C)
+        (:DEFINITION PO-COVERED)
+        (:DEFINITION PO-H)
+        (:DEFINITION PO-RUN)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION PO-RUN)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE PO-STEP-OK)
+        (:TYPE-PRESCRIPTION PO-ADMIT-BOOL)
+        (:TYPE-PRESCRIPTION PO-COVERED)
+        (:TYPE-PRESCRIPTION PO-OK)
+        (:TYPE-PRESCRIPTION PO-RUN))
+Hint-events: ((:USE PO-ROW))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1928
+PO-RUN-COVERED
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM PO-EVERY-INTERVAL ...)
+Rules: ((:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART PO-INIT)
+        (:REWRITE PO-RUN-COVERED)
+        (:TYPE-PRESCRIPTION PO-COVERED)
+        (:TYPE-PRESCRIPTION PO-OK))
+Hint-events: ((:USE PO-START))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  95
+PO-EVERY-INTERVAL
+
+Summary
+Form:  ( DEFMACRO PO-END-DEF ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+PO-END-DEF
+
+Summary
+Form:  ( DEFUN PO-ENDS ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+PO-ENDS
+Subgoal *1/7
+Subgoal *1/7'
+Subgoal *1/6
+Subgoal *1/6'
+Subgoal *1/5
+Subgoal *1/5'
+Subgoal *1/4
+Subgoal *1/4'
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM PO-COVERED-IMPLIES-ENDS ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION ATOM)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION PO-C)
+        (:DEFINITION PO-COVERED)
+        (:DEFINITION PO-ENDS)
+        (:DEFINITION PO-H)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-LINEAR NIL)
+        (:INDUCTION PO-COVERED)
+        (:INDUCTION PO-ENDS)
+        (:LINEAR PO-PEAK-COVERS)
+        (:TYPE-PRESCRIPTION PO-B-NAT)
+        (:TYPE-PRESCRIPTION PO-ENDS)
+        (:TYPE-PRESCRIPTION PO-PEAK))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  2682
+PO-COVERED-IMPLIES-ENDS
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM PO-ENDPOINTS ...)
+Rules: ((:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART PO-INIT)
+        (:REWRITE PO-COVERED-IMPLIES-ENDS)
+        (:TYPE-PRESCRIPTION PO-COVERED))
+Hint-events: ((:USE PO-EVERY-INTERVAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  246
+PO-ENDPOINTS
+
+Summary
+Form:  ( DEFUN NK-N ...)
+Rules: ((:COMPOUND-RECOGNIZER POSP-COMPOUND-RECOGNIZER))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+NK-N
+
+Summary
+Form:  ( DEFUN NK-K ...)
+Rules: ((:COMPOUND-RECOGNIZER POSP-COMPOUND-RECOGNIZER))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+NK-K
+
+Summary
+Form:  ( DEFUN NK-B ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION MIN)
+        (:TYPE-PRESCRIPTION NFIX)
+        (:TYPE-PRESCRIPTION NK-K)
+        (:TYPE-PRESCRIPTION NK-N))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+NK-B
+
+Summary
+Form:  ( DEFUN NK-SHORT ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+NK-SHORT
+
+Summary
+Form:  ( DEFUN NK-EPOCH ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+NK-EPOCH
+
+Summary
+Form:  ( DEFUN NK-SERIAL ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+NK-SERIAL
+
+Summary
+Form:  ( DEFUN NK-PHASE ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+NK-PHASE
+
+Summary
+Form:  ( DEFUN NK-BLOCKED ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+NK-BLOCKED
+
+Summary
+Form:  ( DEFUN NK-ADMIT ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+NK-ADMIT
+
+Summary
+Form:  ( DEFUN NK-UPDATE ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+NK-UPDATE
+
+Summary
+Form:  ( DEFUN NK-STEP ...)
+Rules: ((:TYPE-PRESCRIPTION PO-MOVE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+NK-STEP
+
+Summary
+Form:  ( DEFUN NK-AUX-OK ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+NK-AUX-OK
+
+Summary
+Form:  ( DEFTHM NK-N-TYPE ...)
+Rules: ((:COMPOUND-RECOGNIZER POSP-COMPOUND-RECOGNIZER)
+        (:TYPE-PRESCRIPTION NK-N))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+NK-N-TYPE
+
+Summary
+Form:  ( DEFTHM NK-K-TYPE ...)
+Rules: ((:COMPOUND-RECOGNIZER POSP-COMPOUND-RECOGNIZER)
+        (:TYPE-PRESCRIPTION NK-K))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+NK-K-TYPE
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 5539)
+
+Summary
+Form:  ( DEFTHM NK-BUDGET-NATURAL ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:TYPE-PRESCRIPTION NK-B))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+NK-BUDGET-NATURAL
+Goal'
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM NK-BUDGET-NONDECREASING ...)
+Rules: ((:DEFINITION FIX)
+        (:DEFINITION MIN)
+        (:DEFINITION NATP)
+        (:DEFINITION NFIX)
+        (:DEFINITION NK-B)
+        (:DEFINITION NOT)
+        (:DEFINITION SYNP)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE COMMUTATIVITY-OF-*)
+        (:REWRITE DISTRIBUTIVITY)
+        (:REWRITE FOLD-CONSTS-IN-+)
+        (:REWRITE UNICITY-OF-1)
+        (:TYPE-PRESCRIPTION NK-N-TYPE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  337
+NK-BUDGET-NONDECREASING
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM NK-INITIAL ...)
+Rules: ((:DEFINITION FIX)
+        (:DEFINITION NK-AUX-OK)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART NATP)
+        (:EXECUTABLE-COUNTERPART NK-SHORT)
+        (:EXECUTABLE-COUNTERPART PO-C)
+        (:EXECUTABLE-COUNTERPART PO-H)
+        (:EXECUTABLE-COUNTERPART PO-INIT)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE COMMUTATIVITY-OF-*)
+        (:REWRITE UNICITY-OF-0)
+        (:TYPE-PRESCRIPTION NK-AUX-OK)
+        (:TYPE-PRESCRIPTION NK-N-TYPE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  115
+NK-INITIAL
+Goal'
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM NK-PRESERVES ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION FIX)
+        (:DEFINITION NATP)
+        (:DEFINITION NK-ADMIT)
+        (:DEFINITION NK-AUX-OK)
+        (:DEFINITION NK-EPOCH)
+        (:DEFINITION NK-PHASE)
+        (:DEFINITION NK-SERIAL)
+        (:DEFINITION NK-SHORT)
+        (:DEFINITION NK-UPDATE)
+        (:DEFINITION NOT)
+        (:DEFINITION PO-C)
+        (:DEFINITION PO-DATA)
+        (:DEFINITION PO-H)
+        (:DEFINITION PO-I)
+        (:DEFINITION PO-MOVE)
+        (:DEFINITION PO-REOPEN)
+        (:DEFINITION PO-SHAPE)
+        (:DEFINITION PO-U)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NATP)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE ASSOCIATIVITY-OF-+)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE COMMUTATIVITY-OF-*)
+        (:REWRITE DISTRIBUTIVITY)
+        (:REWRITE UNICITY-OF-0)
+        (:REWRITE UNICITY-OF-1)
+        (:TYPE-PRESCRIPTION NK-N-TYPE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  3947
+NK-PRESERVES
+Goal'
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM NK-PERMITS ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION FIX)
+        (:DEFINITION MIN)
+        (:DEFINITION NATP)
+        (:DEFINITION NFIX)
+        (:DEFINITION NK-ADMIT)
+        (:DEFINITION NK-AUX-OK)
+        (:DEFINITION NK-B)
+        (:DEFINITION NK-EPOCH)
+        (:DEFINITION NK-PHASE)
+        (:DEFINITION NK-SERIAL)
+        (:DEFINITION NK-SHORT)
+        (:DEFINITION NOT)
+        (:DEFINITION PO-C)
+        (:DEFINITION PO-DATA)
+        (:DEFINITION PO-H)
+        (:DEFINITION PO-I)
+        (:DEFINITION PO-REOPEN)
+        (:DEFINITION PO-SHAPE)
+        (:DEFINITION PO-U)
+        (:DEFINITION SYNP)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE COMMUTATIVITY-OF-*)
+        (:REWRITE DISTRIBUTIVITY)
+        (:REWRITE FOLD-CONSTS-IN-+)
+        (:REWRITE UNICITY-OF-1)
+        (:TYPE-PRESCRIPTION NK-N-TYPE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  2512
+NK-PERMITS
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFUN NK-RUN ...)
+Rules: ((:DEFINITION ACL2-COUNT)
+        (:DEFINITION ATOM)
+        (:DEFINITION EQ)
+        (:DEFINITION NOT)
+        (:DEFINITION O-FINP)
+        (:DEFINITION O<)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION ACL2-COUNT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  388
+NK-RUN
+
+Summary
+Form:  ( DEFUN NK-ENDS ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+NK-ENDS
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 4.3
+Subgoal 4.2
+Subgoal 4.1
+Subgoal 3
+Subgoal 3.3
+Subgoal 3.2
+Subgoal 3.1
+Subgoal 2
+Subgoal 2'
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM NK-EVERY-INTERVAL ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION ATOM)
+        (:DEFINITION EQ)
+        (:DEFINITION FIX)
+        (:DEFINITION MIN)
+        (:DEFINITION NATP)
+        (:DEFINITION NFIX)
+        (:DEFINITION NK-ADMIT)
+        (:DEFINITION NK-AUX-OK)
+        (:DEFINITION NK-B)
+        (:DEFINITION NK-ENDS)
+        (:DEFINITION NK-EPOCH)
+        (:DEFINITION NK-PHASE)
+        (:DEFINITION NK-RUN)
+        (:DEFINITION NK-SERIAL)
+        (:DEFINITION NK-SHORT)
+        (:DEFINITION NK-STEP)
+        (:DEFINITION NK-UPDATE)
+        (:DEFINITION NOT)
+        (:DEFINITION PO-C)
+        (:DEFINITION PO-DATA)
+        (:DEFINITION PO-H)
+        (:DEFINITION PO-I)
+        (:DEFINITION PO-MOVE)
+        (:DEFINITION PO-REOPEN)
+        (:DEFINITION PO-SHAPE)
+        (:DEFINITION PO-U)
+        (:DEFINITION SYNP)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NATP)
+        (:EXECUTABLE-COUNTERPART NK-SHORT)
+        (:EXECUTABLE-COUNTERPART PO-C)
+        (:EXECUTABLE-COUNTERPART PO-H)
+        (:EXECUTABLE-COUNTERPART PO-INIT)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE ASSOCIATIVITY-OF-+)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE COMMUTATIVITY-OF-*)
+        (:REWRITE DISTRIBUTIVITY)
+        (:REWRITE FOLD-CONSTS-IN-+)
+        (:REWRITE UNICITY-OF-0)
+        (:REWRITE UNICITY-OF-1)
+        (:TYPE-PRESCRIPTION NK-ENDS)
+        (:TYPE-PRESCRIPTION NK-N-TYPE))
+Hint-events: ((:USE PO-ENDPOINTS))
+Time:  0.12 seconds (prove: 0.12, print: 0.00, other: 0.00)
+Prover steps counted:  14236
+NK-EVERY-INTERVAL
+Goal'
+
+Summary
+Form:  ( DEFTHM NK-PERMANENT-BLOCK ...)
+Rules: ((:DEFINITION NATP)
+        (:DEFINITION NK-ADMIT)
+        (:DEFINITION NK-BLOCKED)
+        (:DEFINITION NK-EPOCH)
+        (:DEFINITION NK-PHASE)
+        (:DEFINITION NK-SERIAL)
+        (:DEFINITION NK-SHORT)
+        (:DEFINITION NK-STEP)
+        (:DEFINITION PO-C)
+        (:DEFINITION PO-DATA)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1104
+NK-PERMANENT-BLOCK
+Goal'
+
+Summary
+Form:  ( DEFTHM NK-UNLOCK ...)
+Rules: ((:DEFINITION NK-ADMIT)
+        (:DEFINITION NK-EPOCH)
+        (:DEFINITION NK-PHASE)
+        (:DEFINITION NK-SERIAL)
+        (:DEFINITION NK-SHORT)
+        (:DEFINITION NK-STEP)
+        (:DEFINITION NK-UPDATE)
+        (:DEFINITION PO-C)
+        (:DEFINITION PO-DATA)
+        (:DEFINITION PO-H)
+        (:DEFINITION PO-I)
+        (:DEFINITION PO-MOVE)
+        (:DEFINITION PO-REOPEN)
+        (:DEFINITION PO-U)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1138
+NK-UNLOCK
+Goal'
+
+Summary
+Form:  ( DEFTHM NK-STALE-EPOCH-REJECTED ...)
+Rules: ((:DEFINITION NK-ADMIT)
+        (:DEFINITION NK-EPOCH)
+        (:DEFINITION NOT)
+        (:DEFINITION PO-DATA)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  235
+NK-STALE-EPOCH-REJECTED
+Goal'
+
+Summary
+Form:  ( DEFTHM NK-CLOSE-ONCE-NO-REFUND ...)
+Rules: ((:DEFINITION MEMBER-EQ-EXEC$GUARD-CHECK)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NK-ADMIT)
+        (:DEFINITION NK-BLOCKED)
+        (:DEFINITION NK-EPOCH)
+        (:DEFINITION NK-PHASE)
+        (:DEFINITION NK-SERIAL)
+        (:DEFINITION NK-SHORT)
+        (:DEFINITION NK-STEP)
+        (:DEFINITION NK-UPDATE)
+        (:DEFINITION NOT)
+        (:DEFINITION PO-C)
+        (:DEFINITION PO-DATA)
+        (:DEFINITION PO-H)
+        (:DEFINITION PO-I)
+        (:DEFINITION PO-MOVE)
+        (:DEFINITION PO-REOPEN)
+        (:DEFINITION PO-U)
+        (:DEFINITION RETURN-LAST)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  3045
+NK-CLOSE-ONCE-NO-REFUND
+Goal'
+
+Summary
+Form:  ( DEFTHM NK-LAST-CAN-FINALIZE ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION NK-ADMIT)
+        (:DEFINITION NK-EPOCH)
+        (:DEFINITION NK-PHASE)
+        (:DEFINITION NK-SERIAL)
+        (:DEFINITION NK-SHORT)
+        (:DEFINITION NK-STEP)
+        (:DEFINITION NK-UPDATE)
+        (:DEFINITION PO-C)
+        (:DEFINITION PO-DATA)
+        (:DEFINITION PO-H)
+        (:DEFINITION PO-I)
+        (:DEFINITION PO-MOVE)
+        (:DEFINITION PO-U)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  983
+NK-LAST-CAN-FINALIZE
+Goal'
+
+Summary
+Form:  ( DEFTHM NK-CHARGE-IDEMPOTENT ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION EQ)
+        (:DEFINITION NATP)
+        (:DEFINITION NK-ADMIT)
+        (:DEFINITION NK-EPOCH)
+        (:DEFINITION NK-PHASE)
+        (:DEFINITION NK-SERIAL)
+        (:DEFINITION NK-SHORT)
+        (:DEFINITION NK-STEP)
+        (:DEFINITION NK-UPDATE)
+        (:DEFINITION PO-C)
+        (:DEFINITION PO-DATA)
+        (:DEFINITION PO-H)
+        (:DEFINITION PO-I)
+        (:DEFINITION PO-MOVE)
+        (:DEFINITION PO-REOPEN)
+        (:DEFINITION PO-U)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1034
+NK-CHARGE-IDEMPOTENT
+Goal'
+
+Summary
+Form:  ( DEFTHM NK-RELEASE-ONCE ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION NK-ADMIT)
+        (:DEFINITION NK-EPOCH)
+        (:DEFINITION NK-PHASE)
+        (:DEFINITION NK-SERIAL)
+        (:DEFINITION NK-SHORT)
+        (:DEFINITION NK-STEP)
+        (:DEFINITION NK-UPDATE)
+        (:DEFINITION PO-C)
+        (:DEFINITION PO-DATA)
+        (:DEFINITION PO-H)
+        (:DEFINITION PO-I)
+        (:DEFINITION PO-MOVE)
+        (:DEFINITION PO-REOPEN)
+        (:DEFINITION PO-U)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  890
+NK-RELEASE-ONCE
+:PASSED
+:PASSED
+
+Summary
+Form:  ( DEFUN PO-WITHIN-H ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+PO-WITHIN-H
+
+Summary
+Form:  ( DEFUN PO-AT-MOST ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+PO-AT-MOST
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM PO-LIFT-ONE ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART NOT))
+Hint-events: ((:USE PO-PEAK-EXTENDS))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  281
+PO-LIFT-ONE
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2''
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM PO-LIFT-ALL ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION ATOM)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION PO-AT-MOST)
+        (:DEFINITION PO-C)
+        (:DEFINITION PO-COVERED)
+        (:DEFINITION PO-H)
+        (:DEFINITION PO-WITHIN-H)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION PO-WITHIN-H)
+        (:TYPE-PRESCRIPTION PO-AT-MOST)
+        (:TYPE-PRESCRIPTION PO-PEAK))
+Hint-events: ((:USE PO-LIFT-ONE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  2756
+PO-LIFT-ALL
+Goal'
+Goal''
+Goal'''
+
+Summary
+Form:  ( DEFTHM PO-FIXED-EXPERIMENT ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART PO-INIT)
+        (:REWRITE PO-PEAK-RISING)
+        (:TYPE-PRESCRIPTION PO-AT-MOST)
+        (:TYPE-PRESCRIPTION PO-COVERED)
+        (:TYPE-PRESCRIPTION PO-RISING)
+        (:TYPE-PRESCRIPTION PO-WITHIN-H))
+Hint-events: ((:USE PO-EVERY-INTERVAL)
+              (:USE PO-LIFT-ALL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1340
+PO-FIXED-EXPERIMENT
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "opaque" ...)
+Rules: NIL
+Time:  0.24 seconds (prove: 0.18, print: 0.00, other: 0.06)
+Prover steps counted:  66990
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.24 seconds realtime, 0.24 seconds runtime
+; (94,872,768 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 16325 Dec 13 01:13 opaque.cert

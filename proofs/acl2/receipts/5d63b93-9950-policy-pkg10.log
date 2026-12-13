@@ -1,0 +1,18 @@
+package=pkg10
+commit=5d63b93b946f19b8794d73925ae42dc5f6b4b803
+worktree=/home/peter/r2ps-wt-policy
+acl2_system_books=/home/peter/acl2/books (bc6f4f49e81a0711214a8d91f0d06e0e084d2204)
+command=ACL2=/home/peter/acl2/saved_acl2 ACL2_SYSTEM_BOOKS=/home/peter/acl2/books /home/peter/.local/bin/capped 8 timeout -k 1s 59s /usr/bin/time -f 'process_wall_s=%e peak_rss_kib=%M' -o /home/peter/receipts/policy-dev/final.VUIEscEz/pkg10/time /home/peter/acl2/books/build/cert.pl -j 1 proofs/acl2/policy/pkg10/challenge.lisp
+mode=Serial in detached tmux. ACL2 8.7 success code 43. Provisional worktree certificate.
+result=PASS
+book_count=1
+first_measured_job_utc=2026-12-13T00:13:06Z
+last_measured_job_utc=2026-12-13T00:13:06Z
+sum_of_per_book_cert_pl_wall_s=0.107
+max_single_job_peak_kib=247588
+
+book=proofs/acl2/policy/pkg10/challenge.lisp status=PASS cert_pl_wall_s=0.107 process_wall_s=0.14 peak_rss_kib=247588 start=2026-12-13T00:13:06Z finish=2026-12-13T00:13:06Z
+cert_pl_log=/home/peter/receipts/policy-dev/final.VUIEscEz/pkg10/log
+process_record=/home/peter/receipts/policy-dev/final.VUIEscEz/pkg10/time
+source_sha256=133998d83325e34240986b1b8bb22f875c94f50a7ea29e4c4fae5567da870525
+cert_sha256=acdbef26478d70ad11eef97ad7eca2db5757574bd4e0771b2f98500a9c564558
