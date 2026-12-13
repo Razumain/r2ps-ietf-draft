@@ -1,6 +1,6 @@
 import Statements.Policy
 
-/-! W1.8 G5 statements and typed witnesses. GOALS b7ae03c:753–765, 914–926.
+/-! W1.8 G5 statements and typed witnesses. GOALS e96dcb9:753–777, 1343–1355.
     History validity, context, variant and adversary quantification are supplied
     by the common wrapper. No transition relation or probability proof here. -/
 namespace Statements.G5
@@ -36,6 +36,7 @@ def r (t : History) (s : Subject) (a : Interval) := (released t s a).length
     prior or simultaneous matching charge. One reservation cannot justify
     two distinct results. All release sources participate. -/
 def Associated (p : Policy) (t : History) (s : Subject) : Prop :=
+  (∀ row ∈ t.rows, p.obs.unchargedInstalled t s row = false) ∧
   (∀ i o ch out, Has t i o (.EvaluationReleased ch out) → ch.subject = s →
     p.obs.installedKey t i s ch.key ∧
     (∃ j oid a b, j ≤ i ∧ Has t j oid (.AttemptReserved ch a b)) ∧
@@ -116,8 +117,16 @@ def success (p : Policy) (s : Subject) (row : Row) : Bool :=
   | .FactorCompleted who run _ _ => who == s && !p.obs.authorized s run
   | _ => false
 
+/-- L120, L142, L767–769. AKE-only and device-key-only losses have
+no branch here. An uncharged evaluation is independent of disclosure. -/
+def disclosure (p : Policy) (s : Subject) : Event → Bool
+  | .DBLeak ctx snapshot => (p.obs.exposure s ctx snapshot).isSome
+  | .LeakFactor target kind => p.obs.factorAffected s target kind
+  | .ServerControl ctx scope => p.obs.controlAffected s ctx scope
+  | _ => false
+
 def stops (p : Policy) (t : History) (s : Subject) (row : Row) : Bool :=
-  success p s row || p.obs.losesSecretPremise t s row.idx ||
+  success p s row || disclosure p s row.event || p.obs.unchargedInstalled t s row ||
     match row.event with
     | .GenerationChange peer sl _ _ old .. =>
       peer == s.peer && sl == s.slot && old == some s.generation
@@ -164,11 +173,26 @@ def Supported (p : Policy) (t : History) (i : Index) (o : Occurrence)
   (∃ j a tok scope exp, j ≤ i ∧ Has t j a (.TokenAuthorized dev tok scope exp) ∧
     p.obs.scopedToken t a o)
 
+/-- L613, L771. The coarse Supported projection is retained for LN4.
+A token must itself link to a successful local attempt and be live at use. -/
+def LocalEvidence (p : Policy) (t : History) (i : Index) (o : Occurrence)
+    (dev : Device) (m : Method) (w : Window) : Prop :=
+  (∃ j a attempt, j ≤ i ∧ Has t j a (.LocalUV dev m w attempt .success) ∧
+    p.obs.scopedAttempt t a o) ∨
+  (∃ j a tok scope exp k b attempt, j ≤ i ∧
+    Has t j a (.TokenAuthorized dev tok scope exp) ∧ p.obs.scopedToken t a o ∧
+    p.obs.localTime t o < exp ∧ k ≤ j ∧
+    Has t k b (.LocalUV dev m w attempt .success) ∧ p.obs.supportsToken t b a)
+
 def Challenges (p : Policy) (t : History) (s : Subject) : Prop :=
+  (∀ i o ch why, Has t i o (.ChallengeInvalidated ch why) → p.obs.expiryReason why →
+    ∀ j a run tok exp, j ≤ i → Has t j a (.ChallengeIssued s run ch tok exp) →
+      exp ≤ p.obs.serverTime t o) ∧
   ∀ i o rx run ch key origin rp up uv,
     Has t i o (.AssertionAccepted rx s run ch key origin rp up uv) →
-    up = true ∧ uv = true ∧ p.obs.boundAcceptance t o ∧
-    (∃ j a tok exp, j < i ∧ Has t j a (.ChallengeIssued s run ch tok exp)) ∧
+    up = true ∧ uv = true ∧ p.obs.boundAcceptance t o ∧ p.obs.verifiedInput t o ∧
+    (∃ j a tok exp, j < i ∧ Has t j a (.ChallengeIssued s run ch tok exp) ∧
+      p.obs.serverTime t o < exp) ∧
     (∀ j a rx' run' key' origin' rp' up' uv',
       Has t j a (.AssertionAccepted rx' s run' ch key' origin' rp' up' uv') → a = o)
 
@@ -181,7 +205,7 @@ def localVerification (p : Policy) (t : History) : Prop :=
     ∀ dev m w R U, p.obs.applicableLocal t s dev m w → p.obs.a8 dev m w R U →
       localCount t dev m w ≤ R ∧
       (∀ i o ch k input up uv, Has t i o (.AssertionIssued s ch k input up uv) →
-       p.obs.honestAssertion t o dev m w → Supported p t i o dev m w) ∧
+       p.obs.honestAssertion t o dev m w → LocalEvidence p t i o dev m w) ∧
       (∀ u, U = some u → ∀ xs ε, Law xs → 0 ≤ ε →
        p.obs.c6Coverage t s dev m w xs ε →
        (∀ x ∈ xs, ¬p.obs.independentUsableToken x.path s dev m w) →
@@ -471,7 +495,18 @@ theorem local_without_request (a : ProfileChoice) :
 def inputs (ext : PolicyFacts) : Policy :=
   recommended { ext with
     authorized := fun _ _ => true
-    losesSecretPremise := fun _ _ _ => false
+    exposure := fun s ctx snap =>
+      if s != opq || ctx != peer.ctx then none else
+      match snap.items.contains ⟨70⟩, snap.items.contains ⟨71⟩ with
+      | true, true => some .combined
+      | true, false => some .records
+      | false, true => some .oprf
+      | false, false => none
+    factorAffected := fun s target _ => target.ctx == s.peer.ctx
+    controlAffected := fun s ctx _ => ctx == s.peer.ctx
+    unchargedInstalled := fun _ _ _ => false
+    localTime := fun _ _ => ⟨100⟩
+    supportsToken := fun _ b a => b = ⟨1⟩ ∧ a = ⟨2⟩
     c5Coverage := fun _ s H J horizon xs ε =>
       s = opq ∧ H = 1 ∧ J = 2 ∧ horizon = ⟨12⟩ ∧ xs = law16 ∧ ε = 0
     serverIntegrity := fun t _ => t.rows.all (fun row =>
@@ -481,6 +516,26 @@ def inputs (ext : PolicyFacts) : Policy :=
     scopedAttempt := fun _ src assertionId => src = ⟨1⟩ ∧ assertionId = ⟨2⟩
     scopedToken := fun _ src assertionId => src = ⟨2⟩ ∧ assertionId = ⟨3⟩ ∧ (100 : Nat) < 105
     honestAssertion := fun _ id _ m w => (id = ⟨2⟩ ∨ id = ⟨3⟩) ∧ m = ⟨0⟩ ∧ w = ⟨0⟩ }
+
+theorem disclosureClasses (ext : PolicyFacts) :
+    let p := inputs ext
+    let leak := fun xs => Event.DBLeak peer.ctx ⟨xs⟩
+    p.obs.exposure opq peer.ctx ⟨[⟨70⟩]⟩ = some .records ∧
+    p.obs.exposure opq peer.ctx ⟨[⟨71⟩]⟩ = some .oprf ∧
+    p.obs.exposure opq peer.ctx ⟨[⟨70⟩, ⟨71⟩]⟩ = some .combined ∧
+    [leak [⟨70⟩], leak [⟨71⟩], leak [⟨70⟩, ⟨71⟩],
+     .LeakFactor default default, .ServerControl peer.ctx default].all
+      (disclosure p opq) = true ∧
+    disclosure p opq (.LongTermExposure default default ⟨[⟨81⟩]⟩ ⟨[]⟩) = false ∧
+    disclosure p opq (.ExtractDevice default ⟨50⟩) = false := by
+  exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+
+theorem unchargedCut (ext : PolicyFacts) :
+    let p := inputs ext
+    let bad := {p with obs := {p.obs with unchargedInstalled := fun _ _ row => row.id == ⟨0⟩}}
+    let t := fixture [.EvaluationReleased (charge 0 0 0) ⟨0⟩, .ServerControl peer.ctx default]
+    (measured bad opq t ⟨1⟩).rows.length = 1 ∧
+    (measured p opq t ⟨1⟩).rows.length = 2 := by exact ⟨rfl,rfl⟩
 
 def isLift (x : Row) : Bool :=
   match x.event with | .BudgetReopened .. => true | _ => false
@@ -540,7 +595,7 @@ theorem G5f_antecedent (ext : PolicyFacts) (a : ProfileChoice) (reuse : Bool) :
     p.obs.serverIntegrity t fid ∧ p.obs.applicableLocal t fid (device a) ⟨0⟩ ⟨0⟩ ∧
     p.obs.a8 (device a) ⟨0⟩ ⟨0⟩ 3 none ∧
     Has t ⟨id⟩ ⟨id⟩ assertion ∧ p.obs.honestAssertion t ⟨id⟩ (device a) ⟨0⟩ ⟨0⟩ ∧
-    Supported p t ⟨id⟩ ⟨id⟩ (device a) ⟨0⟩ ⟨0⟩ ∧ localCount t (device a) ⟨0⟩ ⟨0⟩ ≤ 3 := by
+    LocalEvidence p t ⟨id⟩ ⟨id⟩ (device a) ⟨0⟩ ⟨0⟩ ∧ localCount t (device a) ⟨0⟩ ⟨0⟩ ≤ 3 := by
   cases reuse
   · refine ⟨rfl, rfl, rfl, ⟨rfl,rfl,rfl⟩, ⟨rfl,rfl,rfl,rfl⟩,
             (G5f a).2.1, ⟨.inl rfl,rfl,rfl⟩, .inl ?_, ?_⟩
@@ -548,7 +603,9 @@ theorem G5f_antecedent (ext : PolicyFacts) (a : ProfileChoice) (reuse : Bool) :
     · cases a <;> decide +kernel
   · refine ⟨rfl, rfl, rfl, ⟨rfl,rfl,rfl⟩, ⟨rfl,rfl,rfl,rfl⟩,
             (G5token a).2.2.1, ⟨.inr rfl,rfl,rfl⟩, .inr ?_, ?_⟩
-    · exact ⟨⟨2⟩, ⟨2⟩, ⟨3⟩, ⟨0⟩, ⟨105⟩, by decide, (G5token a).2.1, rfl, rfl, by decide⟩
+    · exact ⟨⟨2⟩, ⟨2⟩, ⟨3⟩, ⟨0⟩, ⟨105⟩, ⟨1⟩, ⟨1⟩, ⟨0⟩, by decide, (G5token a).2.1,
+        ⟨rfl, rfl, by decide⟩, (by decide : 100 < 105), by decide,
+        by cases a <;> decide +kernel, rfl, rfl⟩
     · cases a <;> decide +kernel
 
 end Sample

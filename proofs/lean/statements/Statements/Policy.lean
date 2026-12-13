@@ -1,7 +1,7 @@
 import Statements.Base
 
 /-!
-W1.8 policy statement interface for GOALS b7ae03c, lines 288–442.
+W1.8 policy statement interface for GOALS e96dcb9, lines 266–420.
 The records describe hypotheses on an implementation. They do not execute
 the policy or derive state facts from the outcome of an experiment.
 -/
@@ -61,7 +61,19 @@ structure PolicyFacts where
   -- These predicates are interpreted by the experiment adapter, not the policy.
   c5Coverage : History → Subject → Nat → Nat → Index → List Trial → Rat → Prop
   authorized : Subject → Run → Bool
-  losesSecretPremise : History → Subject → Index → Bool
+  -- L767. Scope follows the underlying key and factor, including aliases.
+  exposure : Subject → Ctx → Finset Term → Option SnapshotClass
+  factorAffected : Subject → Target → FactorKind → Bool
+  controlAffected : Subject → Ctx → Scope → Bool
+  unchargedInstalled : History → Subject → Row → Bool
+  -- Independent pre-commit observations, including simultaneous charges.
+  proposedTotal : History → Occurrence → Nat
+  appliedUnlock : History → Occurrence → Option Occurrence
+  serverTime : History → Occurrence → Time
+  localTime : History → Occurrence → Time
+  supportsToken : History → Occurrence → Occurrence → Prop
+  verifiedInput : History → Occurrence → Prop
+  expiryReason : Reason → Prop
   a8 : Device → Method → Window → Nat → Option Rat → Prop
   scopedAttempt : History → Occurrence → Occurrence → Prop
   scopedToken : History → Occurrence → Occurrence → Prop
@@ -114,6 +126,11 @@ structure Opaque (p : Policy) (t : History) (s : Subject) : Prop where
   pi3_once : ∀ i a b, p.obs.starts t i s a → p.obs.starts t i s b → a = b
   pi3_reopen : ∀ i o reason a b, Has t i o (.BudgetReopened s reason a b) →
     a.interval = b.interval ∧ a.charged ≤ b.charged ∧ b.h = a.h + 1
+  pi4_reopen : ∀ i o reason a b, Has t i o (.BudgetReopened s reason a b) →
+    p.obs.proposedTotal t o = b.charged ∧ p.obs.proposedTotal t o ≤ p.B s (a.h + 1)
+  pi4_close : ∀ i o ch result a b, Has t i o (.AttemptSettled ch result a b) →
+    ch.subject = s → result ≠ .success →
+    (¬ ∃ j reason x y, Has t i j (.BudgetReopened s reason x y)) → b.h = a.h
   pi4_charge : ∀ i o ch a b, Has t i o (.AttemptReserved ch a b) → ch.subject = s →
     a.interval = ch.interval ∧ b.interval = ch.interval ∧ b.charged = a.charged + 1
   pi4_capacity : ∀ i, p.obs.additionalCapacity t i s →
@@ -136,6 +153,13 @@ structure Unlock (p : Policy) (t : History) : Prop where
     p.obs.unlockAuthorized t i s lock auth
   timed : ∀ i o s lock now, Has t i o (.LockExpired s lock now) →
     p.automatic = true ∧ p.obs.lockDue t i s lock now
+  -- Distinct applied unlocks cannot claim the same reopening.
+  counted : ∀ i o s lock, p.opaqueEnabled s = true →
+    ((∃ auth, Has t i o (.AdminUnlock s lock auth)) ∨
+     (∃ now, Has t i o (.LockExpired s lock now))) →
+    ∃ r reason a b, Has t i r (.BudgetReopened s reason a b) ∧
+      p.obs.appliedUnlock t o = some r ∧
+      ∀ o', p.obs.appliedUnlock t o' = some r → o' = o
   effect : ∀ i s,
     ((∃ o lock auth, Has t i o (.AdminUnlock s lock auth)) ∨
      (∃ o lock now, Has t i o (.LockExpired s lock now))) →

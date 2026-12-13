@@ -5,7 +5,7 @@ import Statements.Privacy
 import Statements.Change
 
 /-! W1.7 per-key projections. These finite observations are inputs to a
-    statement check, not an assertion of model-level reachability (L821). -/
+    statement check, not an assertion of model-level reachability (L1250). -/
 namespace Statements.Inventory
 
 def samples (c : Case) : List History :=

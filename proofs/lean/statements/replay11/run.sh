@@ -9,7 +9,7 @@ lean --version
 echo '0cf7742cb280b74369a92412ae6b4eee3772ed2aa06381ee7033f43fc6915dff  replay11/TRACE-SCHEMA-1.1.json
 3bd529dc5487b6365d3c88f4f8748c2f864c6ced985e2554bd5bd6267a4bea7a  replay11/data/index.psv
 d11f3ca8447aad895fa9ff416dcee4cf96b95e2a5d783f196055b1a097df7e09  replay11/data/SHA256SUMS
-92f352c40470d0c3128e2c95e34d01bc9d2c0a801f48a4d7888f915f88db7c44  ../../report/w1.8/witness-index.psv' | sha256sum --strict -c -
+0b535fa95fb8f232ca6a099f671713cfd8643bf8126e3256ac9ccbbc88f67429  ../../report/w1.8/witness-index.psv' | sha256sum --strict -c -
 (cd replay11/data && sha256sum --strict --quiet -c SHA256SUMS &&
   test "$(wc -l < SHA256SUMS)" -eq 103 &&
   test "$(find traces -type f | wc -l)" -eq 103)

@@ -1,6 +1,6 @@
 import Statements.Base
 
-/-! W1.4 L680–704 and 741–749. Statements only. State, alias, local
+/-! W1.4 L670–702 and 741–751. Statements only. State, alias, local
     interpretation and trust projections belong to the selected variant.
     They are indexed by receipt or commit, never supplied by a delivery. -/
 namespace Statements.Transport
@@ -10,7 +10,19 @@ structure View where
   serverOK : Index → Server → Prop
   clientOK : Index → Client → Prop
   trusted : Index → Peer → Prop
-  independentSigning : Index → Peer → KeyRef → Bytes → Prop
+  -- A2, A3a, A5 and A7a apply through the server decision.
+  serverContracts : Index → Server → Prop
+  trustedSigningPath : Index → Peer → KeyRef → Prop
+  equivalentKey : KeyRef → KeyRef → Bool
+  initiallyExposed : KeyRef → Bool  -- includes equivalent authority at setup
+  duplicateFreeAtEveryDepth : Occurrence → Prop
+  revalidated : Index → Occurrence → Version → Prop
+  modeMapTrusted : Index → Ctx → Prop
+  authenticatedHeader : Occurrence → Bytes → Prop
+  owner : Index → Session → Peer
+  ownerCSK : Index → Session → KeyRef
+  distinctCredential : Subject → KeyRef → Prop
+  atomicChallenge : Occurrence → Prop
   honestSend : Occurrence → Prop
   honestReply : Occurrence → Prop
   sskProtected : Index → Peer → KeyRef → Prop
@@ -54,13 +66,23 @@ structure Acceptance where
 
 def ServerAnte (v : View) (t : History) (a : Acceptance) :=
   Has t a.idx a.id (.ServiceAccepted a.rx a.q a.task a.now) ∧
-  a.q.mode = .two ∧ v.serverOK a.idx a.q.peer.server ∧ v.trusted a.idx a.q.peer
+  a.q.mode = .two ∧ v.serverOK a.idx a.q.peer.server ∧ v.trusted a.idx a.q.peer ∧
+  v.serverContracts a.idx a.q.peer.server
+
+/-- L138, L682. Test authority across all targets and operation scopes.
+Neither a signing input nor a send appears in this inclusive cutoff. -/
+def keyProtected (v : View) (t : History) (j : Index) (key : KeyRef) : Bool :=
+  !v.initiallyExposed key && !(t.rows.any fun row =>
+    decide (row.idx ≤ j) && match row.event with
+    | .SignAccess _ k .. | .ExtractDevice _ k => k == key || v.equivalentKey key k
+    | _ => false)
 
 def OriginAnte (v : View) (t : History) (a : Acceptance) :=
-  ServerAnte v t a ∧ v.clientOK a.idx a.q.peer.client ∧
-  ¬ v.independentSigning a.idx a.q.peer a.q.csk a.q.signingInput
+  let target := v.registered a.idx a.q.peer (v.signerRole .request)
+  ServerAnte v t a ∧ v.trustedSigningPath a.idx a.q.peer target ∧
+  keyProtected v t a.idx target = true
 
-/-- L684 omits iat as an independent field. The signed input fixes it.
+/-- L674 omits iat as an independent field. The signed input fixes it.
     Present session is a conclusion, never a filter on acceptances. -/
 def SameQ (q q' : Request) :=
   q.peer = q'.peer ∧ q.csk = q'.csk ∧ (∃ s, q.session = some s ∧ q'.session = some s) ∧
@@ -94,7 +116,8 @@ def Factor (v : View) (t : History) (i : Index) (b : Binding) : Prop :=
   | .fido => ∃ rx ch key origin rp tok expiry,
       AtOrBefore t j (.ChallengeIssued b.subject b.run ch tok expiry) ∧
       AtOrBefore t j (.AssertionAccepted rx b.subject b.run ch key origin rp true true) ∧
-      v.assertionProfile rx b.subject ch key origin rp
+      v.assertionProfile rx b.subject ch key origin rp ∧
+      v.distinctCredential b.subject key ∧ v.atomicChallenge rx
 
 def Replay (v : View) (t : History) (a : Acceptance) :=
   let q := a.q
@@ -111,6 +134,7 @@ def G1b (v : View) (t : History) : Prop :=
     (∃ s i id b, a.q.session = some s ∧ s.ctx = a.q.peer.ctx ∧
       i < a.idx ∧ Has t i id (.SessionCreated s b) ∧ b.subject.peer = a.q.peer ∧
       b.subject.slot.ctx = a.q.peer.ctx ∧ b.subject.slot.client = a.q.peer.client ∧
+      v.owner a.idx s = a.q.peer ∧ v.ownerCSK a.idx s = a.q.csk ∧
       v.record (v.localServer a.q.peer) a.idx s = some b ∧ Factor v t i b ∧
       v.live a.idx a.q.peer s ∧ v.current a.idx b.subject ∧ a.now < b.expires ∧
       a.task = some b.task ∧ v.allows b.task a.q.type ∧
@@ -119,7 +143,7 @@ def G1b (v : View) (t : History) : Prop :=
     ∀ other, ServerAnte v t other → a.q.peer = other.q.peer →
       a.q.signingInput = other.q.signingInput → a.id = other.id
 
-/-- Optional A2 extension (L616, L690, L846). Existence is separate
+/-- Optional A2 extension (L598, L680, L1275). Existence is separate
     from the at-most-once property. -/
 def G1effect (v : View) (t : History) : Prop :=
   ∀ a op, ServerAnte v t a → v.effectContract a.id op →
@@ -139,12 +163,18 @@ def Permitted (v : View) (t : History) (j : Index) (rx : Occurrence)
 def Receipt (t : History) (j : Index) (r : Occurrence) (server : Server) :=
   ∃ i route wire, i ≤ j ∧ Has t i r (.RequestReceived server route wire)
 
+/-- L694–698. Revalidate at each actual decision, even if a check for
+the same receipt already succeeded under an earlier configuration. -/
+def AtDecision (v : View) (j : Index) (rx : Occurrence) (ctx : Ctx) :=
+  v.duplicateFreeAtEveryDepth rx ∧ v.revalidated j rx (v.config j ctx)
+
 def G2 (v : View) (t : History) : Prop :=
   (∀ j id rx c h, Has t j id (.Dispatch rx c h) →
-    v.serverOK j (v.receiver j rx) →
-      Receipt t j rx (v.receiver j rx) ∧ Permitted v t j rx c h) ∧
+    v.serverOK j (v.receiver j rx) → v.modeMapTrusted j c →
+      AtDecision v j rx c ∧ Receipt t j rx (v.receiver j rx) ∧ Permitted v t j rx c h) ∧
   (∀ j id rx q task now, Has t j id (.ServiceAccepted rx q task now) →
-    v.serverOK j q.peer.server → Receipt t j rx q.peer.server ∧
+    v.serverOK j (v.receiver j rx) → v.modeMapTrusted j q.peer.ctx →
+    AtDecision v j rx q.peer.ctx ∧ Receipt t j rx q.peer.server ∧
     v.interpret j rx q ∧ ∃ h, Permitted v t j rx q.peer.ctx h)
 
 /-- G4 antecedents do not assume there was a pending entry. -/
@@ -176,7 +206,7 @@ def G4a (v : View) (t : History) : Prop :=
     (∃ p, Eligible v t x p ∧ x.entry = p.entry ∧ (∀ q, Eligible v t x q → p = q)) ∧
     x.a.ssk = v.registered x.idx x.a.peer (v.signerRole .response) ∧
     (∃ hdr, AtOrBefore t x.idx (.EnvelopeChecked x.rx (v.config x.idx x.a.peer.ctx)
-      (some x.a.peer) (some x.a.mode) x.a.session hdr true)) ∧
+      (some x.a.peer) (some x.a.mode) x.a.session hdr true) ∧ v.authenticatedHeader x.rx hdr) ∧
     AtOrBefore t x.idx (.SigVerified x.rx x.a.peer (v.signerRole .response)
       x.a.ssk x.a.signingInput true) ∧ v.consumed x.idx x.entry ∧
     ∀ y, LocalAnte v t y → y.entry = x.entry → y.id = x.id

@@ -1,6 +1,6 @@
 import Statements.Base
 
-/-! W1.7 inventory at b7ae03c, lines 821–934. Step names denote actions,
+/-! W1.7 inventory at e96dcb9, lines 1250–1365. Step names denote actions,
     not event constructors. References here check types and arities only.
     No expected verdict is used to produce a protocol execution. -/
 namespace Statements.Inventory
