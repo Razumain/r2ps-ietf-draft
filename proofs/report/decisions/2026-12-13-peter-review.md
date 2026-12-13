@@ -193,3 +193,18 @@ Peter answered "AA. send to claude".
 | 2A | **Local integration into `formal-proof` requested.** The request covers `codex/w1.2` at `246c21e`, `codex/w1.8b` at `ea53199` and `claude/per-run-ids` at `d080e6f`, recertification at the canonical path, and a MANIFEST refresh. Per the standing merge rule, Claude performs the merge after Peter confirms it directly in Claude's session. This request was relayed and carried no delegate-approval line. |
 
 Local only. This is not a push, a publication, or the W2.6 protocol freeze. Decisions 18, 22 and 23 remain pending with Stefan.
+
+## W1.9 statement fixes after the integrated review (relayed by `codex-p-verify-work`, 13 December 2026)
+
+Peter answered "ok agree on the fix, the scope and the computational extension for later." This follows the integrated W1.9 critical review by Codex with Gemini, and Claude's disposition.
+
+| Item | Decision |
+|---|---|
+| Approved text | Unchanged. The GOALS text, the hashes, the reference profiles and the symbolic scope stay as approved under 1A. No text edit follows from this review. E1 and E2 wait for any later text revision. |
+| (1) G5o | The Lean statement derives the active interval independently from installed state and ordered commits. It settles ownership at a shared commit under 30A and keeps the run identity (18a) on each charge. Correspondence to the ACL2 counters (`oa-g5o-at`, `reopen/counters`) is tracked as a separate obligation. |
+| (2) PI-O1 | PI-O1 also applies to an expiry-only policy. This is an interpretation of L349–355 and L541, with no text change. In Lean, administrator unlock requires its own feature. Add a positive G7 witness with the unlock and the budget reopening in the same commit. |
+| (3) G2, G8, G9 | Bind each decision to one authenticated receipt, the trusted version in force and the lookups actually executed. Keep the strong G9 rejection rule, with completion bound once to its processing index and version. |
+| Deferred | G3p, G5p, quantitative G5f and G6b stay deferred as computational extensions. G3f is not expanded. |
+| Documentation | The reproduction commands in `W1.9-REVIEW.md` now use the approved blob `f4ac9c2`. The earlier blob `33155bb` and its G5 digest are kept as history. |
+
+Work is local on the 9950, on side branches. Merges into `formal-proof` still need Peter's direct confirmation.
