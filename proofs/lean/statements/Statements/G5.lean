@@ -63,12 +63,60 @@ def Intervals (p : Policy) (t : History) (s : Subject) : Prop :=
   (∀ i o ch out, Has t i o (.EvaluationReleased ch out) → ch.subject = s →
     ∀ j, i ≤ j → p.obs.retainsCharge t j ch)
 
+/-- L757–763. The active interval is derived from the ordered commits, not
+    from labels on charges. Interval 0 starts at installation of the subject's
+    generation, and the history covers that generation under A7a. Each commit
+    with a completion of the subject closes the current interval, whatever the
+    authorization label. -/
+def closesRow (s : Subject) (r : Row) : Bool :=
+  match r.event with
+  | .FactorCompleted who _ _ _ => who == s
+  | _ => false
+
+def closesAt (t : History) (s : Subject) (i : Index) : Bool :=
+  t.rows.any fun r => r.idx == i && closesRow s r
+
+def activeBefore (t : History) (s : Subject) (i : Index) : Interval :=
+  ⟨((t.rows.filter fun r => decide (r.idx < i) && closesRow s r).map (·.idx)).eraseDups.length⟩
+
+def activeAfter (t : History) (s : Subject) (i : Index) : Interval :=
+  ⟨((t.rows.filter fun r => decide (r.idx ≤ i) && closesRow s r).map (·.idx)).eraseDups.length⟩
+
+def completedRun (t : History) (s : Subject) (i : Index) (run : Run) : Bool :=
+  t.rows.any fun r => r.idx == i && match r.event with
+    | .FactorCompleted who run' _ _ => who == s && run' == run
+    | _ => false
+
+/-- Ownership under 30A (per-slot serialization). A reservation or reopening
+    shares no commit with a completion and carries the interval in force. A
+    reopening stays in its interval. The successful settlement belongs to the
+    completing run of its charge and moves from the closing to the next
+    interval. Other settlements and every release keep the interval of their
+    original charge, so a delayed release is still counted there. -/
+def ownedRow (t : History) (s : Subject) (r : Row) : Bool :=
+  match r.event with
+  | .AttemptReserved ch a _ => ch.subject != s ||
+      (ch.interval == activeBefore t s r.idx && a.interval == ch.interval && !closesAt t s r.idx)
+  | .BudgetReopened who _ a b => who != s ||
+      (a.interval == activeBefore t s r.idx && b.interval == a.interval && !closesAt t s r.idx)
+  | .AttemptSettled ch .success a b => ch.subject != s ||
+      (a.interval == ch.interval && ch.interval == activeBefore t s r.idx &&
+       b.interval == activeAfter t s r.idx && completedRun t s r.idx ch.run)
+  | .AttemptSettled ch _ a b => ch.subject != s ||
+      (a.interval == ch.interval && b.interval == ch.interval)
+  | _ => true
+
+def owned (t : History) (s : Subject) : Bool := t.rows.all (ownedRow t s)
+
 /-- G5o: accounting is not stopped at an unauthorized authentication or a
-    factor disclosure. The adapter supplies the scope of honest enforcement. -/
+    factor disclosure. The adapter supplies the scope of honest enforcement.
+    Counts by charge label are meaningful only together with `owned`. -/
 def accounting (p : Policy) (t : History) : Prop :=
   ∀ s, s.slot.mechanism = .opq → p.opaqueEnabled s = true →
     ∀ u, p.obs.serverIntegrity (through t u) s →
       Associated p (through t u) s ∧ Intervals p (through t u) s ∧
+      owned (through t u) s = true ∧
+      (∀ i a, p.obs.starts (through t u) i s a → a = activeAfter (through t u) s i) ∧
       ∀ a, let pre := through t u
            r pre s a ≤ c pre s a ∧ c pre s a ≤ p.B s (h pre s a) ∧
            p.obs.total t u s a = c pre s a ∧ p.obs.lifts t u s a = h pre s a
@@ -340,7 +388,27 @@ theorem G5o :
     projection account 8 0 = cnt 0 3 1 ∧ projection account 9 1 = cnt 1 0 0 ∧
     projection account 12 1 = cnt 1 1 0 ∧
     eventAt account 9 (.FactorCompleted opq ⟨2⟩ ⟨0⟩ ⟨2⟩) = true ∧
-    eventAt account 9 (.PolicyApplied peer ⟨1⟩ ⟨12⟩ false ⟨[]⟩) = true := by
+    eventAt account 9 (.PolicyApplied peer ⟨1⟩ ⟨12⟩ false ⟨[]⟩) = true ∧
+    owned (commits account) opq = true := by
+  decide +kernel
+
+/-- A reservation after the success, still labelled with the closed interval.
+    Every recorded counter agrees, yet ownership fails. -/
+def staleLabel := account ++ close (charge 4 0 1) (cnt 0 3 1) (cnt 0 4 1)
+/-- A retransmitted release of an earlier charge after the success. -/
+def lateRelease := account ++ [[.EvaluationReleased (charge 2 0 1) ⟨2⟩]]
+/-- 30A: a reservation in the same commit as a completion of the subject. -/
+def sharedReserve : List (List Event) :=
+  [[.AttemptReserved (charge 1 0 0) (cnt 0 0 0) (cnt 0 1 0), .FactorCompleted opq ⟨5⟩ ⟨0⟩ ⟨5⟩]]
+
+set_option maxHeartbeats 1500000 in
+theorem G5owned :
+    allPrefixes (commits staleLabel) budget = true ∧ owned (commits staleLabel) opq = false ∧
+    owned (commits lateRelease) opq = true ∧
+    r (commits lateRelease) opq ⟨0⟩ = r (commits account) opq ⟨0⟩ ∧
+    r (commits lateRelease) opq ⟨1⟩ = r (commits account) opq ⟨1⟩ ∧
+    owned (commits sharedReserve) opq = false ∧
+    activeBefore (commits account) opq ⟨9⟩ = ⟨0⟩ ∧ activeAfter (commits account) opq ⟨9⟩ = ⟨1⟩ := by
   decide +kernel
 
 attribute [local semireducible] Rat.add Rat.mul Rat.inv

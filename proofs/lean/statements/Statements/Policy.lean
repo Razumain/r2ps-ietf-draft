@@ -149,8 +149,9 @@ structure Fido (p : Policy) (t : History) (s : Subject) : Prop where
     ∃ o reason, Has t i o (.ChallengeInvalidated ch reason)
 
 structure Unlock (p : Policy) (t : History) : Prop where
+  -- L349–355, L541. Each observed form needs its own enabled feature.
   admin : ∀ i o s lock auth, Has t i o (.AdminUnlock s lock auth) →
-    p.obs.unlockAuthorized t i s lock auth
+    p.unlock = true ∧ p.obs.unlockAuthorized t i s lock auth
   timed : ∀ i o s lock now, Has t i o (.LockExpired s lock now) →
     p.automatic = true ∧ p.obs.lockDue t i s lock now
   -- Distinct applied unlocks cannot claim the same reopening.
@@ -193,7 +194,9 @@ structure Conforms (p : Policy) (t : History) : Prop where
   core : Core p t
   opaqueLayer : ∀ s, p.opaqueEnabled s = true → Opaque p t s
   fidoLayer : ∀ s, p.fidoEnabled s = true → Fido p t s
-  unlockLayer : p.unlock = true → Unlock p t
+  -- PI-O1 is offered when either form of temporary unlock is offered,
+  -- including a policy that permits automatic expiry only.
+  unlockLayer : p.unlock = true ∨ p.automatic = true → Unlock p t
   revocationLayer : p.revoke = true → Revocation p t
   displacementLayer : p.displace = true → Displacement p t
 

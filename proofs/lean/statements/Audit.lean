@@ -40,6 +40,11 @@ import Statements
 #print axioms Statements.G5.Sample.disclosureClasses
 #print axioms Statements.G5.Sample.sharedUncharged
 #print axioms Statements.G5.Sample.separatedDisclosure
+#print axioms Statements.G5.Sample.G5owned
+#print axioms Statements.UnlockWitness.atomicUnlock
+#print axioms Statements.UnlockWitness.splitUnlockFails
+#print axioms Statements.UnlockWitness.expiryOnlyCovered
+#print axioms Statements.UnlockWitness.adminNeedsFeature
 #print axioms Statements.G5.Sample.unchargedCut
 #print axioms Statements.G5.Sample.h_le_lifts
 #print axioms Statements.G5.Sample.G5o_antecedent
@@ -94,6 +99,10 @@ import Statements
 #print axioms Statements.G5.accounting
 #print axioms Statements.G5.completion
 #print axioms Statements.G5.separated
+#print axioms Statements.G5.activeBefore
+#print axioms Statements.G5.activeAfter
+#print axioms Statements.G5.ownedRow
+#print axioms Statements.G5.owned
 #print axioms Statements.G5.conditional
 #print axioms Statements.G5.localVerification
 #print axioms Statements.G5.windowComposition
