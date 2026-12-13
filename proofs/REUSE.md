@@ -236,3 +236,13 @@ Search before the first proof at `7cee244`. The W1.9 text is unchanged.
 - Searched DyLean `066c6f9` (signatures, SignedDH and ACME) and LeanDY `e070598` (SimpleAuth and OneHop), with the [local comparison](report/reuse/W3.1-dsym-reuse.md). Their event correspondence patterns inform the ordering of checks. Neither supplies the R2PS receiver's mode map or session store.
 - Compared published [FAPI 2.0](https://publ.sec.uni-stuttgart.de/hosseynikuesterswuertele-iacr-2024-078.pdf) and the [WebAuthn inventory](report/reuse/W1.1-reuse.md) for session and identity binding. The models differ in message and state formats. No theorem is imported.
 - Searched the certified R2PS books for `sp-g1a-agreement-slice`, `sp-g1a-injective-slice`, `sp-g1b-slice`, `sp-g2-slice`, L3 routing, `g9-each-success`, `g9-no-downgrade`, `cx-g8a-receipt`, `cx-g8b`, `cx-interleave` and the G7 generation/write history. Reuse those interfaces where their observations match. For the coordinated G7 change reuse the atomic unlock fixture and the independent credential and authority observations. Preserve the separation between a policy decision and actual store writes.
+
+## 2026-12-13 · Phase 3, trace format 1.2 (B3)
+
+Search before proof work on `7cee244`. The reuse target is a typed, observer-preserving extension of the existing witness export.
+
+- Searched the [VCVio inventory](report/reuse/W8.1-vcvio-audit.md) for trace replay, events and query accounting. Query bounds do not supply the R2PS event or occurrence mappings.
+- Searched Kestrel and Community Books for JSON and list processing. Keep the existing certified string, list and rendering dependencies to preserve canonical bytes.
+- Compared event and trace support in the [pinned LeanDY and DyLean survey](report/reuse/W3.1-dsym-reuse.md) and the [DyLean spike](report/reuse/2026-12-13-w3.3-dylean-spike.md). Neither supplies this format or the W1.8 payload map.
+- Searched the [published model inventory](report/reuse/W1.1-reuse.md) for OPAQUE and WebAuthn witnesses. Their completion properties do not identify R2PS ledger transitions or receipt IDs.
+- Reuse the local `w59` row renderer and observer projection, `ec` capture and edge checks, the W1.7 fixture drivers, Package A lifecycle and accounting facts where applicable, and `replay11` checks. Distinguish observed transitions from external evidence throughout.

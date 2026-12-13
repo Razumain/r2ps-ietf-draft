@@ -1,0 +1,57 @@
+; B3. Extend internal coverage while keeping the v1.1 observation map.
+(in-package "ACL2")
+(include-book "life")
+(include-book "independent")
+(include-book "race")
+
+(defun ec12-capture (spec)
+  (let ((g (cadr spec)))
+    (cond ((equal g "G5other") (ec12-other))
+          ((equal g "G5expired")
+           (append (ec-capture spec)
+                   (ec12-expiry (tx-profile (nth 2 spec)))))
+          ((equal g "G5cancel")
+           (let ((prefix (ec12-life spec)))
+             ; One cancellation settlement precedes the late receipt.
+             (append prefix (ec12-cancel-tail (+ 2 (len prefix))))))
+          (t (ec12-life spec)))))
+(defun ec12-file (key)
+  (let* ((spec (assoc-equal key *tx-cases*))
+         (events (and spec (ec12-capture spec))))
+    (and events (ec-file key)
+         (equal (tx-frame events) (tx-frame (ec-capture spec)))
+         (ec12-export key events (ec-table spec)))))
+(local (in-theory (disable ec12-capture ec12-export ec-export
+                           ec-capture ec-table tx-capture tx-witness)))
+(defthm ec12-file-erasure
+  (implies (ec12-file key)
+           (equal (tx-public (cdr (ec12-file key)))
+                  (tx-public (cdr (ec-file key)))))
+  :hints (("Goal" :in-theory (enable ec-file))))
+; All references introduced in these tails point to the earlier server
+; input in the same context. No new fields act as occurrence IDs.
+(defun ec12-edges (xs past)
+  (if (atom xs) t
+    (let* ((row (car xs)) (id (car (nth 3 row)))
+           (receipt (nth (1- (nfix id)) past)))
+      (and (implies (equal (car row) "Rejected")
+                    (and (posp id)
+                         (member-equal (car receipt) '("RequestReceived" "ResponseReceived"))
+                         (equal (caddr row) (caddr receipt))
+                         (<= (nth 7 receipt) (nth 7 row))))
+           (ec12-edges (cdr xs) (append past (list row)))))))
+(defun ec12-regression (cases)
+  (if (atom cases) t
+    (let* ((spec (car cases)) (key (car spec))
+           (xs (ec12-capture spec)) (lines (ec12-file key)))
+      (and xs lines (ec-edges xs nil) (ec12-edges xs nil)
+           (equal (len lines) (1+ (len xs)))
+           (equal (tx-frame xs) (tx-frame (ec-capture spec)))
+           (equal (tx-public (cdr lines)) (tx-public (cdr (ec-file key))))
+           (equal (tx-symbols (tx-public (cdr lines)) (ec-table spec))
+                  (tx-frame (tx-capture spec)))
+           (ec12-regression (cdr cases))))))
+(defthm ec12-all-103
+  (and (equal (len *tx-cases*) 103)
+       (ec12-regression *tx-cases*))
+  :rule-classes nil)

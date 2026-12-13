@@ -1,0 +1,82 @@
+; P3, L330 and L1352. Reconstruct the W1.7 pending prefix in the
+; executable single-slot machine. Each atomic G7 reserve includes release.
+(in-package "ACL2")
+(include-book "late")
+
+(defun ec12-race-state (q)
+  (let ((prefix (append (w17-attempt q 1) (list (car (w17-attempt q 2))))))
+    (w17-play q prefix 100 (w17-initial q))))
+(defun ec12-finish (q pre)
+  (let ((r (g7-at :pending (g7-work pre))))
+    (list :open q 1 r (g7-factor q 1 (g7-record pre) r))))
+(defun ec12-race (lift-first)
+  (let* ((g (if lift-first "G5cancel" "G5finish"))
+         (id (tx-account-label g)) (q (w17-q id)) (s (w17-subject id))
+         (before (ec12-race-state q))
+         (lift (w17-lift q)) (finish (ec12-finish q before))
+         (winner (if lift-first lift finish)) (later (if lift-first finish lift))
+         (after (g7-step q winner 100 before))
+         (ledger (tx-ledger s g)))
+    (list q later after ledger s)))
+; Compare both machines before and after the winner, then inspect the
+; actual later transition independently of the rows emitted below.
+(defun ec12-race-check (lift-first)
+  (let* ((path (ec12-race lift-first)) (q (car path)) (later (cadr path))
+         (after (caddr path)) (ledger (nth 3 path)) (s (nth 4 path))
+         (prefix (append (w17-attempt q 1) (list (car (w17-attempt q 2)))))
+         (before (ec12-race-state q)) (pending (cdr ledger))
+         (lift (w17-lift q)) (finish (ec12-finish q before))
+         (ticket (oa-ticket s '(:ke3 2 0 :verified))))
+    (and (w17-order s lift-first)
+         (w17-legal q prefix 100 (w17-initial q))
+         (equal (g7-at :pending (g7-work before)) '(2 :ordinary 110))
+         (equal (g7-at :reservation (g7-work before)) '(2 :ordinary 110))
+         (equal pending (w17-pending s))
+         (eq (oa-phase s ticket pending) :continue)
+         (equal (g7-budget (g7-work before)) (w17-nk pending))
+         (g7-request-ok q lift 100 before) (g7-request-ok q finish 100 before)
+         (equal (g7-budget (g7-work after)) (w17-nk ledger))
+         (not (g7-at :pending (g7-work after)))
+         (not (g7-at :reservation (g7-work after)))
+         (not (oa-phase s ticket ledger))
+         (if lift-first
+             (and (equal (g7-at :audit (g7-work after)) (cadddr lift))
+                  (not (g7-at :session (g7-work after))))
+           (g7-at :session (g7-work after)))
+         (g7-current q later after)
+         (not (g7-request-ok q later 101 after))
+         (ec12-stutter q later 101 after))))
+(defthm ec12-race-state-preserved
+  (and (ec12-race-check t) (ec12-race-check nil))
+  :rule-classes nil)
+
+; A cancelled pending reservation is settled in the winning lift's commit,
+; without a new charge. Both count references name the post-lift snapshot.
+(defun ec12-cancel-tail (rx)
+  (let* ((path (ec12-race t)) (q (car path)) (cmd (cadr path))
+         (after (caddr path)) (ledger (nth 3 path)) (s (nth 4 path))
+         (at (len ledger)) (run (car (cadddr cmd))))
+    (and (equal (g7-at :audit (g7-work after)) (cadddr (w17-lift q)))
+         (not (g7-at :reservation (g7-work after)))
+         (cons (tx-note at "AttemptSettled" "server" (list run "cancel" at at)
+                        (tx-counts s ledger))
+               (ec12-deliver q cmd 101 after (+ 1 at) rx)))))
+(defthm ec12-lift-first
+  (let ((tail (ec12-cancel-tail rx)))
+    (and (equal (nth 3 (car tail)) '(2 "cancel" 6 6))
+         (equal (nth 7 (car tail)) 6)
+         (equal (cdr tail)
+                (list (tx-note 7 "RequestReceived" "server" '("server0" "route0" nil) nil)
+                      (tx-event "Rejected" "server" "c0" (list rx "factor" "closed")
+                                nil "rejected" "closed" 8 nil)))
+         (not (tx-frame tail))))
+  :rule-classes nil)
+
+; The losing lift really executes. Its command is local administration,
+; not an R2PS request. It therefore supplies no RequestReceived.
+(defthm ec12-finish-first
+  (let ((path (ec12-race nil)))
+    (and (consp path)
+         (eq (car (cadr path)) :unlock)
+         (not (ec12-receive (cadr path) 7))))
+  :rule-classes nil)

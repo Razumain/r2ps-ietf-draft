@@ -1,0 +1,9 @@
+{"schema":"r2ps-trace-1.2","layer":"L1","case":"G5token/platform"}
+{"view":0,"internal":{"at":1,"id":1,"event":"ChallengeIssued","actor":"server","ctx":"c0","outcome":"ok","reason":null,"fields":{"subject":1,"run":1,"challenge":1,"token":1,"expires":110},"facts":{"live":true,"direct":true,"now":100}}}
+{"view":0,"internal":{"at":2,"id":2,"event":"LocalUV","actor":"device","ctx":"c0","outcome":"ok","reason":null,"fields":{"device":1,"method":"configured","window":1,"attempt":1,"outcome":"success"},"facts":{"attempts":1,"limit":3}}}
+{"view":0,"internal":{"at":3,"id":3,"event":"TokenAuthorized","actor":"device","ctx":"c0","outcome":"ok","reason":null,"fields":{"device":1,"token":2,"scope":1,"expires":105},"facts":{"attempts":1,"now":100,"bound":true,"used":true}}}
+{"view":0,"internal":{"at":4,"id":4,"event":"AssertionIssued","actor":"device","ctx":"c0","outcome":"ok","reason":null,"fields":{"subject":1,"challenge":1,"credential":1,"input":null,"up":true,"uv":true},"facts":{}}}
+{"view":0,"internal":{"at":5,"id":5,"event":"RequestReceived","actor":"server","ctx":"c0","outcome":"ok","reason":null,"fields":{"server":"server0","route":"route0","wire":null},"facts":{}}}
+{"view":0,"internal":{"at":6,"id":6,"event":"AssertionAccepted","actor":"server","ctx":"c0","outcome":"ok","reason":null,"fields":{"rx":5,"subject":1,"run":1,"challenge":1,"credential":1,"origin":1,"rp":1,"up":true,"uv":true},"facts":{"verified":true,"uses":1,"distinct":true}}}
+{"view":0,"internal":{"at":6,"id":7,"event":"FactorCompleted","actor":"server","ctx":"c0","outcome":"ok","reason":null,"fields":{"subject":1,"run":1,"task":"sign","transcript":1},"facts":{"pending":false}}}
+{"view":0,"internal":{"at":6,"id":8,"event":"SessionCreated","actor":"server","ctx":"c0","outcome":"ok","reason":null,"fields":{"session":1,"binding":1},"facts":{"expires":140}}}

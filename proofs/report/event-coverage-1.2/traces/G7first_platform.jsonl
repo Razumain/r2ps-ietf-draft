@@ -1,0 +1,3 @@
+{"schema":"r2ps-trace-1.2","layer":"L1","case":"G7first/platform"}
+{"view":0,"internal":{"at":1,"id":1,"event":"ChangeStarted","actor":"server","ctx":"c0","outcome":"ok","reason":null,"fields":{"peer":1,"slot":1,"run":1,"operation":"ENROL","expected":null,"authority":null},"facts":{"generation":0,"blocked":false,"mode":"1fa","task":false,"now":100,"expires":110,"offer":true}}}
+{"view":0,"internal":{"at":2,"id":2,"event":"GenerationChange","actor":"server","ctx":"c0","outcome":"ok","reason":null,"fields":{"peer":1,"slot":1,"run":1,"operation":"ENROL","old":null,"new":1,"record":1,"authority":1},"facts":{"generation":1,"notice":true,"write":true,"authorized":true,"consumed":1,"sameRecord":false,"sameBudget":true,"otherStable":true,"offer":false}}}

@@ -1,0 +1,5 @@
+{"schema":"r2ps-trace-1.2","layer":"L1","case":"G5expired/managed"}
+{"view":0,"internal":{"at":1,"id":1,"event":"ChallengeIssued","actor":"server","ctx":"c0","outcome":"ok","reason":null,"fields":{"subject":1,"run":1,"challenge":1,"token":1,"expires":110},"facts":{"live":true,"direct":false,"now":100}}}
+{"view":0,"internal":{"at":2,"id":2,"event":"ChallengeInvalidated","actor":"server","ctx":"c0","outcome":"ok","reason":null,"fields":{"challenge":1,"reason":"expiry"},"facts":{"now":110,"terminal":true,"uses":0,"closed":true}}}
+{"view":0,"internal":{"at":3,"id":3,"event":"RequestReceived","actor":"server","ctx":"c0","outcome":"ok","reason":null,"fields":{"server":"server0","route":"route0","wire":null},"facts":{}}}
+{"view":0,"internal":{"at":4,"id":4,"event":"Rejected","actor":"server","ctx":"c0","outcome":"rejected","reason":"expired","fields":{"rx":3,"stage":"factor","reason":"expired"},"facts":{}}}
