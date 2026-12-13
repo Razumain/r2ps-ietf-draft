@@ -49,3 +49,18 @@ Peter answered these on the Codex review machines, as he said he would in this r
 | 9 | Require independent message, authority, event and state-change evidence, and executable witnesses for claimed scenarios. Keep unsupported branches open. |
 
 Decisions 10–30 are open. These answers approve no goal hash, freeze, merge or release. The candidate threat-model hash in `bec0eaf` must be recomputed after the decision 8 scope note is added.
+
+## A4 · Statement decisions, part 2 (protocol amendments)
+
+Peter's preferences were relayed by `codex-p-verify-work` on 13 December 2026. Both are **preferred specification amendments pending agreement with Stefan**, not settled spec text.
+
+| # | Preference |
+|---|---|
+| 22 (gap 16) | **A.** Unmodified UTF-8 identifier octets, base64url headers and reversed party order in responses. |
+| 23 (gaps 4–6) | **A.** Separate WebAuthn credential and request-signing keys, full WebAuthn assertion checks and atomic challenge consumption. Invalidate the challenge on bound verification failure. C6 premise checks at `b84fb16` support this. |
+
+Decision 18 (gap 13) is open. Claude recommended splitting it into 18a and 18b:
+- **18a, key scope:** a fresh identifier per evaluate run. This needs no wire change.
+- **18b, continuation placement:** an authenticated stateless continuation, which changes `p_data`, or server-side run state.
+
+No verifier (W6.7), attestation or userHandle (gap 19) decision has been made. Decisions 10–17, 19–21 and 24–30 are open.
