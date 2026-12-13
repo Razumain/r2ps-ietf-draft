@@ -1,0 +1,172 @@
+; GOALS 710-722, 1338. Pair the response class and the actual
+; lifecycle result. A and B are different protected payloads even
+; on the error branch. The class selector is a scenario input.
+(in-package "ACL2")
+(include-book "../w510c3/pairs")
+(include-book "../w510b/events")
+(include-book "../p4p/displacement")
+
+(defun c3bt-kind (r)
+  (nth 4 (caddr (c3p-res r))))
+
+; Select actual WB events by commit, never by a predicted occurrence
+; number. Both original and corrected WB renderers assign unique
+; step numbers to these exchanges.
+(defun c3bt-events (name i events)
+  (if (atom events) nil
+    (let ((e (car events)))
+      (if (and (equal (car e) name) (equal (nth 7 e) i))
+          (cons e (c3bt-events name i (cdr events)))
+        (c3bt-events name i (cdr events))))))
+
+(defun c3bt-response (s rows)
+  (let* ((i (c3p-target s)) (r (nth (1- i) rows)) (q (caddr r))
+         (db (nth 5 r)) (old (j-old q db)) (p (nth 8 r))
+         (a (nth 11 r)) (wire (car a)) (o (cadddr a))
+         (kind (c3bt-kind r)) (other (if (eq kind :error) :success :error))
+         (n (nth 5 p)) (m (nth 4 p)) (seed (caar s))
+         (ev (wb-events rows 1))
+         (req (c3bt-events "RequestReceived" i ev))
+         (send (c3bt-events "ServerResponseSent" i ev))
+         (recv (c3bt-events "ResponseReceived" i ev))
+         (done (c3bt-events "ResponseAcceptedAndConsumed" i ev)))
+    (and (eq (caar (cadddr r)) :service)
+         (equal (cadr r) i) (equal (cadr p) i)
+         (equal (cadddr p) old) (equal n (list seed :nonce i))
+         (eq kind (cadddr s)) (member-eq kind '(:success :error))
+         (equal a (wb-answer seed p q kind (list (nth 7 r) (nth 6 (car r))) db nil))
+         (equal wire (wb-seal q old m kind n (caddr o) (list seed :response i)))
+         (equal (cadr a) (wb-receive (nth 6 p) wire))
+         o (equal o (wb-check (cadr a) q old kind db))
+         (not (wb-check (cadr a) q old other db))
+         (eq (car o) m) (equal (cadr o) n)
+         (equal (caddr o) (list (nth 7 r) (nth 6 (car r))))
+         (< (caddr a) (caddr p))
+         (equal (len req) 1) (equal (len recv) 1)
+         (equal send (list (wb-published r "ServerResponseSent" "server"
+                             (list (1+ (position-equal (car req) ev)) i nil nil) wire)))
+         (equal done
+                (list (tx-event "ResponseAcceptedAndConsumed" "client" (wb-context q)
+                       (list (1+ (position-equal (car recv) ev)) i i (caddr a))
+                       (list "class" (symbol-name kind)) "ok" nil i nil)))
+         (< (position-equal (car send) ev) (position-equal (car recv) ev))
+         (< (position-equal (car recv) ev) (position-equal (car done) ev))
+         (not (c3bt-events "Rejected" i ev)))))
+
+; Check every component of the two ideal envelopes. Only the application
+; field of the signed body changes in a response test. This equality
+; modulo a single field does not assert equality of ciphertext bytes.
+(defun c3bt-replies (s l r)
+  (let* ((k (1- (c3p-target s))) (a (nth k l)) (b (nth k r))
+         (u (c3p-res a)) (v (c3p-res b))
+         (x (cadddr (nth 11 a))) (y (cadddr (nth 11 b))))
+    (and (c3bt-response s l) (c3bt-response s r)
+         (equal (c3bt-kind a) (c3bt-kind b))
+         (equal (car x) (car y)) (equal (cadr x) (cadr y))
+         (equal (car (caddr x)) (car (caddr y)))
+         (equal (cdddr x) (cdddr y))
+         (if (eq (caddr s) :response)
+             (and (equal (nth 8 a) (nth 8 b))
+                  (equal (cadr (caddr x)) "A") (equal (cadr (caddr y)) "B")
+                  (not (equal u v))
+                  (equal v (update-nth 2
+                              (update-nth 6 (update-nth 1 "B" (c3p-data u)) (caddr u))
+                              u)))
+           (equal u v)))))
+
+; A terminal transition retires the eligible old session, even on the
+; no-reply revocation path. Check both the SP material interpretation
+; and the actual scoped CX CEK on the replacement path.
+(defun c3bt-terminal (s rows)
+  (let* ((z (car (last rows))) (q (caddr z)) (i (cadr z))
+         (pre (nth 5 z)) (post (nth 6 z)) (x (cadddr z)) (now (nth 4 z))
+         (old (j-old q pre)) (new (j-old q post)) (op (nth 4 s))
+         (ev (wb-events rows 1)) (erase (c3bt-events "Erase" i ev))
+         (end (c3bt-events "SessionEnded" i ev))
+         (born (c3bt-events "SessionCreated" i ev))
+         (dead (c3bt-events "ClientRevoked" i ev)))
+    (and (equal post (j-next q x now pre))
+         (equal (nth 7 z) (j-tag q x now *j-map* pre))
+         (not (nth 12 z))
+         (if (eq op :follow)
+             (and (eq (c3bt-kind z) :success) (cadddr (nth 11 z))
+                  (equal old new) (not erase) (not end) (not born) (not dead))
+           (and (equal q *jf-o*) (equal (nth 4 old) 1)
+                (j-eligible old now (j-at q pre))
+                (not (j-eligible old now (j-at q post)))
+                (j-past q (j-sid old) post)
+                (equal (j-erasure (j-at q pre) (j-at q post))
+                       (list :server (j-sid old) :session-material))
+                (equal end (list (wb-event z "SessionEnded" (list 1 "ended" now) nil)))
+                (equal erase (list (wb-event z "Erase" '(1 1 1 1) nil)))
+                (equal (j-reg *jf-sentinel* pre) (j-reg *jf-sentinel* post))
+                (equal (j-reg *wb-peer2* pre) (j-reg *wb-peer2* post))
+                (not (j-old *jf-f* post))
+                (case op
+                  (:displace
+                   (and (eq (nth 7 z) :open) (nth 6 x) (pd-authority q x now pre :open)
+                        (j-compatible q x now (j-reg (car q) pre))
+                        (equal (j-gen q pre) (j-gen q post))
+                        (equal (nth 4 new) 2) (j-eligible new now (j-at q post))
+                        (not (equal (cx-cek (wb-context q) (wb-client q) (cadr q) (nth 4 old))
+                                    (cx-cek (wb-context q) (wb-client q) (cadr q) (nth 4 new))))
+                        (not (intersectp-equal (cdr (pd-binding q pre)) (cdr (pd-binding q post))))
+                        (equal born (list (wb-event z "SessionCreated" '(2 2)
+                                             (list "expires" (nth 5 new)))))
+                        (not dead) (eq (c3bt-kind z) :success) (cadddr (nth 11 z))))
+                  (:revoke
+                   (and (eq (nth 7 z) :revoke) (j-admin-ok q x now (jf-state q pre))
+                        (j-invalid (car q) post) (not new) (not born)
+                        (equal dead (list (wb-event z "ClientRevoked" (list 1 i) nil)))
+                        (not (nth 11 z)) (not (c3bt-events "ServerResponseSent" i ev))
+                        (not (c3bt-events "ResponseAcceptedAndConsumed" i ev))))))))))
+
+; Finite proof export only. Zero denotes an absent reply, value or run.
+(defun c3bt-class (r)
+  (case (c3bt-kind r) (:success 1) (:error 2) (t 0)))
+(defun c3bt-numbers (s rows)
+  (let* ((r (nth (1- (c3p-target s)) rows)) (o (cadddr (nth 11 r)))
+         (z (car (last rows))) (q (caddr z)) (post (nth 6 z))
+         (er (j-erasure (j-at q (nth 5 z)) (j-at q post))))
+    (list (cadr r) (case (car o) (:1fa 1) (:2fa 2) (t 0))
+          (nfix (caddr (cadr o))) (c3bt-class r) (c3p-byte (cadr (caddr o)))
+          (cadr z) (case (nth 7 z) (:public 1) (:private 2) (:open 4) (:revoke 7) (t 0))
+          (c3bt-class z) (nfix (caddr (cadr er))) (nfix (nth 4 (j-old q post))))))
+
+(defun c3bt-pair (s)
+  (let* ((l (wb-case (assoc-equal (caar s) *wb-cases*)))
+         (r (wb-case (assoc-equal (cadar s) *wb-cases*)))
+         (a (c3bt-numbers s l)) (b (c3bt-numbers s r)))
+    (and (c3p-check s) (c3bt-replies s l r)
+         (c3bt-terminal s l) (c3bt-terminal s r)
+         (equal (last l) (last r))
+         (equal (wb-events (last l) 1) (wb-events (last r) 1))
+         (equal (wb-states l nil) (wb-states r nil))
+         (nat-listp a) (nat-listp b)
+         (equal (update-nth 4 0 a) (update-nth 4 0 b)))))
+
+(defun c3bt-all (ss)
+  (if (atom ss) t
+    (and (c3bt-pair (car ss)) (c3bt-all (cdr ss)))))
+
+(defthm c3bt-all-pairs
+  (and (equal (len *c3p-schedules*) 14)
+       (equal (strip-cars *c3p-schedules*) *wb-pairs*)
+       (c3bt-all *c3p-schedules*))
+  :rule-classes nil)
+
+(defthm c3bt-controls
+  (let* ((s (nth 8 *c3p-schedules*)) (d (nth 12 *c3p-schedules*))
+         (v (nth 13 *c3p-schedules*))
+         (l (wb-case (assoc-equal (caar s) *wb-cases*)))
+         (r (wb-case (assoc-equal (cadar s) *wb-cases*)))
+         (ds (wb-case (assoc-equal (caar d) *wb-cases*)))
+         (vs (wb-case (assoc-equal (caar v) *wb-cases*))))
+    (and (eq (c3bt-kind (car l)) :error) (c3bt-replies s l r)
+         (not (c3bt-replies s l l))
+         (not (c3bt-response (update-nth 3 :success s) l))
+         (not (c3bt-response s (cons (update-nth 11 nil (car l)) (cdr l))))
+         (not (c3bt-terminal d vs)) (not (c3bt-terminal v ds))
+         (not (c3bt-terminal d (take 4 ds)))
+         (not (c3bt-terminal v (take 3 vs)))))
+  :rule-classes nil)

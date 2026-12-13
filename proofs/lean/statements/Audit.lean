@@ -383,3 +383,9 @@ import Statements
 
 #print axioms Statements.W510e.fixtureOrder
 #print axioms Statements.W510e.localAnteOfOrder
+
+#print axioms Statements.W510c3b.aliasDenied
+#print axioms Statements.W510c3b.directDenied
+#print axioms Statements.W510c3b.projectedCuts
+#print axioms Statements.W510c3b.protectedQuery
+#print axioms Statements.W510c3b.scopedQueries

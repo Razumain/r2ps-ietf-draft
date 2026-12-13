@@ -330,3 +330,10 @@ Search before new proofs on `1e20007` for policy variants, decision logs and sta
 - Revisited the local W8.1 VCVio audit, W1.1 and W3.1 reuse notes and their OPAQUE and WebAuthn model references. None provides the project-specific receiver role ledger or the continuous pending-store projection.
 - Inspected DyLean TraceRuntime and Trace, and LeanDY SimpleAuth.TraceOperations. The local Privacy.P4Client projection already preserves receipt ownership and eligibility for exactly these types. Reused it with Flight.certify.
 - Searched Kestrel alists-light and Community Books for table and replay lemmas. Reused the certified CX operations, Package B lookup functions and stage checks instead of importing a second cache. Used cp-history and cp-qualified with a proved single-pass fold of the Phase 4 P schedule.
+
+## 2026-12-13 · W5.10c C3b paired tests
+
+- Searched VCVio, LeanDY and DyLean sources for paired worlds, admissible queries, allowed disclosures, direct returns and left/right tests. The VCVio relational program logic and DyLean Merkle tree example do not encode the WSCA observer or this service contract. No suitable LeanDY match surfaced.
+- Searched Kestrel and Community Books projects for the same terms. The left/right matches in ATC and Leo describe syntax and evaluation. Use ACL2 list equality, finite plans and the existing certified producer results.
+- Checked the [W1.1 survey](report/reuse/W1.1-reuse.md) and [symbolic inventory](report/reuse/W3.1-dsym-reuse.md). The PAKE and WebAuthn results do not give a two-choice service authorization or physical error encoding. Keep those assumptions explicit.
+- Reuse C3's full WB executions, annotated test bindings, CX interpretation and provisioning, the W5.10a policy sequence, Phase 4 P projection and displacement results, and Lean Privacy.trialOK, scheduled, selected and view. Compare the projected frames separately from raw ciphertext observations.
