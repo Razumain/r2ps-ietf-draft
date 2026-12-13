@@ -572,9 +572,92 @@ The choice of scenarios follows [W1.1 reuse report](report/reuse/W1.1-reuse.md) 
 
 **Pending.** Peter’s sub-task reviews, final consistency review against the agreed vocabulary, the approved threat-model hash and handover remain outstanding. Gaps 1, 3, 4–7, 8a, 8b and 9–14 retain their dispositions. Gap 2 is addressed as the A1 interface assumption. No gap is closed by this draft.
 
+## Events — W1.3 draft for Peter’s review
+
+### Trace and types
+
+Each occurrence has `at:Index`, `id:Occurrence` and exactly one payload below. `id` is globally unique within a trace. A transition emits a finite set at one index. Its pre-state precedes all its observations and its post-state includes the whole commit. Internal decisions in a commit may reference other observations in that commit, without creating an intermediate externally visible state. Equality of occurrence IDs, wire bytes, nonces and sessions are four different relations. W1.4 notation such as `ClientSend(i,q)` projects the occurrence at index `i`. Fields in a theorem can be suppressed only by projection or explicit existential quantification.
+
+Use the distinct sorts in §Common domains and quantifiers. `?T` means an option with explicit absence. `[T]` is a finite list, `Set(T)` a finite set. Every field typed `Occurrence` references a specific local observation. Each remaining capitalized name is a distinct, equality-comparable sort unless a record or enumeration is given. Use opaque identifiers for participants, registrations, records, policies, authorizations, reservations, epochs, intervals, entries, grants, challenges, transcripts, terms and key references. Only counters and sizes use `Nat`. No scalar coercion across identifier sorts.
+
+| Record | Fields in order |
+| --- | --- |
+| `Peer` | `ctx:Ctx, client:Client, server:Server, reg:Registration`. Record the locally resolved registration, including the registration lifetime. |
+| `Subject` | `peer:Peer, slot:Slot, generation:Generation`. Slot agrees with the context and client of the peer. |
+| `Binding` | `subject:Subject, run:Run, task:Task, purpose:Purpose, started:Time, expires:Time, transcript:Transcript, key:KeyRef`. Mechanism follows from the slot. |
+| `Request` | `peer:Peer, csk:KeyRef, session:?Session, mode:Mode, type:TypeId, nonce:Nonce, data:Bytes, headerHash:Bytes, signingInput:Bytes, iat:Time`. The G1 tuple projects a present session and flattens the peer. Derive `iat` from the signed bytes. |
+| `Response` | `peer:Peer, ssk:KeyRef, session:?Session, mode:Mode, nonce:Nonce, class:ResponseClass, data:Bytes, signingInput:Bytes, iat:Time`. Classes are service success and authenticated service error. Local request type is not an extra signed response field. |
+| `Pending` | `entry:Entry, sent:Occurrence, peer:Peer, mode:Mode, session:?Session, nonce:Nonce, type:TypeId, expires:?Time`. Entry is a one-use local identity. |
+| `Suite` | `role:KeyRole, alg:Algorithm, keyType:KeyType, curve:?Curve, enc:?Algorithm, derivation:?Profile`. Fields inapplicable to the role are absent. |
+| `Charge` | `subject:Subject, interval:Interval, run:Run, source:Source, key:KeyRef, reservation:Reservation, epoch:?Epoch, expires:Time`. Sources include login, registration and update. Epoch belongs to a witness, not the general bound. |
+| `Count` | `interval:Interval, charged:Nat, h:Nat`. Read the bound from the fixed policy. |
+| `Target` | `ctx:Ctx, client:?Client, registration:?Registration, role:Role, slot:?Slot, generation:?Generation, object:ObjectRef`. Use the actual alias set from configuration when interpreting capability events. |
+
+**Receive boundary.** A delivery supplies only the receiver, local route and actual bytes. It has no authenticated sender, sender occurrence ID, trusted mode, solution to a lookup or pending entry supplied by the network. The route is a lookup hint. Derive the local interpretation independently. Link an emission to a receipt in the proof, never by copying an origin annotation onto the receipt. The authenticated request and response records, recovered inputs and secret terms are private observations of the model. Only the wire and the outputs admitted by §Attacker and G3 enter the observer’s view.
+
+### Transport, verification and dispatch
+
+| Payload signature | Observation |
+| --- | --- |
+| `ConfigBound(endpoint:Endpoint, peer:Peer, version:Version, keys:Set(KeyRef), modes:ModeMap, suites:Set(Suite))` | Installed configuration. `ModeMap` is the partial service map in G2. Resolve a role against the version in force. |
+| `TrustChecked(endpoint:Endpoint, contract:Contract, target:Target, evidence:Evidence, ok:Bool)` | Actual A3 input check. |
+| `ClientSend(q:Request, header:Bytes, wire:Bytes)` | Client emission. Header is the encoded outer protected-header segment. |
+| `RequestReceived(server:Server, route:Route, wire:Bytes)` | Server receipt, including malformed messages. This occurrence is `r` in G2. |
+| `ServerResponseSent(request:Occurrence, a:Response, header:Bytes, wire:Bytes)` | Server emission. Request references the local request receipt. |
+| `ResponseReceived(client:Client, route:Route, wire:Bytes)` | Distinct client receipt. A transport error alone never creates a protected response record. |
+| `EnvelopeChecked(rx:Occurrence, version:Version, peer:?Peer, mode:?Mode, session:?Session, header:Bytes, ok:Bool)` | Local envelope validation. Use empty header bytes when parsing produced none. Direction follows the receipt. |
+| `SigVerified(rx:Occurrence, peer:Peer, role:KeyRole, key:KeyRef, signingInput:Bytes, ok:Bool)` | Actual verification result. A false result records an attempted check only. |
+| `SuiteChecked(rx:Occurrence, version:Version, role:KeyRole, actual:Suite, required:Suite, ok:Bool)` | One check per applicable role and received key. Missing or malformed inputs require rejection. |
+| `ModeChecked(rx:Occurrence, ctx:Ctx, version:Version, type:TypeId, allowed:?Set(Mode), actual:Mode, ok:Bool)` | Independent configured lookup and actual mode. |
+| `ReplayRecorded(rx:Occurrence, ctx:Ctx, client:Client, nonce:Nonce, iat:Time, now:Time)` | Successful atomic A2 insertion only. |
+| `ServiceAccepted(rx:Occurrence, q:Request, task:?Task, now:Time)`, `Dispatch(rx:Occurrence, ctx:Ctx, handler:HandlerId)` | Local acceptance and actual dispatch. Record these independently. |
+| `Rejected(rx:Occurrence, stage:Stage, reason:Reason)` | Terminal rejection of that receipt. The reason is internal unless disclosed. |
+| `Effect(accept:Occurrence, operation:Operation, effect:EffectId)` | Optional external effect under the extra A2 commit contract only. |
+| `PendingCreated(p:Pending)`, `ResponseAcceptedAndConsumed(rx:Occurrence, entry:Entry, a:Response, now:Time)` | Record client pending state at send, then response acceptance with its local atomic consumption. |
+
+### Authentication, accounting and change
+
+| Payload signature | Observation |
+| --- | --- |
+| `RunOpened(subject:Subject, run:Run, purpose:Purpose, task:Task, expires:Time)`, `FactorCompleted(subject:Subject, run:Run, task:Task, transcript:Transcript)` | Distinguish an open authentication run from successful server verification. |
+| `SessionCreated(session:Session, binding:Binding)`, `SessionEnded(session:Session, reason:Reason, now:Time)` | Creation and terminal invalidation. An admission refusal creates no session. |
+| `PolicyApplied(peer:Peer, action:Action, source:Occurrence, accepted:Bool, affected:Set(Session))` | Decision and affected sessions. For PI-O3 group the new session and all displaced endings at one index. |
+| `AttemptReserved(charge:Charge, before:Count, after:Count)`, `EvaluationReleased(charge:Charge, output:Term)` | One charge identity and its associated release. Project every chargeable source. An explicitly independent evaluation uses `IndependentEvaluation(slot:Slot, run:Run, key:KeyRef, source:Source)` and requires a separate independence premise. |
+| `KE3Checked(subject:Subject, run:Run, ok:Bool)`, `AttemptSettled(charge:Charge, outcome:Outcome, before:Count, after:Count)` | Terminal outcomes are success, failure, cancellation or expiry. Settlement alone cannot count as a second charge. |
+| `BudgetReopened(subject:Subject, cause:Reason, before:Count, after:Count)` | Applied increase in permitted budget within an interval. Optional unlock events reference this same commit. |
+| `ChallengeIssued(subject:Subject, run:Run, challenge:Challenge, token:Token, expires:Time)`, `ChallengeInvalidated(challenge:Challenge, reason:Reason)` | PI-F1 applies to authentication challenges. Enrollment ceremonies have a separately tagged purpose. |
+| `LocalUV(device:Device, method:Method, window:Window, attempt:Attempt, outcome:Outcome)`, `TokenAuthorized(device:Device, token:Token, scope:Scope, expires:Time)` | Authenticator-local events. Include a token only for profiles using that authority. |
+| `AssertionIssued(subject:Subject, challenge:Challenge, credential:KeyRef, input:Bytes, up:Bool, uv:Bool)`, `AssertionAccepted(rx:Occurrence, subject:Subject, run:Run, challenge:Challenge, credential:KeyRef, origin:Origin, rp:RpId, up:Bool, uv:Bool)` | Distinct authenticator output and server acceptance. Successful acceptance consumes the matching challenge under PI-F1. |
+| `OobAuthorized(slot:Slot, principal:Principal, reg:Registration, operation:ChangeKind, grant:Grant, expires:Time)` | External authorization with actual bindings. The full form is available only under A3b. |
+| `ChangeStarted(peer:Peer, slot:Slot, run:Run, operation:ChangeKind, expected:?Generation, authority:?Authority)` | Operation is first enrolment, update or recovery. Authority may arrive at finalization. |
+| `GenerationChange(peer:Peer, slot:Slot, run:Run, operation:ChangeKind, old:?Generation, new:Generation, record:RecordId, authority:Authority)` | One installation commit. `Authority` is a tagged grant or update session. Establish consumption and invalidation from the state transition. |
+
+**Optional projections.** Only enable the following events when the feature exists. They add no threshold or lock requirement to a core theorem. A permanent-block recovery branch requires a blocking feature. A generic blocked predecessor may instead be an authenticated initial state. The projection for blocking is a proposed witness interface, not a new numbered PI obligation.
+
+| Layer | Signature and consumer |
+| --- | --- |
+| PI-O1 where temporary locks and unlocks exist | `Lock(subject:Subject, lock:LockId, until:?Time)`, `AdminUnlock(subject:Subject, lock:LockId, authorization:Authorization)`, `LockExpired(subject:Subject, lock:LockId, now:Time)`. G5 and G7 project these. For OPAQUE count a successful lift once via `BudgetReopened`. |
+| Optional permanent-block policy | `Block(subject:Subject, reason:Reason)`. Optional G5 witness and G7 recovery only. PI-O1 prevents an unlock from lifting it. |
+| PI-O2 | `ClientRevoked(peer:Peer, authorization:Authorization)`. G1, G3, G7 and G8 project it only in this branch. |
+| PI-O3 | `PolicyApplied` with admission action and `SessionEnded` with displacement reason. Only the G1, G3, G7 and G8 branches using PI-O3 project the reason. |
+
+### Exposure, erasure and observations
+
+Use the following typed spellings for the event families in §Corruption. A time-limited permission has `valid:IntervalOfTime`, distinct from a budget interval. Snapshot and exposure contents are finite sets of named terms or capabilities. A scope names the permitted interface, key and operation domain. Exposure of a term is different from receiving a reference to it.
+
+| Payload signatures | Consumer |
+| --- | --- |
+| `ExtractDevice(target:Target, key:KeyRef)`, `SignAccess(target:Target, key:KeyRef, scope:Scope, valid:IntervalOfTime)` | G1, G3, G5–G7 according to key role. |
+| `UVOp(target:Target, device:Device, scope:Scope, result:Outcome)`, `DepwdOp(target:Target, key:KeyRef, inputRef:TermRef, result:ResultClass)` | G1, G3, G5, G6. Distinguish an allowed call, a failed call and an available result. |
+| `LeakFactor(target:Target, kind:FactorKind)`, `DBLeak(ctx:Ctx, snapshot:Set(Term))`, `ServerControl(ctx:Ctx, scope:Scope)` | G3, G5–G7 and honest-prefix premises of G1–G2, G4, G8 and G9. |
+| `RevealSession(session:Session, endpoint:Endpoint, exposed:Set(Term))`, `OobCompromise(target:Target, power:Scope)`, `AdminCompromise(target:Target, role:Role, scope:Scope)` | G3 and relevant G1, G4–G7 premises. |
+| `ClientControl(target:Target, scope:Scope)`, `TrustLoss(ctx:Ctx, component:Contract, scope:Scope)` | §Timing cutoffs for each dependent goal. |
+| `Erase(endpoint:Endpoint, object:ObjectRef, material:MaterialClass, key:?KeyRef)` | G3, G5 and G6. Identify the affected envelope, run or session and material separately at both endpoints. |
+| `TestSelected(test:TestId, peer:Peer, direction:Direction, mode:Mode, session:?Session, left:Bytes, right:Bytes, observer:Observer, schedule:Schedule)`, `Observation(observer:Observer, source:Occurrence, value:Term)` | G3p experiment annotations. Keep the bit and hidden choice private. G3s uses only the observation projection. |
+
 ## Goals — W1.4 draft for Peter’s review
 
-**Provisional G1–G3 only.** These are targets for the W3.2 and W3.3 comparison. No theorem, protocol amendment or W1.9 approval is asserted. W1.3 owns the final event signatures. Here `j` names a commit position and each occurrence at that position has a separate identity, even where suppressed in notation. W1.5 owns complete traceability. The draft reference is `draft-santesson-r2ps.md` at `fc13cd4`. W1.1 reuse report §§1–5 and its adoption summary supply statement patterns. The variant below records the extra checks required by each branch.
+**Provisional G1–G3 only.** These are targets for the W3.2 and W3.3 comparison. No theorem, protocol amendment or W1.9 approval is asserted. The provisional W1.3 signatures appear in §Events. Here `j` names a commit position and each occurrence at that position has a separate identity, even where suppressed in notation. W1.5 owns complete traceability. The draft reference is `draft-santesson-r2ps.md` at `fc13cd4`. W1.1 reuse report §§1–5 and its adoption summary supply statement patterns. The variant below records the extra checks required by each branch.
 
 ### Common domains and quantifiers
 
