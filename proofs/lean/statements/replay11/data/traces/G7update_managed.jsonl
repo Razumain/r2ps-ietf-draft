@@ -1,0 +1,3 @@
+{"schema":"r2ps-trace-1.1","layer":"L1","case":"G7update/managed"}
+{"view":0,"internal":{"at":1,"id":1,"event":"ChangeStarted","actor":"server","ctx":"c0","outcome":"ok","reason":null,"fields":{"peer":1,"slot":1,"run":1,"operation":"UPDATE","expected":1,"authority":1},"facts":{"generation":1,"blocked":false,"mode":"2fa","task":true,"now":100,"expires":105,"offer":true}}}
+{"view":0,"internal":{"at":2,"id":2,"event":"GenerationChange","actor":"server","ctx":"c0","outcome":"ok","reason":null,"fields":{"peer":1,"slot":1,"run":1,"operation":"UPDATE","old":1,"new":2,"record":1,"authority":1},"facts":{"generation":2,"notice":true,"write":true,"authorized":true,"consumed":1,"sameRecord":false,"sameBudget":true,"otherStable":true,"offer":false}}}
