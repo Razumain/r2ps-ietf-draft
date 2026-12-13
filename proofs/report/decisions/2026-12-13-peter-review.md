@@ -208,3 +208,16 @@ Peter answered "ok agree on the fix, the scope and the computational extension f
 | Documentation | The reproduction commands in `W1.9-REVIEW.md` now use the approved blob `f4ac9c2`. The earlier blob `33155bb` and its G5 digest are kept as history. |
 
 Work is local on the 9950, on side branches. Merges into `formal-proof` still need Peter's direct confirmation.
+
+## Symbolic proof work plan (Peter, directly in Claude's session, 13 December 2026)
+
+Peter said "Approve plan" for the symbolic proof plan, then: "use @gemini-helper as independent reviewer through agent relay".
+
+| Package | Owner | Scope |
+|---|---|---|
+| A | codex-helper-1 | G5o (ACL2 correspondence of derived intervals, J, disclosure classes, uncharged cutoff, other slots and resets) and G7 (whole-record preservation, block and recovery, per-run identifiers) |
+| B | codex-sec-will-be | G2, G9, G8 and G1 symbolic proofs, plus the open items from W1.9 fix (3) |
+| C | codex-p-verify-work | Symbolic G3s and G3f, G4, G6a |
+| Review | gemini-helper | Independent review of W1.9 fix (3) and of each package. Claude also reviews all of them. |
+
+All packages start from `integrate/w19fix` `382b7e1`, the three W1.9 fixes trial-merged. Work is local on the 9950, on side branches. Merges into `formal-proof` need Peter's direct confirmation. Computational claims, deployment choices and the W2.6 freeze stay out of scope. The briefs are in the review folder under `symbolic/`.
