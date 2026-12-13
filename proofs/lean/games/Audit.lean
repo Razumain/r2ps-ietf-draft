@@ -22,3 +22,14 @@ import Games
 #print axioms R2PS.GapCDH.ddh_answer
 #print axioms R2PS.GapCDH.without_ddh
 #print axioms R2PS.GapCDH.guess_success
+
+#print axioms R2PS.APAKE.honest_key
+#print axioms R2PS.APAKE.wrong_password
+#print axioms R2PS.APAKE.db_cutoff
+#print axioms R2PS.APAKE.idle
+#print axioms R2PS.APAKE.known_password
+#print axioms R2PS.APAKE.login_charge
+#print axioms R2PS.APAKE.registration_charge
+#print axioms R2PS.APAKE.registration_hit
+#print axioms R2PS.APAKE.separated
+#print axioms R2PS.APAKE.shared

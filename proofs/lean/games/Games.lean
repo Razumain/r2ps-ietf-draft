@@ -6,3 +6,4 @@ module
 
 public import Games.AEAD
 public import Games.GapCDH
+public import Games.APAKE

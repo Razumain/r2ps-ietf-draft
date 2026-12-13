@@ -15,4 +15,14 @@
 'R2PS.GapCDH.ddh_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'R2PS.GapCDH.without_ddh' depends on axioms: [propext, Classical.choice, Quot.sound]
 'R2PS.GapCDH.guess_success' depends on axioms: [propext, Classical.choice, Quot.sound]
-PASS: 17 theorems, all within the axiom allowlist
+'R2PS.APAKE.honest_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R2PS.APAKE.wrong_password' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R2PS.APAKE.db_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R2PS.APAKE.idle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R2PS.APAKE.known_password' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R2PS.APAKE.login_charge' depends on axioms: [propext]
+'R2PS.APAKE.registration_charge' depends on axioms: [propext]
+'R2PS.APAKE.registration_hit' depends on axioms: [propext]
+'R2PS.APAKE.separated' depends on axioms: [propext]
+'R2PS.APAKE.shared' depends on axioms: [propext, Quot.sound]
+PASS: 27 theorems, all within the axiom allowlist
