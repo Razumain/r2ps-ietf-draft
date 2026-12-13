@@ -1,0 +1,96 @@
+package=W4.3
+commit=fc6ba3576cca4a471359910db620627adffb9f69
+worktree=/home/peter/r2ps-wt-w3.2
+stage=/home/peter/receipts/w43-dev/final.tbM2Fz4w/stage
+acl2_system_books=/home/peter/receipts/night2-dev/books (bc6f4f49e81a0711214a8d91f0d06e0e084d2204)
+command=ACL2=/home/peter/receipts/w43-dev/final.tbM2Fz4w/measure ACL2_SYSTEM_BOOKS=/home/peter/receipts/night2-dev/books /home/peter/.local/bin/capped 8 /home/peter/receipts/night2-dev/books/build/cert.pl -j 4 -o /home/peter/receipts/w43-dev/final.tbM2Fz4w/Makefile proofs/acl2/model/ctx-*.lisp
+mode=Fresh stage from unmodified source files, exact Git blob check. Parallel detached tmux. Wrapper times each ACL2 8.7 job under timeout -k 1s 59s. Exit 43 denotes success.
+result=PASS
+book_count=13
+new_books=7
+project_dependencies=6
+first_measured_job_utc=2026-12-13T01:03:00.129776708Z
+last_measured_job_utc=2026-12-13T01:03:03.104471137Z
+wall_span_s=2.975
+sum_of_per_book_cert_pl_wall_s=3.214
+max_single_job_peak_kib=463564
+cert_pl_log=/home/peter/receipts/w43-dev/final.tbM2Fz4w/log
+joint_load=/home/peter/receipts/w43-dev/final.tbM2Fz4w/joint.log status=PASS job_wall=0.31 rss_kib=409940 rc=0
+
+book=proofs/acl2/attachments/pkg4/kdf/concat-kdf.lisp status=PASS cert_pl_wall_s=0.189 process_wall_s=0.17 peak_rss_kib=325720 start=2026-12-13T01:03:00.841284804Z finish=2026-12-13T01:03:01.023174110Z
+process_record=/home/peter/receipts/w43-dev/final.tbM2Fz4w/job-1797123780839785984-445212.time
+acl2_log=/home/peter/receipts/w43-dev/final.tbM2Fz4w/job-1797123780839785984-445212.raw
+source_sha256=cbff464e20a5f445a7dbe3d3a1dbc92690d6e1a952132da330bf8348b266d684
+cert_sha256=ddc398ae06f9d35d957f08fb5bafbe64b013dae306235c8290839d8f929a7642
+
+book=proofs/acl2/model/ctx-address.lisp status=PASS cert_pl_wall_s=0.349 process_wall_s=0.33 peak_rss_kib=429196 start=2026-12-13T01:03:01.249470785Z finish=2026-12-13T01:03:01.591186467Z
+process_record=/home/peter/receipts/w43-dev/final.tbM2Fz4w/job-1797123781248147183-445275.time
+acl2_log=/home/peter/receipts/w43-dev/final.tbM2Fz4w/job-1797123781248147183-445275.raw
+source_sha256=53d8b754e23c9d85ebc30b0af06fd71cad8eacec84defa5cf32a509f9c86f726
+cert_sha256=75d39d5c0a994ec6cfef66f383f765780b64973e92f2e29163de0296a7ae4247
+
+book=proofs/acl2/model/ctx-envelope.lisp status=PASS cert_pl_wall_s=0.347 process_wall_s=0.33 peak_rss_kib=428968 start=2026-12-13T01:03:01.612574491Z finish=2026-12-13T01:03:01.952627904Z
+process_record=/home/peter/receipts/w43-dev/final.tbM2Fz4w/job-1797123781611155600-445293.time
+acl2_log=/home/peter/receipts/w43-dev/final.tbM2Fz4w/job-1797123781611155600-445293.raw
+source_sha256=2344bbbf2bd75ea942146a228cab7eb449d628a4c12e1f0f75d05e429300da9f
+cert_sha256=6546318e5680edb9f2966a5ccbd95ebfdc9c44f190747c79e8b1570ad446aac6
+
+book=proofs/acl2/model/ctx-isolation.lisp status=PASS cert_pl_wall_s=0.347 process_wall_s=0.33 peak_rss_kib=427688 start=2026-12-13T01:03:02.391994497Z finish=2026-12-13T01:03:02.730885497Z
+process_record=/home/peter/receipts/w43-dev/final.tbM2Fz4w/job-1797123782390610505-445329.time
+acl2_log=/home/peter/receipts/w43-dev/final.tbM2Fz4w/job-1797123782390610505-445329.raw
+source_sha256=a5fd83425d8275c993502e1abdca83540a88870a3f9e1f9c87432e48ff6cef2d
+cert_sha256=9718e25ecf4cada2d939eb199c494b5ffe06ef68c980082a9053034b6b431632
+
+book=proofs/acl2/model/ctx-keys.lisp status=PASS cert_pl_wall_s=0.070 process_wall_s=0.06 peak_rss_kib=225796 start=2026-12-13T01:03:00.647798412Z finish=2026-12-13T01:03:00.710729742Z
+process_record=/home/peter/receipts/w43-dev/final.tbM2Fz4w/job-1797123780646446250-445161.time
+acl2_log=/home/peter/receipts/w43-dev/final.tbM2Fz4w/job-1797123780646446250-445161.raw
+source_sha256=d1f09668709ac92061a74dd8391663cbf3b2cbd364c8e1a773a44698ce4784a4
+cert_sha256=8f79ff9eeaf0086af7abf86f40184bc263ee4c849dd99c7130802e6b8e12a23a
+
+book=proofs/acl2/model/ctx-receiver.lisp status=PASS cert_pl_wall_s=0.405 process_wall_s=0.39 peak_rss_kib=463564 start=2026-12-13T01:03:01.973411252Z finish=2026-12-13T01:03:02.370241175Z
+process_record=/home/peter/receipts/w43-dev/final.tbM2Fz4w/job-1797123781971891362-445311.time
+acl2_log=/home/peter/receipts/w43-dev/final.tbM2Fz4w/job-1797123781971891362-445311.raw
+source_sha256=81887344311b75e70e4d487245e605e2d98a01b24e4a4469f17d8f1929c7d92f
+cert_sha256=e48d4c90f2d807867fcc19b0939c844b48a0a4431e989dcfdc638d0e153aace4
+
+book=proofs/acl2/model/ctx-state.lisp status=PASS cert_pl_wall_s=0.063 process_wall_s=0.05 peak_rss_kib=220024 start=2026-12-13T01:03:00.648411718Z finish=2026-12-13T01:03:00.703623977Z
+process_record=/home/peter/receipts/w43-dev/final.tbM2Fz4w/job-1797123780647091386-445164.time
+acl2_log=/home/peter/receipts/w43-dev/final.tbM2Fz4w/job-1797123780647091386-445164.raw
+source_sha256=d4a70f7e046e80cea5538ffb6330438ebe613bcf6fe323667b734a87442384c1
+cert_sha256=2e013650a220c86240d12b28fa283c5a61f22f07269eb2542463999fa684eec9
+
+book=proofs/acl2/model/ctx-witness.lisp status=PASS cert_pl_wall_s=0.353 process_wall_s=0.34 peak_rss_kib=438308 start=2026-12-13T01:03:02.755452891Z finish=2026-12-13T01:03:03.098895782Z
+process_record=/home/peter/receipts/w43-dev/final.tbM2Fz4w/job-1797123782753849061-445347.time
+acl2_log=/home/peter/receipts/w43-dev/final.tbM2Fz4w/job-1797123782753849061-445347.raw
+source_sha256=afba8f56eec8bde3fd11d47a803ae80452d835eeef95ab630dbb27984b92f976
+cert_sha256=caa91a33d1eac05062e62e4985c4589d27a9e8888fd66bfc6fc2ca98a51a906f
+
+book=proofs/acl2/wire/pkg2/base64.lisp status=PASS cert_pl_wall_s=0.266 process_wall_s=0.25 peak_rss_kib=360724 start=2026-12-13T01:03:00.647576613Z finish=2026-12-13T01:03:00.906747479Z
+process_record=/home/peter/receipts/w43-dev/final.tbM2Fz4w/job-1797123780646159472-445159.time
+acl2_log=/home/peter/receipts/w43-dev/final.tbM2Fz4w/job-1797123780646159472-445159.raw
+source_sha256=bbffd15328591d169deff8daafc8762a491c08e1fcdde49f7a16ddc1545be43b
+cert_sha256=e29b5dae2be26b5303d450d5d3b2907f73f80ce9cda3b165098399ccd53e37bc
+
+book=proofs/acl2/wire/pkg2/base64url.lisp status=PASS cert_pl_wall_s=0.291 process_wall_s=0.28 peak_rss_kib=383528 start=2026-12-13T01:03:00.927537847Z finish=2026-12-13T01:03:01.210810650Z
+process_record=/home/peter/receipts/w43-dev/final.tbM2Fz4w/job-1797123780926343855-445238.time
+acl2_log=/home/peter/receipts/w43-dev/final.tbM2Fz4w/job-1797123780926343855-445238.raw
+source_sha256=3e25f1d0d84443e283152fbb25294ee664e8dea4807735b3a68b862b18b8f24d
+cert_sha256=8a72cfa390d7daf4ece9262df47fe4ef4c939604da5cd30dc740317e349bc244
+
+book=proofs/acl2/wire/pkg2/lp-fields.lisp status=PASS cert_pl_wall_s=0.163 process_wall_s=0.15 peak_rss_kib=305548 start=2026-12-13T01:03:00.841794991Z finish=2026-12-13T01:03:00.996842677Z
+process_record=/home/peter/receipts/w43-dev/final.tbM2Fz4w/job-1797123780840266301-445213.time
+acl2_log=/home/peter/receipts/w43-dev/final.tbM2Fz4w/job-1797123780840266301-445213.raw
+source_sha256=6d9a101df2e1e175c231607f86c9abe9bf21d5ae9744a3e8d51c6a66f758aa01
+cert_sha256=7dfec5a4fa05be00921cc61f7c07cf4e6b8e1938b8ad5df57cf74926ede3e830
+
+book=proofs/acl2/wire/pkg2/lp.lisp status=PASS cert_pl_wall_s=0.180 process_wall_s=0.17 peak_rss_kib=308712 start=2026-12-13T01:03:00.647836261Z finish=2026-12-13T01:03:00.820067459Z
+process_record=/home/peter/receipts/w43-dev/final.tbM2Fz4w/job-1797123780646180452-445160.time
+acl2_log=/home/peter/receipts/w43-dev/final.tbM2Fz4w/job-1797123780646180452-445160.raw
+source_sha256=d038568e1f781dd85b5bcaaf7928d6c2f507dadecfccc6a7fffab0407ab876f4
+cert_sha256=94ff5b9d36fbce83d31f71f0ab41933ff3c949aad922804aad0699cc72644e67
+
+book=proofs/acl2/wire/pkg8/transcripts.lisp status=PASS cert_pl_wall_s=0.191 process_wall_s=0.18 peak_rss_kib=327788 start=2026-12-13T01:03:01.043793669Z finish=2026-12-13T01:03:01.228224959Z
+process_record=/home/peter/receipts/w43-dev/final.tbM2Fz4w/job-1797123781042487128-445256.time
+acl2_log=/home/peter/receipts/w43-dev/final.tbM2Fz4w/job-1797123781042487128-445256.raw
+source_sha256=67a9c6259e09277e1e47bd6bc69619ba2135455aaef8011cdc4da34330d74410
+cert_sha256=c88fcea6b950afc1f993c3334e3935efaad83b27b0912cf4ea9a2cb729cc2d34

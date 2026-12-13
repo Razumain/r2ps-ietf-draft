@@ -1,0 +1,340 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
+ACL2=/home/peter/receipts/mi-dev/final.iM7R3wqD/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "mi-frame.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "response/origin.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "fido/server.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "mi-public" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/model/mi-public
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "mi-frame" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/mi-frame.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "response/origin" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/response/origin.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "fido/server" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/fido/server.lisp"
+
+Summary
+Form:  ( DEFUN MI-FI-VIEW ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+MI-FI-VIEW
+
+Summary
+Form:  ( DEFUN MI-PUBLIC ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION MI-FI-VIEW))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+MI-PUBLIC
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM MI-FI-ENTRIES ...)
+Rules: ((:DEFINITION DS-CHECK)
+        (:DEFINITION DS-OP)
+        (:DEFINITION DY-FI-SIGNED)
+        (:DEFINITION DY-FI-TOKEN)
+        (:DEFINITION DY-HASH)
+        (:DEFINITION DY-OLD)
+        (:DEFINITION DY-OPAQUE)
+        (:DEFINITION DY-PUBLIC-LABEL)
+        (:DEFINITION DY-ROW)
+        (:DEFINITION DY-SEAL)
+        (:DEFINITION DY-SIGN)
+        (:DEFINITION MI-ENTRY)
+        (:DEFINITION MI-PROTECTED-KEY)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART DS-CHECK)
+        (:EXECUTABLE-COUNTERPART DY-OLD)
+        (:EXECUTABLE-COUNTERPART DY-UNIT)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART MI-FRAME)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE DY-DESTRUCTIBLE-TAG)
+        (:REWRITE MI-ONLY-PUBLISHED)
+        (:TYPE-PRESCRIPTION DS-CHECK)
+        (:TYPE-PRESCRIPTION DY-OLD))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1467
+MI-FI-ENTRIES
+Subgoal *1/5
+Subgoal *1/5'
+Subgoal *1/4
+Subgoal *1/4'
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM MI-FI-FRAME ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION EQ)
+        (:DEFINITION MI-FI-VIEW)
+        (:DEFINITION MI-FRAME)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MI-FRAME)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION MI-FI-VIEW)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE MI-FI-ENTRIES)
+        (:TYPE-PRESCRIPTION FI-AUTHENTICATED)
+        (:TYPE-PRESCRIPTION MI-FI-VIEW)
+        (:TYPE-PRESCRIPTION MI-FRAME))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  784
+MI-FI-FRAME
+Subgoal 2
+Subgoal 2.4
+Subgoal 2.3
+Subgoal 2.2
+Subgoal 2.1
+Subgoal 1
+Subgoal 1.2
+Subgoal 1.1
+
+Summary
+Form:  ( DEFTHM MI-RESPONSE-ENTRY ...)
+Rules: ((:DEFINITION DS-OP)
+        (:DEFINITION DY-OLD)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION MI-CEK)
+        (:DEFINITION MI-ENTRY)
+        (:DEFINITION MI-PROTECTED-KEY)
+        (:DEFINITION RA-CAK)
+        (:DEFINITION RA-INPUT)
+        (:DEFINITION RA-JWS)
+        (:DEFINITION RA-SEAL)
+        (:DEFINITION RA-SSK)
+        (:DEFINITION RA-WIRE)
+        (:DEFINITION RA-WRAP-KEY)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART DY-OLD)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART MI-FRAME)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE DY-DESTRUCTIBLE-TAG)
+        (:REWRITE MI-ONLY-PUBLISHED)
+        (:TYPE-PRESCRIPTION DY-OLD))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  7354
+MI-RESPONSE-ENTRY
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 6367)
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM MI-SENT-ENTRY ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION NOT)
+        (:DEFINITION RA-EMISSION)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION RA-STEP))
+Hint-events: ((:USE MI-RESPONSE-ENTRY)
+              (:USE RA-SERVER-STEP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  340
+MI-SENT-ENTRY
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2''
+Subgoal *1/2'''
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM MI-PUBLIC-FRAME ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION EQ)
+        (:DEFINITION MI-FRAME)
+        (:DEFINITION MI-PUBLIC)
+        (:DEFINITION NOT)
+        (:DEFINITION RA-VALID)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION MI-PUBLIC)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE MI-FI-FRAME)
+        (:TYPE-PRESCRIPTION MI-FRAME)
+        (:TYPE-PRESCRIPTION MI-PUBLIC))
+Hint-events: ((:USE MI-SENT-ENTRY))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1505
+MI-PUBLIC-FRAME
+Goal'
+
+Summary
+Form:  ( DEFTHM MI-PUBLIC-EXACT ...)
+Rules: NIL
+Hint-events: ((:USE MI-EXACT) (:USE MI-PUBLIC-FRAME))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+MI-PUBLIC-EXACT
+Goal'
+
+Summary
+Form:  ( DEFTHM MI-PUBLIC-PRESERVES ...)
+Rules: NIL
+Hint-events: ((:USE MI-NATIVE-SECRECY)
+              (:USE MI-NO-CEK)
+              (:USE MI-NO-JWS)
+              (:USE MI-PUBLIC-FRAME))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+MI-PUBLIC-PRESERVES
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "mi-public" ...)
+Rules: NIL
+Time:  0.05 seconds (prove: 0.01, print: 0.00, other: 0.04)
+Prover steps counted:  11450
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.05 seconds realtime, 0.05 seconds runtime
+; (29,189,232 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 8783 Dec 13 02:53 mi-public.cert

@@ -1,0 +1,658 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/compromise
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
+ACL2=/home/peter/receipts/mi-dev/final.iM7R3wqD/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "interface.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "separation" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/model/compromise/separation
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "interface" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/compromise/interface.lisp"
+Subgoal 9
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM CP-VIEW-READY ...)
+Rules: ((:DEFINITION CP-CHANNEL-AT)
+        (:DEFINITION CP-EFFECTIVE-AT)
+        (:DEFINITION CP-SCOPE)
+        (:DEFINITION CP-SNAPSHOT)
+        (:DEFINITION CP-TRAFFIC)
+        (:DEFINITION CP-VIEW)
+        (:DEFINITION DS-ALL-READY)
+        (:DEFINITION DS-CHECK)
+        (:DEFINITION DS-KEY)
+        (:DEFINITION DS-OP)
+        (:DEFINITION DS-READY)
+        (:DEFINITION SP-CAP)
+        (:DEFINITION SP-PUB)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION DS-ALL-READY)
+        (:TYPE-PRESCRIPTION DS-CHECK))
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Prover steps counted:  38176
+CP-VIEW-READY
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM CP-INITIAL-READY ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION CP-ALIAS)
+        (:DEFINITION CP-EFFECTIVE)
+        (:DEFINITION CP-EFFECTIVE-AT)
+        (:DEFINITION CP-INITIAL)
+        (:DEFINITION CP-KEY)
+        (:DEFINITION CP-RAW)
+        (:DEFINITION CP-SCOPE)
+        (:DEFINITION DS-ALL-READY)
+        (:DEFINITION DS-READY)
+        (:DEFINITION NOT)
+        (:DEFINITION SP-PUB)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION CP-INITIAL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION CP-INITIAL)
+        (:TYPE-PRESCRIPTION DS-ALL-READY))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  2211
+CP-INITIAL-READY
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM CP-FRAME-READY ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION CP-FRAME)
+        (:DEFINITION NOT)
+        (:INDUCTION CP-FRAME)
+        (:REWRITE CP-INITIAL-READY)
+        (:REWRITE CP-VIEW-READY)
+        (:REWRITE SP-READY-APPEND)
+        (:TYPE-PRESCRIPTION DS-ALL-READY))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  2228
+CP-FRAME-READY
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM CP-FRAME-DECISION ...)
+Rules: ((:DEFINITION IFF)
+        (:DEFINITION NOT)
+        (:REWRITE CP-FRAME-READY))
+Hint-events: ((:USE DS-IFF))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  90
+CP-FRAME-DECISION
+Goal'
+Subgoal 3
+Subgoal 3'
+Subgoal 2
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2''
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM CP-HIDDEN-INITIAL ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION CP-ALIAS)
+        (:DEFINITION CP-EFFECTIVE)
+        (:DEFINITION CP-EFFECTIVE-AT)
+        (:DEFINITION CP-INITIAL)
+        (:DEFINITION CP-KEY)
+        (:DEFINITION CP-RAW)
+        (:DEFINITION CP-SCOPE)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION SP-PUB)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION CP-INITIAL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION CP-INITIAL)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  2819
+CP-HIDDEN-INITIAL
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2.9
+Subgoal *1/2.8
+Subgoal *1/2.7
+Subgoal *1/2.6
+Subgoal *1/2.5
+Subgoal *1/2.4
+Subgoal *1/2.3
+Subgoal *1/2.2
+Subgoal *1/2.1
+Subgoal *1/1
+Subgoal *1/1'
+Subgoal *1/1''
+Subgoal *1/1'''
+Subgoal *1.1/2
+Subgoal *1.1/2'
+Subgoal *1.1/1
+Subgoal *1.1/1'
+
+Summary
+Form:  ( DEFTHM CP-RAW-HIDDEN ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION CP-CHANNEL-AT)
+        (:DEFINITION CP-EFFECTIVE)
+        (:DEFINITION CP-EFFECTIVE-AT)
+        (:DEFINITION CP-FRAME)
+        (:DEFINITION CP-INITIAL)
+        (:DEFINITION CP-RAW)
+        (:DEFINITION CP-SCOPE)
+        (:DEFINITION CP-SNAPSHOT)
+        (:DEFINITION CP-TRAFFIC)
+        (:DEFINITION CP-VIEW)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION SP-CAP)
+        (:DEFINITION SP-PUB)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION CP-FRAME)
+        (:INDUCTION CP-INITIAL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE SP-MEMBER-APPEND)
+        (:TYPE-PRESCRIPTION CP-INITIAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  8360
+CP-RAW-HIDDEN
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM CP-NO-RAW ...)
+Rules: ((:DEFINITION CP-RAW)
+        (:DEFINITION DS-CHECK)
+        (:DEFINITION DS-OP)
+        (:DEFINITION IFF)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:REWRITE CAR-CONS)
+        (:TYPE-PRESCRIPTION DS-DERIVES))
+Hint-events: ((:USE CP-FRAME-DECISION)
+              (:USE CP-RAW-HIDDEN))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  396
+CP-NO-RAW
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM CP-PRIOR-MEMBER ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION CP-ALIAS)
+        (:DEFINITION CP-EFFECTIVE)
+        (:DEFINITION CP-EFFECTIVE-AT)
+        (:DEFINITION CP-INITIAL)
+        (:DEFINITION CP-KEY)
+        (:DEFINITION CP-RAW)
+        (:DEFINITION CP-SCOPE)
+        (:DEFINITION IFF)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION SP-PUB)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION CP-INITIAL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE CONS-EQUAL)
+        (:TYPE-PRESCRIPTION CP-INITIAL)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1953
+CP-PRIOR-MEMBER
+Goal'
+Subgoal 3
+Subgoal 3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM CP-PRIOR-NOT-CEK ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION CP-ALIAS)
+        (:DEFINITION CP-CHANNEL)
+        (:DEFINITION CP-CHANNEL-AT)
+        (:DEFINITION CP-EFFECTIVE)
+        (:DEFINITION CP-EFFECTIVE-AT)
+        (:DEFINITION CP-INITIAL)
+        (:DEFINITION CP-KEY)
+        (:DEFINITION CP-RAW)
+        (:DEFINITION CP-SCOPE)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION SP-PUB)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION CP-INITIAL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION CP-INITIAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  2247
+CP-PRIOR-NOT-CEK
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 5640)
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2.19
+Subgoal *1/2.18
+Subgoal *1/2.17
+Subgoal *1/2.16
+Subgoal *1/2.15
+Subgoal *1/2.14
+Subgoal *1/2.13
+Subgoal *1/2.12
+Subgoal *1/2.11
+Subgoal *1/2.10
+Subgoal *1/2.9
+Subgoal *1/2.8
+Subgoal *1/2.7
+Subgoal *1/2.6
+Subgoal *1/2.6'
+Subgoal *1/2.5
+Subgoal *1/2.4
+Subgoal *1/2.3
+Subgoal *1/2.3'
+Subgoal *1/2.2
+Subgoal *1/2.2'
+Subgoal *1/2.1
+Subgoal *1/2.1'
+Subgoal *1/1
+Subgoal *1/1'
+Subgoal *1/1.2
+Subgoal *1/1.2.3
+Subgoal *1/1.2.3'
+Subgoal *1/1.2.3''
+Subgoal *1/1.2.2
+Subgoal *1/1.2.2'
+Subgoal *1/1.2.2''
+Subgoal *1/1.2.1
+Subgoal *1/1.2.1'
+Subgoal *1/1.2.1''
+Subgoal *1/1.1
+Subgoal *1/1.1.3
+Subgoal *1/1.1.3'
+Subgoal *1/1.1.3''
+Subgoal *1/1.1.2
+Subgoal *1/1.1.2'
+Subgoal *1/1.1.2''
+Subgoal *1/1.1.1
+Subgoal *1/1.1.1'
+Subgoal *1/1.1.1''
+Subgoal *1.6/4
+Subgoal *1.6/4'
+Subgoal *1.6/3
+Subgoal *1.6/3'
+Subgoal *1.6/2
+Subgoal *1.6/2'
+Subgoal *1.6/1
+Subgoal *1.6/1'
+Subgoal *1.5/4
+Subgoal *1.5/4'
+Subgoal *1.5/3
+Subgoal *1.5/3'
+Subgoal *1.5/2
+Subgoal *1.5/2'
+Subgoal *1.5/1
+Subgoal *1.5/1'
+Subgoal *1.4/4
+Subgoal *1.4/4'
+Subgoal *1.4/3
+Subgoal *1.4/3'
+Subgoal *1.4/2
+Subgoal *1.4/2'
+Subgoal *1.4/1
+Subgoal *1.4/1'
+Subgoal *1.3/4
+Subgoal *1.3/4'
+Subgoal *1.3/3
+Subgoal *1.3/3'
+Subgoal *1.3/2
+Subgoal *1.3/2'
+Subgoal *1.3/1
+Subgoal *1.3/1'
+Subgoal *1.2/4
+Subgoal *1.2/4'
+Subgoal *1.2/3
+Subgoal *1.2/3'
+Subgoal *1.2/2
+Subgoal *1.2/2'
+Subgoal *1.2/1
+Subgoal *1.2/1'
+Subgoal *1.1/4
+Subgoal *1.1/4'
+Subgoal *1.1/3
+Subgoal *1.1/3'
+Subgoal *1.1/2
+Subgoal *1.1/2'
+Subgoal *1.1/1
+Subgoal *1.1/1'
+
+Summary
+Form:  ( DEFTHM CP-EFFECTIVE-SOURCE ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION CP-ALIAS)
+        (:DEFINITION CP-CALLS)
+        (:DEFINITION CP-CHANNEL-AT)
+        (:DEFINITION CP-EFFECTIVE)
+        (:DEFINITION CP-EFFECTIVE-AT)
+        (:DEFINITION CP-FRAME)
+        (:DEFINITION CP-INITIAL)
+        (:DEFINITION CP-KEY)
+        (:DEFINITION CP-RAW)
+        (:DEFINITION CP-SCOPE)
+        (:DEFINITION CP-SNAPSHOT)
+        (:DEFINITION CP-TRAFFIC)
+        (:DEFINITION CP-VIEW)
+        (:DEFINITION ENDP)
+        (:DEFINITION IFF)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:DEFINITION SP-CAP)
+        (:DEFINITION SP-PUB)
+        (:ELIM CAR-CDR-ELIM)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART SP-PUB)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION CP-FRAME)
+        (:INDUCTION CP-INITIAL)
+        (:INDUCTION MEMBER-EQUAL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE CONS-EQUAL)
+        (:REWRITE DEFAULT-CAR)
+        (:REWRITE DEFAULT-CDR)
+        (:REWRITE NTH-ADD1)
+        (:REWRITE SP-MEMBER-APPEND)
+        (:TYPE-PRESCRIPTION CP-CALLS)
+        (:TYPE-PRESCRIPTION CP-INITIAL)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL))
+Time:  0.03 seconds (prove: 0.03, print: 0.00, other: 0.00)
+Prover steps counted:  61255
+CP-EFFECTIVE-SOURCE
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2.19
+Subgoal *1/2.18
+Subgoal *1/2.17
+Subgoal *1/2.16
+Subgoal *1/2.15
+Subgoal *1/2.14
+Subgoal *1/2.13
+Subgoal *1/2.12
+Subgoal *1/2.11
+Subgoal *1/2.10
+Subgoal *1/2.9
+Subgoal *1/2.8
+Subgoal *1/2.7
+Subgoal *1/2.6
+Subgoal *1/2.6'
+Subgoal *1/2.5
+Subgoal *1/2.4
+Subgoal *1/2.3
+Subgoal *1/2.3'
+Subgoal *1/2.2
+Subgoal *1/2.2'
+Subgoal *1/2.1
+Subgoal *1/2.1'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM CP-CHANNEL-SOURCE ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION CP-ALIAS)
+        (:DEFINITION CP-CALLS)
+        (:DEFINITION CP-CHANNEL)
+        (:DEFINITION CP-CHANNEL-AT)
+        (:DEFINITION CP-EFFECTIVE-AT)
+        (:DEFINITION CP-FRAME)
+        (:DEFINITION CP-KEY)
+        (:DEFINITION CP-RAW)
+        (:DEFINITION CP-SCOPE)
+        (:DEFINITION CP-SNAPSHOT)
+        (:DEFINITION CP-TRAFFIC)
+        (:DEFINITION CP-VIEW)
+        (:DEFINITION IFF)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:DEFINITION SP-CAP)
+        (:DEFINITION SP-PUB)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION CP-FRAME)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE CONS-EQUAL)
+        (:REWRITE CP-PRIOR-NOT-CEK)
+        (:REWRITE DEFAULT-CAR)
+        (:REWRITE DEFAULT-CDR)
+        (:REWRITE SP-MEMBER-APPEND)
+        (:TYPE-PRESCRIPTION CP-CALLS)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL))
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Prover steps counted:  38602
+CP-CHANNEL-SOURCE
+Goal'
+
+Summary
+Form:  ( DEFTHM CP-CHECK-RAW ...)
+Rules: NIL
+Hint-events: ((:USE CP-FRAME-DECISION)
+              (:USE CP-NO-RAW))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+CP-CHECK-RAW
+Goal'
+
+Summary
+Form:  ( DEFTHM CP-KDF-SOURCE ...)
+Rules: ((:DEFINITION DS-CHECK)
+        (:DEFINITION DS-OP)
+        (:DEFINITION IFF)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE CP-CHECK-RAW)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  211
+CP-KDF-SOURCE
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM CP-GAP8B-EFFECTIVE ...)
+Rules: ((:DEFINITION CP-EFFECTIVE)
+        (:DEFINITION CP-EFFECTIVE-AT)
+        (:DEFINITION CP-SCOPE)
+        (:DEFINITION IFF)
+        (:DEFINITION NOT)
+        (:DEFINITION SP-PUB)
+        (:REWRITE CP-KDF-SOURCE)
+        (:TYPE-PRESCRIPTION DS-DERIVES)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL))
+Hint-events: ((:USE CP-EFFECTIVE-SOURCE)
+              (:USE CP-FRAME-DECISION))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  2108
+CP-GAP8B-EFFECTIVE
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM CP-GAP8B-CHANNEL ...)
+Rules: ((:DEFINITION CP-CHANNEL)
+        (:DEFINITION CP-CHANNEL-AT)
+        (:DEFINITION CP-SCOPE)
+        (:DEFINITION IFF)
+        (:DEFINITION NOT)
+        (:DEFINITION SP-PUB)
+        (:REWRITE CP-KDF-SOURCE)
+        (:TYPE-PRESCRIPTION DS-DERIVES)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL))
+Hint-events: ((:USE CP-CHANNEL-SOURCE)
+              (:USE CP-FRAME-DECISION))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1518
+CP-GAP8B-CHANNEL
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "separation" ...)
+Rules: NIL
+Time:  0.11 seconds (prove: 0.09, print: 0.00, other: 0.01)
+Prover steps counted:  162174
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.11 seconds realtime, 0.11 seconds runtime
+; (37,260,848 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 2909 Dec 13 02:52 separation.cert

@@ -1,0 +1,915 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/w32-dev/final.ktfetA79/stage/proofs/acl2/spike
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/night2-dev/books
+ACL2=/home/peter/receipts/w32-dev/final.ktfetA79/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "deduction" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/spike/deduction
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( DEFUN DS-OP ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+DS-OP
+
+Summary
+Form:  ( DEFUN DS-KEY ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+DS-KEY
+Subgoal 6
+Subgoal 6.6
+Subgoal 6.6.3
+Subgoal 6.6.2
+Subgoal 6.6.2'
+Subgoal 6.6.2''
+Subgoal 6.6.1
+Subgoal 6.6.1'
+Subgoal 6.6.1''
+Subgoal 6.5
+Subgoal 6.5.3
+Subgoal 6.5.2
+Subgoal 6.5.2'
+Subgoal 6.5.2''
+Subgoal 6.5.1
+Subgoal 6.5.1'
+Subgoal 6.5.1''
+Subgoal 6.4
+Subgoal 6.4.3
+Subgoal 6.4.2
+Subgoal 6.4.2'
+Subgoal 6.4.2''
+Subgoal 6.4.1
+Subgoal 6.4.1'
+Subgoal 6.4.1''
+Subgoal 6.3
+Subgoal 6.3.3
+Subgoal 6.3.2
+Subgoal 6.3.2'
+Subgoal 6.3.2''
+Subgoal 6.3.1
+Subgoal 6.3.1'
+Subgoal 6.3.1''
+Subgoal 6.2
+Subgoal 6.2.3
+Subgoal 6.2.2
+Subgoal 6.2.2'
+Subgoal 6.2.2''
+Subgoal 6.2.1
+Subgoal 6.2.1'
+Subgoal 6.2.1''
+Subgoal 6.1
+Subgoal 6.1.3
+Subgoal 6.1.2
+Subgoal 6.1.2'
+Subgoal 6.1.2''
+Subgoal 6.1.1
+Subgoal 6.1.1'
+Subgoal 6.1.1''
+Subgoal 5
+Subgoal 5.6
+Subgoal 5.6.4
+Subgoal 5.6.3
+Subgoal 5.6.3'
+Subgoal 5.6.3''
+Subgoal 5.6.2
+Subgoal 5.6.2'
+Subgoal 5.6.2''
+Subgoal 5.6.1
+Subgoal 5.6.1'
+Subgoal 5.6.1''
+Subgoal 5.5
+Subgoal 5.5.4
+Subgoal 5.5.3
+Subgoal 5.5.3'
+Subgoal 5.5.3''
+Subgoal 5.5.2
+Subgoal 5.5.2'
+Subgoal 5.5.2''
+Subgoal 5.5.1
+Subgoal 5.5.1'
+Subgoal 5.5.1''
+Subgoal 5.4
+Subgoal 5.4.4
+Subgoal 5.4.3
+Subgoal 5.4.3'
+Subgoal 5.4.3''
+Subgoal 5.4.2
+Subgoal 5.4.2'
+Subgoal 5.4.2''
+Subgoal 5.4.1
+Subgoal 5.4.1'
+Subgoal 5.4.1''
+Subgoal 5.3
+Subgoal 5.3.4
+Subgoal 5.3.3
+Subgoal 5.3.3'
+Subgoal 5.3.3''
+Subgoal 5.3.2
+Subgoal 5.3.2'
+Subgoal 5.3.2''
+Subgoal 5.3.1
+Subgoal 5.3.1'
+Subgoal 5.3.1''
+Subgoal 5.2
+Subgoal 5.2.4
+Subgoal 5.2.3
+Subgoal 5.2.3'
+Subgoal 5.2.3''
+Subgoal 5.2.2
+Subgoal 5.2.2'
+Subgoal 5.2.2''
+Subgoal 5.2.1
+Subgoal 5.2.1'
+Subgoal 5.2.1''
+Subgoal 5.1
+Subgoal 5.1.4
+Subgoal 5.1.3
+Subgoal 5.1.3'
+Subgoal 5.1.3''
+Subgoal 5.1.2
+Subgoal 5.1.2'
+Subgoal 5.1.2''
+Subgoal 5.1.1
+Subgoal 5.1.1'
+Subgoal 5.1.1''
+Subgoal 4
+Subgoal 4.2
+Subgoal 4.2.5
+Subgoal 4.2.4
+Subgoal 4.2.3
+Subgoal 4.2.3'
+Subgoal 4.2.3''
+Subgoal 4.2.2
+Subgoal 4.2.1
+Subgoal 4.2.1'
+Subgoal 4.2.1''
+Subgoal 4.1
+Subgoal 4.1.5
+Subgoal 4.1.4
+Subgoal 4.1.3
+Subgoal 4.1.3'
+Subgoal 4.1.3''
+Subgoal 4.1.2
+Subgoal 4.1.1
+Subgoal 4.1.1'
+Subgoal 4.1.1''
+Subgoal 3
+Subgoal 3.2
+Subgoal 3.2.5
+Subgoal 3.2.4
+Subgoal 3.2.3
+Subgoal 3.2.3'
+Subgoal 3.2.3''
+Subgoal 3.2.2
+Subgoal 3.2.1
+Subgoal 3.2.1'
+Subgoal 3.2.1''
+Subgoal 3.1
+Subgoal 3.1.5
+Subgoal 3.1.4
+Subgoal 3.1.3
+Subgoal 3.1.3'
+Subgoal 3.1.3''
+Subgoal 3.1.2
+Subgoal 3.1.1
+Subgoal 3.1.1'
+Subgoal 3.1.1''
+Subgoal 2
+Subgoal 2.2
+Subgoal 2.2.6
+Subgoal 2.2.5
+Subgoal 2.2.4
+Subgoal 2.2.4'
+Subgoal 2.2.4''
+Subgoal 2.2.3
+Subgoal 2.2.3'
+Subgoal 2.2.3''
+Subgoal 2.2.2
+Subgoal 2.2.1
+Subgoal 2.2.1'
+Subgoal 2.2.1''
+Subgoal 2.1
+Subgoal 2.1.6
+Subgoal 2.1.5
+Subgoal 2.1.4
+Subgoal 2.1.4'
+Subgoal 2.1.4''
+Subgoal 2.1.3
+Subgoal 2.1.3'
+Subgoal 2.1.3''
+Subgoal 2.1.2
+Subgoal 2.1.1
+Subgoal 2.1.1'
+Subgoal 2.1.1''
+Subgoal 1
+Subgoal 1'
+Subgoal 1.5
+Subgoal 1.4
+Subgoal 1.3
+Subgoal 1.3'
+Subgoal 1.3''
+Subgoal 1.2
+Subgoal 1.1
+Subgoal 1.1'
+Subgoal 1.1''
+
+Summary
+Form:  ( DEFUN DS-PROOF ...)
+Rules: ((:DEFINITION ACL2-COUNT)
+        (:DEFINITION DS-OP)
+        (:DEFINITION EQ)
+        (:DEFINITION EQL)
+        (:DEFINITION FIX)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION O-FINP)
+        (:DEFINITION O<)
+        (:DEFINITION SYNP)
+        (:ELIM CAR-CDR-ELIM)
+        (:EXECUTABLE-COUNTERPART ACL2-COUNT)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART SYMBOLP)
+        (:FAKE-RUNE-FOR-LINEAR NIL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE COMMUTATIVITY-2-OF-+)
+        (:REWRITE COMMUTATIVITY-OF-+)
+        (:REWRITE DEFAULT-CAR)
+        (:REWRITE DEFAULT-CDR)
+        (:REWRITE FOLD-CONSTS-IN-+)
+        (:REWRITE UNICITY-OF-0)
+        (:TYPE-PRESCRIPTION ACL2-COUNT))
+Time:  0.03 seconds (prove: 0.03, print: 0.00, other: 0.01)
+Prover steps counted:  42230
+DS-PROOF
+Subgoal 2
+Subgoal 2.6
+Subgoal 2.6.3
+Subgoal 2.6.2
+Subgoal 2.6.2'
+Subgoal 2.6.2''
+Subgoal 2.6.1
+Subgoal 2.6.1'
+Subgoal 2.6.1''
+Subgoal 2.5
+Subgoal 2.5.3
+Subgoal 2.5.2
+Subgoal 2.5.2'
+Subgoal 2.5.2''
+Subgoal 2.5.1
+Subgoal 2.5.1'
+Subgoal 2.5.1''
+Subgoal 2.4
+Subgoal 2.4.3
+Subgoal 2.4.2
+Subgoal 2.4.2'
+Subgoal 2.4.2''
+Subgoal 2.4.1
+Subgoal 2.4.1'
+Subgoal 2.4.1''
+Subgoal 2.3
+Subgoal 2.3.3
+Subgoal 2.3.2
+Subgoal 2.3.2'
+Subgoal 2.3.2''
+Subgoal 2.3.1
+Subgoal 2.3.1'
+Subgoal 2.3.1''
+Subgoal 2.2
+Subgoal 2.2.3
+Subgoal 2.2.2
+Subgoal 2.2.2'
+Subgoal 2.2.2''
+Subgoal 2.2.1
+Subgoal 2.2.1'
+Subgoal 2.2.1''
+Subgoal 2.1
+Subgoal 2.1.3
+Subgoal 2.1.2
+Subgoal 2.1.2'
+Subgoal 2.1.2''
+Subgoal 2.1.1
+Subgoal 2.1.1'
+Subgoal 2.1.1''
+Subgoal 1
+Subgoal 1.6
+Subgoal 1.6.4
+Subgoal 1.6.3
+Subgoal 1.6.3'
+Subgoal 1.6.3''
+Subgoal 1.6.2
+Subgoal 1.6.2'
+Subgoal 1.6.2''
+Subgoal 1.6.1
+Subgoal 1.6.1'
+Subgoal 1.6.1''
+Subgoal 1.5
+Subgoal 1.5.4
+Subgoal 1.5.3
+Subgoal 1.5.3'
+Subgoal 1.5.3''
+Subgoal 1.5.2
+Subgoal 1.5.2'
+Subgoal 1.5.2''
+Subgoal 1.5.1
+Subgoal 1.5.1'
+Subgoal 1.5.1''
+Subgoal 1.4
+Subgoal 1.4.4
+Subgoal 1.4.3
+Subgoal 1.4.3'
+Subgoal 1.4.3''
+Subgoal 1.4.2
+Subgoal 1.4.2'
+Subgoal 1.4.2''
+Subgoal 1.4.1
+Subgoal 1.4.1'
+Subgoal 1.4.1''
+Subgoal 1.3
+Subgoal 1.3.4
+Subgoal 1.3.3
+Subgoal 1.3.3'
+Subgoal 1.3.3''
+Subgoal 1.3.2
+Subgoal 1.3.2'
+Subgoal 1.3.2''
+Subgoal 1.3.1
+Subgoal 1.3.1'
+Subgoal 1.3.1''
+Subgoal 1.2
+Subgoal 1.2.4
+Subgoal 1.2.3
+Subgoal 1.2.3'
+Subgoal 1.2.3''
+Subgoal 1.2.2
+Subgoal 1.2.2'
+Subgoal 1.2.2''
+Subgoal 1.2.1
+Subgoal 1.2.1'
+Subgoal 1.2.1''
+Subgoal 1.1
+Subgoal 1.1.4
+Subgoal 1.1.3
+Subgoal 1.1.3'
+Subgoal 1.1.3''
+Subgoal 1.1.2
+Subgoal 1.1.2'
+Subgoal 1.1.2''
+Subgoal 1.1.1
+Subgoal 1.1.1'
+Subgoal 1.1.1''
+
+Summary
+Form:  ( DEFUN DS-CHECK ...)
+Rules: ((:DEFINITION ACL2-COUNT)
+        (:DEFINITION DS-OP)
+        (:DEFINITION EQ)
+        (:DEFINITION FIX)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION O-FINP)
+        (:DEFINITION O<)
+        (:DEFINITION SYNP)
+        (:ELIM CAR-CDR-ELIM)
+        (:EXECUTABLE-COUNTERPART ACL2-COUNT)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART SYMBOLP)
+        (:FAKE-RUNE-FOR-LINEAR NIL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE COMMUTATIVITY-2-OF-+)
+        (:REWRITE DEFAULT-CAR)
+        (:REWRITE DEFAULT-CDR)
+        (:REWRITE FOLD-CONSTS-IN-+)
+        (:REWRITE UNICITY-OF-0)
+        (:TYPE-PRESCRIPTION ACL2-COUNT))
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Prover steps counted:  24050
+DS-CHECK
+Subgoal 2
+Subgoal 2.6
+Subgoal 2.6.4
+Subgoal 2.6.3
+Subgoal 2.6.3'
+Subgoal 2.6.3''
+Subgoal 2.6.2
+Subgoal 2.6.2'
+Subgoal 2.6.2''
+Subgoal 2.6.1
+Subgoal 2.6.1'
+Subgoal 2.6.1''
+Subgoal 2.5
+Subgoal 2.5.4
+Subgoal 2.5.3
+Subgoal 2.5.3'
+Subgoal 2.5.3''
+Subgoal 2.5.2
+Subgoal 2.5.2'
+Subgoal 2.5.2''
+Subgoal 2.5.1
+Subgoal 2.5.1'
+Subgoal 2.5.1''
+Subgoal 2.4
+Subgoal 2.4.4
+Subgoal 2.4.3
+Subgoal 2.4.3'
+Subgoal 2.4.3''
+Subgoal 2.4.2
+Subgoal 2.4.2'
+Subgoal 2.4.2''
+Subgoal 2.4.1
+Subgoal 2.4.1'
+Subgoal 2.4.1''
+Subgoal 2.3
+Subgoal 2.3.4
+Subgoal 2.3.3
+Subgoal 2.3.3'
+Subgoal 2.3.3''
+Subgoal 2.3.2
+Subgoal 2.3.2'
+Subgoal 2.3.2''
+Subgoal 2.3.1
+Subgoal 2.3.1'
+Subgoal 2.3.1''
+Subgoal 2.2
+Subgoal 2.2.4
+Subgoal 2.2.3
+Subgoal 2.2.3'
+Subgoal 2.2.3''
+Subgoal 2.2.2
+Subgoal 2.2.2'
+Subgoal 2.2.2''
+Subgoal 2.2.1
+Subgoal 2.2.1'
+Subgoal 2.2.1''
+Subgoal 2.1
+Subgoal 2.1.4
+Subgoal 2.1.3
+Subgoal 2.1.3'
+Subgoal 2.1.3''
+Subgoal 2.1.2
+Subgoal 2.1.2'
+Subgoal 2.1.2''
+Subgoal 2.1.1
+Subgoal 2.1.1'
+Subgoal 2.1.1''
+Subgoal 1
+Subgoal 1.6
+Subgoal 1.6.3
+Subgoal 1.6.2
+Subgoal 1.6.2'
+Subgoal 1.6.2''
+Subgoal 1.6.1
+Subgoal 1.6.1'
+Subgoal 1.6.1''
+Subgoal 1.5
+Subgoal 1.5.3
+Subgoal 1.5.2
+Subgoal 1.5.2'
+Subgoal 1.5.2''
+Subgoal 1.5.1
+Subgoal 1.5.1'
+Subgoal 1.5.1''
+Subgoal 1.4
+Subgoal 1.4.3
+Subgoal 1.4.2
+Subgoal 1.4.2'
+Subgoal 1.4.2''
+Subgoal 1.4.1
+Subgoal 1.4.1'
+Subgoal 1.4.1''
+Subgoal 1.3
+Subgoal 1.3.3
+Subgoal 1.3.2
+Subgoal 1.3.2'
+Subgoal 1.3.2''
+Subgoal 1.3.1
+Subgoal 1.3.1'
+Subgoal 1.3.1''
+Subgoal 1.2
+Subgoal 1.2.3
+Subgoal 1.2.2
+Subgoal 1.2.2'
+Subgoal 1.2.2''
+Subgoal 1.2.1
+Subgoal 1.2.1'
+Subgoal 1.2.1''
+Subgoal 1.1
+Subgoal 1.1.3
+Subgoal 1.1.2
+Subgoal 1.1.2'
+Subgoal 1.1.2''
+Subgoal 1.1.1
+Subgoal 1.1.1'
+Subgoal 1.1.1''
+
+Summary
+Form:  ( DEFUN DS-CERTIFICATE ...)
+Rules: ((:DEFINITION ACL2-COUNT)
+        (:DEFINITION DS-OP)
+        (:DEFINITION EQ)
+        (:DEFINITION FIX)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION O-FINP)
+        (:DEFINITION O<)
+        (:DEFINITION SYNP)
+        (:ELIM CAR-CDR-ELIM)
+        (:EXECUTABLE-COUNTERPART ACL2-COUNT)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART SYMBOLP)
+        (:FAKE-RUNE-FOR-LINEAR NIL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE COMMUTATIVITY-2-OF-+)
+        (:REWRITE DEFAULT-CAR)
+        (:REWRITE DEFAULT-CDR)
+        (:REWRITE FOLD-CONSTS-IN-+)
+        (:REWRITE UNICITY-OF-0)
+        (:TYPE-PRESCRIPTION ACL2-COUNT))
+Time:  0.02 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  22926
+DS-CERTIFICATE
+Subgoal *1/5
+Subgoal *1/5'
+Subgoal *1/4
+Subgoal *1/4'
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM DS-SOUND ...)
+Rules: ((:DEFINITION DS-CERTIFICATE)
+        (:DEFINITION DS-CHECK)
+        (:DEFINITION DS-OP)
+        (:DEFINITION DS-PROOF)
+        (:DEFINITION EQ)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION DS-CHECK)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION DS-CHECK)
+        (:TYPE-PRESCRIPTION DS-PROOF)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL))
+Time:  0.03 seconds (prove: 0.03, print: 0.00, other: 0.00)
+Prover steps counted:  45933
+DS-SOUND
+
+Summary
+Form:  ( DEFUN DS-READY ...)
+Rules: ((:TYPE-PRESCRIPTION DS-CHECK))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+DS-READY
+
+Summary
+Form:  ( DEFUN DS-ALL-READY ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+DS-ALL-READY
+Subgoal *1/4
+Subgoal *1/4'
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM DS-MEMBER-READY ...)
+Rules: ((:DEFINITION DS-ALL-READY)
+        (:DEFINITION ENDP)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION DS-ALL-READY)
+        (:INDUCTION MEMBER-EQUAL)
+        (:TYPE-PRESCRIPTION DS-READY))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  594
+DS-MEMBER-READY
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM DS-KNOWN-READY ...)
+Rules: ((:DEFINITION DS-CHECK)
+        (:DEFINITION DS-KEY)
+        (:DEFINITION DS-OP)
+        (:DEFINITION DS-READY)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE DS-MEMBER-READY)
+        (:TYPE-PRESCRIPTION DS-ALL-READY)
+        (:TYPE-PRESCRIPTION DS-CHECK)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL))
+Hint-events: ((:USE DS-MEMBER-READY))
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Prover steps counted:  27327
+DS-KNOWN-READY
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM DS-FIRST ...)
+Rules: ((:DEFINITION DS-CHECK)
+        (:DEFINITION DS-OP)
+        (:DEFINITION DS-READY)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:TYPE-PRESCRIPTION DS-ALL-READY))
+Hint-events: ((:USE DS-KNOWN-READY))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  2471
+DS-FIRST
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM DS-READ ...)
+Rules: ((:DEFINITION DS-CHECK)
+        (:DEFINITION DS-KEY)
+        (:DEFINITION DS-OP)
+        (:DEFINITION DS-READY)
+        (:DEFINITION MEMBER-EQ-EXEC$GUARD-CHECK)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION RETURN-LAST)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION DS-ALL-READY))
+Hint-events: ((:USE DS-KNOWN-READY))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  6468
+DS-READ
+Goal'
+Goal''
+Goal'''
+
+Summary
+Form:  ( DEFTHM DS-OPEN ...)
+Rules: ((:DEFINITION DS-CHECK)
+        (:DEFINITION DS-KEY)
+        (:DEFINITION DS-OP)
+        (:DEFINITION DS-READY)
+        (:DEFINITION MEMBER-EQ-EXEC$GUARD-CHECK)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION RETURN-LAST)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:TYPE-PRESCRIPTION DS-ALL-READY)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL))
+Hint-events: ((:USE DS-KNOWN-READY))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  11183
+DS-OPEN
+Subgoal *1/17
+Subgoal *1/17'
+Subgoal *1/16
+Subgoal *1/16'
+Subgoal *1/15
+Subgoal *1/15'
+Subgoal *1/14
+Subgoal *1/14'
+Subgoal *1/13
+Subgoal *1/13'
+Subgoal *1/13.2
+Subgoal *1/13.2'
+Subgoal *1/13.2''
+Subgoal *1/13.1
+Subgoal *1/13.1'
+Subgoal *1/13.1''
+Subgoal *1/12
+Subgoal *1/12'
+Subgoal *1/11
+Subgoal *1/11'
+Subgoal *1/10
+Subgoal *1/10'
+Subgoal *1/10.2
+Subgoal *1/10.2'
+Subgoal *1/10.2''
+Subgoal *1/10.1
+Subgoal *1/10.1'
+Subgoal *1/10.1''
+Subgoal *1/9
+Subgoal *1/9'
+Subgoal *1/8
+Subgoal *1/8'
+Subgoal *1/7
+Subgoal *1/7'
+Subgoal *1/7''
+Subgoal *1/7'''
+Subgoal *1/7'4'
+Subgoal *1/6
+Subgoal *1/6'
+Subgoal *1/5
+Subgoal *1/5'
+Subgoal *1/4
+Subgoal *1/4'
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM DS-COMPLETE ...)
+Rules: ((:DEFINITION DS-CHECK)
+        (:DEFINITION DS-PROOF)
+        (:DEFINITION EQ)
+        (:DEFINITION EQL)
+        (:DEFINITION MEMBER-EQ-EXEC$GUARD-CHECK)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION RETURN-LAST)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION DS-PROOF)
+        (:TYPE-PRESCRIPTION DS-ALL-READY)
+        (:TYPE-PRESCRIPTION DS-CHECK)
+        (:TYPE-PRESCRIPTION DS-OP)
+        (:TYPE-PRESCRIPTION DS-PROOF)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL))
+Hint-events: ((:USE DS-FIRST)
+              (:USE DS-OPEN)
+              (:USE DS-READ))
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Prover steps counted:  19788
+DS-COMPLETE
+
+Summary
+Form:  (DEFUN-SK DS-DERIVES ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Prover steps counted:  145
+DS-DERIVES
+Goal'
+Goal''
+Goal'''
+
+Summary
+Form:  ( DEFTHM DS-IFF ...)
+Rules: ((:DEFINITION IFF)
+        (:DEFINITION NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE DS-DERIVES-SUFF)
+        (:TYPE-PRESCRIPTION DS-ALL-READY)
+        (:TYPE-PRESCRIPTION DS-CHECK)
+        (:TYPE-PRESCRIPTION DS-DERIVES)
+        (:TYPE-PRESCRIPTION DS-PROOF))
+Hint-events: ((:USE DS-COMPLETE)
+              (:USE DS-DERIVES)
+              (:USE DS-DERIVES-SUFF)
+              (:USE DS-SOUND))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1322
+DS-IFF
+:PASSED
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "deduction" ...)
+Rules: NIL
+Time:  0.18 seconds (prove: 0.15, print: 0.00, other: 0.04)
+Prover steps counted:  204437
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.18 seconds realtime, 0.18 seconds runtime
+; (73,083,888 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 5359 Dec 13 01:41 deduction.cert

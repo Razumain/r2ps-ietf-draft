@@ -1,0 +1,419 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/wg9-dev/final.yIfB38qq/stage/proofs/acl2/model
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/night2-dev/books
+ACL2=/home/peter/receipts/wg9-dev/final.yIfB38qq/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "dy-legacy.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "dy-rules" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/model/dy-rules
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "dy-legacy" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+"/home/peter/receipts/wg9-dev/final.yIfB38qq/stage/proofs/acl2/model/dy-legacy.lisp"
+
+Summary
+Form:  ( DEFUN DY-AGREE ...)
+Rules: ((:TYPE-PRESCRIPTION DY-DH)
+        (:TYPE-PRESCRIPTION DY-POINT-ACTION))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+DY-AGREE
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM DY-AGREE-SYMMETRIC ...)
+Rules: ((:DEFINITION DY-AGREE)
+        (:DEFINITION DY-FREE)
+        (:DEFINITION DY-PK)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART DY-UNIT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS))
+Hint-events: ((:USE DY-DH-COMMUTES))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  248
+DY-AGREE-SYMMETRIC
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM DY-COMPOSE-RULE ...)
+Rules: ((:DEFINITION DERIVABLE-P)
+        (:DEFINITION NOT)
+        (:REWRITE DY-SYNTH-COMPOSE)
+        (:TYPE-PRESCRIPTION DERIVABLE-P)
+        (:TYPE-PRESCRIPTION DS-OP)
+        (:TYPE-PRESCRIPTION DY-SYNTH))
+Hint-events: ((:USE DY-SYNTH-COMPOSE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  4280
+DY-COMPOSE-RULE
+Goal'
+Goal''
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM DY-DH-RULE ...)
+Rules: ((:DEFINITION DERIVABLE-P)
+        (:DEFINITION DY-DH)
+        (:DEFINITION DY-FREE)
+        (:DEFINITION DY-PK)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART DY-UNIT)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE LEXORDER-REFLEXIVE)
+        (:REWRITE LEXORDER-TRANSITIVE)
+        (:TYPE-PRESCRIPTION DY-SYNTH)
+        (:TYPE-PRESCRIPTION LEXORDER))
+Hint-events: ((:USE DY-DH-CANONICAL)
+              (:USE DY-SYNTH-DH))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  18619
+DY-DH-RULE
+Goal'
+Goal''
+Goal'''
+
+Summary
+Form:  ( DEFTHM DY-AGREEMENT-RULE ...)
+Rules: ((:DEFINITION DS-OP)
+        (:DEFINITION DY-AGREE)
+        (:DEFINITION DY-FREE)
+        (:DEFINITION DY-POINT-ACTION)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION DERIVABLE-P))
+Hint-events: ((:USE DY-COMPOSE-RULE)
+              (:USE DY-DH-RULE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  723
+DY-AGREEMENT-RULE
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM DY-DESTRUCTORS ...)
+Rules: ((:DEFINITION DERIVABLE-P)
+        (:DEFINITION EQ)
+        (:DEFINITION MEMBER-EQ-EXEC$GUARD-CHECK)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION RETURN-LAST)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE DY-CLOSE-READY)
+        (:REWRITE DY-COMPOSE-RULE)
+        (:REWRITE DY-DESTRUCTIBLE-TAG)
+        (:REWRITE DY-SUBSET-POOL)
+        (:TYPE-PRESCRIPTION DY-SYNTH))
+Hint-events: ((:USE DY-ENABLED-RESULTS))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  10414
+DY-DESTRUCTORS
+
+Summary
+Form:  ( DEFUN DY-OPAQUE ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+DY-OPAQUE
+
+Summary
+Form:  ( DEFUN DY-PUBLIC-LABEL ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+DY-PUBLIC-LABEL
+Goal'
+
+Summary
+Form:  ( DEFTHM DY-OPAQUE-BOUNDARY ...)
+Rules: ((:DEFINITION DERIVABLE-P)
+        (:DEFINITION DS-CHECK)
+        (:DEFINITION DS-OP)
+        (:DEFINITION DY-OLD)
+        (:DEFINITION DY-OPAQUE)
+        (:DEFINITION IFF)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE DY-OLD-CHECK)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  280
+DY-OPAQUE-BOUNDARY
+Goal'
+
+Summary
+Form:  ( DEFTHM DY-METADATA ...)
+Rules: ((:DEFINITION DERIVABLE-P)
+        (:DEFINITION DY-PUBLIC-LABEL)
+        (:EXECUTABLE-COUNTERPART EQ)
+        (:REWRITE CAR-CONS)
+        (:REWRITE DY-PUBLIC)
+        (:TYPE-PRESCRIPTION DERIVABLE-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  227
+DY-METADATA
+
+Summary
+Form:  ( DEFUN DY-SIGN ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+DY-SIGN
+
+Summary
+Form:  ( DEFUN DY-VERIFY ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+DY-VERIFY
+
+Summary
+Form:  ( DEFUN DY-SEAL ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+DY-SEAL
+
+Summary
+Form:  ( DEFUN DY-UNSEAL ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+DY-UNSEAL
+
+Summary
+Form:  ( DEFUN DY-WRAP ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+DY-WRAP
+
+Summary
+Form:  ( DEFUN DY-UNWRAP ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+DY-UNWRAP
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM DY-EXACT-OPENING ...)
+Rules: ((:DEFINITION DS-KEY)
+        (:DEFINITION DY-SEAL)
+        (:DEFINITION DY-SIGN)
+        (:DEFINITION DY-UNSEAL)
+        (:DEFINITION DY-UNWRAP)
+        (:DEFINITION DY-VERIFY)
+        (:DEFINITION DY-WRAP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  313
+DY-EXACT-OPENING
+Goal'
+Goal''
+Subgoal 9
+Subgoal 9'
+Subgoal 9.4
+Subgoal 9.3
+Subgoal 9.3'
+Subgoal 9.2
+Subgoal 9.2'
+Subgoal 9.1
+Subgoal 9.1'
+Subgoal 8
+Subgoal 8'
+Subgoal 8.4
+Subgoal 8.3
+Subgoal 8.3'
+Subgoal 8.2
+Subgoal 8.2'
+Subgoal 8.1
+Subgoal 8.1'
+Subgoal 7
+Subgoal 7'
+Subgoal 6
+Subgoal 6.4
+Subgoal 6.3
+Subgoal 6.2
+Subgoal 6.1
+Subgoal 5
+Subgoal 5.4
+Subgoal 5.3
+Subgoal 5.2
+Subgoal 5.1
+Subgoal 4
+Subgoal 4'
+Subgoal 4.4
+Subgoal 4.3
+Subgoal 4.2
+Subgoal 4.1
+Subgoal 3
+Subgoal 3'
+Subgoal 3.4
+Subgoal 3.3
+Subgoal 3.3'
+Subgoal 3.2
+Subgoal 3.2'
+Subgoal 3.1
+Subgoal 3.1'
+Subgoal 2
+Subgoal 2'
+Subgoal 2.4
+Subgoal 2.3
+Subgoal 2.3'
+Subgoal 2.2
+Subgoal 2.2'
+Subgoal 2.1
+Subgoal 2.1'
+Subgoal 1
+Subgoal 1'
+
+Summary
+Form:  ( DEFTHM DY-OPENING-RULE ...)
+Rules: ((:DEFINITION DS-KEY)
+        (:DEFINITION DY-SEAL)
+        (:DEFINITION DY-SIGN)
+        (:DEFINITION DY-UNSEAL)
+        (:DEFINITION DY-UNWRAP)
+        (:DEFINITION DY-VERIFY)
+        (:DEFINITION DY-WRAP)
+        (:DEFINITION EQ)
+        (:DEFINITION MEMBER-EQ-EXEC$GUARD-CHECK)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION RETURN-LAST)
+        (:ELIM CAR-CDR-ELIM)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART SYMBOLP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CONS-EQUAL)
+        (:TYPE-PRESCRIPTION DERIVABLE-P))
+Hint-events: ((:USE DY-DESTRUCTORS))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  17427
+DY-OPENING-RULE
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "dy-rules" ...)
+Rules: NIL
+Time:  0.06 seconds (prove: 0.04, print: 0.00, other: 0.02)
+Prover steps counted:  52531
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.06 seconds realtime, 0.06 seconds runtime
+; (28,585,792 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 5571 Dec 13 02:33 dy-rules.cert

@@ -1,0 +1,76 @@
+; W4.7 preservation for the separate established root and derived CEK.
+(in-package "ACL2")
+(include-book "mi-secrecy")
+(include-book "mi-forward")
+(include-book "../spike/goals")
+(defthm mi-service-wrap
+  (and (equal (ds-key (sp-box c sid d n iv)) (mi-cek (sp-key sid)))
+       (not (equal (ds-key (sp-box c sid d n iv)) (sp-key sid))))
+  :hints (("Goal" :in-theory (enable ds-key sp-box sp-cek sp-key dy-seal)))
+  :rule-classes nil)
+(defthm mi-reply-wrap
+  (implies (eq (ra-field 2 a) :2fa)
+           (let* ((p (ra-field 0 a))
+                  (root (list :opaque (ra-field 1 p) (ra-field 2 p)
+                              (ra-field 3 p) (ra-field 3 a))))
+             (and (equal (ds-key (ra-wire fix a iv)) (mi-cek root))
+                  (not (equal (ds-key (ra-wire fix a iv)) root)))))
+  :hints (("Goal" :in-theory (e/d (ds-key ra-wire ra-seal ra-wrap-key)
+                                   (ra-field ra-jws))))
+  :rule-classes nil)
+(in-theory (disable sp-valid sp-ordinary sp-frame sp-views sp-shapes sp-lost
+                    fi-valid ra-valid derivable-p ds-check ds-derives sp-cek
+                    sp-key dy-old mi-public mi-join))
+(defthm mi-cek-check
+  (implies (and (not (ds-check (sp-key sid) f))
+                (not (member-equal (sp-cek sid) f)))
+           (not (ds-check (sp-cek sid) f)))
+  :hints (("Goal" :in-theory (enable ds-op ds-check sp-cek)))
+  :rule-classes nil)
+(defthm mi-old-keys
+  (and (dy-old (sp-key sid)) (dy-old (sp-cek sid)))
+  :hints (("Goal" :in-theory (enable ds-op sp-key sp-cek dy-old))))
+(defthm mi-g3s
+  (implies (and (sp-valid tr p) (sp-ordinary sid (nthcdr i tr)))
+           (let ((obs (sp-frame (nthcdr i tr))))
+             (and (not (derivable-p (sp-key sid) obs))
+                  (not (derivable-p (sp-cek sid) obs))
+                  (not (ds-derives (sp-cek sid) obs)))))
+  :hints (("Goal" :use (sp-prefix-secrecy sp-valid-at-trace
+                         (:instance sp-trace-shaped (tr (nthcdr i tr)))
+                         (:instance sp-cek-absent (xs (nthcdr i tr)) (tr (nthcdr i tr)))
+                         (:instance mi-cek-check (f (sp-frame (nthcdr i tr))))
+                         (:instance sp-decision (tr (nthcdr i tr)) (x (sp-key sid)))
+                         (:instance sp-decision (tr (nthcdr i tr)) (x (sp-cek sid)))
+                         (:instance dy-sp-exact (tr (nthcdr i tr)) (x (sp-key sid)))
+                         (:instance dy-sp-exact (tr (nthcdr i tr)) (x (sp-cek sid))))
+           :in-theory (e/d (sp-frame) (sp-trace-p sp-cek-absent))))
+  :rule-classes nil)
+(defthm mi-joined-keys
+  (implies (and (mi-frame f) (sp-shapes xs) (not (sp-lost sid xs)))
+           (and (not (derivable-p (sp-key sid) (mi-join f xs)))
+                (not (derivable-p (sp-cek sid) (mi-join f xs)))))
+  :hints (("Goal" :use ((:instance mi-join-preserves (tr xs))
+                         (:instance mi-join-exact (tr xs) (x (sp-key sid)))
+                         (:instance mi-join-exact (tr xs) (x (sp-cek sid)))
+                         (:instance mi-cek-check (f (mi-join f xs))))
+           :in-theory (enable mi-join sp-frame)))
+  :rule-classes nil)
+(defthm mi-fi-g3s
+  (implies (and (fi-valid xs) (ra-valid fix cfg tr) (not (sp-lost sid xs)))
+           (let ((obs (mi-join (mi-public xs tr) xs)))
+             (and (not (derivable-p (sp-key sid) obs))
+                  (not (derivable-p (sp-cek sid) obs)))))
+  :hints (("Goal" :use (mi-public-frame
+                         (:instance mi-joined-keys (f (mi-public xs tr))))))
+  :rule-classes nil)
+(defthm mi-late-cek
+  (implies (and (cp-matched b tr) fs (cp-tail-ok b post))
+           (not (derivable-p (sp-cek (car b)) (cp-extended tr b fs post))))
+  :hints (("Goal" :use (cp-matched-intact cp-g3f
+                         (:instance cp-extended-decision (x (sp-key (car b))))
+                         (:instance cp-extended-decision (x (sp-cek (car b))))
+                         (:instance mi-late-exact (x (sp-cek (car b))))
+                         (:instance mi-cek-check (sid (car b)) (f (cp-extended tr b fs post))))
+           :in-theory (e/d (sp-frame cp-extended) (cp-matched cp-tail-ok cp-late))))
+  :rule-classes nil)

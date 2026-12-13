@@ -1,0 +1,364 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/fido
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
+ACL2=/home/peter/receipts/mi-dev/final.iM7R3wqD/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "transition.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "count.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "single-use" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/model/fido/single-use
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "transition" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/fido/transition.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "count" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/fido/count.lisp"
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 6026)
+
+Summary
+Form:  ( DEFTHM FI-SUCCESS-LIVE ...)
+Rules: ((:DEFINITION FI-BOUND)
+        (:DEFINITION FI-FINISH-OK)
+        (:DEFINITION FI-MATCHES))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  331
+FI-SUCCESS-LIVE
+Goal'
+
+Summary
+Form:  ( DEFTHM FI-STEP-ARMED ...)
+Rules: ((:DEFINITION FI-ARMED)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:REWRITE FI-FINALIZE-STEP)
+        (:REWRITE FI-SUCCESS-LIVE)
+        (:TYPE-PRESCRIPTION FI-ARMED)
+        (:TYPE-PRESCRIPTION FI-AUTHENTICATED)
+        (:TYPE-PRESCRIPTION FI-STEP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  68
+FI-STEP-ARMED
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM FI-VALID-GUARDED ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION FI-GUARDED)
+        (:DEFINITION FI-VALID)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART FI-GUARDED)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION FI-VALID)
+        (:REWRITE FI-STEP-ARMED)
+        (:TYPE-PRESCRIPTION FI-GUARDED)
+        (:TYPE-PRESCRIPTION FI-STEP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  303
+FI-VALID-GUARDED
+
+Summary
+Form:  ( DEFTHM FI-LOG-HEAD ...)
+Rules: ((:DEFINITION FI-LOG)
+        (:DEFINITION FI-OP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  527
+FI-LOG-HEAD
+Goal'
+
+Summary
+Form:  ( DEFTHM FI-CONSUMPTION ...)
+Rules: ((:DEFINITION FI-AUTHENTICATED)
+        (:DEFINITION FI-CREATED)
+        (:DEFINITION FI-OP)
+        (:DEFINITION FI-SLOT)
+        (:DEFINITION FI-STEP)
+        (:EXECUTABLE-COUNTERPART EQ)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE FI-LIVE-CONSUMES)
+        (:REWRITE FI-LOG-HEAD)
+        (:REWRITE FI-SUCCESS-LIVE)
+        (:TYPE-PRESCRIPTION FI-FINISH-OK))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  730
+FI-CONSUMPTION
+Goal'
+
+Summary
+Form:  ( DEFTHM FI-TERMINAL-STEP ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE FI-LOG-HEAD)
+        (:REWRITE FI-STATE-TERMINAL-ABSORBING)
+        (:TYPE-PRESCRIPTION PF-TERMINAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  83
+FI-TERMINAL-STEP
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2''
+Subgoal *1/2'''
+Subgoal *1/2'4'
+Subgoal *1/2'5'
+Subgoal *1/2'6'
+Subgoal *1/2'7'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM FI-TERMINAL-PREFIX ...)
+Rules: ((:DEFINITION FI-OP)
+        (:DEFINITION NOT)
+        (:DEFINITION SP-OCCURS)
+        (:ELIM CAR-CDR-ELIM)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION SP-OCCURS)
+        (:REWRITE FI-LOG-HEAD)
+        (:REWRITE FI-STATE-TERMINAL-ABSORBING)
+        (:TYPE-PRESCRIPTION PF-TERMINAL)
+        (:TYPE-PRESCRIPTION SP-OCCURS))
+Hint-events: ((:USE FI-TERMINAL-STEP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1728
+FI-TERMINAL-PREFIX
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM FI-G5F-SERVER ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART <)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE FI-VALID-GUARDED)
+        (:TYPE-PRESCRIPTION FI-AUTH-COUNT)
+        (:TYPE-PRESCRIPTION FI-SESSION-COUNT)
+        (:TYPE-PRESCRIPTION FI-VALID))
+Hint-events: ((:USE FI-SINGLE-USE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  260
+FI-G5F-SERVER
+Goal'
+
+Summary
+Form:  ( DEFTHM FI-STEP-TERMINATION ...)
+Rules: ((:DEFINITION EQL)
+        (:DEFINITION FI-AUTHENTICATED)
+        (:DEFINITION FI-BOUND)
+        (:DEFINITION FI-CREATED)
+        (:DEFINITION FI-FAILURE-OK)
+        (:DEFINITION FI-MATCHES)
+        (:DEFINITION FI-OP)
+        (:DEFINITION FI-STEP)
+        (:DEFINITION MEMBER-EQ-EXEC$GUARD-CHECK)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION RETURN-LAST)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE FI-BOUND-INVALIDATES)
+        (:REWRITE FI-CANCEL-INVALIDATES)
+        (:REWRITE FI-EXPIRE-INVALIDATES)
+        (:REWRITE FI-LOG-HEAD)
+        (:REWRITE FI-SLOT-CLEARED))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  2007
+FI-STEP-TERMINATION
+Goal'
+
+Summary
+Form:  ( DEFTHM FI-ISSUED-LIVE ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION FI-AUTHENTICATED)
+        (:DEFINITION FI-CREATED)
+        (:DEFINITION FI-ISSUE-OK)
+        (:DEFINITION FI-OP)
+        (:DEFINITION FI-STEP)
+        (:DEFINITION LEN)
+        (:DEFINITION TRUE-LISTP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE FI-FRESH-ISSUES)
+        (:REWRITE FI-LOG-HEAD))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  441
+FI-ISSUED-LIVE
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM FI-AUTH-STAYS-CONSUMED ...)
+Rules: ((:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART PF-TERMINAL)
+        (:REWRITE CONS-CAR-CDR)
+        (:REWRITE FI-FINALIZE-STEP)
+        (:REWRITE FI-SUCCESS-LIVE)
+        (:TYPE-PRESCRIPTION FI-AUTHENTICATED)
+        (:TYPE-PRESCRIPTION FI-STEP)
+        (:TYPE-PRESCRIPTION FI-VALID)
+        (:TYPE-PRESCRIPTION SP-OCCURS))
+Hint-events: ((:USE FI-AT-OCCURRENCE)
+              (:USE FI-CONSUMPTION)
+              (:USE FI-TERMINAL-PREFIX))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  640
+FI-AUTH-STAYS-CONSUMED
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM FI-G5F-DISTINCT ...)
+Rules: ((:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE FI-FINALIZE-STEP)
+        (:REWRITE FI-SUCCESS-LIVE)
+        (:TYPE-PRESCRIPTION FI-AUTHENTICATED)
+        (:TYPE-PRESCRIPTION FI-STEP)
+        (:TYPE-PRESCRIPTION FI-VALID)
+        (:TYPE-PRESCRIPTION SP-OCCURS))
+Hint-events: ((:USE FI-AUTH-STAYS-CONSUMED)
+              (:USE FI-CONSUMPTION))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  392
+FI-G5F-DISTINCT
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "single-use" ...)
+Rules: NIL
+Time:  0.03 seconds (prove: 0.01, print: 0.00, other: 0.02)
+Prover steps counted:  7510
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.03 seconds realtime, 0.03 seconds runtime
+; (19,801,568 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 5821 Dec 13 02:53 single-use.cert

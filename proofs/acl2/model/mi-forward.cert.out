@@ -1,0 +1,239 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
+ACL2=/home/peter/receipts/mi-dev/final.iM7R3wqD/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "dy-spike.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "compromise/forward.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "mi-forward" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/model/mi-forward
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "dy-spike" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/dy-spike.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "compromise/forward" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/compromise/forward.lisp"
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2.8
+Subgoal *1/2.7
+Subgoal *1/2.6
+Subgoal *1/2.5
+Subgoal *1/2.4
+Subgoal *1/2.3
+Subgoal *1/2.2
+Subgoal *1/2.1
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM MI-LATE-OLD ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION CP-AKE)
+        (:DEFINITION CP-LATE)
+        (:DEFINITION CP-LATE-VIEW)
+        (:DEFINITION CP-REMAINING)
+        (:DEFINITION CP-SNAPSHOT)
+        (:DEFINITION DS-OP)
+        (:DEFINITION DY-OLD)
+        (:DEFINITION DY-OLD-FRAME)
+        (:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:DEFINITION SP-KEY)
+        (:DEFINITION SP-PUB)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART DY-OLD-FRAME)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION CP-LATE)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE DY-OLD-APPEND)
+        (:TYPE-PRESCRIPTION DY-OLD-FRAME))
+Time:  0.03 seconds (prove: 0.03, print: 0.00, other: 0.00)
+Prover steps counted:  55499
+MI-LATE-OLD
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 6105)
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM MI-LATE-EXACT ...)
+Rules: ((:DEFINITION CP-EXTENDED)
+        (:DEFINITION IFF)
+        (:DEFINITION NOT)
+        (:DEFINITION SP-FRAME)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CP-LATE-READY)
+        (:REWRITE DY-OLD-APPEND)
+        (:REWRITE DY-OLD-SP-VIEWS)
+        (:REWRITE MI-LATE-OLD)
+        (:REWRITE SP-READY-APPEND)
+        (:TYPE-PRESCRIPTION CP-MATCHED)
+        (:TYPE-PRESCRIPTION CP-TAIL-OK)
+        (:TYPE-PRESCRIPTION DERIVABLE-P)
+        (:TYPE-PRESCRIPTION DS-ALL-READY)
+        (:TYPE-PRESCRIPTION DS-CHECK)
+        (:TYPE-PRESCRIPTION DS-DERIVES)
+        (:TYPE-PRESCRIPTION DY-OLD)
+        (:TYPE-PRESCRIPTION SP-SHAPES))
+Hint-events: ((:USE CP-EXTENDED-DECISION)
+              (:USE CP-EXTENDED-READY)
+              (:USE CP-MATCHED-INTACT)
+              (:USE DY-LEGACY-EXACT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  2328
+MI-LATE-EXACT
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM MI-LATE-PRESERVES ...)
+Rules: ((:DEFINITION CP-MESSAGE-KEY)
+        (:DEFINITION DS-OP)
+        (:DEFINITION DY-OLD)
+        (:DEFINITION EQ)
+        (:DEFINITION IFF)
+        (:DEFINITION NOT)
+        (:DEFINITION SP-KEY)
+        (:DEFINITION SP-PUB)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE DY-OLD-SP-DATA)
+        (:TYPE-PRESCRIPTION CP-MATCHED)
+        (:TYPE-PRESCRIPTION CP-TAIL-OK)
+        (:TYPE-PRESCRIPTION DS-DERIVES))
+Hint-events: ((:USE CP-G3F)
+              (:USE CP-G3F-DERIVED)
+              (:USE CP-G3F-V1-PRIVATE-DATA)
+              (:USE MI-LATE-EXACT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  3874
+MI-LATE-PRESERVES
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "mi-forward" ...)
+Rules: NIL
+Time:  0.06 seconds (prove: 0.04, print: 0.00, other: 0.02)
+Prover steps counted:  61701
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.06 seconds realtime, 0.06 seconds runtime
+; (28,161,568 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 4927 Dec 13 02:53 mi-forward.cert

@@ -1,0 +1,51 @@
+commit=5d63b93b946f19b8794d73925ae42dc5f6b4b803
+worktree=/home/peter/r2ps-wt-policy
+command=ACL2_SYSTEM_BOOKS=/home/peter/acl2/books ACL2_CUSTOMIZATION=NONE /home/peter/.local/bin/capped 8 timeout -k 1s 59s /usr/bin/time -f 'process_wall_s=%e peak_rss_kib=%M' -o /home/peter/receipts/policy-dev/final.VUIEscEz/joint.time /home/peter/acl2/saved_acl2 < /home/peter/receipts/policy-dev/final.VUIEscEz/joint.lsp
+result=PASS
+process_wall_s=0.03 peak_rss_kib=213392
+
+(in-package "ACL2")
+(set-ld-error-action '(:exit 1) state)
+(include-book "proofs/acl2/policy/pkg9/opaque")
+(include-book "proofs/acl2/policy/pkg10/challenge")
+(value-triple :policy-joint-pass)
+(good-bye)
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "proofs/acl2/policy/pkg9/opaque" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/r2ps-wt-policy/proofs/acl2/policy/pkg9/opaque.lisp"
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "proofs/acl2/policy/pkg10/challenge" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/r2ps-wt-policy/proofs/acl2/policy/pkg10/challenge.lisp"
+ACL2 !> :POLICY-JOINT-PASS
+ACL2 !>

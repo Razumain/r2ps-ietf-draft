@@ -1,0 +1,354 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
+ACL2=/home/peter/receipts/mi-dev/final.iM7R3wqD/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "../spike/observations.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "dy-rules.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "dy-spike" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/model/dy-spike
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "../spike/observations" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/spike/observations.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "dy-rules" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/dy-rules.lisp"
+Goal'
+
+Summary
+Form:  ( DEFTHM DY-SP-BOX ...)
+Rules: ((:DEFINITION DY-SEAL)
+        (:DEFINITION DY-SIGN)
+        (:DEFINITION MI-CEK)
+        (:DEFINITION SP-BOX)
+        (:DEFINITION SP-CAP)
+        (:DEFINITION SP-CEK)
+        (:DEFINITION SP-DATA)
+        (:DEFINITION SP-H2)
+        (:DEFINITION SP-HASH)
+        (:DEFINITION SP-INPUT)
+        (:DEFINITION SP-KEY)
+        (:DEFINITION SP-PUB)
+        (:DEFINITION SP-SIG)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART SP-PUB)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  372
+DY-SP-BOX
+Goal'
+
+Summary
+Form:  ( DEFTHM DY-SP-FIRST ...)
+Rules: ((:DEFINITION DY-WRAP)
+        (:DEFINITION SP-CAP)
+        (:DEFINITION SP-FIRST)
+        (:DEFINITION SP-H1)
+        (:DEFINITION SP-HASH)
+        (:DEFINITION SP-PUB)
+        (:DEFINITION SP-SIG1)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART SP-PUB)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  221
+DY-SP-FIRST
+Goal'
+
+Summary
+Form:  ( DEFTHM DY-SP-RESPONSE ...)
+Rules: ((:DEFINITION DY-WRAP)
+        (:DEFINITION SP-CAK)
+        (:DEFINITION SP-HASH)
+        (:DEFINITION SP-PUB)
+        (:DEFINITION SP-RESPONSE)
+        (:DEFINITION SP-RSIG)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART SP-PUB)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  311
+DY-SP-RESPONSE
+Subgoal 2
+Subgoal 1
+Subgoal 1'
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM DY-OLD-APPEND ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION BINARY-APPEND)
+        (:DEFINITION DY-OLD-FRAME)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION BINARY-APPEND)
+        (:INDUCTION DY-OLD-FRAME)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION DY-OLD)
+        (:TYPE-PRESCRIPTION DY-OLD-FRAME))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  5889
+DY-OLD-APPEND
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM DY-OLD-SP-DATA ...)
+Rules: ((:DEFINITION DS-OP)
+        (:DEFINITION DY-OLD)
+        (:DEFINITION SP-DATA)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:REWRITE CAR-CONS)
+        (:TYPE-PRESCRIPTION DY-OLD))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  902
+DY-OLD-SP-DATA
+Subgoal 13
+Subgoal 12
+Subgoal 11
+Subgoal 10
+Subgoal 9
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM DY-OLD-SP-VIEW ...)
+Rules: ((:DEFINITION DS-OP)
+        (:DEFINITION DY-OLD)
+        (:DEFINITION DY-OLD-FRAME)
+        (:DEFINITION DY-SEAL)
+        (:DEFINITION DY-SIGN)
+        (:DEFINITION DY-WRAP)
+        (:DEFINITION MI-CEK)
+        (:DEFINITION NTH)
+        (:DEFINITION SP-CAK)
+        (:DEFINITION SP-CAP)
+        (:DEFINITION SP-CEK)
+        (:DEFINITION SP-H1)
+        (:DEFINITION SP-H2)
+        (:DEFINITION SP-HASH)
+        (:DEFINITION SP-INPUT)
+        (:DEFINITION SP-KEY)
+        (:DEFINITION SP-PUB)
+        (:DEFINITION SP-RSIG)
+        (:DEFINITION SP-SIG)
+        (:DEFINITION SP-SIG1)
+        (:DEFINITION SP-VIEW)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART DY-OLD)
+        (:EXECUTABLE-COUNTERPART DY-OLD-FRAME)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART SP-CAK)
+        (:EXECUTABLE-COUNTERPART SP-PUB)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE DY-DESTRUCTIBLE-TAG)
+        (:REWRITE DY-OLD-SP-DATA)
+        (:REWRITE DY-SP-BOX)
+        (:REWRITE DY-SP-FIRST)
+        (:REWRITE DY-SP-RESPONSE)
+        (:TYPE-PRESCRIPTION DY-OLD)
+        (:TYPE-PRESCRIPTION DY-OLD-FRAME))
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Prover steps counted:  27934
+DY-OLD-SP-VIEW
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM DY-OLD-SP-VIEWS ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION NOT)
+        (:DEFINITION SP-VIEWS)
+        (:EXECUTABLE-COUNTERPART DY-OLD-FRAME)
+        (:INDUCTION SP-VIEWS)
+        (:REWRITE DY-OLD-APPEND)
+        (:REWRITE DY-OLD-SP-VIEW)
+        (:TYPE-PRESCRIPTION DY-OLD-FRAME))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  804
+DY-OLD-SP-VIEWS
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM DY-SP-EXACT ...)
+Rules: ((:DEFINITION IFF)
+        (:DEFINITION NOT)
+        (:DEFINITION SP-FRAME)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE DY-OLD-SP-VIEWS)
+        (:TYPE-PRESCRIPTION DERIVABLE-P)
+        (:TYPE-PRESCRIPTION DS-ALL-READY)
+        (:TYPE-PRESCRIPTION DS-CHECK)
+        (:TYPE-PRESCRIPTION DS-DERIVES)
+        (:TYPE-PRESCRIPTION DY-OLD)
+        (:TYPE-PRESCRIPTION SP-SHAPES))
+Hint-events: ((:USE DY-LEGACY-EXACT)
+              (:USE SP-DECISION)
+              (:USE SP-FRAME-READY))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1507
+DY-SP-EXACT
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM DY-SP-PRESERVES ...)
+Rules: ((:DEFINITION DS-OP)
+        (:DEFINITION DY-OLD)
+        (:DEFINITION EQ)
+        (:DEFINITION IFF)
+        (:DEFINITION NOT)
+        (:DEFINITION SP-KEY)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:REWRITE CAR-CONS)
+        (:REWRITE DY-OLD-SP-DATA)
+        (:TYPE-PRESCRIPTION DERIVABLE-P)
+        (:TYPE-PRESCRIPTION SP-SHAPES))
+Hint-events: ((:USE DY-SP-EXACT)
+              (:USE SP-NONDISCLOSURE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1312
+DY-SP-PRESERVES
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "dy-spike" ...)
+Rules: NIL
+Time:  0.04 seconds (prove: 0.03, print: 0.00, other: 0.01)
+Prover steps counted:  39252
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.04 seconds realtime, 0.04 seconds runtime
+; (19,632,944 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 3449 Dec 13 02:53 dy-spike.cert

@@ -1,0 +1,81 @@
+; Join passive FIDO2 and G4 publications with the V1 frame. Prove
+; readiness again for both halves before applying the decision theorem.
+(in-package "ACL2")
+(include-book "mi-public")
+(include-book "mi-service")
+(defun mi-join (f tr) (append f (sp-frame tr)))
+
+(defthm mi-reserved
+  (implies (member-eq (car x) '(:opaque :kdf :ecdh-es))
+           (not (member-equal x (sp-views events tr))))
+  :hints (("Goal" :induct (sp-views events tr)
+           :in-theory (e/d (sp-view sp-views sp-data sp-key) (sp-lost)))))
+(defthm mi-extra-hidden
+  (implies (and (mi-frame f) (mi-protected-key x))
+           (not (ds-check x (mi-join f tr))))
+  :hints (("Goal" :expand (ds-check x (mi-join f tr))
+           :in-theory (e/d (sp-frame ds-op ds-check) (sp-views)))))
+(defthm mi-extra-ready
+  (implies (and (mi-frame f) (mi-entry x)) (ds-ready x (mi-join f tr)))
+  :hints (("Goal" :use ((:instance mi-empty-public (x (caddr x)) (f (mi-join f tr)))
+                         (:instance mi-extra-hidden (x (cadr x))))
+           :in-theory (e/d (ds-ready ds-key mi-entry)
+                           (mi-extra-hidden mi-protected-key ds-check mi-join)))))
+(defthm mi-extra-all
+  (implies (and (mi-frame f) (mi-frame ys))
+           (ds-all-ready ys (mi-join f tr)))
+  :hints (("Goal" :induct (mi-frame ys)
+           :in-theory (e/d (ds-all-ready) (ds-ready mi-entry mi-join)))))
+(in-theory (disable sp-view sp-views sp-lost sp-shapes sp-cak sp-key sp-data
+                    mi-frame mi-entry ds-derives dy-derives dy-old-frame))
+(defthm mi-frame-no-key
+  (implies (mi-frame f) (not (member-equal (sp-key sid) f)))
+  :hints (("Goal" :in-theory (enable sp-key))))
+(defthm mi-frame-no-cek
+  (implies (mi-frame f) (not (member-equal (sp-cek sid) f))))
+(in-theory (disable sp-cek))
+(defthm mi-original-one
+  (implies (and (mi-frame f) (sp-shapes tr) (member-equal e tr))
+           (ds-all-ready (sp-view e tr) (mi-join f tr)))
+  :hints (("Goal" :use ((:instance sp-ready-one (f (mi-join f tr)))
+                         (:instance sp-shared-view (xs tr)))
+           :in-theory (e/d (sp-frame) (ds-all-ready))))
+  :rule-classes nil)
+(defthm mi-original-all
+  (implies (and (mi-frame f) (sp-shapes tr) (subsetp-equal events tr))
+           (ds-all-ready (sp-views events tr) (mi-join f tr)))
+  :hints (("Goal" :induct (sp-views events tr)
+           :in-theory (e/d (sp-views ds-all-ready) (mi-join)))
+          ("Subgoal *1/2" :use ((:instance mi-original-one (e (car events)))))))
+(defthm mi-join-ready
+  (implies (and (mi-frame f) (sp-shapes tr))
+           (and (dy-old-frame (mi-join f tr))
+                (ds-all-ready (mi-join f tr) (mi-join f tr))))
+  :hints (("Goal" :use ((:instance mi-original-all (events tr))
+                         (:instance mi-extra-all (ys f))
+                         (:instance mi-frame-ready (xs f)))
+           :in-theory (e/d (sp-frame) (mi-original-all mi-extra-all))))
+  :rule-classes nil)
+(defthm mi-join-exact
+  (implies (and (mi-frame f) (sp-shapes tr) (dy-old x))
+           (and (equal (derivable-p x (mi-join f tr)) (ds-check x (mi-join f tr)))
+                (iff (derivable-p x (mi-join f tr)) (ds-derives x (mi-join f tr)))))
+  :hints (("Goal" :use (mi-join-ready (:instance dy-legacy-exact (f (mi-join f tr)))
+                        (:instance ds-iff (frame (mi-join f tr))))
+           :in-theory (disable mi-join)))
+  :rule-classes nil)
+(defthm mi-join-preserves
+  (implies (and (mi-frame f) (sp-shapes tr) (not (sp-lost sid tr)))
+           (let ((obs (mi-join f tr)))
+             (and (not (derivable-p (sp-key sid) obs))
+                  (implies (not (eq (car d) :public))
+                           (not (derivable-p (sp-data sid d) obs)))
+                  (not (derivable-p (dy-opaque kind obj) obs)))))
+  :hints (("Goal" :use ((:instance mi-join-exact (x (sp-key sid)))
+                         (:instance mi-join-exact (x (sp-data sid d)))
+                         (:instance mi-join-exact (x (dy-opaque kind obj)))
+                         (:instance sp-key-source (xs tr))
+                         (:instance sp-data-source (xs tr)))
+           :in-theory (e/d (sp-frame ds-check sp-key sp-data ds-op dy-old dy-opaque)
+                           (sp-key-source sp-data-source))))
+  :rule-classes nil)

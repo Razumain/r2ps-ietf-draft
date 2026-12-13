@@ -1,0 +1,593 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/response
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
+ACL2=/home/peter/receipts/mi-dev/final.iM7R3wqD/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "../../spike/channel.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "envelope" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/model/response/envelope
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "../../spike/channel" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/spike/channel.lisp"
+
+Summary
+Form:  ( DEFUN RA-FIELD ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-FIELD
+
+Summary
+Form:  ( DEFUN RA-SCOPE-P ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-SCOPE-P
+
+Summary
+Form:  ( DEFUN RA-SSK ...)
+Rules: ((:EXECUTABLE-COUNTERPART NATP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-SSK
+
+Summary
+Form:  ( DEFUN RA-CAK ...)
+Rules: ((:EXECUTABLE-COUNTERPART NATP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-CAK
+
+Summary
+Form:  ( DEFUN RA-HEADER ...)
+Rules: ((:EXECUTABLE-COUNTERPART EQLABLEP)
+        (:EXECUTABLE-COUNTERPART NATP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-HEADER
+
+Summary
+Form:  ( DEFUN RA-HEADER-P ...)
+Rules: ((:EXECUTABLE-COUNTERPART EQLABLEP)
+        (:EXECUTABLE-COUNTERPART NATP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-HEADER-P
+
+Summary
+Form:  ( DEFUN RA-PROFILE ...)
+Rules: ((:TYPE-PRESCRIPTION RA-HEADER-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-PROFILE
+
+Summary
+Form:  ( DEFUN RA-DIGEST ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-DIGEST
+
+Summary
+Form:  ( DEFUN RA-INPUT ...)
+Rules: ((:EXECUTABLE-COUNTERPART NATP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND RA-INPUT)
+
+Summary
+Form:  ( DEFUN RA-JWS ...)
+Rules: ((:EXECUTABLE-COUNTERPART NATP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-JWS
+
+Summary
+Form:  ( DEFUN RA-WRAP-KEY ...)
+Rules: ((:EXECUTABLE-COUNTERPART NATP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION MI-CEK))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-WRAP-KEY
+
+Summary
+Form:  ( DEFUN RA-SEAL ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-SEAL
+
+Summary
+Form:  ( DEFUN RA-WIRE ...)
+Rules: ((:EXECUTABLE-COUNTERPART NATP)
+        (:TYPE-PRESCRIPTION RA-SEAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND RA-WIRE)
+
+Summary
+Form:  ( DEFUN RA-IV ...)
+Rules: ((:EXECUTABLE-COUNTERPART NATP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-IV
+
+Summary
+Form:  ( DEFUN RA-WIRE-HEADER ...)
+Rules: ((:EXECUTABLE-COUNTERPART NATP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-WIRE-HEADER
+
+Summary
+Form:  ( DEFUN RA-WIRE-JWS ...)
+Rules: ((:EXECUTABLE-COUNTERPART NATP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-WIRE-JWS
+
+Summary
+Form:  ( DEFUN RA-WIRE-INPUT ...)
+Rules: ((:EXECUTABLE-COUNTERPART NATP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-WIRE-INPUT
+
+Summary
+Form:  ( DEFUN RA-WIRE-PEER ...)
+Rules: ((:EXECUTABLE-COUNTERPART NATP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-WIRE-PEER
+
+Summary
+Form:  ( DEFUN RA-DECODE ...)
+Rules: ((:EXECUTABLE-COUNTERPART NATP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-DECODE
+
+Summary
+Form:  ( DEFUN RA-SIGNED-P ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND RA-SIGNED-P)
+
+Summary
+Form:  ( DEFUN RA-OPEN ...)
+Rules: ((:TYPE-PRESCRIPTION RA-DECODE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND RA-OPEN)
+Goal'
+Subgoal 2
+Subgoal 2'
+Subgoal 2''
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM RA-PEER-REBUILD ...)
+Rules: ((:DEFINITION LEN)
+        (:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:DEFINITION RA-SCOPE-P)
+        (:DEFINITION TRUE-LISTP)
+        (:ELIM CAR-CDR-ELIM)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE NTH-0-CONS)
+        (:REWRITE NTH-ADD1))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  2212
+RA-PEER-REBUILD
+Subgoal 2
+Subgoal 2'
+Subgoal 2''
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM RA-REBUILD ...)
+Rules: ((:DEFINITION LEN)
+        (:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:DEFINITION TRUE-LISTP)
+        (:ELIM CAR-CDR-ELIM)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE NTH-0-CONS)
+        (:REWRITE NTH-ADD1))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  3093
+RA-REBUILD
+Goal'
+Goal''
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM RA-OPEN-ROUNDTRIP ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION MI-CEK)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:DEFINITION RA-CAK)
+        (:DEFINITION RA-DECODE)
+        (:DEFINITION RA-DIGEST)
+        (:DEFINITION RA-FIELD)
+        (:DEFINITION RA-INPUT)
+        (:DEFINITION RA-IV)
+        (:DEFINITION RA-JWS)
+        (:DEFINITION RA-OPEN)
+        (:DEFINITION RA-PROFILE)
+        (:DEFINITION RA-SCOPE-P)
+        (:DEFINITION RA-SEAL)
+        (:DEFINITION RA-SIGNED-P)
+        (:DEFINITION RA-SSK)
+        (:DEFINITION RA-WIRE)
+        (:DEFINITION RA-WIRE-HEADER)
+        (:DEFINITION RA-WIRE-INPUT)
+        (:DEFINITION RA-WIRE-JWS)
+        (:DEFINITION RA-WIRE-PEER)
+        (:DEFINITION RA-WRAP-KEY)
+        (:DEFINITION TRUE-LISTP)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART LEN)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE NTH-0-CONS)
+        (:REWRITE NTH-ADD1)
+        (:TYPE-PRESCRIPTION RA-HEADER-P))
+Hint-events: ((:USE RA-PEER-REBUILD)
+              (:USE RA-REBUILD))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  16424
+RA-OPEN-ROUNDTRIP
+Goal'
+Subgoal 3
+Subgoal 3'
+Subgoal 3.4
+Subgoal 3.4'
+Subgoal 3.4''
+Subgoal 3.4'''
+Subgoal 3.4'4'
+Subgoal 3.4'5'
+Subgoal 3.3
+Subgoal 3.3'
+Subgoal 3.3''
+Subgoal 3.3'''
+Subgoal 3.3'4'
+Subgoal 3.3'5'
+Subgoal 3.2
+Subgoal 3.2'
+Subgoal 3.2''
+Subgoal 3.2'''
+Subgoal 3.2'4'
+Subgoal 3.2'5'
+Subgoal 3.1
+Subgoal 3.1'
+Subgoal 3.1''
+Subgoal 3.1'''
+Subgoal 3.1'4'
+Subgoal 3.1'5'
+Subgoal 2
+Subgoal 2'
+Subgoal 2.2
+Subgoal 2.2'
+Subgoal 2.2''
+Subgoal 2.2'''
+Subgoal 2.2'4'
+Subgoal 2.2'5'
+Subgoal 2.1
+Subgoal 2.1'
+Subgoal 2.1''
+Subgoal 2.1'''
+Subgoal 2.1'4'
+Subgoal 2.1'5'
+Subgoal 1
+Subgoal 1'
+
+Summary
+Form:  ( DEFTHM RA-OPEN-EVIDENCE ...)
+Rules: ((:DEFINITION HIDE)
+        (:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:DEFINITION RA-DECODE)
+        (:DEFINITION RA-DIGEST)
+        (:DEFINITION RA-FIELD)
+        (:DEFINITION RA-INPUT)
+        (:DEFINITION RA-JWS)
+        (:DEFINITION RA-OPEN)
+        (:DEFINITION RA-SCOPE-P)
+        (:DEFINITION RA-SIGNED-P)
+        (:DEFINITION RA-SSK)
+        (:DEFINITION RA-WIRE)
+        (:DEFINITION RA-WIRE-INPUT)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART RA-FIELD)
+        (:EXECUTABLE-COUNTERPART RA-PROFILE)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE NTH-0-CONS)
+        (:REWRITE NTH-ADD1)
+        (:TYPE-PRESCRIPTION RA-PROFILE)
+        (:TYPE-PRESCRIPTION RA-WIRE-PEER))
+Time:  0.04 seconds (prove: 0.04, print: 0.00, other: 0.00)
+Prover steps counted:  70512
+RA-OPEN-EVIDENCE
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM RA-HEADER-DETERMINES-MODE-AND-SESSION ...)
+Rules: ((:DEFINITION RA-CAK)
+        (:DEFINITION RA-FIELD)
+        (:DEFINITION RA-HEADER)
+        (:DEFINITION RA-HEADER-P)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE NTH-0-CONS)
+        (:REWRITE NTH-ADD1))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  2339
+RA-HEADER-DETERMINES-MODE-AND-SESSION
+Goal'
+Goal''
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM RA-SIGNED-BINDING ...)
+Rules: ((:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:DEFINITION RA-DIGEST)
+        (:DEFINITION RA-FIELD)
+        (:DEFINITION RA-INPUT)
+        (:DEFINITION RA-PROFILE)
+        (:DEFINITION RA-SCOPE-P)
+        (:DEFINITION RA-SSK)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CONS-EQUAL))
+Hint-events: ((:USE RA-HEADER-DETERMINES-MODE-AND-SESSION)
+              (:USE RA-REBUILD))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  7866
+RA-SIGNED-BINDING
+Goal'
+Goal''
+Subgoal 4
+Subgoal 4'
+Subgoal 4''
+Subgoal 4'''
+Subgoal 4'4'
+Subgoal 4'5'
+Subgoal 4'6'
+Subgoal 4'7'
+Subgoal 4'8'
+Subgoal 4'9'
+Subgoal 4'10'
+Subgoal 4'11'
+Subgoal 4'12'
+Subgoal 4'13'
+Subgoal 4'14'
+Subgoal 4'15'
+Subgoal 4'16'
+Subgoal 4'17'
+Subgoal 4'18'
+Subgoal 3
+Subgoal 3'
+Subgoal 3''
+Subgoal 3'''
+Subgoal 3'4'
+Subgoal 3'5'
+Subgoal 3'6'
+Subgoal 3'7'
+Subgoal 3'8'
+Subgoal 3'9'
+Subgoal 3'10'
+Subgoal 3'11'
+Subgoal 3'12'
+Subgoal 3'13'
+Subgoal 3'14'
+Subgoal 3'15'
+Subgoal 3'16'
+Subgoal 3'17'
+Subgoal 3'18'
+Subgoal 3'19'
+Subgoal 2
+Subgoal 2'
+Subgoal 2''
+Subgoal 2'''
+Subgoal 2'4'
+Subgoal 2'5'
+Subgoal 2'6'
+Subgoal 2'7'
+Subgoal 2'8'
+Subgoal 2'9'
+Subgoal 2'10'
+Subgoal 2'11'
+Subgoal 2'12'
+Subgoal 2'13'
+Subgoal 2'14'
+Subgoal 2'15'
+Subgoal 2'16'
+Subgoal 2'17'
+Subgoal 2'18'
+Subgoal 2'19'
+Subgoal 1
+Subgoal 1'
+Subgoal 1''
+Subgoal 1'''
+Subgoal 1'4'
+Subgoal 1'5'
+Subgoal 1'6'
+Subgoal 1'7'
+Subgoal 1'8'
+Subgoal 1'9'
+Subgoal 1'10'
+Subgoal 1'11'
+Subgoal 1'12'
+Subgoal 1'13'
+Subgoal 1'14'
+Subgoal 1'15'
+Subgoal 1'16'
+Subgoal 1'17'
+Subgoal 1'18'
+Subgoal 1'19'
+Subgoal 1'20'
+
+Summary
+Form:  ( DEFTHM RA-SIGNED-ROUTING ...)
+Rules: ((:DEFINITION HIDE)
+        (:DEFINITION LEN)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:DEFINITION RA-CAK)
+        (:DEFINITION RA-DIGEST)
+        (:DEFINITION RA-FIELD)
+        (:DEFINITION RA-HEADER)
+        (:DEFINITION RA-HEADER-P)
+        (:DEFINITION RA-INPUT)
+        (:DEFINITION RA-PROFILE)
+        (:DEFINITION RA-SCOPE-P)
+        (:DEFINITION RA-SSK)
+        (:DEFINITION TRUE-LISTP)
+        (:ELIM CAR-CDR-ELIM)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART LEN)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART NTH)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE CONS-EQUAL)
+        (:REWRITE NTH-0-CONS)
+        (:REWRITE NTH-ADD1))
+Hint-events: ((:USE RA-PEER-REBUILD))
+Time:  0.33 seconds (prove: 0.33, print: 0.00, other: 0.00)
+Prover steps counted:  135630
+RA-SIGNED-ROUTING
+
+Summary
+Form:  ( INCLUDE-BOOK "envelope" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "envelope" ...)
+Rules: NIL
+Time:  0.42 seconds (prove: 0.40, print: 0.00, other: 0.02)
+Prover steps counted:  238076
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.43 seconds realtime, 0.43 seconds runtime
+; (110,840,896 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 7648 Dec 13 02:52 envelope.cert

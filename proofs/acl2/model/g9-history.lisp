@@ -1,0 +1,48 @@
+; A completed decision is stamped with the immutable configuration
+; snapshot. Later updates cannot alter the recorded outcome at an index.
+(in-package "ACL2")
+(include-book "g9-witness")
+(defun g9-receipt (p cfg outer inner rows)
+  (list p cfg outer inner rows (g9-log p cfg outer inner rows)
+        (g9-dispatch p cfg outer inner rows)))
+(defun g9-decisions (xs)
+  (if (atom xs) nil
+    (let ((x (car xs)))
+      (cons (g9-receipt (car x) (cadr x) (caddr x) (cadddr x) (nth 4 x))
+            (g9-decisions (cdr xs))))))
+(defthm g9-old-index
+  (implies (and (natp i) (< i (len xs)))
+           (equal (nth i (g9-decisions (append xs later)))
+                  (nth i (g9-decisions xs))))
+  :hints (("Goal" :induct (nth i xs)
+           :expand ((g9-decisions xs) (g9-decisions (append xs later)) (append xs later))
+           :in-theory (disable g9-receipt))))
+(defthm g9-rejected-stays-rejected
+  (implies (and (natp i) (< i (len xs))
+                (not (nth 6 (nth i (g9-decisions xs)))))
+           (not (nth 6 (nth i (g9-decisions (append xs later))))))
+  :rule-classes nil)
+(defthm g9-algorithm-or-key-mismatch
+  (let ((slot (car actual)) (role (cadr (car actual))))
+    (implies (and (member-equal actual rows)
+                  (or (not (equal (nth 5 actual) (g9-selected role cfg)))
+                      (not (equal (nth 6 actual) (g9-key role cfg)))
+                      (not (equal (nth 9 actual) (car (g9-suite (g9-selected role cfg)))))
+                      (not (equal (nth 10 actual) (g9-operation slot p cfg)))))
+             (not (g9-dispatch p cfg outer inner rows))))
+  :hints (("Goal" :use (g9-reject-any-mismatch (:instance g9-stage-details
+                                                          (slot (car actual))))
+           :in-theory (disable g9-key g9-selected g9-suite)))
+  :rule-classes nil)
+(defthm g9-snapshot-witness
+  (let* ((a *g9-public*) (b '(:later :v2 :1fa :request :public :none :none))
+         (cfg (update-nth 2 :v2 *g9-mixed*)) (jws (g9-sign-fixture "ES256" t))
+         (old (g9-prepare (g9-required a) a *g9-primary*))
+         (new (g9-prepare (g9-required b) b cfg))
+         (xs (list (list a *g9-primary* *g9-first* jws old)
+                   (list b cfg *g9-first* jws new)))
+         (log (g9-decisions xs)))
+    (and (not (nth 6 (car log))) (nth 6 (cadr log))
+         (not (g9-dispatch a cfg *g9-first* jws old))
+         (not (g9-dispatch a *g9-primary* *g9-first* jws new))))
+  :rule-classes nil)

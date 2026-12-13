@@ -1,0 +1,260 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/response
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
+ACL2=/home/peter/receipts/mi-dev/final.iM7R3wqD/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "schema.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "source.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "trace" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/model/response/trace
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "schema" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/response/schema.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "source" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/response/source.lisp"
+
+Summary
+Form:  ( DEFUN RA-CONFIGURED ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-CONFIGURED
+
+Summary
+Form:  ( DEFUN RA-NOW ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-NOW
+
+Summary
+Form:  ( DEFUN RA-MATCH ...)
+Rules: ((:TYPE-PRESCRIPTION RA-SCHEMA-BOOLEAN))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-MATCH
+
+Summary
+Form:  ( DEFUN RA-EMISSION ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-EMISSION
+
+Summary
+Form:  ( DEFUN RA-ELIGIBLE ...)
+Rules: ((:TYPE-PRESCRIPTION RA-MATCH))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-ELIGIBLE
+
+Summary
+Form:  ( DEFUN RA-CLIENT ...)
+Rules: ((:TYPE-PRESCRIPTION RA-SCHEMA-BOOLEAN))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-CLIENT
+
+Summary
+Form:  ( DEFUN RA-STEP ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION RA-CLIENT)
+        (:TYPE-PRESCRIPTION RA-EMISSION)
+        (:TYPE-PRESCRIPTION RA-REQUEST-P))
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+RA-STEP
+
+Summary
+Form:  ( DEFUN RA-VALID ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RA-VALID
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 5611)
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM RA-VALID-A7B ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION ATOM)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION RA-A7B)
+        (:DEFINITION RA-STEP)
+        (:DEFINITION RA-VALID)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART RA-A7B)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION RA-VALID)
+        (:TYPE-PRESCRIPTION RA-A7B)
+        (:TYPE-PRESCRIPTION RA-CLIENT)
+        (:TYPE-PRESCRIPTION RA-DISPOSITION)
+        (:TYPE-PRESCRIPTION RA-EMISSION)
+        (:TYPE-PRESCRIPTION RA-REQUEST-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  5965
+RA-VALID-A7B
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM RA-VALID-OCCURRENCE ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION NOT)
+        (:DEFINITION RA-AT)
+        (:DEFINITION RA-BEFORE)
+        (:DEFINITION RA-VALID)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION RA-AT)
+        (:TYPE-PRESCRIPTION RA-STEP)
+        (:TYPE-PRESCRIPTION RA-VALID))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1318
+RA-VALID-OCCURRENCE
+Goal'
+
+Summary
+Form:  ( DEFTHM RA-ACCEPT-STEP ...)
+Rules: ((:DEFINITION EQ) (:DEFINITION RA-STEP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  189
+RA-ACCEPT-STEP
+Goal'
+
+Summary
+Form:  ( DEFTHM RA-SERVER-STEP ...)
+Rules: ((:DEFINITION EQ) (:DEFINITION RA-STEP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  184
+RA-SERVER-STEP
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "trace" ...)
+Rules: NIL
+Time:  0.04 seconds (prove: 0.01, print: 0.00, other: 0.03)
+Prover steps counted:  7656
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.04 seconds realtime, 0.04 seconds runtime
+; (28,681,248 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 6951 Dec 13 02:52 trace.cert
