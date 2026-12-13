@@ -76,3 +76,5 @@ Relayed by `codex-p-verify-work` on 13 December 2026. Peter's answer was "A, A a
 | 18c, slot eligibility | **A.** Initial registration only on empty slots. Active slots need a session-authorized `2fa_update`. Permanently blocked slots need authorized recovery. Grant and update details remain for decisions 19 and 20. |
 
 **Open point raised by Claude (18b).** The two profiles use different `p_data` formats for `evaluate` and `finalize`, so client and server must agree on one. The options are a profile identifier in configuration or metadata, or detection by `p_data` type (string versus object). This needs a decision with Stefan.
+
+**Clarification of 18b, and 18d** (relayed by `codex-p-verify-work`, 13 December 2026). Profile **B**, server-side state with the existing `p_data`, is the default. Profile **A**, the stateless continuation in `p_data`, is optional. **18d:** assume the profile in use is communicated between client and server. The mechanism is outside the proof scope. Both remain preferences pending Stefan.
