@@ -149,8 +149,8 @@
          (tr '((:registration-evaluate :new0 :verified-1fa)))
          (out (oa-emission s (car tr))))
     (and (w17-setup :other) (oa-nk-valid s tr *w17-limits*)
-         (equal out (oa-offer s tr)) (consp out)
-         (equal (cadr out) (oa-key (oa-replacement s nil)))
+         (equal out (oa-offer s :new0 tr)) (consp out)
+         (equal (cadr out) (oa-key (oa-replacement s nil :new0)))
          (not (equal (cadr out) (oa-key s)))
          (equal (oa-count s tr) '(0 0 0 0)))))
 ; w46b/cases.lisp#rw-g5f

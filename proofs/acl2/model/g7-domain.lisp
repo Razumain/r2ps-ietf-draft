@@ -67,12 +67,20 @@
 
 ; A distinct ideal next-generation OPAQUE identifier, or the issued
 ; FIDO2 registration challenge. No raw secrets or operations on them.
+; Decision 18a: the OPAQUE evaluation scope offered to a run is the pair
+; of the next-generation label and that run, so it is fresh per run
+; (g7-offer-run-separated). g7-id labels the installed generation; the
+; L3 install view (impl/refine/install.lisp) pairs it with the handler's
+; actual per-run identifier.
 (defun g7-id (q g) (list :opaque-id q g))
 (defun g7-offer (p)
   (let ((q (g7-target p)))
     (list p (if (g7-opaque q)
                 (list :evaluate (g7-id q (+ 1 (g7-old p))) (g7-run p))
               (list :challenge q (g7-old p) (g7-run p) (g7-until p))))))
+(defthm g7-offer-run-separated
+  (implies (not (equal (g7-run p) (g7-run p2)))
+           (not (equal (cadr (g7-offer p)) (cadr (g7-offer p2))))))
 (defun g7-check (p content)
   (list (if (g7-opaque (g7-target p)) :record-validated :registration-verified)
         (g7-offer p) content))

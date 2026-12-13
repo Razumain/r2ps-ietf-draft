@@ -66,7 +66,7 @@
          (out (oa-emission s e)))
     (list (tx-event "EvaluationReleased" "server" "c0" '(1 nil)
                     (list "distinct" (tx-bool (not (equal (cadr out) (oa-key s))))
-                          "next" (tx-bool (equal (cadr out) (oa-key (oa-replacement s nil))))
+                          "next" (tx-bool (equal (cadr out) (oa-key (oa-replacement s nil :new0))))
                           "charged" (cadr (oa-count s (list e))))
                     "ok" nil 1 (list (dy-oa s e))))))
 (defun tx-snapshot (many)

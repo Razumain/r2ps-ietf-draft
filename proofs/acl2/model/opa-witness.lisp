@@ -4,9 +4,11 @@
 
 ; References only. A trusted out-of-band approval binds subject, run
 ; and new record. The previous generation is closed by finalization.
-(defconst *oa-old* '(:seed :ctx :slot :name 4 :record-a))
+(defconst *oa-old* '(:seed :ctx :slot :name 4 :record-a :r0))
 (defconst *oa-p* '(2 . 4))
-(defconst *oa-offers* '((:registration-evaluate :r :verified-1fa)))
+; Two concurrent registration runs for the same next generation (18a).
+(defconst *oa-offers* '((:registration-evaluate :r :verified-1fa)
+                        (:registration-evaluate :r2 :verified-1fa)))
 (defconst *oa-final*
   (list :registration-finalize :r :record-b
         (list :authorized (oa-subject *oa-old*) :r :record-b)))
@@ -14,9 +16,14 @@
 (defthm oa-registration-witness
   (and (oa-nk-valid *oa-old* *oa-offers* *oa-p*)
        (oa-nk-valid *oa-old* (cons *oa-final* *oa-offers*) *oa-p*)
-       (equal *oa-s* '(:seed :ctx :slot :name 5 :record-b))
+       (equal *oa-s* '(:seed :ctx :slot :name 5 :record-b :r))
        (not (equal (oa-key *oa-old*) (oa-key *oa-s*)))
-       (equal (oa-key *oa-s*) (cadr (oa-offer *oa-old* *oa-offers*)))
+       (equal (oa-key *oa-s*) (cadr (oa-offer *oa-old* :r *oa-offers*)))
+       ; the concurrent run :r2 evaluated under a different identifier
+       (not (equal (oa-key *oa-s*) (cadr (oa-offer *oa-old* :r2 *oa-offers*))))
+       ; a run may not be offered twice
+       (not (oa-nk-valid *oa-old* (cons '(:registration-evaluate :r :verified-1fa)
+                                        *oa-offers*) *oa-p*))
        (equal (oa-count *oa-s* nil) '(0 0 0 0))
        (not (oa-next *oa-old* '(:registration-finalize :r :record-b nil) *oa-offers*)))
   :rule-classes nil)

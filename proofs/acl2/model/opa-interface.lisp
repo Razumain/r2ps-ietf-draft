@@ -15,21 +15,23 @@
 
 ; A registration run has its own pending reference. Its identity and
 ; externally authenticated authorization must match on finalization.
-(defun oa-offer (s tr)
+; 18a: each run has its own offer. Finalization must match the offer of
+; its own run; any number of distinct runs may be pending.
+(defun oa-offer (s run tr)
   (if (atom tr) nil
-    (if (eq (caar tr) :registration-evaluate)
-        (oa-reg-eval s (cadar tr))
-      (oa-offer s (cdr tr)))))
+    (if (and (eq (caar tr) :registration-evaluate) (equal (cadar tr) run))
+        (oa-reg-eval s run)
+      (oa-offer s run (cdr tr)))))
 (defun oa-next (s e tr)
   (and (eq (car e) :registration-finalize)
-       (oa-reg-final s (oa-offer s tr) (cadr e) (caddr e) (cadddr e))))
+       (oa-reg-final s (oa-offer s (cadr e) tr) (cadr e) (caddr e) (cadddr e))))
 (defun oa-transition (s e tr)
   (let* ((id (oa-ticket s e)) (run (cadr e)) (ep (caddr e))
          (phase (oa-phase s id tr)) (value (nth 3 e)))
     (and (not (eq (caar tr) :registration-finalize))
          (case (car e)
            (:registration-evaluate
-            (and run (not (oa-offer s tr)) (eq ep :verified-1fa)))
+            (and run (not (oa-offer s run tr)) (eq ep :verified-1fa)))
            (:registration-finalize (if (oa-next s e tr) t nil))
            (:ke1 (and (natp run) (natp ep)
                       (equal value (oa-device-ref s run))))
@@ -81,7 +83,7 @@
                 (equal (oa-gen (oa-next s e tr)) (+ 1 (oa-gen s)))
                 (not (oa-transition s later (cons e tr)))))
   :hints (("Goal" :use ((:instance oa-finalization-bound
-                           (offer (oa-offer s tr)) (run (cadr e))
+                           (offer (oa-offer s (cadr e) tr)) (run (cadr e))
                            (record (caddr e)) (grant (cadddr e))))
            :in-theory (disable oa-key oa-gen oa-reg-final oa-offer)))
   :rule-classes nil)
