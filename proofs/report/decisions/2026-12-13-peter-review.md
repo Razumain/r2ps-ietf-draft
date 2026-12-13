@@ -233,3 +233,9 @@ Peter answered "Yes, merge" to merging the W1.9 statement fixes and symbolic Pac
 | Package A | `codex/sym-a` `18f6b23` (`codex-helper-1`) |
 
 Package B is not included and waits for Peter's scope confirmation. Local only; nothing was pushed.
+
+## Trace format 1.2 started early (Peter, directly in Claude's session, 13 December 2026)
+
+Peter answered "Yes, start it" to starting the Phase 3 trace format 1.2 item (B3) on a free agent while Package B runs. It is assigned to `codex-helper-1` on branch `codex/trace-v1.2` from `formal-proof` `7cee244`, with `gemini-helper` reviewing. The brief is `symbolic/PHASE3-TRACE-V1.2.md` in the review folder. It keeps the 1.0 and 1.1 traces, both replays and `check_w19` fixed, and it stays off Package B's files. A model or handler defect found in the race and expiry samples is reported before any fix. The other Phase 3 items (W5.10 joint conformance, DyLean cross-check) wait for Package B.
+
+`codex-sec-will-be` reports that Peter confirmed the Package B scope, including the coordinated G7optional edit, directly in its session. It has started on `codex/sym-b` from `7cee244`.
