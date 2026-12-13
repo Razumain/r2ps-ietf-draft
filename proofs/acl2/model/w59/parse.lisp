@@ -1,0 +1,123 @@
+; Replay uses the versioned schema and JSON reader only. No model
+; witnesses, simulation, case generator, or verdict fields are read.
+(in-package "ACL2")
+(include-book "schema")
+(defun tx-split (chars acc lines)
+  (cond ((atom chars) (and (null acc) (reverse lines)))
+        ((equal (car chars) #\Newline)
+         (tx-split (cdr chars) nil (cons (coerce (reverse acc) 'string) lines)))
+        (t (tx-split (cdr chars) (cons (car chars) acc) lines))))
+(defun tx-get (k a) (cdr (assoc-equal k a)))
+(defun tx-object (k a)
+  (let ((x (tx-get k a))) (and (eq (car x) :object) (cadr x))))
+(defun tx-flat (xs)
+  (if (atom xs) nil
+    (list* (caar xs) (cdar xs) (tx-flat (cdr xs)))))
+(defun tx-safe-value (v)
+  (or (natp v) (member-eq v '(:null :true :false)) (tx-safe v)))
+(defun tx-fields-ok (pairs)
+  (if (atom pairs) (null pairs)
+    (let ((k (caar pairs)) (v (cdar pairs)))
+      (and (tx-safe k) (tx-safe-value v)
+           (implies (member-equal k '("input" "signingInput" "left" "right"
+                                       "output" "exposed" "snapshot" "value"))
+                    (eq v :null))
+           (implies (member-equal k '("wire" "header"))
+                    (or (eq v :null)
+                        (and (stringp v) (mv-let (ok data) (r2ps-base64url-decode v)
+                               (declare (ignore data)) ok))))
+           (tx-fields-ok (cdr pairs))))))
+(defun tx-sorts (event pairs)
+  (if (atom pairs) (null pairs)
+    (let ((k (caar pairs)) (v (cdar pairs)))
+      (and (cond ((member-equal k '("input" "signingInput" "left" "right" "output"
+                                    "exposed" "snapshot" "value" "wire" "header")) t)
+                 ((member-equal k '("ok" "up" "uv" "accepted")) (member-eq v '(:true :false)))
+                 ((member-equal k '("iat" "now" "expires")) (natp v))
+                 ((member-equal k '("rx" "request" "source" "accept" "send")) (posp v))
+                 ((eq v :null)
+                  (member-equal (list event k)
+                                '(("EnvelopeChecked" "peer")
+                                  ("EnvelopeChecked" "mode")
+                                  ("EnvelopeChecked" "session")
+                                  ("ModeChecked" "allowed")
+                                  ("ServiceAccepted" "task")
+                                  ("ChangeStarted" "expected")
+                                  ("ChangeStarted" "authority")
+                                  ("GenerationChange" "old")
+                                  ("Erase" "key")
+                                  ("TestSelected" "session"))))
+                 (t (or (natp v) (and (tx-safe v) (< 0 (length v))))))
+           (tx-sorts event (cdr pairs))))))
+(defun tx-facts-ok (pairs)
+  (if (atom pairs) (null pairs)
+    (let ((k (caar pairs)) (v (cdar pairs)))
+      (and (cond
+            ((member-equal k '("accepts" "after" "at" "attempts" "before"
+                 "beforeGeneration" "calls" "cap" "charged" "consumed"
+                 "depth" "eligible" "epoch" "expires" "generation"
+                 "history" "iat" "interval" "lifts" "limit"
+                 "now" "origin" "population" "released" "rows"
+                 "short" "source" "uses")) (natp v))
+            ((member-equal k '("aliasEqual" "authorized" "blocked" "bothEnabled" "bound"
+                 "busy" "closed" "derivable" "direct" "distinct"
+                 "extraction" "finalReply" "firstReply" "firstRequest" "keyKnown"
+                 "known" "lateAllowed" "lateChanged" "live" "matches"
+                 "next" "nextAllowed" "notice" "offer" "otherStable"
+                 "passive" "pending" "pendingAfter" "pendingBefore" "ready"
+                 "replay" "requestBound" "sameBudget" "sameRecord" "sameWire"
+                 "selected" "targetChanged" "targetKnown" "task" "taskAfter"
+                 "taskBefore" "terminal" "used" "verified" "write")) (member-eq v '(:true :false)))
+            ((member-equal k '("algorithm" "class" "derivation" "direction" "expected"
+                 "factorSuite" "mode" "offered" "operation" "targetClass"))
+             (and (tx-safe v) (< 0 (length v)) (<= (length v) 32))))
+           (tx-facts-ok (cdr pairs))))))
+(defun tx-name (e) (tx-get "event" e))
+(defun tx-arg (k e) (tx-get k (tx-object "fields" e)))
+(defun tx-fact (k e) (tx-get k (tx-object "facts" e)))
+(defun tx-yes (k e) (eq (tx-fact k e) :true))
+(defun tx-no (k e) (eq (tx-fact k e) :false))
+(defun tx-find (name es)
+  (if (atom es) nil
+    (if (equal name (tx-name (car es))) (car es) (tx-find name (cdr es)))))
+(defun tx-all (name es)
+  (if (atom es) nil
+    (if (equal name (tx-name (car es))) (cons (car es) (tx-all name (cdr es)))
+      (tx-all name (cdr es)))))
+(defun tx-once (name es) (equal (len (tx-all name es)) 1))
+(defun tx-names (es)
+  (if (atom es) nil (cons (tx-name (car es)) (tx-names (cdr es)))))
+(defun tx-parse (line id prev)
+  (let* ((outer (cadr (r2ps-read-json line))) (view (tx-get "view" outer))
+         (e (tx-object "internal" outer)) (at (tx-get "at" e))
+         (actor (tx-get "actor" e)) (ctx (tx-get "ctx" e))
+         (fields (tx-object "fields" e)) (facts (tx-object "facts" e))
+         (name (tx-name e)) (signature (assoc-equal name *tx-signatures*))
+         (result (tx-get "outcome" e)) (reason (tx-get "reason" e))
+         (ev (tx-event name actor ctx (strip-cdrs fields) (tx-flat facts) result reason at nil)))
+    (and (natp at) (<= prev at) (equal id (tx-get "id" e))
+         (member-equal actor '("client" "server" "device" "verifier"))
+         (member-equal ctx '("c0" "c1")) (natp view) signature
+         (equal (strip-cars fields) (cdr signature))
+         (tx-fields-ok fields) (tx-sorts name fields) (tx-facts-ok facts)
+         (cond ((equal name "Rejected")
+                (and (equal result "rejected") (tx-safe reason) (not (equal reason "")) (equal reason (tx-arg "reason" e))))
+               ((equal result "local") (member-equal reason '("transport" "timeout" "cancelled")))
+               (t (and (equal result "ok") (eq reason :null))))
+         (equal line (tx-line view (tx-body ev id)))
+         (cons (cons "view" view) e))))
+(defun tx-refs (e past)
+  (let ((rx (tx-arg "rx" e)) (req (tx-arg "request" e)))
+    (and (implies rx (and (posp rx) (< rx (tx-get "id" e))
+                           (member-equal (tx-name (nth (1- rx) past))
+                                         '("RequestReceived" "ResponseReceived"))))
+         (implies req (and (posp req) (< req (tx-get "id" e))
+                            (equal (tx-name (nth (1- req) past)) "RequestReceived"))))))
+(defun tx-parse-all (lines prev rev)
+  (if (atom lines) (reverse rev)
+    (let ((e (tx-parse (car lines) (1+ (len rev)) prev)))
+      (and e (tx-refs e (reverse rev))
+           (or (not (tx-arg "rx" e))
+               (equal (tx-get "ctx" e)
+                      (tx-get "ctx" (nth (1- (tx-arg "rx" e)) (reverse rev)))))
+           (tx-parse-all (cdr lines) (tx-get "at" e) (cons e rev))))))
