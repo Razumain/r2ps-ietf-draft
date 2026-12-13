@@ -63,7 +63,8 @@ for line in lines[1:]:
             if goal=="G5p":
                 evidence.append("C2.inputs")
                 prop += " + G5p inputs only"
-                reason = "J=2 if completion authorized, H=1, Q=4, q=8. C5, law, reductions and probability excluded."
+                status = "open"
+                reason = "computational extension, deferred; experiment inputs checked"
             elif v=="AUTO":
                 evidence.append("v-auto-joint")
                 reason="Expiry-only example under A5 and delivery of the timer. No deployment choice."
@@ -111,4 +112,5 @@ for line in lines[1:]:
     counts[goal[:2],status] += 1
     print("|".join(f+[old,str(len(rows)),prop,sha(log)]))
 assert steps == 176 and sum(counts.values())==44
+assert counts == {("G5","conditional"):12, ("G5","open"):7, ("G7","conditional"):6, ("G7","open"):19}
 print(steps,"decisions",events,"events",dict(counts),file=sys.stderr)
