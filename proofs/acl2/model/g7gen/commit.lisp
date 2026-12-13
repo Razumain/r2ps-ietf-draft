@@ -72,3 +72,11 @@
            :in-theory (disable g7-branch g7-has-round g7-recordp g7-valid-task
                                g7-valid-grant g7-mode g7-before)))
   :rule-classes nil)
+
+; A policy may refuse the registration-wide action. It cannot select
+; only one mechanism by inspecting a slot-specific filter argument.
+(defthm gg-revocation-scope
+  (implies (equal (car q) (car other))
+           (equal (gg-revoke-p q e) (gg-revoke-p other e)))
+  :hints (("Goal" :in-theory (enable gg-revoke-p)))
+  :rule-classes nil)

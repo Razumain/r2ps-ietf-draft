@@ -24,8 +24,9 @@
   (list tag (gg-epoch (gg-budget w)) (car r) t))
 (defun gg-unlock-ticket (q g w)
   (list :admin-authorized q g (gg-epoch (gg-budget w))))
+; The decision is shared by every mechanism of the same registration.
 (defun gg-revoke-p (q e)
-  (and (sp-filter e (list q) (gg-params))
+  (and (sp-filter e (list (car q)) (gg-params))
        (eq (car e) :revoke) (equal (cadr e) (car q))
        (equal (caddr e) (list :revocation-authorized (car q)))))
 (defun gg-factor (q g rec r)
