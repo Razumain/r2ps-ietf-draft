@@ -264,3 +264,9 @@ Work queue, in order:
 | DyLean cross-check of G1, G2 and G3s | next free agent | Package B (G3s can start first) | queued |
 | W5.10b generated histories, reachability and composed goal theorems for the 178 keys | next free agent | Package B, trace 1.2, W5.10a | queued |
 | Open symbolic obligations from the package reports: provider binding, arbitrary handler histories, the stateless continuation variant as a parameter, projection and deduction correspondence, PI-8 producers, and Package B's open items | split across free agents | the item it extends | queued |
+
+### Provisional P1 · G5finish sample expectation (unattended run, 13 December 2026)
+
+**Finding (codex-helper-1, trace 1.2).** The W1.8 race sample G5finish (`Statements/G5.lean` L1017–1029) expects a later receipt and rejection pair for the losing action. In the model, that action is a local administrator `:unlock` (`w17/limits.lisp` L8–16), not a network request. No receive path exists for it, and none of the 62 W1.8 constructors records a refused local unlock. The trace 1.2 books prove whole-state and ledger stutter when the loser executes. G5cancel and both G5expired variants now get a real receipt and terminal refusal through `g7-step`.
+
+**Provisional handling.** G5finish stays incomplete in trace 1.2, with that reason and the stutter proof as evidence. No event is invented and the approved text is unchanged. **For Peter:** decide whether the W1.8 sample should expect a local refusal (which would need a new event kind) or accept the stutter evidence. Nothing depends on this except the G5finish key.
