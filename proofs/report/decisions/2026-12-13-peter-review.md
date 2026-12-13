@@ -64,3 +64,15 @@ Decision 18 (gap 13) is open. Claude recommended splitting it into 18a and 18b:
 - **18b, continuation placement:** an authenticated stateless continuation, which changes `p_data`, or server-side run state.
 
 No verifier (W6.7), attestation or userHandle (gap 19) decision has been made. Decisions 10–17, 19–21 and 24–30 are open.
+
+## A4 · Decision 18 (gap 13), Peter's preference pending Stefan
+
+Relayed by `codex-p-verify-work` on 13 December 2026. Peter's answer was "A, A and B as configurations / profiles, A".
+
+| Part | Preference |
+|---|---|
+| 18a, key scope | **A.** A fresh server-side OPRF identifier per registration or update evaluation run, including concurrent runs for the same generation. The selected identifier is stored with the installed record. |
+| 18b, continuation | **Both, as configurations or profiles.** Profile A is an authenticated stateless continuation in `p_data`. Profile B is expiring, single-use server-side state with the existing `p_data` format. Both need the same authenticated bindings and an atomic predecessor recheck. No default and no negotiation are specified. |
+| 18c, slot eligibility | **A.** Initial registration only on empty slots. Active slots need a session-authorized `2fa_update`. Permanently blocked slots need authorized recovery. Grant and update details remain for decisions 19 and 20. |
+
+**Open point raised by Claude (18b).** The two profiles use different `p_data` formats for `evaluate` and `finalize`, so client and server must agree on one. The options are a profile identifier in configuration or metadata, or detection by `p_data` type (string versus object). This needs a decision with Stefan.
