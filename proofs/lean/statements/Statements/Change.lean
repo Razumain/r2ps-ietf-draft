@@ -90,9 +90,13 @@ structure CredentialView where
   grantBinding : Grant → Principal × Ctx × Registration
   concludingReceipt : Occurrence → Occurrence
   validatedBytes : Occurrence → RecordId → Bytes
+  /-- Independent bytes from the preceding commit or initial store, never inferred
+  from the post-commit storedBytes observation. -/
   priorBytes : Index → Slot → Bytes
   storedBytes : Index → Slot → Bytes
   validatedCredentialId : Occurrence → ObjectRef
+  /-- Independent identifier from the preceding commit or initial store, never
+  inferred from the post-commit bytes or installed identifier. -/
   priorCredentialId : Index → Slot → ObjectRef
   installedCredentialId : Index → Slot → ObjectRef
   validRegistration : Index → Peer → Prop
@@ -391,6 +395,13 @@ def G7a :=
   (∀ i id x, CommitAt v t i id x →
     (∃ w, v.change.writeAt i w x) ∧ CommitChecks v t i id x)
 
+theorem writerCommit (all : G7a v t) {i w x} (hw : v.change.writeAt i w x)
+    (honest : v.change.honest i x.peer) :
+    ∃ id, CommitAt v t i id x ∧ CommitChecks v t i id x := by
+  obtain ⟨id,he⟩ := (all.2.1 i w x honest hw).1
+  have hc : CommitAt v t i id x := ⟨honest,he⟩
+  exact ⟨id,hc,(all.2.2.2 i id x hc).2⟩
+
 def FailedAt (i : Index) (id : Occurrence) (p : Peer) (s : Slot) (r : Run)
     (k : ChangeKind) (out : Outcome) :=
   v.change.honest i p ∧ out ≠ .success ∧ Has t i id (.ChangeClosed p s r k out)
@@ -410,7 +421,8 @@ def G7optional :=
     | .revoke peer _ => ∀ j, i ≤ j → ¬ v.change.eligibleAfter j peer
     | _ =>
       (v.change.otherCause i s ∧ v.change.otherAuthorized i s ∧
-        ∃ w x, w ≠ id ∧ v.change.writeAt i w x ∧ x.slot = s ∧ v.change.authorizedAtCommit i x.auth) ∨
+        ∃ w x, w ≠ id ∧ v.change.writeAt i w x ∧ x.slot = s ∧
+          v.change.honest i x.peer ∧ v.change.authorizedAtCommit i x.auth) ∨
       (v.change.after i s = v.change.before i s ∧
         (∀ g r, v.change.before i s = some (g, r) →
           v.change.storedBytes i s = v.change.priorBytes i s ∧

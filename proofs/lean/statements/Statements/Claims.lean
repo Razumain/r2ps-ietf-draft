@@ -371,13 +371,43 @@ theorem changedBytesIff (writer : Option Occurrence) :
     · exact ((by decide : (⟨[10]⟩ : Bytes) ≠ ⟨[9]⟩) (keep ⟨0⟩ ⟨8⟩ rfl).1).elim
   · rintro ⟨w,rfl,ne⟩ i id p s l h
     obtain ⟨rfl,rfl,rfl,rfl⟩ := unlockOnly _ _ _ _ _ _ _ h
-    exact ⟨fun h => h,.inl ⟨rfl,rfl,w,target .opq .update,ne,⟨rfl,rfl,rfl⟩,rfl,rfl,rfl⟩⟩
+    exact ⟨fun h => h,.inl ⟨rfl,rfl,w,target .opq .update,ne,⟨rfl,rfl,rfl⟩,rfl,rfl,rfl,rfl⟩⟩
 
 theorem unlockControls :
     (¬ G7optional (observed ⟨[10]⟩ none) atomic) ∧
     G7optional (observed ⟨[10]⟩ (some ⟨3⟩)) atomic ∧
     ¬ G7optional (observed ⟨[10]⟩ (some ⟨1⟩)) atomic := by
   simp [changedBytesIff]
+
+theorem changedIdOnly :
+    let a := observed ⟨[9]⟩ none
+    ¬ G7optional {a with change := {a.change with installedCredentialId := fun _ _ => ⟨13⟩}} atomic := by
+  intro a h
+  have result := (h ⟨1⟩ ⟨1⟩ (peer 0) (slot .opq) (lift .opq)
+    ⟨rfl,trivial,rfl,by decide +kernel⟩).2
+  rcases result with ⟨impossible,_⟩ | ⟨_,keep⟩
+  · cases impossible
+  · exact (by decide : (⟨13⟩ : ObjectRef) ≠ ⟨12⟩) (keep ⟨0⟩ ⟨8⟩ rfl).2
+
+def writerView (owner : Peer) (auth : Bool) : W789.View :=
+  let a := observed ⟨[10]⟩ (some ⟨3⟩)
+  {a with change := {a.change with
+    writeAt := fun (i : Index) (w : Occurrence) x => i = ⟨1⟩ ∧ w = ⟨3⟩ ∧ x = {target .opq .update with peer := owner}
+    authorizedAtCommit := fun i k => auth = true ∧ a.change.authorizedAtCommit i k }}
+
+theorem writerRequired (owner auth) (h : G7optional (writerView owner auth) atomic) :
+    owner = peer 0 ∧ auth = true := by
+  have result := (h ⟨1⟩ ⟨1⟩ (peer 0) (slot .opq) (lift .opq)
+    ⟨rfl,trivial,rfl,by decide +kernel⟩).2
+  rcases result with ⟨_,_,w,x,_,⟨_,_,rfl⟩,_,honest,ok,_⟩ | ⟨_,keep⟩
+  · exact ⟨honest,ok⟩
+  · exact ((by decide : (⟨[10]⟩ : Bytes) ≠ ⟨[9]⟩) (keep ⟨0⟩ ⟨8⟩ rfl).1).elim
+
+theorem writerControls :
+    (¬ G7optional (writerView ⟨⟨0⟩, ⟨0⟩, ⟨0⟩, ⟨1⟩⟩ true) atomic) ∧
+    ¬ G7optional (writerView (peer 0) false) atomic := by
+  exact ⟨fun h => (by decide : (⟨⟨0⟩, ⟨0⟩, ⟨0⟩, ⟨1⟩⟩ : Peer) ≠ peer 0)
+    (writerRequired _ _ h).1,fun h => Bool.false_ne_true (writerRequired _ _ h).2⟩
 
 end CredentialControls
 
