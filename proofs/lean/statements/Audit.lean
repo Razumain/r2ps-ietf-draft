@@ -196,6 +196,8 @@ import Statements
 #print axioms Statements.G5.authorized_count_at_success
 #print axioms Statements.G5.budgeted_without_success
 #print axioms Statements.G5.budgeted_at_success
+#print axioms Statements.G5.Sample.countersCorrespondAccount
+#print axioms Statements.G5.Sample.budgetedSharedUncharged
 
 #print axioms Statements.W789.BoundContinuation
 #print axioms Statements.W789.IdentifierPolicy

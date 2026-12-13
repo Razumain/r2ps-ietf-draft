@@ -932,6 +932,24 @@ theorem G5o :
     owned (commits account) opq = true := by
   decide +kernel
 
+/-- Instantiate the newest-first projection before and at the success
+    in the existing reopened-account witness. -/
+theorem countersCorrespondAccount :
+    let t := commits account
+    let before := through t ⟨8⟩
+    let after := through t ⟨9⟩
+    let old := activeAfter before opq ⟨8⟩
+    let fresh := activeAfter after opq ⟨9⟩
+    (old.val, h before opq old, c before opq old) = (0, 1, 3) ∧
+      (fresh.val, h after opq fresh, c after opq fresh) = (1, 0, 0) := by
+  constructor
+  · exact counters_correspond_at (t := commits account) (s := opq) (u := ⟨8⟩)
+      (completed := []) (reopened := [⟨6⟩]) (charged := [charge 2 0 1, charge 1 0 0, charge 0 0 0])
+      ⟨rfl, rfl, rfl⟩ (by unfold UniqueCompletion; decide +kernel) rfl (by decide +kernel)
+  · exact counters_correspond_at (t := commits account) (s := opq) (u := ⟨9⟩)
+      (completed := [⟨9⟩]) (reopened := []) (charged := [])
+      ⟨rfl, rfl, rfl⟩ (by unfold UniqueCompletion; decide +kernel) rfl (by decide +kernel)
+
 /-- A reservation after the success, still labelled with the closed interval.
     Every recorded counter agrees, yet ownership fails. -/
 def staleLabel := account ++ close (charge 4 0 1) (cnt 0 3 1) (cnt 0 4 1)
@@ -1245,6 +1263,30 @@ theorem sharedUncharged (ext : PolicyFacts) :
     separated bad opq t = true ∧
     (measured bad opq t ⟨0⟩).rows.any (success bad opq) = true := by
   exact ⟨rfl, rfl⟩
+
+/-- The shared uncharged cutoff witness measures one interval, including
+    the commit that contains the unauthorized completion. -/
+theorem budgetedSharedUncharged (ext : PolicyFacts) (J : Nat) :
+    let p := inputs ext
+    let o := {p.obs with authorized := fun _ _ => false}
+    let bad : Policy := {p with obs := {o with unchargedInstalled := fun _ _ row => row.id == ⟨0⟩}}
+    let t := commits [[.EvaluationReleased (charge 0 0 0) ⟨0⟩,
+      .FactorCompleted opq ⟨0⟩ ⟨0⟩ ⟨0⟩]]
+    Budgeted bad opq (measured bad opq t ⟨0⟩) 0 J ↔ 1 ≤ J := by
+  dsimp only
+  let p := inputs ext
+  let o := {p.obs with authorized := fun _ _ => false}
+  let bad : Policy := {p with obs := {o with unchargedInstalled := fun _ _ row => row.id == ⟨0⟩}}
+  let release : Event := .EvaluationReleased (charge 0 0 0) ⟨0⟩
+  let done : Event := .FactorCompleted opq ⟨0⟩ ⟨0⟩ ⟨0⟩
+  let t := commits [[release, done]]
+  let cut : Row := ⟨⟨0⟩, ⟨1⟩, done⟩
+  have observed : cut ∈ (measured bad opq t ⟨0⟩).rows := by
+    change cut ∈ [⟨⟨0⟩, ⟨0⟩, release⟩, cut]
+    simp
+  change Budgeted bad opq (measured bad opq t ⟨0⟩) 0 J ↔ 1 ≤ J
+  rw [budgeted_at_success (by unfold UniqueCompletion; decide +kernel : UniqueCompletion t opq) observed rfl]
+  exact ⟨And.right, fun bound => ⟨fun _ => Nat.le_refl 0, bound⟩⟩
 
 /-- L767 rule A, second case. Server control and factor disclosure never share a
     commit with a completion, authorized or not. In an earlier commit of its own,

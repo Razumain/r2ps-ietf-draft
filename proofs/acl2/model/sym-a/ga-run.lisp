@@ -23,13 +23,14 @@
                             g7-valid-grant g7-recordp g7-empty gg-exec))))
   :rule-classes nil)
 
-; The abstract store predicate accepts the same payload in either run.
-; A generation label alone cannot distinguish the two evaluation runs.
+; Negative control for the legacy projection. Even with an identifier
+; in the payload, g7-recordp only checks the generation label. Compare
+; ga-run-sensitive-store in ga-store and the crossed fixture in ga-handler-witness.
 (defthm ga-generation-label-loses-run
   (let* ((first (g7-plan :enrol q old run-a until))
          (second (g7-plan :enrol q old run-b until))
-         (record (list (g7-id q (+ 1 old)) payload)))
-    (implies (and (g7-opaque q) payload (not (equal run-a run-b)))
+         (record (list (g7-id q (+ 1 old)) (list identifier payload))))
+    (implies (and (g7-opaque q) identifier payload (not (equal run-a run-b)))
              (and (g7-recordp first record)
                   (g7-recordp second record)
                   (not (equal (cadr (g7-offer first))
