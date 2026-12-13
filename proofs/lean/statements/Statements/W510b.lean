@@ -26,11 +26,16 @@ theorem finishFirst :
     (state (race false) 5).sid = (state (race false) 4).sid := by
   decide +kernel
 
-/-- Expose the local-receipt discrepancy explicitly. The projection in
-Joint is unchanged. No wire receipt is emitted for either local command. -/
-theorem localProjection (d : At) :
+/-- After Phase 4 P, Joint emits a receipt only for network inputs. A local
+administrator command (unlock or revoke) records its A3 trust check instead,
+matching the ACL2 histories, where neither local command has a wire receipt. -/
+theorem localProjection (d : At) (h : d.adminAction = false) :
     (0, Event.RequestReceived Transport.Example.peer.server default default) ∈ d.events := by
-  simp [At.events,emit]
+  simp [At.events,emit,h]
+
+theorem adminProjection (d : At) (h : d.adminAction = true) :
+    (0, Event.RequestReceived Transport.Example.peer.server default default) ∉ d.events := by
+  simp [At.events,emit,h]
 
 theorem racePrefixes (ext : PolicyFacts) (order : Bool) (n : Nat) :
     Policy.Conforms (candidate ext (race order) n) (history (race order) n) ∧
