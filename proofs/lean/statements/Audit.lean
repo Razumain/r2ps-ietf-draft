@@ -341,3 +341,5 @@ import Statements
 #print axioms Statements.Joint.P4.switch_run
 #print axioms Statements.Joint.P4.fido_run
 #print axioms Statements.Joint.P4.install_run
+#print axioms Statements.W510e.fixtureOrder
+#print axioms Statements.W510e.localAnteOfOrder

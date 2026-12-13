@@ -289,3 +289,10 @@ Search before new proofs on `ae42e4c` for serialized handler writes, delivery hi
 ## 2026-12-13 · W5.10b review corrections
 
 Revisited the W5.10b search above. VCVio's game interfaces and the surveyed PAKE and WebAuthn models do not supply a proof over these JSONL histories. Kestrel's lookup lemmas and the LeanDY and DyLean trace libraries do not carry the W1.9 projections. Reused the certified W5.10a policy and Package B channel, replay12's canonical reader, typed event map, unlock and lifecycle generators, and G5.Sample.allPrefixes. The source binding and branch declarations run in Lean for each supported key.
+
+## 2026-12-13 · W5.10e final protected reply
+
+- Searched local VCVio, LeanDY and DyLean sources for last use, erasure, session end and final reply. VCVio's game and representation lemmas do not order these handler events. No matching LeanDY or DyLean lemma surfaced.
+- Searched the Kestrel and Community Books project trees for the same terms. The memoization and PLTPA matches do not bind a session key to a published packet. Use ACL2 list operations and the existing CX, J, WB and EC12 definitions.
+- Checked the [W1.1 survey](report/reuse/W1.1-reuse.md) and [symbolic inventory](report/reuse/W3.1-dsym-reuse.md) for related protocol models and erasure. Their PAKE and FIDO results do not supply this projection or a client disposal event.
+- Reused the typed TransportCases finalReply example, Transport.Receipt and LocalAnte, the trace 1.2 reader and the W5.10b exact-input proof pattern. The new comparison uses positions within a commit.
