@@ -1,0 +1,80 @@
+; W4.7 derived rules over arbitrary initial observations.
+(in-package "ACL2")
+(include-book "dy-legacy")
+; Only the public-key case of a validated point admits the DH equation.
+; Callers select a validated point in the group. The raw point-action
+; tag is reserved for points outside this public-key form.
+(defun dy-agree (a point group)
+  (if (equal point (dy-pk (cadr point) group))
+      (dy-dh a (cadr point) group)
+    (dy-point-action a point group)))
+(defthm dy-agree-symmetric
+  (equal (dy-agree a (dy-pk b g) g) (dy-agree b (dy-pk a g) g))
+  :hints (("Goal" :use ((:instance dy-dh-commutes (group g)))
+           :in-theory (disable dy-dh dy-dh-commutes)))
+  :rule-classes nil)
+(defthm dy-compose-rule
+  (implies (and (ds-op x) (derivable-p (cadr x) f) (derivable-p (caddr x) f))
+           (derivable-p x f))
+  :hints (("Goal" :use ((:instance dy-synth-compose (f (dy-close f f)))))))
+(defthm dy-dh-rule
+  (implies (and (derivable-p a f) (derivable-p (dy-pk b g) f))
+           (derivable-p (dy-dh a b g) f))
+  :hints (("Goal" :use ((:instance dy-synth-dh (x (dy-dh a b g))
+                                   (f (dy-close f f)))
+                        (:instance dy-dh-canonical (group g)))
+           :in-theory (disable dy-synth-dh dy-dh-canonical dy-dh-commutes)))
+  :rule-classes nil)
+(defthm dy-agreement-rule
+  (implies (and (derivable-p a f) (derivable-p point f))
+           (derivable-p (dy-agree a point g) f))
+  :hints (("Goal" :use ((:instance dy-dh-rule (b (cadr point)))
+                        (:instance dy-compose-rule (x (dy-point-action a point g))))
+           :in-theory (e/d (ds-op)
+                           (dy-compose-rule dy-dh dy-pk derivable-p))))
+  :rule-classes nil)
+(defthm dy-destructors
+  (implies (derivable-p y f)
+           (and (implies (eq (car y) :pair) (derivable-p (cadr y) f))
+                (implies (member-eq (car y) '(:pair :sig)) (derivable-p (caddr y) f))
+                (implies (and (member-eq (car y) '(:aenc :aead))
+                              (derivable-p (ds-key y) f))
+                         (derivable-p (caddr y) f))))
+  :hints (("Goal" :use ((:instance dy-enabled-results (f (dy-close f f))))))
+  :rule-classes nil)
+(defun dy-opaque (kind x) (list :opaque kind x))
+(defun dy-public-label (x) (list :public x))
+(defthm dy-opaque-boundary
+  (iff (derivable-p (dy-opaque kind x) f)
+       (member-equal (dy-opaque kind x) (dy-close f f)))
+  :hints (("Goal" :expand (dy-synth (list :opaque kind x) (dy-close f f))
+           :in-theory (enable ds-op dy-dhp)))
+  :rule-classes nil)
+(defthm dy-metadata
+  (derivable-p (dy-public-label x) f))
+; Constructor and checking destructors. Metadata matches exactly.
+(defun dy-sign (signer payload) (list :sig signer payload))
+(defun dy-verify (signed signer)
+  (and (equal signed (dy-sign signer (caddr signed))) (list :ok (caddr signed))))
+(defun dy-seal (key iv ad payload) (list :aead key payload iv ad))
+(defun dy-unseal (box key iv ad)
+  (and (equal box (dy-seal key iv ad (caddr box))) (list :ok (caddr box))))
+(defun dy-wrap (recipient ad payload) (list :aenc recipient payload ad))
+(defun dy-unwrap (box private ad)
+  (and (equal box (dy-wrap (cadr box) ad (caddr box)))
+       (equal private (ds-key box)) (list :ok (caddr box))))
+(defthm dy-exact-opening
+  (and (equal (dy-unseal (dy-seal key iv ad x) key iv ad) (list :ok x))
+       (equal (dy-unwrap (dy-wrap recipient ad x) (list :private recipient) ad)
+              (list :ok x))
+       (equal (dy-verify (dy-sign signer x) signer) (list :ok x)))
+  :hints (("Goal" :in-theory (enable ds-key))))
+(defthm dy-opening-rule
+  (implies (and (derivable-p y f)
+                (or (dy-verify y signer)
+                    (and (derivable-p key f)
+                         (or (dy-unseal y key iv ad) (dy-unwrap y key ad)))))
+           (derivable-p (caddr y) f))
+  :hints (("Goal" :use dy-destructors
+           :in-theory (e/d (ds-key) (derivable-p))))
+  :rule-classes nil)
