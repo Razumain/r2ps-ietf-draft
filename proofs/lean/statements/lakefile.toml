@@ -1,0 +1,6 @@
+name = "r2psStatements"
+version = "0.1.0"
+defaultTargets = ["Statements"]
+
+[[lean_lib]]
+name = "Statements"
