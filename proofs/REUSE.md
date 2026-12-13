@@ -226,3 +226,13 @@ Search before new proofs at `382b7e1`. Scope is single-subject interval ownershi
 - Searched Community Books filenames for OPAQUE, credentials, ledgers and intervals and inspected Kestrel `lists-light`, maps and alists. The interval library concerns numeric domains. Reuse ACL2 list recursion and existing certified dependencies instead of a new collection library.
 - Compared [LeanDY](https://github.com/SecPriv/leandy), [DyLean](https://github.com/BobDyLean/dylean/tree/066c6f9) and the [pinned trace-library inventory](report/reuse/W3.1-dsym-reuse.md). Searched published symbolic protocol models for OPAQUE and credential changes and consulted the [Cryptis OPAQUE inventory](report/reuse/W1.1-reuse.md). Compromise and trace reasoning are relevant, but the inspected results do not give R2PS charging intervals or the installation transition.
 - Reuse the local `opa-*` ledger, `oa-g5o-at`, `wc-correspondence`, `wc-reopened`, `g7-*` and `g7gen` transition families, plus Lean `G5.activeBefore`, `owned` and `Budgeted`. Keep the actual release and installation observations separate from policy premises. No imported result establishes cross-language correspondence by itself.
+
+## 2026-12-13 · Phase 3, trace format 1.2 (B3)
+
+Search before proof work on `7cee244`. The reuse target is a typed, observer-preserving extension of the existing witness export.
+
+- Searched the [VCVio inventory](report/reuse/W8.1-vcvio-audit.md) for trace replay, events and query accounting. Query bounds do not supply the R2PS event or occurrence mappings.
+- Searched Kestrel and Community Books for JSON and list processing. Keep the existing certified string, list and rendering dependencies to preserve canonical bytes.
+- Compared event and trace support in the [pinned LeanDY and DyLean survey](report/reuse/W3.1-dsym-reuse.md) and the [DyLean spike](report/reuse/2026-12-13-w3.3-dylean-spike.md). Neither supplies this format or the W1.8 payload map.
+- Searched the [published model inventory](report/reuse/W1.1-reuse.md) for OPAQUE and WebAuthn witnesses. Their completion properties do not identify R2PS ledger transitions or receipt IDs.
+- Reuse the local `w59` row renderer and observer projection, `ec` capture and edge checks, the W1.7 fixture drivers, Package A lifecycle and accounting facts where applicable, and `replay11` checks. Distinguish observed transitions from external evidence throughout.
