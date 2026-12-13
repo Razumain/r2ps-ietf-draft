@@ -1,7 +1,7 @@
-import Statements.Base
+import Statements.Transport
 
 /-!
-W1.8. Statement signatures only, GOALS e96dcb9 lines 806–848.
+W1.8. Statement signatures only, GOALS f4ac9c2 lines 806–848.
 View collects the independent observations supplied for a history by a variant,
 configuration, policy and adversary. Its fields do not assert these goals.
 The history never receives extra wire arguments. See the report for the
@@ -120,6 +120,21 @@ structure CredentialView where
 
 inductive LookupFamily
   | peer | keyRole | replay | pending | credential | policy | session
+  deriving DecidableEq
+
+structure Lookup where
+  call : Occurrence
+  family : LookupFamily
+  key : ObjectRef
+  ctx : Ctx
+  reg : Registration
+  deriving DecidableEq
+
+structure Resolution where
+  ctx : Ctx
+  reg : Registration
+  value : ObjectRef
+  deriving DecidableEq
 
 inductive StateFamily
   | registration | credential | reservation | replay | pending | challenge | session
@@ -140,11 +155,15 @@ structure IsolationView where
   localCause : Occurrence → Prop
   inForce : Index → Endpoint → Ctx → Version
   oneFAAddressBinding : Occurrence → Ctx → Prop
-  twoFAFresh : Occurrence → Prop
+  transport : Transport.View := default
   trusted : Index → Endpoint → Ctx → Ctx → Prop
   localOf : Occurrence → Local
-  uses : Occurrence → LookupFamily → ObjectRef → Prop
-  resolved : Index → Endpoint → Version → LookupFamily → ObjectRef → Ctx → Registration → Prop
+  -- Actual invocations, their enumeration, and returned rows are separate.
+  invoked : Occurrence → Lookup → Prop
+  calls : Occurrence → List Lookup
+  resolved : Occurrence → Lookup → Resolution → Prop
+  configuredResult : Local → Lookup → ObjectRef → Prop
+  functional : Local → LookupFamily → Prop
   actualKey : Occurrence → KeyRole → KeyRef → Prop
   configuredKey : Local → KeyRole → KeyRef → Prop
   bound : Occurrence → Local → Prop
@@ -157,8 +176,12 @@ structure IsolationView where
   affectedSession : Occurrence → Session → Prop
   registrationState : Occurrence → Registration → Bool → Bytes
   sessionState : Occurrence → Session → Bool → Bytes
-  revocation : Occurrence → Prop
-  displacement : Occurrence → Prop
+  authorizedTarget : Index → Authorization → Option Peer
+  mayRevoke : Index → Peer → Authorization → Prop
+  mayDisplace : Index → Peer → Session → Prop
+  isAdmission : Action → Prop
+  -- Policy-selected existing sessions, independently of PolicyApplied and writes.
+  admissionScope : Index → Peer → Action → Occurrence → Finset Session
 
 /-- Trusted role inputs exclude all offered algorithms. Configuration time
     is the decision index. A private projection links KE3 to its receipt. -/
@@ -176,19 +199,31 @@ inductive CheckStage where
   | envelope | inner | factor | acceptance
   deriving DecidableEq
 
-structure SuiteView where
-  -- Required roles come from the trusted stage profile, independently of checks seen.
+/-- Trusted configuration only. No received fields or check results. -/
+structure RoleMap where
   stageRoles : Index → Selection → CheckStage → Finset KeyRole
+  required : Index → Selection → Finset KeyRole
+  configured : Index → Selection → Prop
+  expected : Index → Selection → KeyRole → Option Suite
+  trustedKey : Index → Selection → KeyRole → KeyRef
+  trustedPartner : Index → Selection → KeyRole → Option KeyRef
+  agreement : Selection → KeyRole → Prop
+
+structure Completion where
+  index : Index
+  version : Version
+  last : CheckStage
+  deriving DecidableEq
+
+structure SuiteView extends RoleMap where
+  versionAt : Index → Ctx → Version
+  -- Independent exchange projection. Its version is replaced at each decision.
+  exchange : Occurrence → Selection
   authenticatedThrough : Index → Endpoint → Ctx → Version → Prop
   resolvedKey : Occurrence → KeyRole → KeyRef
-  trustedKey : Index → Selection → KeyRole → KeyRef
   partner : Occurrence → KeyRole → Option KeyRef
-  trustedPartner : Index → Selection → KeyRole → Option KeyRef
   honest : Index → Endpoint → Ctx → Prop
   applied : Index → Occurrence → Selection
-  configured : Index → Selection → Prop
-  required : Index → Selection → Finset KeyRole
-  expected : Index → Selection → KeyRole → Option Suite
   actual : Occurrence → KeyRole → Option Suite
   uniqueInterpretation : Occurrence → CheckStage → Prop
   headerType : Occurrence → KeyRole → Prop
@@ -196,11 +231,23 @@ structure SuiteView where
   identifier : Occurrence → KeyRole → Prop
   protectedMode : Occurrence → KeyRole → Mode → Prop
   parameters : Occurrence → KeyRole → Prop
-  agreement : Selection → KeyRole → Prop
   compatible : Occurrence → KeyRole → Prop
   pointValid : Occurrence → KeyRole → Prop
   ke3Receipt : Occurrence → Occurrence
-  completed : Index → Occurrence → Prop
+  -- Handler observations, independent of successful check events.
+  attempted : Index → Occurrence → CheckStage → Prop
+  processed : Occurrence → Completion → Prop
+  finish : Occurrence → Option Completion
+
+def SuiteView.selected (a : SuiteView) (i : Index) (rx : Occurrence) : Selection :=
+  let x := a.exchange rx
+  { x with version := a.versionAt i x.ctx }
+
+def SuiteView.completed (a : SuiteView) (i : Index) (rx : Occurrence) : Prop :=
+  (a.finish rx).map Completion.index = some i
+
+def SuiteView.lastStage (a : SuiteView) (rx : Occurrence) :=
+  ((a.finish rx).map Completion.last).getD .acceptance
 
 structure View where
   change : CredentialView
@@ -378,20 +425,43 @@ def BindingAt (i : Index) (id : Occurrence) (e : Event) (l : Local) (d : Ctx) :=
   v.isolation.trusted i l.endpoint l.peer.ctx d ∧ Has t i id e ∧
   (boundPeer e).isSome = true
 
+/-- L622, L832. All actual calls must be listed, and all results (including
+additional ones) must belong to a listed call and its selected namespace.
+For a completed lookup with no match the adapter returns a scoped sentinel
+ObjectRef, distinct from real objects. configuredResult must allow absence
+for that lookup. A missing observation is never a negative result. -/
+def LookupChecks (a : IsolationView) (id : Occurrence) (l : Local) : Prop :=
+  (∀ k, a.invoked id k ↔ k ∈ a.calls id) ∧
+  (∀ k ∈ a.calls id, k.ctx = l.peer.ctx ∧ k.reg = l.peer.reg ∧
+    ∃ r, a.resolved id k r) ∧
+  ∀ k r, a.resolved id k r →
+    k ∈ a.calls id ∧ r.ctx = l.peer.ctx ∧ r.reg = l.peer.reg ∧
+    a.configuredResult l k r.value ∧
+    (a.functional l k.family → ∀ other, a.resolved id k other → other = r)
+
+/-- L749, L838. A2 at the server. At the client use the actual pending
+entry, local expiration and session record, including the final reply rule. -/
+def Fresh (a : IsolationView) (t : History) (i : Index) (id : Occurrence)
+    (l : Local) (e : Event) : Prop :=
+  let v := a.transport
+  match e with
+  | .ServiceAccepted rx q task now =>
+    if q.mode = .one then a.oneFAAddressBinding id l.peer.ctx
+    else Transport.Replay v t ⟨i,id,rx,q,task,now⟩
+  | .ResponseAcceptedAndConsumed rx entry resp now =>
+    if resp.mode = .one then a.oneFAAddressBinding id l.peer.ctx
+    else ∃ p : Pending, ∃ s b, p.entry = entry ∧
+      Transport.Eligible v t ⟨i,id,rx,entry,resp,now⟩ p ∧
+      resp.session = some s ∧ s.ctx = l.peer.ctx ∧
+      v.record l.endpoint i s = some b ∧ b.subject.peer = l.peer
+  | _ => True
+
 def G8a :=
   ∀ i id e l d, BindingAt v t i id e l d →
     v.isolation.inForce i l.endpoint l.peer.ctx = l.version ∧
-    (match e with
-      | .ServiceAccepted _ q .. =>
-        if q.mode = .one then v.isolation.oneFAAddressBinding id l.peer.ctx
-        else v.isolation.twoFAFresh id
-      | .ResponseAcceptedAndConsumed _ _ a _ =>
-        if a.mode = .one then v.isolation.oneFAAddressBinding id l.peer.ctx
-        else v.isolation.twoFAFresh id
-      | _ => True) ∧
+    Fresh v.isolation t i id l e ∧
     boundPeer e = some l.peer ∧ decisionRx l e = l.rx ∧ Received t l.rx i ∧
-    (∀ family obj, v.isolation.uses id family obj →
-      v.isolation.resolved i l.endpoint l.version family obj l.peer.ctx l.peer.reg) ∧
+    LookupChecks v.isolation id l ∧
     (∀ role key, v.isolation.actualKey id role key → v.isolation.configuredKey l role key) ∧
     v.isolation.bound id l ∧ ¬ v.isolation.reliesSolelyOn id d
 
@@ -399,6 +469,27 @@ def ScopeAt (i : Index) (id : Occurrence) (e : Event) (endpoint : Endpoint)
     (c d : Ctx) (reg : Registration) :=
   c ≠ d ∧ v.isolation.trusted i endpoint c d ∧
   Has t i id e ∧ v.isolation.scopedCause id endpoint c reg
+
+/-- L357–375, L834. Compare policy authority, the announced effect and the
+cause-specific writes. The unchanged-state test uses only the authorized set. -/
+def EffectChecks (a : IsolationView) (t : History) (i : Index) (id : Occurrence)
+    (c : Ctx) (reg : Registration) : Prop :=
+  (∀ peer auth, Has t i id (.ClientRevoked peer auth) →
+    a.authorizedTarget i auth = some peer ∧ a.mayRevoke i peer auth ∧ peer.ctx = c ∧ peer.reg = reg ∧
+    (∀ r, a.affectedRegistration id r ↔ r = peer.reg) ∧
+    ∀ r, r ≠ peer.reg → a.registrationState id r false = a.registrationState id r true) ∧
+  (∀ peer action src ok reported, Has t i id (.PolicyApplied peer action src ok reported) →
+    a.isAdmission action →
+    let permitted := fun s : Session =>
+      ok = true ∧ s.ctx = c ∧ a.mayDisplace i peer s ∧ s ∈ a.admissionScope i peer action src
+    peer.ctx = c ∧ peer.reg = reg ∧
+    (ok = true → ∃ fresh b, Has t i src (.SessionCreated fresh b) ∧
+      b.subject.peer = peer ∧ fresh.ctx = c ∧ ¬ permitted fresh ∧
+      ∀ s, s ≠ fresh → ¬ permitted s →
+        a.sessionState id s false = a.sessionState id s true) ∧
+    (∀ s, s ∈ reported ↔ permitted s) ∧
+    (∀ s, a.affectedSession id s ↔ permitted s) ∧
+    (ok = false → ∀ s, a.sessionState id s false = a.sessionState id s true))
 
 /-- L145, L830–836. Local transitions need no message or acceptance.
 Retain the event-driven projection as well as independent store observations. -/
@@ -411,10 +502,7 @@ def G8b :=
      | none => v.isolation.localCause id) ∧
     (∀ family, v.isolation.before i (v.isolation.clock i) d family =
       v.isolation.afterCause id (v.isolation.clock i) d family) ∧
-    (v.isolation.revocation id → ∀ r, ¬ v.isolation.affectedRegistration id r →
-      v.isolation.registrationState id r false = v.isolation.registrationState id r true) ∧
-    (v.isolation.displacement id → ∀ s, ¬ v.isolation.affectedSession id s →
-      v.isolation.sessionState id s false = v.isolation.sessionState id s true)
+    EffectChecks v.isolation t i id c reg
 
 /-- The successful checks considered in G9. No evidence of suite matching
     appears in this antecedent. KE3 requires an independent receipt projection. -/
@@ -435,11 +523,10 @@ def RoleValid (i : Index) (rx : Occurrence) (sel : Selection) (role : KeyRole) :
     v.suite.headerType rx role ∧ v.suite.contentType rx role ∧
     v.suite.identifier rx role ∧ v.suite.protectedMode rx role sel.mode ∧
     v.suite.parameters rx role ∧
-    (v.suite.agreement sel role → v.suite.compatible rx role ∧ v.suite.pointValid rx role)
-
-def ProfileValid (i : Index) (rx : Occurrence) (sel : Selection) :=
-  v.suite.configured i sel ∧ v.suite.uniqueInterpretation rx .acceptance ∧
-    ∀ role, role ∈ v.suite.required i sel → RoleValid v i rx sel role
+    v.suite.resolvedKey rx role = v.suite.trustedKey i sel role ∧
+    (v.suite.agreement sel role → v.suite.compatible rx role ∧ v.suite.pointValid rx role ∧
+      v.suite.partner rx role ≠ none ∧
+      v.suite.partner rx role = v.suite.trustedPartner i sel role)
 
 def stage : Event → CheckStage
   | .EnvelopeChecked .. => .envelope
@@ -447,34 +534,103 @@ def stage : Event → CheckStage
   | .ServiceAccepted .. | .ResponseAcceptedAndConsumed .. => .acceptance
   | _ => .factor
 
-def rolesAt (a : SuiteView) (i : Index) (sel : Selection) (e : Event) :=
-  if stage e = .acceptance then a.required i sel else a.stageRoles i sel (stage e)
+def rolesAt (a : SuiteView) (i : Index) (sel : Selection) (st : CheckStage) :=
+  if st = .acceptance then a.required i sel else a.stageRoles i sel st
 
-/-- L146, L842–846. The stage is selected before checking its required
-roles. A later rejection never removes a successful stage. -/
+/-- L842–846. The actual selection must agree with the independent one.
+The trusted map fixes the entire role set before inspecting any checks. -/
+def StageValid (i : Index) (rx : Occurrence) (st : CheckStage) :=
+  let s := v.suite.selected i rx
+  v.suite.applied i rx = s ∧ v.suite.configured i s ∧ v.suite.uniqueInterpretation rx st ∧
+    ∀ role, role ∈ rolesAt v.suite i s st → RoleValid v i rx s role
+
+def Recorded (i : Index) (rx : Occurrence) (st : CheckStage) :=
+  let s := v.suite.selected i rx
+  ∀ role, role ∈ rolesAt v.suite i s st →
+    ∃ j check suite, j ≤ i ∧ v.suite.expected i s role = some suite ∧
+      Has t j check (.SuiteChecked rx s.version role suite suite true)
+
+def Checked (i : Index) (rx : Occurrence) (st : CheckStage) :=
+  Received t rx i ∧ StageValid v i rx st ∧ Recorded v t i rx st
+
+def TrustedStage (i : Index) (rx : Occurrence) :=
+  let s := v.suite.selected i rx
+  v.suite.honest i s.receiver s.ctx ∧
+    v.suite.authenticatedThrough i s.receiver s.ctx s.version
+
+/-- Trust is queried on the independently selected receiver and version.
+An incorrect applied version cannot remove a successful step from scope. -/
+def EventSelection (s : Selection) : Event → Prop
+  | .EnvelopeChecked _ ver peer mode _ _ _ =>
+    ver = s.version ∧ (∀ p, peer = some p → p.ctx = s.ctx) ∧ (∀ m, mode = some m → m = s.mode)
+  | .SigVerified _ p .. => p.ctx = s.ctx
+  | .ServiceAccepted _ q .. =>
+    s.direction = .request ∧ q.peer.ctx = s.ctx ∧ q.type = s.service ∧ q.mode = s.mode
+  | .ResponseAcceptedAndConsumed _ _ r _ =>
+    s.direction = .response ∧ r.peer.ctx = s.ctx ∧ r.mode = s.mode
+  | .AssertionAccepted _ who .. | .KE3Checked who .. =>
+    s.direction = .request ∧ who.peer.ctx = s.ctx ∧ s.mechanism = some who.slot.mechanism
+  | .RegistrationVerified _ p slot .. =>
+    s.direction = .request ∧ p.ctx = s.ctx ∧ s.mechanism = some slot.mechanism
+  | _ => True
+
 def G9 :=
-  ∀ i id rx e sel, AcceptAt v t i id rx e sel →
-    v.suite.authenticatedThrough i sel.receiver sel.ctx sel.version →
-    Received t rx i ∧ v.suite.configured i sel ∧ v.suite.uniqueInterpretation rx (stage e) ∧
-    ∀ role, role ∈ rolesAt v.suite i sel e →
-      RoleValid v i rx sel role ∧
-      v.suite.resolvedKey rx role = v.suite.trustedKey i sel role ∧
-      (v.suite.agreement sel role → v.suite.partner rx role ≠ none ∧
-        v.suite.partner rx role = v.suite.trustedPartner i sel role) ∧
-      ∃ j check suite, j ≤ i ∧ v.suite.expected i sel role = some suite ∧
-        Has t j check (.SuiteChecked rx sel.version role suite suite true)
+  ∀ i id rx e, Has t i id e → acceptanceRx v.suite id e = some rx →
+    TrustedStage v i rx → EventSelection (v.suite.selected i rx) e ∧ Checked v t i rx (stage e)
 
-/-- Completed invalid receipt, irrespective of whether the receiver accepted it. -/
+def ProfileValid (i : Index) (rx : Occurrence) (sel : Selection) :=
+  sel = v.suite.selected i rx ∧ StageValid v i rx (v.suite.lastStage rx)
+
+/-- Projection used by the replay reader. A completed bad profile alone
+suffices for rejection. The full rule also covers earlier failed stages. -/
 def InvalidAt (i : Index) (rx : Occurrence) (sel : Selection) :=
   Received t rx i ∧ v.suite.completed i rx ∧ v.suite.applied i rx = sel ∧
   v.suite.honest i sel.receiver sel.ctx ∧ ¬ ProfileValid v i rx sel
 
+/-- The actual terminal processing record and the cached completion coincide.
+No finish is required for a receipt still in flight. -/
+def CompletionLinks :=
+  (∀ rx f, v.suite.processed rx f ↔ v.suite.finish rx = some f) ∧
+  (∀ rx f, v.suite.finish rx = some f →
+    Received t rx f.index ∧ f.version = (v.suite.selected f.index rx).version ∧
+    v.suite.attempted f.index rx f.last) ∧
+  (∀ i id rx st reason, Has t i id (.Rejected rx st reason) → v.suite.completed i rx) ∧
+  (∀ i rx st f, v.suite.attempted i rx st → v.suite.finish rx = some f → i ≤ f.index) ∧
+  (∀ i id rx e, Has t i id e → acceptanceRx v.suite id e = some rx →
+    v.suite.attempted i rx (stage e) ∧
+    (stage e = .acceptance →
+      v.suite.completed i rx ∧ v.suite.lastStage rx = .acceptance))
+
+def MustReject (i : Index) (rx : Occurrence) :=
+  v.suite.completed i rx ∧ Received t rx i ∧ TrustedStage v i rx ∧
+  (¬ Checked v t i rx (v.suite.lastStage rx) ∨
+    ∃ j st, j ≤ i ∧ v.suite.attempted j rx st ∧ TrustedStage v j rx ∧
+      ¬ Checked v t j rx st)
+
+def RejectedOnly (i : Index) (rx : Occurrence) :=
+  (∃ id st reason, Has t i id (.Rejected rx st reason)) ∧
+  (∀ j oid e, Has t j oid e → stage e = .acceptance → acceptanceRx v.suite oid e ≠ some rx) ∧
+  (∀ j oid c h, ¬ Has t j oid (.Dispatch rx c h))
+
 def G9reject :=
-  ∀ i rx sel, InvalidAt v t i rx sel →
-    v.suite.authenticatedThrough i sel.receiver sel.ctx sel.version →
-    (∃ j id stage reason, j ≤ i ∧ Has t j id (.Rejected rx stage reason)) ∧
-    (∀ j oid e, Has t j oid e → stage e = .acceptance → acceptanceRx v.suite oid e ≠ some rx) ∧
-    (∀ j oid c h, ¬ Has t j oid (.Dispatch rx c h))
+  CompletionLinks v t ∧ ∀ i rx, MustReject v t i rx → RejectedOnly v t i rx
+
+/-- The replay's invalid-profile projection also triggers the full rule
+under the trust condition on the independent receiver. -/
+theorem invalidRequiresRejection {i rx sel} (bad : InvalidAt v t i rx sel)
+    (auth : TrustedStage v i rx) : MustReject v t i rx := by
+  obtain ⟨received,done,applied,_,failure⟩ := bad
+  refine ⟨done,received,auth,.inl (fun h => ?_)⟩
+  exact failure ⟨applied.symm.trans h.2.1.1,h.2.1⟩
+
+/-- noEarlierDispatch is intentional. There is no lower bound on j. -/
+theorem noEarlierDispatch (h : G9reject v t) (i rx) (bad : MustReject v t i rx)
+    (j : Index) (oid c handler) : ¬ Has t j oid (.Dispatch rx c handler) :=
+  (h.2 i rx bad).2.2 j oid c handler
+
+theorem singleCompletion (rx : Occurrence) (i j : Index)
+    (hi : v.suite.completed i rx) (hj : v.suite.completed j rx) : i = j :=
+  Option.some.inj (hi.symm.trans hj)
 
 def Goals := G7a v t ∧ G7b v t ∧ G7optional v t ∧ G8a v t ∧ G8b v t ∧ G9 v t ∧ G9reject v t
 
@@ -573,17 +729,27 @@ def localAt (id : Occurrence) : Local :=
   ⟨⟨if id.val = 6 ∨ id.val = 7 then 1 else 0⟩, peer c,
    ⟨if id.val = 6 ∨ id.val = 7 then 4+c else c⟩, ⟨0⟩⟩
 
+def lookupAt (id : Occurrence) : Lookup :=
+  let p := (localAt id).peer
+  ⟨id, .session, ⟨0⟩, p.ctx, p.reg⟩
+
+def resultAt (id : Occurrence) : Resolution :=
+  let p := (localAt id).peer
+  ⟨p.ctx, p.reg, ⟨0⟩⟩
+
 def isolation (revoked displaced : Bool) : IsolationView where
   transition _ id ep c r := id = ⟨8⟩ ∧ ep = ⟨0⟩ ∧ c = ⟨0⟩ ∧ r = ⟨0⟩
   causeReceipt _ := none
   localCause id := id = ⟨8⟩
   inForce _ _ _ := ⟨0⟩
   oneFAAddressBinding id c := (localAt id).peer.ctx = c
-  twoFAFresh _ := True
   trusted _ _ c d := c ≠ d
   localOf := localAt
-  uses id _ obj := obj = ⟨id.val % 2⟩
-  resolved _ _ _ _ obj c r := c.val = obj.val ∧ r.val = obj.val
+  invoked id k := k = lookupAt id
+  calls id := [lookupAt id]
+  resolved id k r := k = lookupAt id ∧ r = resultAt id
+  configuredResult _ k value := value = k.key
+  functional _ _ := True
   actualKey id _ key := key.val = id.val % 2
   configuredKey l _ key := key.val = l.peer.ctx.val
   bound id l := l = localAt id
@@ -595,9 +761,14 @@ def isolation (revoked displaced : Bool) : IsolationView where
   affectedRegistration _ r := r = ⟨0⟩
   affectedSession _ s := s = sid 0
   registrationState _ r b := if b && r == ⟨0⟩ then ⟨[2]⟩ else ⟨[1]⟩
-  sessionState _ s b := if b && s == sid 0 then ⟨[2]⟩ else ⟨[1]⟩
-  revocation _ := revoked = true
-  displacement _ := displaced = true
+  sessionState _ s b :=
+    if displaced && s == ⟨⟨0⟩,1⟩ then (if b then ⟨[3]⟩ else ⟨[]⟩)
+    else if b && s == sid 0 then ⟨[2]⟩ else ⟨[1]⟩
+  authorizedTarget _ _ := if revoked then some (peer 0) else none
+  mayRevoke _ p auth := p = peer 0 ∧ auth = ⟨7⟩
+  mayDisplace _ p s := p = peer 0 ∧ s = sid 0
+  isAdmission _ := True
+  admissionScope _ _ _ _ := if displaced then ⟨[sid 0]⟩ else ⟨[]⟩
 
 /-- Abstract suite identifiers. CSK=0, SSK=1, ephemeral=2, recipient=3,
     direct=4, derivation=5, credential=6. Curves are symbolic labels. -/
@@ -636,7 +807,11 @@ def suiteView (sel : Selection) (mixed bad : Bool) (roles : List KeyRole) : Suit
   compatible _ _ := True
   pointValid _ _ := True
   ke3Receipt _ := ⟨0⟩
-  completed _ rx := rx = ⟨0⟩
+  versionAt _ _ := sel.version
+  exchange _ := sel
+  attempted i rx st := i = ⟨2⟩ ∧ rx = ⟨0⟩ ∧ st = .acceptance
+  processed rx f := rx = ⟨0⟩ ∧ f = ⟨⟨2⟩,sel.version,.acceptance⟩
+  finish rx := if rx = ⟨0⟩ then some ⟨⟨2⟩,sel.version,.acceptance⟩ else none
 
 def view (f : Factor) (k : ChangeKind) (commit : Bool) : View :=
   ⟨credential f k commit, isolation false false, suiteView default false false []⟩
@@ -883,7 +1058,7 @@ theorem mismatch_antecedent :
   refine ⟨⟨⟨⟨0⟩, by decide, .inl ⟨⟨0⟩, ⟨0⟩, ⟨[65]⟩, at_row rfl⟩⟩,
     rfl, rfl, ⟨rfl, rfl⟩, ?_⟩, at_row rfl, ?_⟩
   · intro profile
-    obtain ⟨x, ex, _, ac, _⟩ := profile.2.2 ⟨0⟩ (by decide)
+    obtain ⟨x, ex, _, ac, _⟩ := profile.2.2.2.2 ⟨0⟩ (by decide)
     have h := Option.some.inj ex
     subst x
     contradiction
@@ -927,6 +1102,314 @@ theorem earlyStage :
     a.suite.authenticatedThrough ⟨1⟩ s.receiver s.ctx s.version ∧
     Has h ⟨2⟩ ⟨2⟩ (.Rejected ⟨0⟩ ⟨1⟩ ⟨1⟩) :=
   ⟨⟨at_row rfl, rfl, rfl, rfl, rfl⟩, rfl, rfl, at_row rfl⟩
+
+/-- The same local lookup key is used in each namespace. Both resolutions
+are nonempty. This witness covers the lookup part of the paired decisions. -/
+theorem scopedLookups (id : Occurrence) :
+    LookupChecks (isolation false false) id (localAt id) := by
+  refine ⟨fun k => ?_,fun k hk => ?_,fun k r hr => ?_⟩
+  · exact (List.mem_singleton).symm
+  · have eq : k = lookupAt id := List.mem_singleton.mp hk
+    subst k
+    exact ⟨rfl,rfl,resultAt id,rfl,rfl⟩
+  · obtain ⟨rfl,rfl⟩ := hr
+    exact ⟨List.mem_singleton.mpr rfl,rfl,rfl,rfl,fun _ _ h => h.2⟩
+
+theorem twoContexts :
+    let a := isolation false false
+    (lookupAt ⟨2⟩).key = (lookupAt ⟨3⟩).key ∧
+    (resultAt ⟨2⟩).ctx ≠ (resultAt ⟨3⟩).ctx ∧
+    a.resolved ⟨2⟩ (lookupAt ⟨2⟩) (resultAt ⟨2⟩) ∧
+    a.resolved ⟨3⟩ (lookupAt ⟨3⟩) (resultAt ⟨3⟩) ∧
+    LookupChecks a ⟨2⟩ (localAt ⟨2⟩) ∧ LookupChecks a ⟨3⟩ (localAt ⟨3⟩) :=
+  ⟨rfl,by decide,⟨rfl,rfl⟩,⟨rfl,rfl⟩,scopedLookups _,scopedLookups _⟩
+
+theorem pairedBindings : G8a (view .opq .first false) (fixture (dual none .success)) := by
+  rintro i id e l d ⟨eq,_,_,evt,hp⟩
+  subst l
+  simp [Has,fixture,dual,List.zipIdx] at evt
+  rcases evt with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ |
+    ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
+  all_goals try contradiction
+  all_goals refine ⟨rfl,rfl,rfl,rfl,?_,scopedLookups _,fun _ _ h => h,rfl,fun h => h⟩
+  · exact ⟨⟨0⟩,by decide,.inl ⟨⟨0⟩,⟨0⟩,⟨[65]⟩,by decide +kernel⟩⟩
+  · exact ⟨⟨1⟩,by decide,.inl ⟨⟨0⟩,⟨1⟩,⟨[65]⟩,by decide +kernel⟩⟩
+  · exact ⟨⟨4⟩,by decide,.inr ⟨⟨0⟩,⟨0⟩,⟨[66]⟩,by decide +kernel⟩⟩
+  · exact ⟨⟨5⟩,by decide,.inr ⟨⟨0⟩,⟨1⟩,⟨[66]⟩,by decide +kernel⟩⟩
+
+/-- resolvedMonotone fails. Adding a result for the other context to
+the first lookup contradicts G8a even when the correct row remains. -/
+theorem extraResult :
+    let a := view .opq .first false
+    let bad := {a with isolation := {a.isolation with
+      resolved := fun id k r => a.isolation.resolved id k r ∨
+        (id = ⟨2⟩ ∧ k = lookupAt ⟨2⟩ ∧ r = resultAt ⟨3⟩)}}
+    ¬ G8a bad (fixture (dual none .success)) := by
+  intro a bad h
+  have check := (h ⟨2⟩ ⟨2⟩ _ _ _ (paired_contexts none .success).1).2.2.2.2.2.1
+  have eq := (check.2.2 (lookupAt ⟨2⟩) (resultAt ⟨3⟩) (.inr ⟨rfl,rfl,rfl⟩)).2.1
+  exact twoContexts.2.1 eq.symm
+
+theorem effectsMatch (d : Bool) :
+    EffectChecks (isolation (!d) d) (terminal .opq true d) ⟨8⟩ ⟨8⟩ ⟨0⟩ ⟨0⟩ := by
+  constructor
+  · intro p auth evt
+    cases d <;> simp [Has,terminal,dual,fixture,List.zipIdx,revoke,replaceSession,Life.event,
+      reqRx,respRx] at evt
+    obtain ⟨rfl,rfl⟩ := evt
+    refine ⟨rfl,⟨rfl,rfl⟩,rfl,rfl,fun _ => Iff.rfl,?_⟩
+    intro r ne
+    change r ≠ ⟨0⟩ at ne
+    simp [isolation,ne]
+  · intro p action src ok reported evt _
+    cases d <;> simp [Has,terminal,dual,fixture,List.zipIdx,revoke,replaceSession,Life.event,
+      reqRx,respRx] at evt
+    obtain ⟨rfl,rfl,rfl,rfl,rfl⟩ := evt
+    have affected : ∀ s : Session, (s = sid 0) ↔
+        (true = true ∧ s.ctx = ⟨0⟩ ∧ (isolation false true).mayDisplace ⟨8⟩ (peer 0) s ∧
+        s ∈ (isolation false true).admissionScope ⟨8⟩ (peer 0) ⟨1⟩ ⟨9⟩) := by
+      intro s
+      constructor
+      · rintro rfl
+        exact ⟨rfl,rfl,⟨rfl,rfl⟩,by decide⟩
+      · exact fun h => h.2.2.1.2
+    refine ⟨rfl,rfl,?_,fun s => List.mem_singleton.trans (affected s),affected,?_⟩
+    · intro _
+      refine ⟨⟨⟨0⟩,1⟩,{setupBinding .opq with run := ⟨4⟩,key := ⟨11⟩,transcript := ⟨4⟩},
+        by decide +kernel,rfl,rfl,(fun h => (by decide : (⟨⟨0⟩,1⟩ : Session) ≠ sid 0)
+          ((affected _).mpr h)),?_⟩
+      intro s other outside
+      have ne : s ≠ sid 0 := fun eq => outside ((affected _).mp eq)
+      simp [isolation,ne,other]
+    · intro no
+      contradiction
+
+/-- The new session changes from absent to present and is not displaced. -/
+theorem freshCreated :
+    let a := isolation false true
+    let fresh := (⟨⟨0⟩,1⟩ : Session)
+    EffectChecks a (terminal .opq true true) ⟨8⟩ ⟨8⟩ ⟨0⟩ ⟨0⟩ ∧
+    a.sessionState ⟨8⟩ fresh false = ⟨[]⟩ ∧ a.sessionState ⟨8⟩ fresh true = ⟨[3]⟩ ∧
+    ¬ a.affectedSession ⟨8⟩ fresh :=
+  ⟨effectsMatch true,rfl,rfl,by intro eq; cases eq⟩
+
+/-- Keep the same policy scope on refusal. Even the session that would
+have been displaced remains unchanged. -/
+def refusedAdmission : IsolationView :=
+  {isolation false true with
+    affectedSession := fun _ _ => False
+    sessionState := fun _ s _ => if s = sid 0 then ⟨[1]⟩ else ⟨[]⟩}
+
+-- The old session is in the pre-state. The new run finishes its factor
+-- check, but no session is created for that run.
+def refusalTrace := fixture [
+  .FactorCompleted (subject .opq) ⟨4⟩ ⟨1⟩ ⟨4⟩,
+  .PolicyApplied (peer 0) ⟨1⟩ ⟨0⟩ false ⟨[]⟩]
+
+theorem effectsRefused :
+    EffectChecks refusedAdmission refusalTrace ⟨1⟩ ⟨1⟩ ⟨0⟩ ⟨0⟩ ∧
+    ∀ s, ¬ refusedAdmission.affectedSession ⟨1⟩ s ∧
+      refusedAdmission.sessionState ⟨1⟩ s false = refusedAdmission.sessionState ⟨1⟩ s true := by
+  refine ⟨⟨?_,?_⟩,fun _ => ⟨id,rfl⟩⟩
+  · intro p auth evt
+    simp [Has,refusalTrace,fixture,List.zipIdx] at evt
+  · intro p act src ok reported evt _
+    simp [Has,refusalTrace,fixture,List.zipIdx] at evt
+    obtain ⟨rfl,rfl,rfl,rfl,rfl⟩ := evt
+    refine ⟨rfl,rfl,(by intro yes; contradiction),?_,?_,fun _ _ => rfl⟩
+    · intro s
+      change s ∈ ([] : List Session) ↔ _
+      simp
+    · intro s
+      simp [refusedAdmission]
+
+/-- A refused admission cannot use the successful admission's exception
+to create the proposed session, even with no displacement reported. -/
+theorem refusedCreationRejected :
+    let a := { refusedAdmission with sessionState := fun id s after =>
+      if s = ⟨⟨0⟩,1⟩ ∧ after then ⟨[3]⟩ else refusedAdmission.sessionState id s after }
+    ¬ EffectChecks a refusalTrace ⟨1⟩ ⟨1⟩ ⟨0⟩ ⟨0⟩ := by
+  intro a h
+  have check := h.2 (peer 0) ⟨1⟩ ⟨0⟩ false ⟨[]⟩ (by decide +kernel) trivial
+  have eq := check.2.2.2.2.2 rfl ⟨⟨0⟩,1⟩
+  exact (by decide : (⟨[]⟩ : Bytes) ≠ ⟨[3]⟩) eq
+
+/-- allAffected fails separately on PI-O2 and PI-O3. Even another
+session in the same context is outside this admission's displacement set. -/
+theorem allAffectedRejected :
+    let bad := fun d =>
+      let a := causeView .opq (!d) d
+      {a with isolation := {a.isolation with
+        affectedRegistration := fun _ _ => True
+        affectedSession := fun _ _ => True}}
+    (¬ G8b (bad false) (terminal .opq true false)) ∧
+    (¬ G8b (bad true) (terminal .opq true true)) := by
+  intro bad
+  constructor
+  · intro h
+    have effects := (h ⟨8⟩ ⟨8⟩ ⟨0⟩ ⟨0⟩ ⟨1⟩ ⟨0⟩ (by decide) (by decide : (⟨0⟩ : Ctx) ≠ ⟨1⟩)
+      (.inl ⟨rfl,rfl,rfl,rfl⟩)).2.2.2
+    have rev := effects.1 (peer 0) ⟨7⟩ (terminal_seen .opq true false)
+    exact (by decide : (⟨1⟩ : Registration) ≠ (peer 0).reg) ((rev.2.2.2.2.1 ⟨1⟩).mp trivial)
+  · intro h
+    have effects := (h ⟨8⟩ ⟨8⟩ ⟨0⟩ ⟨0⟩ ⟨1⟩ ⟨0⟩ (by decide) (by decide : (⟨0⟩ : Ctx) ≠ ⟨1⟩)
+      (.inl ⟨rfl,rfl,rfl,rfl⟩)).2.2.2
+    have adm := effects.2 (peer 0) ⟨1⟩ ⟨9⟩ true ⟨[sid 0]⟩ (terminal_seen .opq true true) trivial
+    have wrong := ((adm.2.2.2.2.1 ⟨⟨0⟩,7⟩).mp trivial).2.2.2
+    exact (by decide : (⟨⟨0⟩,7⟩ : Session) ∉ (⟨[sid 0]⟩ : Finset Session)) wrong
+
+/-- One successful algorithm check. The trusted agreement key rotates
+from 2 to 7 after processing. Neither the bytes nor the partner changes. -/
+def rotate (bad : Bool) : View :=
+  let a := selectedView (sel none .request) false false [⟨2⟩]
+  let version : Index → Version := fun i => if i.val ≤ 2 then ⟨0⟩ else ⟨1⟩
+  { a with suite := {a.suite with
+      versionAt := fun i _ => version i
+      applied := fun i _ => {sel none .request with version := version i}
+      configured := fun i s => s.version = version i
+      authenticatedThrough := fun i _ _ ver => ver = version i
+      trustedKey := fun _ s _ => if s.version = ⟨0⟩ then ⟨2⟩ else ⟨7⟩
+      resolvedKey := fun _ _ => if bad then ⟨7⟩ else ⟨2⟩ } }
+
+def rotationHistory (reject : Bool) := fixture [
+  reqRx 0, actualCheck (sel none .request) false ⟨2⟩,
+  if reject then .Rejected ⟨0⟩ ⟨0⟩ ⟨0⟩ else accepted (sel none .request) .success]
+
+theorem rotationLinks (bad : Bool) :
+    CompletionLinks (rotate bad) (rotationHistory bad) := by
+  refine ⟨?_,?_,?_,?_,?_⟩
+  · intro rx f
+    change (rx = ⟨0⟩ ∧ f = _) ↔ (if rx = ⟨0⟩ then some _ else none) = some f
+    split <;> simp_all [eq_comm]
+  · intro rx f h
+    change (if rx = ⟨0⟩ then some _ else none) = some f at h
+    split at h
+    · rename_i eq
+      subst rx
+      cases h
+      refine ⟨⟨⟨0⟩,by decide,.inl ⟨⟨0⟩,⟨0⟩,⟨[65]⟩,?_⟩⟩,rfl,rfl,rfl,rfl⟩
+      cases bad <;> decide +kernel
+    · contradiction
+  · intro i id rx st reason h
+    cases bad <;> simp [Has,rotationHistory,fixture,List.zipIdx,reqRx,actualCheck,
+      accepted,sel] at h
+    obtain ⟨rfl,rfl,rfl,rfl,rfl⟩ := h
+    rfl
+  · rintro i rx st f ⟨rfl,rfl,rfl⟩ hf
+    cases hf
+    decide
+  · intro i id rx e h hr
+    cases bad <;> simp [Has,rotationHistory,fixture,List.zipIdx] at h
+    all_goals rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
+    all_goals try contradiction
+    all_goals cases hr
+    exact ⟨⟨rfl,rfl,rfl⟩,fun _ => ⟨rfl,rfl⟩⟩
+
+theorem rotationStage (bad : Bool) (i : Index)
+    (aligned : (rotate bad).suite.resolvedKey ⟨0⟩ ⟨2⟩ =
+      (rotate bad).suite.trustedKey i ((rotate bad).suite.selected i ⟨0⟩) ⟨2⟩) :
+    StageValid (rotate bad) i ⟨0⟩ .acceptance := by
+  refine ⟨rfl,rfl,trivial,?_⟩
+  intro role required
+  have eq : role = ⟨2⟩ := List.mem_singleton.mp required
+  subst role
+  exact ⟨suiteFor false ⟨2⟩,rfl,rfl,rfl,trivial,trivial,trivial,rfl,trivial,aligned,
+    fun _ => ⟨trivial,trivial,(by intro h; cases h),rfl⟩⟩
+
+theorem validBeforeRotation :
+    G9reject (rotate false) (rotationHistory false) ∧
+    Checked (rotate false) (rotationHistory false) ⟨2⟩ ⟨0⟩ .acceptance ∧
+    ¬ StageValid (rotate false) ⟨3⟩ ⟨0⟩ .acceptance ∧
+    ¬ (rotate false).suite.completed ⟨3⟩ ⟨0⟩ := by
+  have ok : Checked (rotate false) (rotationHistory false) ⟨2⟩ ⟨0⟩ .acceptance := by
+    refine ⟨⟨⟨0⟩,by decide,.inl ⟨⟨0⟩,⟨0⟩,⟨[65]⟩,by decide +kernel⟩⟩,
+      rotationStage false _ rfl,?_⟩
+    intro role required
+    have eq : role = ⟨2⟩ := List.mem_singleton.mp required
+    subst role
+    exact ⟨⟨1⟩,⟨1⟩,suiteFor false ⟨2⟩,by decide,rfl,by decide +kernel⟩
+  refine ⟨⟨rotationLinks false,?_⟩,ok,?_,by intro h; cases h⟩
+  · rintro i rx ⟨done,_,_,fail⟩
+    change (if rx = ⟨0⟩ then some _ else none).map Completion.index = some i at done
+    split at done
+    · rename_i eq
+      subst rx
+      cases done
+      rcases fail with h | ⟨j,st,_,⟨rfl,_,rfl⟩,_,h⟩
+      all_goals exact (h ok).elim
+    · contradiction
+  · intro h
+    obtain ⟨_,_,_,_,_,_,_,_,_,wrong,_⟩ := h.2.2.2 ⟨2⟩ (by decide)
+    contradiction
+
+theorem badBeforeRotation :
+    G9reject (rotate true) (rotationHistory true) ∧
+    MustReject (rotate true) (rotationHistory true) ⟨2⟩ ⟨0⟩ ∧
+    StageValid (rotate true) ⟨3⟩ ⟨0⟩ .acceptance ∧
+    ¬ (rotate true).suite.completed ⟨3⟩ ⟨0⟩ := by
+  refine ⟨⟨rotationLinks true,?_⟩,?_,rotationStage true _ rfl,by intro h; cases h⟩
+  · rintro i rx ⟨done,_⟩
+    change (if rx = ⟨0⟩ then some _ else none).map Completion.index = some i at done
+    split at done
+    · rename_i eq
+      subst rx
+      cases done
+      refine ⟨⟨⟨2⟩,⟨0⟩,⟨0⟩,by decide +kernel⟩,?_,?_⟩
+      · intro j id e h _
+        simp [Has,rotationHistory,fixture,List.zipIdx] at h
+        rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ <;> intro hx <;> cases hx
+      · intro j id c handler
+        simp [Has,rotationHistory,fixture,List.zipIdx,reqRx,actualCheck]
+    · contradiction
+  · refine ⟨rfl,⟨⟨0⟩,by decide,.inl ⟨⟨0⟩,⟨0⟩,⟨[65]⟩,by decide +kernel⟩⟩,
+      ⟨⟨rfl,rfl⟩,rfl⟩,.inl ?_⟩
+    intro h
+    obtain ⟨_,_,_,_,_,_,_,_,_,wrong,_⟩ := h.2.1.2.2.2 ⟨2⟩ (by decide)
+    contradiction
+
+/-- A missing SuiteChecked cannot remove the configured agreement role.
+Use the same observed fields and final decision, omit only the check. -/
+theorem missingCheck :
+    let a := rotate false
+    let h : History := ⟨[⟨⟨0⟩,⟨0⟩,reqRx 0⟩,
+      ⟨⟨2⟩,⟨2⟩,accepted (sel none .request) .success⟩]⟩
+    StageValid a ⟨2⟩ ⟨0⟩ .acceptance ∧ ¬ G9 a h ∧ MustReject a h ⟨2⟩ ⟨0⟩ := by
+  intro a h
+  have absent : ¬ Checked a h ⟨2⟩ ⟨0⟩ .acceptance := by
+    intro ok
+    obtain ⟨j,id,suite,_,_,evt⟩ := ok.2.2 ⟨2⟩ (by decide)
+    simp [Has,h,reqRx,accepted,sel] at evt
+  have trust : TrustedStage a ⟨2⟩ ⟨0⟩ := ⟨⟨rfl,rfl⟩,rfl⟩
+  refine ⟨rotationStage false _ rfl,?_,rfl,⟨⟨0⟩,by decide,
+    .inl ⟨⟨0⟩,⟨0⟩,⟨[65]⟩,by decide +kernel⟩⟩,trust,.inl absent⟩
+  intro ok
+  exact absent (ok ⟨2⟩ ⟨2⟩ ⟨0⟩ (accepted (sel none .request) .success)
+    (by decide +kernel) rfl trust).2
+
+/-- rejectionProjection no longer holds. Starting with the accepted trace,
+changing either the resolved key or the partner alone forces rejection. -/
+theorem rejectionDependsOnKeys :
+    let a := rotate false
+    let h := rotationHistory false
+    G9reject a h ∧ ¬ G9reject (rotate true) h ∧
+    ¬ G9reject {a with suite := {a.suite with partner := fun _ _ => none}} h := by
+  refine ⟨validBeforeRotation.1,?_,?_⟩
+  all_goals
+    intro rejects
+    have must := rejects.2 ⟨2⟩ ⟨0⟩
+    have no : ¬ RejectedOnly (rotate false)
+        (rotationHistory false) ⟨2⟩ ⟨0⟩ := by
+      intro only
+      obtain ⟨id,st,r,h⟩ := only.1
+      simp [Has,rotationHistory,fixture,List.zipIdx,reqRx,actualCheck,accepted,sel] at h
+    apply no
+    apply must
+    refine ⟨rfl,⟨⟨0⟩,by decide,.inl ⟨⟨0⟩,⟨0⟩,⟨[65]⟩,by decide +kernel⟩⟩,
+      ⟨⟨rfl,rfl⟩,rfl⟩,.inl ?_⟩
+    intro h
+    obtain ⟨_,_,_,_,_,_,_,_,_,key,partner⟩ := h.2.1.2.2.2 ⟨2⟩ (by decide)
+  · contradiction
+  · exact (partner (.inl rfl)).2.2.1 rfl
 
 end Witness
 end Statements.W789
