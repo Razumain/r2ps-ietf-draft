@@ -1,0 +1,293 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
+ACL2=/home/peter/receipts/mi-dev/final.iM7R3wqD/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "mi-joined.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "mi-origin" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/model/mi-origin
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "mi-joined" ...)
+Rules: NIL
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/mi-joined.lisp"
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/3''
+Subgoal *1/3'''
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2''
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM MI-REPLY-VISIBLE ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION EQ)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION MI-PUBLIC)
+        (:DEFINITION NOT)
+        (:DEFINITION RA-AT)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION RA-AT)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL)
+        (:TYPE-PRESCRIPTION MI-PUBLIC))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  2485
+MI-REPLY-VISIBLE
+Goal'
+
+Summary
+Form:  ( DEFTHM MI-OBSERVED ...)
+Rules: NIL
+Hint-events: ((:USE DY-GIVEN) (:USE DY-IFF))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+MI-OBSERVED
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 6366)
+Goal'
+Goal''
+Goal'''
+
+Summary
+Form:  ( DEFTHM MI-REPLY-KNOWLEDGE ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION EQ)
+        (:DEFINITION MI-JOIN)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION RA-EMITTED)
+        (:DEFINITION RA-PEER-RESULT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE DY-GIVEN)
+        (:REWRITE SP-MEMBER-APPEND)
+        (:TYPE-PRESCRIPTION DERIVABLE-P)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL)
+        (:TYPE-PRESCRIPTION RA-ORIGIN))
+Hint-events: ((:USE MI-OBSERVED)
+              (:USE MI-REPLY-VISIBLE))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  5317
+MI-REPLY-KNOWLEDGE
+Goal'
+Goal''
+Subgoal 4
+Subgoal 4'
+Subgoal 3
+Subgoal 3'
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM MI-G4B-ORIGIN ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION DY-UNSEAL)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CONS-EQUAL)
+        (:TYPE-PRESCRIPTION DERIVABLE-P)
+        (:TYPE-PRESCRIPTION DY-DERIVES)
+        (:TYPE-PRESCRIPTION RA-C2)
+        (:TYPE-PRESCRIPTION RA-LOCAL-RESULT)
+        (:TYPE-PRESCRIPTION RA-ORIGIN)
+        (:TYPE-PRESCRIPTION RA-PEER-RESULT)
+        (:TYPE-PRESCRIPTION RA-SAFE)
+        (:TYPE-PRESCRIPTION RA-STEP)
+        (:TYPE-PRESCRIPTION RA-VALID))
+Hint-events: ((:USE MI-REPLY-KNOWLEDGE)
+              (:USE MI-RESPONSE-OPERATIONS)
+              (:USE RA-G4B-ORIGIN))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  10156
+MI-G4B-ORIGIN
+Subgoal *1/5
+Subgoal *1/5'
+Subgoal *1/4
+Subgoal *1/4'
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM MI-CHECK-EXTENSION ...)
+Rules: ((:DEFINITION DS-CHECK)
+        (:DEFINITION EQ)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:INDUCTION DS-CHECK)
+        (:REWRITE SP-MEMBER-APPEND)
+        (:TYPE-PRESCRIPTION DS-CHECK)
+        (:TYPE-PRESCRIPTION DS-OP)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  2579
+MI-CHECK-EXTENSION
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM MI-SERVICE-EXTENSION ...)
+Rules: ((:DEFINITION IFF)
+        (:DEFINITION MI-JOIN)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:REWRITE MI-FI-SHAPES)
+        (:TYPE-PRESCRIPTION DERIVABLE-P)
+        (:TYPE-PRESCRIPTION DS-CHECK)
+        (:TYPE-PRESCRIPTION DY-OLD)
+        (:TYPE-PRESCRIPTION FI-VALID)
+        (:TYPE-PRESCRIPTION MI-FRAME))
+Hint-events: ((:USE MI-CHECK-EXTENSION)
+              (:USE MI-FI-EXACT)
+              (:USE MI-JOIN-EXACT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1009
+MI-SERVICE-EXTENSION
+Goal'
+
+Summary
+Form:  ( DEFTHM MI-G1B-ORIGIN ...)
+Rules: NIL
+Hint-events: ((:USE DY-IFF)
+              (:USE MI-FI-CHECKED-OLD)
+              (:USE MI-FI-ORIGIN)
+              (:USE MI-PUBLIC-FRAME)
+              (:USE MI-SERVICE-EXTENSION))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+MI-G1B-ORIGIN
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM MI-INTEGRATED-PRESERVES ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:REWRITE MI-FI-SHAPES)
+        (:TYPE-PRESCRIPTION FI-VALID)
+        (:TYPE-PRESCRIPTION MI-FRAME)
+        (:TYPE-PRESCRIPTION RA-VALID))
+Hint-events: ((:USE MI-JOIN-PRESERVES)
+              (:USE MI-PUBLIC-FRAME))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1509
+MI-INTEGRATED-PRESERVES
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "mi-origin" ...)
+Rules: NIL
+Time:  0.06 seconds (prove: 0.03, print: 0.00, other: 0.04)
+Prover steps counted:  23055
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.06 seconds realtime, 0.06 seconds runtime
+; (35,062,992 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 10423 Dec 13 02:53 mi-origin.cert

@@ -1,0 +1,1927 @@
+package=Model integration
+commit=75db33ba8bd6e3909062bfb0774546ab69c1df7b
+worktree=/home/peter/r2ps-wt-model
+stage=/home/peter/receipts/mi-dev/final.iM7R3wqD/stage
+acl2_system_books=/home/peter/receipts/mi-dev/books (bc6f4f49e81a0711214a8d91f0d06e0e084d2204)
+command=tmux -> ~/.local/bin/capped 8 bash /home/peter/receipts/mi-dev/final.iM7R3wqD/run /home/peter/receipts/mi-dev/final.iM7R3wqD -> cert.pl -j 4 -o /home/peter/receipts/mi-dev/final.iM7R3wqD/Makefile audit-all.lisp
+mode=Fresh stage from unmodified source files, exact Git blob check. Parallel detached tmux. Wrapper times each ACL2 8.7 job under timeout -k 1s 59s. Exit 43 denotes success.
+result=PASS
+project_books=261
+generated_joint_books=1
+refreshed_books=63
+new_books=14
+first_measured_job_utc=2026-12-13T01:51:59.587002307Z
+last_measured_job_utc=2026-12-13T01:53:58.891683082Z
+wall_span_s=119.305
+sum_of_per_book_cert_pl_wall_s=461.659
+max_single_job_peak_kib=646920
+cert_pl_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/log
+joint_load=/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/audit-all.cert.out status=PASS
+joint_source_sha256=0d7172cf82e11a73ac21fe8c1a319001eb385bdfd7c6656d0ca1005de8b89e5f
+declaration_scan=1888 names, 1888 distinct (line-initial named forms only)
+preamble=proofs/acl2/attachments/pkg1/curves/cert.acl2 sha256=f17d6022ba8c0caab581a899ae02fbd15c0f149d3249aa06aa87336c89e481d7
+preamble=proofs/acl2/attachments/pkg1/kdf/cert.acl2 sha256=ea714f37dbaa5626708e5bd31cf51f53eb601d1cbfe05c9b56e7d71c1834bb61
+preamble=proofs/acl2/attachments/pkg3/gcm-core.acl2 sha256=9abdf48f065b3f4c6526c4830cfbc41df5943ecf61bcfac38cfd1cc108ca81ea
+preamble=proofs/acl2/attachments/pkg4/ec/cert.acl2 sha256=5e1976e26003cdb9c430c606ad10ecf5238e581a56786a66b4cf1ab5d4978cf4
+preamble=proofs/acl2/attachments/pkg5/expand-message-xmd.acl2 sha256=171acc693ccee52c349ef140928930c44bc4f15dbaa2f5dc7c0a3513d359e359
+
+Generated joint book, in git ls-tree order
+(in-package "ACL2")
+(include-book "proofs/acl2/attachments/pkg1/curves/curve-tests")
+(include-book "proofs/acl2/attachments/pkg1/curves/nist-curve-parameters")
+(include-book "proofs/acl2/attachments/pkg1/curves/nist-curves")
+(include-book "proofs/acl2/attachments/pkg1/curves/p384-field-prime")
+(include-book "proofs/acl2/attachments/pkg1/curves/p521-field-prime")
+(include-book "proofs/acl2/attachments/pkg1/curves/sec1-uncompressed")
+(include-book "proofs/acl2/attachments/pkg1/kdf/hkdf")
+(include-book "proofs/acl2/attachments/pkg1/kdf/hmac-hkdf-vectors")
+(include-book "proofs/acl2/attachments/pkg1/kdf/hmac-sha-384")
+(include-book "proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-128")
+(include-book "proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-160")
+(include-book "proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-256")
+(include-book "proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-384")
+(include-book "proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-tc21")
+(include-book "proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-tc44")
+(include-book "proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-tc67")
+(include-book "proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-128")
+(include-book "proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-160")
+(include-book "proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-256")
+(include-book "proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-512")
+(include-book "proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-tc21")
+(include-book "proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-tc44")
+(include-book "proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-tc67")
+(include-book "proofs/acl2/attachments/pkg3/gcm-cavp-decrypt-tests")
+(include-book "proofs/acl2/attachments/pkg3/gcm-cavp-encrypt-tests")
+(include-book "proofs/acl2/attachments/pkg3/gcm-core")
+(include-book "proofs/acl2/attachments/pkg3/gcm-guards")
+(include-book "proofs/acl2/attachments/pkg3/gcm-proofs")
+(include-book "proofs/acl2/attachments/pkg3/gcm-test-support")
+(include-book "proofs/acl2/attachments/pkg3/gcm-wycheproof-tests")
+(include-book "proofs/acl2/attachments/pkg4/ec/ec-key")
+(include-book "proofs/acl2/attachments/pkg4/ec/ecdh")
+(include-book "proofs/acl2/attachments/pkg4/ec/ecdsa-concrete-proof")
+(include-book "proofs/acl2/attachments/pkg4/ec/ecdsa-conditional-proof")
+(include-book "proofs/acl2/attachments/pkg4/ec/ecdsa-direct")
+(include-book "proofs/acl2/attachments/pkg4/ec/ecdsa-group-proof")
+(include-book "proofs/acl2/attachments/pkg4/ec/ecdsa-math")
+(include-book "proofs/acl2/attachments/pkg4/ec/ecdsa-raw")
+(include-book "proofs/acl2/attachments/pkg4/ec/ecdsa-scalar-proof")
+(include-book "proofs/acl2/attachments/pkg4/ec/ecdsa-verify")
+(include-book "proofs/acl2/attachments/pkg4/ec/ecdsa")
+(include-book "proofs/acl2/attachments/pkg4/ec/p384-group-prime")
+(include-book "proofs/acl2/attachments/pkg4/ec/p521-group-prime")
+(include-book "proofs/acl2/attachments/pkg4/ec/rfc6979-es384-tests")
+(include-book "proofs/acl2/attachments/pkg4/ec/rfc6979-es512-tests")
+(include-book "proofs/acl2/attachments/pkg4/ec/rfc6979-proof")
+(include-book "proofs/acl2/attachments/pkg4/ec/rfc6979")
+(include-book "proofs/acl2/attachments/pkg4/ec/wycheproof-es384-tests")
+(include-book "proofs/acl2/attachments/pkg4/ec/wycheproof-es512-tests")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-001-048")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-049-096")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-097-144")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-145-192")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-193-240")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-241-288")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-289-336")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-337-384")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-385-432")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-433-480")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-481-528")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-529-576")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-577-624")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-625-672")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-673-720")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-721-768")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-769-790")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-001-032")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-033-064")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-065-096")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-097-128")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-129-160")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-161-192")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-193-224")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-225-256")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-257-288")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-289-320")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-321-352")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-353-384")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-385-416")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-417-448")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-449-480")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-481-512")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-513-544")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-545-576")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-577-608")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-609-640")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-641-661")
+(include-book "proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-support")
+(include-book "proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-003-037")
+(include-book "proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-038-069")
+(include-book "proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-070-101")
+(include-book "proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-102-133")
+(include-book "proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-134-167")
+(include-book "proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-168-199")
+(include-book "proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-200-231")
+(include-book "proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-232-263")
+(include-book "proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-264-280")
+(include-book "proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-003-037")
+(include-book "proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-038-069")
+(include-book "proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-070-101")
+(include-book "proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-102-133")
+(include-book "proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-134-165")
+(include-book "proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-166-199")
+(include-book "proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-200-231")
+(include-book "proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-232-263")
+(include-book "proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-264-295")
+(include-book "proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-296-318")
+(include-book "proofs/acl2/attachments/pkg4/group-regular/coordinate-kernel")
+(include-book "proofs/acl2/attachments/pkg4/group-regular/inner-tangent-associativity")
+(include-book "proofs/acl2/attachments/pkg4/group-regular/line-intersection")
+(include-book "proofs/acl2/attachments/pkg4/group-regular/nonsingularity")
+(include-book "proofs/acl2/attachments/pkg4/group-regular/outer-tangent-associativity")
+(include-book "proofs/acl2/attachments/pkg4/group-regular/secant-associativity")
+(include-book "proofs/acl2/attachments/pkg4/group-regular/secant-slopes")
+(include-book "proofs/acl2/attachments/pkg4/group/affine-addition")
+(include-book "proofs/acl2/attachments/pkg4/group/affine-cancellation")
+(include-book "proofs/acl2/attachments/pkg4/group/assoc-exceptional")
+(include-book "proofs/acl2/attachments/pkg4/group/associativity")
+(include-book "proofs/acl2/attachments/pkg4/group/chord-reversal")
+(include-book "proofs/acl2/attachments/pkg4/group/curve-negation")
+(include-book "proofs/acl2/attachments/pkg4/group/generator-annihilation")
+(include-book "proofs/acl2/attachments/pkg4/group/outer-vertical")
+(include-book "proofs/acl2/attachments/pkg4/group/scalar-binary")
+(include-book "proofs/acl2/attachments/pkg4/group/scalar-linearity")
+(include-book "proofs/acl2/attachments/pkg4/group/scalar-periodicity")
+(include-book "proofs/acl2/attachments/pkg4/group/tangent-addition")
+(include-book "proofs/acl2/attachments/pkg4/kdf/concat-kdf-tests")
+(include-book "proofs/acl2/attachments/pkg4/kdf/concat-kdf")
+(include-book "proofs/acl2/attachments/pkg5/expand-message-xmd")
+(include-book "proofs/acl2/attachments/pkg5/hash-to-curve")
+(include-book "proofs/acl2/attachments/pkg5/hash-to-field")
+(include-book "proofs/acl2/attachments/pkg5/rfc9380-curve-vectors")
+(include-book "proofs/acl2/attachments/pkg5/rfc9380-field-vectors")
+(include-book "proofs/acl2/attachments/pkg5/rfc9380-map-vectors")
+(include-book "proofs/acl2/attachments/pkg5/rfc9380-test-support")
+(include-book "proofs/acl2/attachments/pkg5/rfc9380-xmd-vectors")
+(include-book "proofs/acl2/attachments/pkg5/simple-swu")
+(include-book "proofs/acl2/attachments/pkg5/swu-curves")
+(include-book "proofs/acl2/attachments/pkg5/swu-map-correctness")
+(include-book "proofs/acl2/attachments/pkg5/swu-square-root")
+(include-book "proofs/acl2/model/compromise/bound")
+(include-book "proofs/acl2/model/compromise/composition")
+(include-book "proofs/acl2/model/compromise/coverage")
+(include-book "proofs/acl2/model/compromise/erasure")
+(include-book "proofs/acl2/model/compromise/exposure")
+(include-book "proofs/acl2/model/compromise/forward")
+(include-book "proofs/acl2/model/compromise/interface")
+(include-book "proofs/acl2/model/compromise/joint")
+(include-book "proofs/acl2/model/compromise/schedule")
+(include-book "proofs/acl2/model/compromise/separation")
+(include-book "proofs/acl2/model/compromise/witness")
+(include-book "proofs/acl2/model/ctx-address")
+(include-book "proofs/acl2/model/ctx-envelope")
+(include-book "proofs/acl2/model/ctx-isolation")
+(include-book "proofs/acl2/model/ctx-keys")
+(include-book "proofs/acl2/model/ctx-receiver")
+(include-book "proofs/acl2/model/ctx-state")
+(include-book "proofs/acl2/model/ctx-witness")
+(include-book "proofs/acl2/model/dy-analysis")
+(include-book "proofs/acl2/model/dy-bound")
+(include-book "proofs/acl2/model/dy-check")
+(include-book "proofs/acl2/model/dy-fido")
+(include-book "proofs/acl2/model/dy-legacy")
+(include-book "proofs/acl2/model/dy-projections")
+(include-book "proofs/acl2/model/dy-rules")
+(include-book "proofs/acl2/model/dy-spike")
+(include-book "proofs/acl2/model/dy-synthesis")
+(include-book "proofs/acl2/model/dy-terms")
+(include-book "proofs/acl2/model/dy-witness")
+(include-book "proofs/acl2/model/fido/contracts")
+(include-book "proofs/acl2/model/fido/count")
+(include-book "proofs/acl2/model/fido/events")
+(include-book "proofs/acl2/model/fido/evidence")
+(include-book "proofs/acl2/model/fido/server")
+(include-book "proofs/acl2/model/fido/single-use")
+(include-book "proofs/acl2/model/fido/store")
+(include-book "proofs/acl2/model/fido/transition")
+(include-book "proofs/acl2/model/fido/witness")
+(include-book "proofs/acl2/model/g7-binding")
+(include-book "proofs/acl2/model/g7-commit")
+(include-book "proofs/acl2/model/g7-domain")
+(include-book "proofs/acl2/model/g7-fixture")
+(include-book "proofs/acl2/model/g7-history")
+(include-book "proofs/acl2/model/g7-lifecycle")
+(include-book "proofs/acl2/model/g7-origin")
+(include-book "proofs/acl2/model/g7-policy")
+(include-book "proofs/acl2/model/g7-scope")
+(include-book "proofs/acl2/model/g7-transition")
+(include-book "proofs/acl2/model/g7-witness")
+(include-book "proofs/acl2/model/g9-enforce")
+(include-book "proofs/acl2/model/g9-history")
+(include-book "proofs/acl2/model/g9-map")
+(include-book "proofs/acl2/model/g9-profile")
+(include-book "proofs/acl2/model/g9-wire")
+(include-book "proofs/acl2/model/g9-witness")
+(include-book "proofs/acl2/model/mi-contracts")
+(include-book "proofs/acl2/model/mi-forward")
+(include-book "proofs/acl2/model/mi-frame")
+(include-book "proofs/acl2/model/mi-joined")
+(include-book "proofs/acl2/model/mi-keys")
+(include-book "proofs/acl2/model/mi-observations")
+(include-book "proofs/acl2/model/mi-origin")
+(include-book "proofs/acl2/model/mi-public")
+(include-book "proofs/acl2/model/mi-replies")
+(include-book "proofs/acl2/model/mi-secrecy")
+(include-book "proofs/acl2/model/mi-service")
+(include-book "proofs/acl2/model/mi-window")
+(include-book "proofs/acl2/model/mi-witness")
+(include-book "proofs/acl2/model/opa-cardinality")
+(include-book "proofs/acl2/model/opa-domain")
+(include-book "proofs/acl2/model/opa-g5o")
+(include-book "proofs/acl2/model/opa-interface")
+(include-book "proofs/acl2/model/opa-ledger")
+(include-book "proofs/acl2/model/opa-parallel")
+(include-book "proofs/acl2/model/opa-policy")
+(include-book "proofs/acl2/model/opa-witness")
+(include-book "proofs/acl2/model/response/envelope")
+(include-book "proofs/acl2/model/response/history")
+(include-book "proofs/acl2/model/response/injective")
+(include-book "proofs/acl2/model/response/joint")
+(include-book "proofs/acl2/model/response/local")
+(include-book "proofs/acl2/model/response/origin")
+(include-book "proofs/acl2/model/response/pending")
+(include-book "proofs/acl2/model/response/schema")
+(include-book "proofs/acl2/model/response/source")
+(include-book "proofs/acl2/model/response/trace")
+(include-book "proofs/acl2/model/response/witness")
+(include-book "proofs/acl2/policy/pkg10/challenge")
+(include-book "proofs/acl2/policy/pkg9/opaque")
+(include-book "proofs/acl2/spike/agreement")
+(include-book "proofs/acl2/spike/channel")
+(include-book "proofs/acl2/spike/deduction")
+(include-book "proofs/acl2/spike/end-to-end")
+(include-book "proofs/acl2/spike/goals")
+(include-book "proofs/acl2/spike/mode")
+(include-book "proofs/acl2/spike/observations")
+(include-book "proofs/acl2/spike/origin")
+(include-book "proofs/acl2/spike/policy")
+(include-book "proofs/acl2/spike/receiver")
+(include-book "proofs/acl2/spike/server")
+(include-book "proofs/acl2/spike/trace")
+(include-book "proofs/acl2/spike/wire")
+(include-book "proofs/acl2/spike/witness")
+(include-book "proofs/acl2/wire/pkg2/base64")
+(include-book "proofs/acl2/wire/pkg2/base64url")
+(include-book "proofs/acl2/wire/pkg2/lp-fields")
+(include-book "proofs/acl2/wire/pkg2/lp")
+(include-book "proofs/acl2/wire/pkg2/wire-tests")
+(include-book "proofs/acl2/wire/pkg6/decimal")
+(include-book "proofs/acl2/wire/pkg6/domain")
+(include-book "proofs/acl2/wire/pkg6/json-tests")
+(include-book "proofs/acl2/wire/pkg6/receive")
+(include-book "proofs/acl2/wire/pkg6/semantics")
+(include-book "proofs/acl2/wire/pkg6/utf8")
+(include-book "proofs/acl2/wire/pkg7/compact-tests")
+(include-book "proofs/acl2/wire/pkg7/compact")
+(include-book "proofs/acl2/wire/pkg7/header")
+(include-book "proofs/acl2/wire/pkg7/jwe-hash")
+(include-book "proofs/acl2/wire/pkg8/fido-framing")
+(include-book "proofs/acl2/wire/pkg8/transcript-tests")
+(include-book "proofs/acl2/wire/pkg8/transcripts")
+(value-triple :integrated-load)
+
+
+book=audit-all.lisp status=PASS cert_pl_wall_s=1.241 process_wall_s=1.23 peak_rss_kib=646920 start=2026-12-13T01:53:57.653020294Z finish=2026-12-13T01:53:58.887305680Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126837651818042-499362.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126837651818042-499362.raw
+source_sha256=0d7172cf82e11a73ac21fe8c1a319001eb385bdfd7c6656d0ca1005de8b89e5f
+cert_sha256=7f987c43918ed3ecfe09bf40ad8790bc8667444ea1da789c577de48414424421
+
+book=proofs/acl2/attachments/pkg1/curves/curve-tests.lisp status=PASS cert_pl_wall_s=1.349 process_wall_s=1.34 peak_rss_kib=617732 start=2026-12-13T01:52:05.392919509Z finish=2026-12-13T01:52:06.735944726Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126725391664027-493606.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126725391664027-493606.raw
+source_sha256=23b8b34fc73badf003ffde6954c2110431bc91ecb55e97d6c176cc1d1a5ca501
+cert_sha256=d883168c4663c7f02e658755ad22da20f7d3d2a63fd439eab6b34e962d4c555b
+
+book=proofs/acl2/attachments/pkg1/curves/nist-curve-parameters.lisp status=PASS cert_pl_wall_s=0.098 process_wall_s=0.08 peak_rss_kib=266784 start=2026-12-13T01:52:00.812768496Z finish=2026-12-13T01:52:00.903459272Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126720811375205-492164.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126720811375205-492164.raw
+source_sha256=c7876d12e3f06f5d356d6b386926172ea5d0cba212d811c04e53ab6872e0b72f
+cert_sha256=ca6cdaa434baf06f83d13db636f7d9cf6d5787da374958c1fefa118520d9b52a
+
+book=proofs/acl2/attachments/pkg1/curves/nist-curves.lisp status=PASS cert_pl_wall_s=0.678 process_wall_s=0.67 peak_rss_kib=607404 start=2026-12-13T01:52:02.119595322Z finish=2026-12-13T01:52:02.791948046Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722118391470-492746.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722118391470-492746.raw
+source_sha256=dc1c5f34e30378409008ebb21ded5ce64ac39e1002d1363b7f5e5cb681a4ea76
+cert_sha256=27ea68c9872397b2b65eeb797ea9bc94b25d36515d20713b57692e53b4590925
+
+book=proofs/acl2/attachments/pkg1/curves/p384-field-prime.lisp status=PASS cert_pl_wall_s=0.192 process_wall_s=0.18 peak_rss_kib=322140 start=2026-12-13T01:52:00.813621431Z finish=2026-12-13T01:52:00.998086213Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126720812290269-492167.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126720812290269-492167.raw
+source_sha256=0ac7bf1b2a3e45e9ebbbb256846e6e8b3e9fb03e8151278b1e1de5410dab2f33
+cert_sha256=2c404a5daff3d1a7665ef36a2c730f953e8f862efcba71b0804e85aa62386bd8
+
+book=proofs/acl2/attachments/pkg1/curves/p521-field-prime.lisp status=PASS cert_pl_wall_s=0.198 process_wall_s=0.18 peak_rss_kib=335096 start=2026-12-13T01:52:00.813452382Z finish=2026-12-13T01:52:01.004173124Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126720811835852-492165.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126720811835852-492165.raw
+source_sha256=1015cf8c4bfc7f738767bee55c4b709c699b4eb933cc3fa0d84644460a392d7f
+cert_sha256=c616ed83d0fe5706265e16542579c3d030b4687e47aa1f529d5f7717e07cc5ca
+
+book=proofs/acl2/attachments/pkg1/curves/sec1-uncompressed.lisp status=PASS cert_pl_wall_s=0.722 process_wall_s=0.71 peak_rss_kib=611084 start=2026-12-13T01:52:03.104405448Z finish=2026-12-13T01:52:03.819708249Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126723102947147-493061.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126723102947147-493061.raw
+source_sha256=651127151d7dfafaf2c3f6951cfb3b0ebd4b8359dd1447097f7d441fddc73dfc
+cert_sha256=2bd8326cfa3cbcca37ced31ec99a69e6dbe261836dd179f46e4fd99e97783752
+
+book=proofs/acl2/attachments/pkg1/kdf/hkdf.lisp status=PASS cert_pl_wall_s=0.204 process_wall_s=0.19 peak_rss_kib=332996 start=2026-12-13T01:52:02.122269056Z finish=2026-12-13T01:52:02.320415711Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722120967514-492754.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722120967514-492754.raw
+source_sha256=8238ecb1efc03e3707ba8e92747a63f80f855d7eb1dd1e6dac38dc44384fd5d1
+cert_sha256=26338fbfd937910277ada7b48c1c151297916c6c6d537c74e46cf606db674614
+
+book=proofs/acl2/attachments/pkg1/kdf/hmac-hkdf-vectors.lisp status=PASS cert_pl_wall_s=0.159 process_wall_s=0.15 peak_rss_kib=324616 start=2026-12-13T01:52:03.146508301Z finish=2026-12-13T01:52:03.299298464Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126723145183529-493078.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126723145183529-493078.raw
+source_sha256=dcb528eda542672e560370ed4d04cedd1edaa06bd3cf94883e9b5133c4a6e66b
+cert_sha256=e597a80beaccf351bf26d9149f04118deeb1d93be0ed58a7b90d55c4bdd3ee74
+
+book=proofs/acl2/attachments/pkg1/kdf/hmac-sha-384.lisp status=PASS cert_pl_wall_s=0.174 process_wall_s=0.16 peak_rss_kib=311084 start=2026-12-13T01:52:00.813823709Z finish=2026-12-13T01:52:00.979989907Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126720812188750-492168.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126720812188750-492168.raw
+source_sha256=f83b21f19719bd59442234f6362724aaa895c939df56745792d3fe4fe53102c9
+cert_sha256=84115f13d61a2d403bb0ea8295b9d6e93eb1cfc9c8c22963545e6a1c7fe9ee49
+
+book=proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-128.lisp status=PASS cert_pl_wall_s=0.207 process_wall_s=0.19 peak_rss_kib=406156 start=2026-12-13T01:52:03.275923361Z finish=2026-12-13T01:52:03.476176294Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126723274548800-493096.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126723274548800-493096.raw
+source_sha256=97d0fe9481dce6ce6d57bab5993a8e71605057d2af4a865250d4283c1708e0e1
+cert_sha256=adbd624fd2977c0efd860429dfd113b063b9695864e8505985444d864c9756aa
+
+book=proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-160.lisp status=PASS cert_pl_wall_s=0.203 process_wall_s=0.19 peak_rss_kib=406112 start=2026-12-13T01:52:03.292713115Z finish=2026-12-13T01:52:03.488225228Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126723291064176-493109.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126723291064176-493109.raw
+source_sha256=cb3d9356438917220f3f4f9ee57776f6e9643e55c7625598af2ea77e79363c27
+cert_sha256=599272e261055afd6fc333936b4ab70640ab88c95d92fe539d0193995dc34d63
+
+book=proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-256.lisp status=PASS cert_pl_wall_s=0.205 process_wall_s=0.19 peak_rss_kib=406172 start=2026-12-13T01:52:03.320564139Z finish=2026-12-13T01:52:03.520015666Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126723319369266-493126.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126723319369266-493126.raw
+source_sha256=cd7ad8db65616c322b6c6770c2beaecab65a371f366cb9548db835caf86b8190
+cert_sha256=f6e4461bf720fb2f05876c81dee426eaec2b86e0f2b71fad10410005706fdff1
+
+book=proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-384.lisp status=PASS cert_pl_wall_s=0.186 process_wall_s=0.17 peak_rss_kib=369660 start=2026-12-13T01:52:03.497377860Z finish=2026-12-13T01:52:03.676764084Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126723496102818-493145.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126723496102818-493145.raw
+source_sha256=7db27a295e6c30c644352fa6c778ad2048e3c537008ecbddc759f4572504bff2
+cert_sha256=69ce56a5457e9f70a208c9b9f913f796c2877b07c95bff3d0b1f4ad267406fd9
+
+book=proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-tc21.lisp status=PASS cert_pl_wall_s=0.408 process_wall_s=0.40 peak_rss_kib=579332 start=2026-12-13T01:52:03.508638528Z finish=2026-12-13T01:52:03.910804612Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126723507319546-493157.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126723507319546-493157.raw
+source_sha256=fe4340faa36f1d173e5d597b630cfb9616a7198876fd10a64c4aeb92454140f7
+cert_sha256=63422c9134b7a6b9ca170bbda2eaa002188dc18340384f2734deaf64936a745f
+
+book=proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-tc44.lisp status=PASS cert_pl_wall_s=0.410 process_wall_s=0.40 peak_rss_kib=579556 start=2026-12-13T01:52:03.542593883Z finish=2026-12-13T01:52:03.945020406Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126723539636052-493174.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126723539636052-493174.raw
+source_sha256=7279fe0e443e95c013107faa5d98cc317af53b947e327f44974d8414a8a73e3c
+cert_sha256=2e7bb35769bd94550c45422ad4fe02138f6e2c859e12ee1015590bccb2a6fe4b
+
+book=proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-384-tc67.lisp status=PASS cert_pl_wall_s=0.419 process_wall_s=0.41 peak_rss_kib=579740 start=2026-12-13T01:52:03.698168708Z finish=2026-12-13T01:52:04.110250730Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126723696877916-493190.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126723696877916-493190.raw
+source_sha256=d3a7b8307bfd1a71c1ffbdbefed58b5ae92eb77e2d5b9aea57d227d1e07256dd
+cert_sha256=5fcdefbdbe2c7e16b9b8317e28e81582ccd42039a8203499c554913eddd62cc0
+
+book=proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-128.lisp status=PASS cert_pl_wall_s=0.211 process_wall_s=0.20 peak_rss_kib=394236 start=2026-12-13T01:52:03.841418282Z finish=2026-12-13T01:52:04.044724134Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126723839926091-493206.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126723839926091-493206.raw
+source_sha256=18a96bca3d6f1b2b7366fdbc3f97bac8f63e3b429cad1427432dd77baea832bf
+cert_sha256=6238155b305713e6422a4eb09fe09302cce71aadbc3bd8bc4548665a2fa4693a
+
+book=proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-160.lisp status=PASS cert_pl_wall_s=0.202 process_wall_s=0.19 peak_rss_kib=393796 start=2026-12-13T01:52:03.931511801Z finish=2026-12-13T01:52:04.126536286Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126723930071940-493222.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126723930071940-493222.raw
+source_sha256=0be9967525cd3f36617f186772a3534cf341b4927c62953d7b451422c2047feb
+cert_sha256=55da905cbe7801016316a50d42abbcba740febcb4fe53aecac1150f1918d9d4c
+
+book=proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-256.lisp status=PASS cert_pl_wall_s=0.203 process_wall_s=0.19 peak_rss_kib=394520 start=2026-12-13T01:52:03.966145412Z finish=2026-12-13T01:52:04.162586698Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126723964757050-493238.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126723964757050-493238.raw
+source_sha256=515ab9271e27e5d4db99969e9782361c50dc5deb6059909be523108967e6fa09
+cert_sha256=c9c389bdce28a04644b2e71ea3f30608a377bc64f2930c9e04c0b37453c7d0cf
+
+book=proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-512.lisp status=PASS cert_pl_wall_s=0.184 process_wall_s=0.17 peak_rss_kib=369700 start=2026-12-13T01:52:04.065463653Z finish=2026-12-13T01:52:04.243285107Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126724064123702-493254.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126724064123702-493254.raw
+source_sha256=e7c7823558a11641d13ad601bd9bcd21a0d19722e76418a34d3fbb85d1c995fd
+cert_sha256=1622170c7dde469013996ff58e33050d65d9eb1d095377d7edc281eb59688fa5
+
+book=proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-tc21.lisp status=PASS cert_pl_wall_s=0.419 process_wall_s=0.40 peak_rss_kib=580040 start=2026-12-13T01:52:04.133307803Z finish=2026-12-13T01:52:04.544440231Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126724131708803-493273.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126724131708803-493273.raw
+source_sha256=3b924105f0cc567b9e39cdbaf5ecf4370ca1f4b13136316828e9cf08a4001c0f
+cert_sha256=ca3fd002e22c73fd081747bcf209203bf8bc46d876e507018810e7b9cbbe1e6b
+
+book=proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-tc44.lisp status=PASS cert_pl_wall_s=0.415 process_wall_s=0.40 peak_rss_kib=579204 start=2026-12-13T01:52:04.147276575Z finish=2026-12-13T01:52:04.556331995Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126724146005743-493285.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126724146005743-493285.raw
+source_sha256=69f743272d8af5681e3c67bedac1e31d4d0ec5026f8a3731b52bb7381141aa62
+cert_sha256=143b5a3a33ef3d1ea4d5216988e8efc4433d148a1ffbffd36bd5ac1cd12eb9dd
+
+book=proofs/acl2/attachments/pkg1/kdf/wycheproof-hkdf-512-tc67.lisp status=PASS cert_pl_wall_s=0.423 process_wall_s=0.41 peak_rss_kib=579724 start=2026-12-13T01:52:04.184081432Z finish=2026-12-13T01:52:04.601038852Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126724182870129-493302.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126724182870129-493302.raw
+source_sha256=5f1f9e8b89fa51c4ab3a43664f3feccbdb45a207c2a5d177a88adea58e6f6986
+cert_sha256=ec0a0f175650e696809470755cab332abf5d5ad9b51656b0806cd60ca0d52649
+
+book=proofs/acl2/attachments/pkg3/gcm-cavp-decrypt-tests.lisp status=PASS cert_pl_wall_s=0.233 process_wall_s=0.22 peak_rss_kib=345892 start=2026-12-13T01:52:07.888305410Z finish=2026-12-13T01:52:08.115096314Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126727886899539-493894.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126727886899539-493894.raw
+source_sha256=a6d9acc6498f30e6bf790a458d9f06be5da1b2ff74de102f2c4ef42c15d48407
+cert_sha256=a65eadfffe9172edc114e1002086e92de698022a47ef99f8ae536c521caf0680
+
+book=proofs/acl2/attachments/pkg3/gcm-cavp-encrypt-tests.lisp status=PASS cert_pl_wall_s=0.237 process_wall_s=0.22 peak_rss_kib=349472 start=2026-12-13T01:52:07.987444482Z finish=2026-12-13T01:52:08.217548626Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126727986148200-493910.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126727986148200-493910.raw
+source_sha256=865ec58cbe76d22d69d378ec8c4eff4db58e305e2f2f6920472965cf63e8a5ca
+cert_sha256=c5692d54e673e6b375eb4d1926f712d5aa6b564fd125b5127ca58617d8601f6c
+
+book=proofs/acl2/attachments/pkg3/gcm-core.lisp status=PASS cert_pl_wall_s=0.257 process_wall_s=0.24 peak_rss_kib=370276 start=2026-12-13T01:52:00.924492619Z finish=2026-12-13T01:52:01.174395317Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126720923161557-492204.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126720923161557-492204.raw
+source_sha256=56b068916596c3850d4b5956bb519f542afe88c0fdb26cd001af19f9bd2620b4
+cert_sha256=e21283064b7c03586e6e8dea81bccce97074b44f57a0164bd74309d91603b8db
+
+book=proofs/acl2/attachments/pkg3/gcm-guards.lisp status=PASS cert_pl_wall_s=0.334 process_wall_s=0.32 peak_rss_kib=382380 start=2026-12-13T01:52:04.263318680Z finish=2026-12-13T01:52:04.590090731Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126724261847280-493318.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126724261847280-493318.raw
+source_sha256=219a543d5549249f84af561e9a81a328c1d4c6cf5fba8199c9b8ba7d7c6d3f3b
+cert_sha256=0217dfea1ba1552c494a1b5d655adc266b2c74f9c7a3be937936cce8a0d75430
+
+book=proofs/acl2/attachments/pkg3/gcm-proofs.lisp status=PASS cert_pl_wall_s=0.200 process_wall_s=0.19 peak_rss_kib=327936 start=2026-12-13T01:52:02.179470284Z finish=2026-12-13T01:52:02.373455355Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722178298771-492774.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722178298771-492774.raw
+source_sha256=2dd3a8d5e14d1b905fec7a00788a5165a525254818afb49a3e2f135406435749
+cert_sha256=899e4b544ad4526c2c1dccfef9792bedeb5ff8498f1553a52fd7b8115897995c
+
+book=proofs/acl2/attachments/pkg3/gcm-test-support.lisp status=PASS cert_pl_wall_s=0.203 process_wall_s=0.19 peak_rss_kib=328452 start=2026-12-13T01:52:05.568210529Z finish=2026-12-13T01:52:05.764992613Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126725566942187-493622.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126725566942187-493622.raw
+source_sha256=cf6e88cbf830fbbba619bbf769ddb183e621a45d48c0bcac706132f7730e13a6
+cert_sha256=78b00f360ceac442ac85fc070967e31c5a91291c45e3791cc32da086fec00156
+
+book=proofs/acl2/attachments/pkg3/gcm-wycheproof-tests.lisp status=PASS cert_pl_wall_s=0.404 process_wall_s=0.39 peak_rss_kib=449272 start=2026-12-13T01:52:08.010358747Z finish=2026-12-13T01:52:08.407845821Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126728009121845-493926.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126728009121845-493926.raw
+source_sha256=c971a899ce7caf2a3f13f5223159387104e5377011f675c57600e448905331e4
+cert_sha256=23d8db9021d2274b525ce575032397e2880d451453cb12bb0c154796f97ea318
+
+book=proofs/acl2/attachments/pkg4/ec/ec-key.lisp status=PASS cert_pl_wall_s=0.691 process_wall_s=0.68 peak_rss_kib=608928 start=2026-12-13T01:52:04.565690236Z finish=2026-12-13T01:52:05.250617459Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126724564221815-493337.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126724564221815-493337.raw
+source_sha256=2ad3da153778c5508474da4d807623bea26845a179f43c48cad688c788ffd037
+cert_sha256=e12273e663c34cdaafbf15ed2dd5dd7fe9b4fef45e9665799f124210fb227b62
+
+book=proofs/acl2/attachments/pkg4/ec/ecdh.lisp status=PASS cert_pl_wall_s=0.622 process_wall_s=0.61 peak_rss_kib=573276 start=2026-12-13T01:52:05.596833728Z finish=2026-12-13T01:52:06.211978153Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126725595585755-493638.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126725595585755-493638.raw
+source_sha256=a00798408d0073db87d70b5be599df160bc33c095f114ecac9c6b644301febaa
+cert_sha256=3a99f20095b7d8886afc37c132cd7a79fcef07cff49fa98561674566c5177804
+
+book=proofs/acl2/attachments/pkg4/ec/ecdsa-concrete-proof.lisp status=PASS cert_pl_wall_s=0.726 process_wall_s=0.71 peak_rss_kib=617220 start=2026-12-13T01:53:56.912934990Z finish=2026-12-13T01:53:57.632116266Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126836911690927-499301.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126836911690927-499301.raw
+source_sha256=1ffe1f38586972cbd12037515da7696cf772ea3809bccd79d4d5b602fed1afa0
+cert_sha256=c8eaf98438f98c8ec1594f30d4d98d253f629d42883ee6ec487026da1447bb15
+
+book=proofs/acl2/attachments/pkg4/ec/ecdsa-conditional-proof.lisp status=PASS cert_pl_wall_s=0.801 process_wall_s=0.79 peak_rss_kib=610380 start=2026-12-13T01:53:48.455293096Z finish=2026-12-13T01:53:49.250005615Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126828454088844-498106.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126828454088844-498106.raw
+source_sha256=acefd5eee7027b25c40d3dea043273d84549c9149783bd3623d92ab75a1525f7
+cert_sha256=a5c8b90efa821c01efbcb7d8ec722d307e3e3e63632e1c4304ff3dfa86fc959c
+
+book=proofs/acl2/attachments/pkg4/ec/ecdsa-direct.lisp status=PASS cert_pl_wall_s=0.767 process_wall_s=0.75 peak_rss_kib=616996 start=2026-12-13T01:53:54.720118483Z finish=2026-12-13T01:53:55.479536305Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126834718485923-498963.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126834718485923-498963.raw
+source_sha256=930e138c425d5303b19f7e7414479299bd904f27bdd755b2b2410a552444beaa
+cert_sha256=d7a4235edc3b786aaca3b7101ed5e6bc57486a43cad89e40a34d165742c508c4
+
+book=proofs/acl2/attachments/pkg4/ec/ecdsa-group-proof.lisp status=PASS cert_pl_wall_s=0.813 process_wall_s=0.80 peak_rss_kib=616612 start=2026-12-13T01:53:53.619476701Z finish=2026-12-13T01:53:54.426310273Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126833618268689-498663.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126833618268689-498663.raw
+source_sha256=a319ae7af671725aa82801ceab06e6bf92fc0d9943835f0fe57daead4487553a
+cert_sha256=07bd299c2efb05fbfde3b117160e0ed687ce8e31bf1abbcb793ed62e2f90fd34
+
+book=proofs/acl2/attachments/pkg4/ec/ecdsa-math.lisp status=PASS cert_pl_wall_s=0.713 process_wall_s=0.70 peak_rss_kib=609636 start=2026-12-13T01:52:08.136705418Z finish=2026-12-13T01:52:08.842087111Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126728135342636-493942.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126728135342636-493942.raw
+source_sha256=d302ae43d1f2be46093bdd540e5893e204a159c4675907b6f35dd8b24f9f7076
+cert_sha256=4abd40e5e248f53effad08adb04fbe451442aff59358660c60916241ec0904d9
+
+book=proofs/acl2/attachments/pkg4/ec/ecdsa-raw.lisp status=PASS cert_pl_wall_s=0.720 process_wall_s=0.71 peak_rss_kib=611508 start=2026-12-13T01:52:05.677458927Z finish=2026-12-13T01:52:06.390428263Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126725676234145-493654.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126725676234145-493654.raw
+source_sha256=a8b69456eceb457f6f2550c54113adc33a9d3463ac317747f1dec135aedb2687
+cert_sha256=fb7529a8d9c247e97277bad3550f450286a42b57ce820ffab4d2baee8a2fb97a
+
+book=proofs/acl2/attachments/pkg4/ec/ecdsa-scalar-proof.lisp status=PASS cert_pl_wall_s=0.799 process_wall_s=0.79 peak_rss_kib=610528 start=2026-12-13T01:53:07.918846298Z finish=2026-12-13T01:53:08.711811088Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126787917617366-496532.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126787917617366-496532.raw
+source_sha256=a6aca19daef56524d383aa7c4e3c4b1b9a60753d25a9303729cd5e15b3472a42
+cert_sha256=4b53547ce9b9f5529cee714abf875a820a31d357a5f0a368ffba901e70c4b01d
+
+book=proofs/acl2/attachments/pkg4/ec/ecdsa-verify.lisp status=PASS cert_pl_wall_s=0.720 process_wall_s=0.71 peak_rss_kib=609928 start=2026-12-13T01:53:07.851990321Z finish=2026-12-13T01:53:08.564936068Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126787850726309-496499.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126787850726309-496499.raw
+source_sha256=c7f59d87d49480a4846077a2f1a2e4a1c9aa88fdafe6e7f47b4017471ab956eb
+cert_sha256=e51f42076fd7a7e9be85e9d7d9b492c1c9a63b58af29e4a1da5745f4f1cd82a2
+
+book=proofs/acl2/attachments/pkg4/ec/ecdsa.lisp status=PASS cert_pl_wall_s=0.737 process_wall_s=0.72 peak_rss_kib=615116 start=2026-12-13T01:53:48.420533026Z finish=2026-12-13T01:53:49.151056371Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126828419226724-498090.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126828419226724-498090.raw
+source_sha256=76ab5cdb1338c6092730db5be6714b13d341e0be3b0cc120987ed20b153de0a9
+cert_sha256=99155aa131f840e7d8327dffebe9b23557f1e7bb79a9e8e78ec5a654bf5b5230
+
+book=proofs/acl2/attachments/pkg4/ec/p384-group-prime.lisp status=PASS cert_pl_wall_s=0.189 process_wall_s=0.18 peak_rss_kib=326564 start=2026-12-13T01:52:01.002360826Z finish=2026-12-13T01:52:01.184355503Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721000924045-492225.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721000924045-492225.raw
+source_sha256=8500b8279ae0257f125d38dbcc2db75e32f15bc1dd387bf964f66a7a1bd9f91f
+cert_sha256=667f11fbbb635c9dd9ed7f9950eac961f056d7d92b15865ff203ae34ce7cefe2
+
+book=proofs/acl2/attachments/pkg4/ec/p521-group-prime.lisp status=PASS cert_pl_wall_s=0.189 process_wall_s=0.18 peak_rss_kib=332524 start=2026-12-13T01:52:01.018741402Z finish=2026-12-13T01:52:01.200902939Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721017098943-492241.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721017098943-492241.raw
+source_sha256=50287667c52dfd86dccea76976cf923bea5fcd665145b0e0551fd8ae9685718d
+cert_sha256=1f6472801b48f3f8c186df702aa6349dc124d60167f894ea6faaee5184c10587
+
+book=proofs/acl2/attachments/pkg4/ec/rfc6979-es384-tests.lisp status=PASS cert_pl_wall_s=1.858 process_wall_s=1.84 peak_rss_kib=624940 start=2026-12-13T01:53:50.048118122Z finish=2026-12-13T01:53:51.899379661Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126830046896619-498216.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126830046896619-498216.raw
+source_sha256=f1d006d5f03cf5414ed6a78c6620fdb54adc2d4362c293084702686b73da401e
+cert_sha256=261e740c49bcc442dd31456b5f4ca6e29fd131592a421d3e461b7fe8d782e42c
+
+book=proofs/acl2/attachments/pkg4/ec/rfc6979-es512-tests.lisp status=PASS cert_pl_wall_s=3.766 process_wall_s=3.75 peak_rss_kib=625124 start=2026-12-13T01:53:50.656858118Z finish=2026-12-13T01:53:54.416730923Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126830655693175-498232.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126830655693175-498232.raw
+source_sha256=3a4856fd224fd159eb786ce9afe84a2502427d48ffc9929d770f356515ca25bc
+cert_sha256=2ed90c6070d82c90dff86afb43a29f93dcc4268d4fcd2269360cfa5d3ef5c935
+
+book=proofs/acl2/attachments/pkg4/ec/rfc6979-proof.lisp status=PASS cert_pl_wall_s=0.767 process_wall_s=0.75 peak_rss_kib=615848 start=2026-12-13T01:53:52.086108919Z finish=2026-12-13T01:53:52.847339899Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126832084684008-498409.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126832084684008-498409.raw
+source_sha256=b292bdd3cd05771323f8d36c66d29593aac549df2f237aaac73fe704d8814541
+cert_sha256=85a97db074bafa848c3301a2b9d9ef2a82eb038e4e2c0f1069f11dbe833f2135
+
+book=proofs/acl2/attachments/pkg4/ec/rfc6979.lisp status=PASS cert_pl_wall_s=0.783 process_wall_s=0.77 peak_rss_kib=610648 start=2026-12-13T01:53:07.889911671Z finish=2026-12-13T01:53:08.666232256Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126787888652429-496516.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126787888652429-496516.raw
+source_sha256=e531891b24450c1384197456dd526c6040b4adb6201d0dacebb0b3227df17a02
+cert_sha256=8c3054acdd6c7c2e1ecebb9c5f1cf85cce06a911871f562fbd8bd10c36db9511
+
+book=proofs/acl2/attachments/pkg4/ec/wycheproof-es384-tests.lisp status=PASS cert_pl_wall_s=1.274 process_wall_s=1.26 peak_rss_kib=623916 start=2026-12-13T01:53:09.287979680Z finish=2026-12-13T01:53:10.552820712Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126789286613459-496612.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126789286613459-496612.raw
+source_sha256=ff19818fe9a355f0f5cbaf31ffb17bddd2a95bfb0dbea3e3a4463c5fdfa8ec65
+cert_sha256=a309e3c25305182f4c9763a04af7aba4aed757a4253bc0c1bc5f4b31dfef7350
+
+book=proofs/acl2/attachments/pkg4/ec/wycheproof-es512-tests.lisp status=PASS cert_pl_wall_s=2.144 process_wall_s=2.13 peak_rss_kib=624128 start=2026-12-13T01:53:09.429286825Z finish=2026-12-13T01:53:11.566250706Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126789428017483-496631.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126789428017483-496631.raw
+source_sha256=9f063eedf0867c5012b293fe30f6688a8ecb248a687f7c15fa9263b1ed795ccd
+cert_sha256=eaf63d689900febd217b7cd852f1623decb0f12813a945fcd79b1a5247668f1f
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-001-048.lisp status=PASS cert_pl_wall_s=4.377 process_wall_s=4.36 peak_rss_kib=618928 start=2026-12-13T01:52:08.961053658Z finish=2026-12-13T01:52:13.330929782Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126728959707197-494006.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126728959707197-494006.raw
+source_sha256=a412706dd6fbb40948b8e255af1b64dec64f895972558709d9142986725a801a
+cert_sha256=070bf1936cd8ad8471f37f8997dc87e8b22e05ec3283dc60fae086e4d8719011
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-049-096.lisp status=PASS cert_pl_wall_s=4.381 process_wall_s=4.37 peak_rss_kib=617656 start=2026-12-13T01:52:09.142763818Z finish=2026-12-13T01:52:13.515918851Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126729141227168-494022.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126729141227168-494022.raw
+source_sha256=20054baa866fee01fa7fcf9faf7e6746aa4b4102715566e676eafb0e6bb5eb36
+cert_sha256=db1d8a1d22ecb7787f79073bcb54cf427d02f67132878e874317ed2dd09d2b41
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-097-144.lisp status=PASS cert_pl_wall_s=4.476 process_wall_s=4.46 peak_rss_kib=619116 start=2026-12-13T01:52:09.586211710Z finish=2026-12-13T01:52:14.055567514Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126729584875999-494038.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126729584875999-494038.raw
+source_sha256=c7b2b27f271f3d45986f765329e979f21dd30ee33c5a3a67a97892831223d9a5
+cert_sha256=ac44298b7653c22d47e1ca92384b1b2bf30f59f988e74e37ea4800d6ea40275a
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-145-192.lisp status=PASS cert_pl_wall_s=4.473 process_wall_s=4.46 peak_rss_kib=618384 start=2026-12-13T01:52:10.776643294Z finish=2026-12-13T01:52:15.241819174Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126730775055003-494244.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126730775055003-494244.raw
+source_sha256=871c6c00d5a7c74e03594acb94baf50bd70e6a15e8f349f032c25f5bf5bf766b
+cert_sha256=78507f53fa4af4622960ded7f359356512b216f5b7a389f762b3781240791950
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-193-240.lisp status=PASS cert_pl_wall_s=4.437 process_wall_s=4.42 peak_rss_kib=617924 start=2026-12-13T01:52:13.353971866Z finish=2026-12-13T01:52:17.784093728Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126733352607625-494713.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126733352607625-494713.raw
+source_sha256=8c8bea39bfaf8288970b28d0f165239aff6d2b9dc9dbaf68bd2104fda4d5ef82
+cert_sha256=37497bf71b7e98fce1a2642ad638a5567c9eb159e12a7006b14f0529ca4a4be8
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-241-288.lisp status=PASS cert_pl_wall_s=4.426 process_wall_s=4.41 peak_rss_kib=618536 start=2026-12-13T01:52:13.538429028Z finish=2026-12-13T01:52:17.957550780Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126733537077417-494729.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126733537077417-494729.raw
+source_sha256=c6bb67d2002bc5eff62976874660397a20a67679b1757775c06c0aae762c55b6
+cert_sha256=f260af479792b10b16de8c8d96c172a79bdef8e7aa3cbe4cc9a136384988e23c
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-289-336.lisp status=PASS cert_pl_wall_s=4.430 process_wall_s=4.42 peak_rss_kib=618520 start=2026-12-13T01:52:14.077600585Z finish=2026-12-13T01:52:18.500208385Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126734076112534-494745.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126734076112534-494745.raw
+source_sha256=a3be1635f6664853bcce76d0c7cbec7571bc4ac1dfc936b402ace0678579998f
+cert_sha256=1b3095965004303ce5db6fca91eb9db6334a6a2da942e7d70001c629ea17f4e3
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-337-384.lisp status=PASS cert_pl_wall_s=4.441 process_wall_s=4.43 peak_rss_kib=618612 start=2026-12-13T01:52:15.262890900Z finish=2026-12-13T01:52:19.697125167Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126735261716488-494818.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126735261716488-494818.raw
+source_sha256=90a9cc8fca380333a04e7b70e0c7f77edc4c8b5b86c9943cfcca16759f87ad69
+cert_sha256=60e7a5b75d96f436c9b4723640f0233cb104acb24fe5305996935c7c36f822bb
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-385-432.lisp status=PASS cert_pl_wall_s=4.444 process_wall_s=4.43 peak_rss_kib=618384 start=2026-12-13T01:52:17.806175969Z finish=2026-12-13T01:52:22.243776964Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126737804805117-494834.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126737804805117-494834.raw
+source_sha256=2bab23d45647f6ef26910ba4f0b0a19653f8262d537ee6febcf6e53d22108bd1
+cert_sha256=2f593cb5f5a7ba2708c37d0f0fe554bf4c71cfe8867a101ef09df0d1f46c45bb
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-433-480.lisp status=PASS cert_pl_wall_s=4.415 process_wall_s=4.40 peak_rss_kib=618928 start=2026-12-13T01:52:17.979146593Z finish=2026-12-13T01:52:22.387344225Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126737977758232-494850.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126737977758232-494850.raw
+source_sha256=7bf8a27417959b20626167348f707d9341d829854c0e601c21343ea95d4708d6
+cert_sha256=50598bb861f5bef7956dae72b124740c94f3f404588c8bb1499a4e681708fa6b
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-481-528.lisp status=PASS cert_pl_wall_s=4.449 process_wall_s=4.44 peak_rss_kib=618568 start=2026-12-13T01:52:18.521853258Z finish=2026-12-13T01:52:22.964194293Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126738520375047-494866.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126738520375047-494866.raw
+source_sha256=250b0fbe57ded846deac234aa05c083da1b851e43eed5cc5fabb71f572122fdd
+cert_sha256=afbc5c3cba26cfd476f612b4293c28ef666acec95770779231eeb582298f478f
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-529-576.lisp status=PASS cert_pl_wall_s=4.458 process_wall_s=4.44 peak_rss_kib=618856 start=2026-12-13T01:52:19.718973538Z finish=2026-12-13T01:52:24.169879019Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126739717492008-494882.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126739717492008-494882.raw
+source_sha256=7f65021c68c5e713a6dcfebc77d7fc511908591d0e3d0516318aa8085c8fbcf9
+cert_sha256=09ce0ff8a6ece48e09e7cd320c6a3b79df72e8ead927334431f44a2f6f21584b
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-577-624.lisp status=PASS cert_pl_wall_s=4.426 process_wall_s=4.41 peak_rss_kib=618728 start=2026-12-13T01:52:22.264601212Z finish=2026-12-13T01:52:26.683401206Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126742263359119-495475.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126742263359119-495475.raw
+source_sha256=46e25b93ac01be2babbad5f3be20753d0ccbe0f40550422cc6bb053910f74008
+cert_sha256=bb4c959e6b3b507cef2190fe0e722eb27dfa805f3b59a6ebd2c1b9d80aab4fe3
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-625-672.lisp status=PASS cert_pl_wall_s=4.421 process_wall_s=4.41 peak_rss_kib=618872 start=2026-12-13T01:52:22.408958708Z finish=2026-12-13T01:52:26.823684628Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126742407668566-495491.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126742407668566-495491.raw
+source_sha256=1f2339f0183b816dc73918a68315fbf14cd52bea806b3bff08293777fc3ea0ec
+cert_sha256=df0a6a4a05068acd617e0890e95d6dea9d51d417ea30cf2ca3ce6c5d9842fa54
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-673-720.lisp status=PASS cert_pl_wall_s=4.436 process_wall_s=4.42 peak_rss_kib=618920 start=2026-12-13T01:52:22.985434628Z finish=2026-12-13T01:52:27.414362778Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126742984109466-495507.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126742984109466-495507.raw
+source_sha256=898bd5d259ed3afb27f86f412f7f785c751d5999657afc05fa00b571bfc9ea95
+cert_sha256=68d0e07018b78d803e2ab39de0ca965337790a6b206bdd162d7245d68363e59c
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-721-768.lisp status=PASS cert_pl_wall_s=4.440 process_wall_s=4.42 peak_rss_kib=618112 start=2026-12-13T01:52:24.193107382Z finish=2026-12-13T01:52:28.624493126Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126744191359913-495523.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126744191359913-495523.raw
+source_sha256=73c0caa512967084efea96bef2f6babddeecfdaa429ad9d0a988a63252bd90ba
+cert_sha256=fe9d2c283038cb72b1ff47c401e0b4f9dc084c7fdc5de4a199454d702803ac1d
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p384-769-790.lisp status=PASS cert_pl_wall_s=1.107 process_wall_s=1.09 peak_rss_kib=619120 start=2026-12-13T01:52:26.706426810Z finish=2026-12-13T01:52:27.806319076Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126746705077908-495539.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126746705077908-495539.raw
+source_sha256=2d3072fc342ac089e8d1756ea702bf54778f7200fac59ce61bb6bda0f0ae2bc7
+cert_sha256=ae3ea49e89b10a45f0db2bca027b3cef902f61a17148785f1d3901fa4b859d7e
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-001-032.lisp status=PASS cert_pl_wall_s=7.806 process_wall_s=7.79 peak_rss_kib=618476 start=2026-12-13T01:52:26.845917237Z finish=2026-12-13T01:52:34.644561592Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126746843953219-495555.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126746843953219-495555.raw
+source_sha256=6110a0dc472f34ec8177c4e2caa88b2fa7a6c83266bd16c043ad2161edf86876
+cert_sha256=6b08955501a14668361fece6f3b86e53e8f426850e54b2082dcea6ab6c841fd6
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-033-064.lisp status=PASS cert_pl_wall_s=8.023 process_wall_s=8.01 peak_rss_kib=618148 start=2026-12-13T01:52:27.436219099Z finish=2026-12-13T01:52:35.451819941Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126747434630619-495571.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126747434630619-495571.raw
+source_sha256=3cec5fe373ec545f9b0cc5c44c27278f59240fa5665045a875a0e8f7bd76fc24
+cert_sha256=6b4d1ac3b58abd5f5196d16537949948e82b0c3eeb61076ef1b910b5167f3522
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-065-096.lisp status=PASS cert_pl_wall_s=7.913 process_wall_s=7.90 peak_rss_kib=618568 start=2026-12-13T01:52:27.830080446Z finish=2026-12-13T01:52:35.734783380Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126747828262837-495587.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126747828262837-495587.raw
+source_sha256=e21f37bfefe7c6a75a3be4d2365dac00299ed5997d4edef707acfd1c0ba2b104
+cert_sha256=77d145980d8d0ca3c66281e11c85a885c9a6cb688ca041d0f2680b32ce4291d6
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-097-128.lisp status=PASS cert_pl_wall_s=7.897 process_wall_s=7.88 peak_rss_kib=618108 start=2026-12-13T01:52:28.646976814Z finish=2026-12-13T01:52:36.536028677Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126748645445354-495603.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126748645445354-495603.raw
+source_sha256=d902630f136c2cb6a9aa66d16ceaac525eeb462fd72453fb36762d7436bfda0b
+cert_sha256=ed0092b8a5223f2e31f2f48099eb14f952dd4548bd59b7a2b46d89c39d0de88c
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-129-160.lisp status=PASS cert_pl_wall_s=7.863 process_wall_s=7.85 peak_rss_kib=617948 start=2026-12-13T01:52:34.666795252Z finish=2026-12-13T01:52:42.522241278Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126754665051163-495619.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126754665051163-495619.raw
+source_sha256=fddf196ac854bbae2cde3ec3fc300fafde4b7ddf301c41e8f5b1900fd73191f0
+cert_sha256=719807942b413de19f5754539cac33d6d19ff5f32c530c450f2bba6804671f41
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-161-192.lisp status=PASS cert_pl_wall_s=7.877 process_wall_s=7.86 peak_rss_kib=618608 start=2026-12-13T01:52:35.473336185Z finish=2026-12-13T01:52:43.343273200Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126755472005354-495637.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126755472005354-495637.raw
+source_sha256=e092bfe3020ffa4220e168534ad92301826cc4b2db6ccb3e3eb0b906230f2ac3
+cert_sha256=c47678ec9860ee9e44e2cd909c6475feb8c90d9f67d999b205f40c705b1c7f01
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-193-224.lisp status=PASS cert_pl_wall_s=7.819 process_wall_s=7.80 peak_rss_kib=618448 start=2026-12-13T01:52:35.756438303Z finish=2026-12-13T01:52:43.567856798Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126755754800583-495735.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126755754800583-495735.raw
+source_sha256=e0e2d86b304e14137dc85320026214f05920d81aa5b1ac1768565b6916e51f5a
+cert_sha256=af0373df6a997aa45e8d90b38c4e58d8fc692ee22e5a27d408ba5189ce991f23
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-225-256.lisp status=PASS cert_pl_wall_s=7.840 process_wall_s=7.82 peak_rss_kib=618532 start=2026-12-13T01:52:36.557967528Z finish=2026-12-13T01:52:44.387646817Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126756556634867-495751.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126756556634867-495751.raw
+source_sha256=c46c24040eec90a201a4aee97777014a4736ff025010b52b67292468448764ea
+cert_sha256=dcde0e21a69378694aec85267eed263972d14e0f744d29c1df9300d419cecfa3
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-257-288.lisp status=PASS cert_pl_wall_s=7.847 process_wall_s=7.83 peak_rss_kib=618536 start=2026-12-13T01:52:42.544506237Z finish=2026-12-13T01:52:50.383794345Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126762543096226-495814.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126762543096226-495814.raw
+source_sha256=00d8e5287281cc80a39d4f383ebf3818061db1e21ee766f06540d4d187b45f01
+cert_sha256=7ade4f7656074aa3e3ffe4c5ec0d65d7b6c30142a21454bc2d998e1fb10471df
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-289-320.lisp status=PASS cert_pl_wall_s=7.861 process_wall_s=7.85 peak_rss_kib=618148 start=2026-12-13T01:52:43.364554145Z finish=2026-12-13T01:52:51.218858918Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126763363213043-495830.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126763363213043-495830.raw
+source_sha256=fbca6f3945912339a57d8c72fdb82941472b793dc042cd1f5e122174f35bca56
+cert_sha256=fbf32e72cea3d57cca2520d1a01e3bb2c4470b8e41a33cebcff511d79d199ccd
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-321-352.lisp status=PASS cert_pl_wall_s=7.864 process_wall_s=7.85 peak_rss_kib=618124 start=2026-12-13T01:52:43.588460407Z finish=2026-12-13T01:52:51.445621142Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126763587215925-495846.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126763587215925-495846.raw
+source_sha256=a20bb40e98fa9a0f2a4c1734e05db13c9824e7ab3347165763ba9a88c4a98507
+cert_sha256=ffa72b610da080707d38c64637393744d06578be2a64aa6a67d1a00cf4eb82c2
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-353-384.lisp status=PASS cert_pl_wall_s=7.856 process_wall_s=7.84 peak_rss_kib=618392 start=2026-12-13T01:52:44.412489070Z finish=2026-12-13T01:52:52.261183619Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126764411147809-495862.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126764411147809-495862.raw
+source_sha256=de3c9122c93b210d4144083b0d8f98c7722d297216fd68f670ed115ec32da68c
+cert_sha256=d7e0e8bf0425800c89df50827f952efc3d8041cbf74f6b9eaed0cb5d5df33d26
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-385-416.lisp status=PASS cert_pl_wall_s=7.847 process_wall_s=7.83 peak_rss_kib=618616 start=2026-12-13T01:52:50.404794092Z finish=2026-12-13T01:52:58.245243453Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126770403588470-495937.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126770403588470-495937.raw
+source_sha256=06a5e52bac3c51a729af931713992d6d9e4d17fccd116b05e1493782c0c2f286
+cert_sha256=03ace12be9b5f0ffb9dae4427fbc4d3a39d5587edc12ec24d5c69617355e7ff6
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-417-448.lisp status=PASS cert_pl_wall_s=7.835 process_wall_s=7.82 peak_rss_kib=617672 start=2026-12-13T01:52:51.239746896Z finish=2026-12-13T01:52:59.067377658Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126771238540513-495953.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126771238540513-495953.raw
+source_sha256=167841c66ed741bbd219228663d04a6b3959fa5d4b727085926400632304cdc5
+cert_sha256=227456540624303e68cd814382b52645b9ac4ef84f9e248a8cc1a4f88590adf0
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-449-480.lisp status=PASS cert_pl_wall_s=7.816 process_wall_s=7.80 peak_rss_kib=618280 start=2026-12-13T01:52:51.467121986Z finish=2026-12-13T01:52:59.276562594Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126771465885194-495970.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126771465885194-495970.raw
+source_sha256=6b8852759110943c71dc04ff8179ee3880fcf9366cd7e02c2e732f91b53014ba
+cert_sha256=743e95a6e7fe6c0c96b22a321506d22916d15b077e45361764b2f9a5e879baa6
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-481-512.lisp status=PASS cert_pl_wall_s=7.825 process_wall_s=7.81 peak_rss_kib=618448 start=2026-12-13T01:52:52.283792556Z finish=2026-12-13T01:53:00.101743369Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126772282454334-495986.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126772282454334-495986.raw
+source_sha256=1281a8326c9699954e9461ad17849adee34229910d6ffd05d96e1400831789ce
+cert_sha256=e4fe773a5fdfc190bde65b49879a7dd323efe1526833c3271b369dfbea81e25d
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-513-544.lisp status=PASS cert_pl_wall_s=7.860 process_wall_s=7.85 peak_rss_kib=618400 start=2026-12-13T01:52:58.266399399Z finish=2026-12-13T01:53:06.119281771Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126778265143557-496051.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126778265143557-496051.raw
+source_sha256=4f8896b8f0cc2465a93847eb5a32c19a2222a0eca4436bfdd596fdd225ee6d8c
+cert_sha256=e61a3c78742084555237450799cc7e17bbb71fc5c488c9ab62da535df827c1bc
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-545-576.lisp status=PASS cert_pl_wall_s=7.836 process_wall_s=7.82 peak_rss_kib=618504 start=2026-12-13T01:52:59.089198110Z finish=2026-12-13T01:53:06.918731820Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126779087873358-496119.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126779087873358-496119.raw
+source_sha256=76fe710aff7f02147d2eea31386fd301b3c0c45a396f65532faf2f1f8638f579
+cert_sha256=b5e271b010113038d62d81e12bfb38a4ce52558dd605177e82d88a37ba918dcc
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-577-608.lisp status=PASS cert_pl_wall_s=7.848 process_wall_s=7.83 peak_rss_kib=617788 start=2026-12-13T01:52:59.298328496Z finish=2026-12-13T01:53:07.138878956Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126779296898435-496135.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126779296898435-496135.raw
+source_sha256=b9d0dd7f3448e212adf61010b8b9679803da02f171194e93090904833d938095
+cert_sha256=007f1cf36c0de41e1e8477effb2a5a53cb47f197094d549e7e24cf3c637266b8
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-609-640.lisp status=PASS cert_pl_wall_s=6.533 process_wall_s=6.52 peak_rss_kib=618316 start=2026-12-13T01:53:00.123018835Z finish=2026-12-13T01:53:06.649059307Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126780121749563-496151.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126780121749563-496151.raw
+source_sha256=c486aa0cf37a5aa603d053ec58fbbf69ef7569848d3f64d773d9fd5a0eb30f98
+cert_sha256=c0bcc4a525eda088b6599a9c55d288afc71c65388db7994d6836affb1ccd6441
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-p521-641-661.lisp status=PASS cert_pl_wall_s=0.729 process_wall_s=0.72 peak_rss_kib=609344 start=2026-12-13T01:53:06.139863031Z finish=2026-12-13T01:53:06.862695705Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126786138541629-496215.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126786138541629-496215.raw
+source_sha256=c80b0a41e91d22b475ed3f236bfa3f01bbb5047446b35b7655ee8c67c992c4b4
+cert_sha256=34a5f2fe48d47e5d29b7185de1d72bdc6bbe00d74a794d15b82b53c55a97aed6
+
+book=proofs/acl2/attachments/pkg4/ecdh-tests/wycheproof-ecdh-support.lisp status=PASS cert_pl_wall_s=0.700 process_wall_s=0.69 peak_rss_kib=608512 start=2026-12-13T01:52:06.756052859Z finish=2026-12-13T01:52:07.449585447Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126726754746267-493718.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126726754746267-493718.raw
+source_sha256=ae752cf2e823c80a5c52b788f1d08a5c1b13e14490cc457d09b4d3b5cb9e8633
+cert_sha256=4033f087d34e78fba5bdacab00ba7e05aff3336f211c0f3d7bfebdb2753c8434
+
+book=proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-003-037.lisp status=PASS cert_pl_wall_s=1.286 process_wall_s=1.27 peak_rss_kib=623908 start=2026-12-13T01:53:09.440627014Z finish=2026-12-13T01:53:10.719625626Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126789439410491-496643.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126789439410491-496643.raw
+source_sha256=bcf8712487b6121ae77d3ee364db50d35de355be403c472aa9d2740feab26edb
+cert_sha256=960cc22b5058b5824262cac08cc673af5f70d87a5e520587188f69b516cf2b0d
+
+book=proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-038-069.lisp status=PASS cert_pl_wall_s=2.353 process_wall_s=2.34 peak_rss_kib=624124 start=2026-12-13T01:53:09.726124816Z finish=2026-12-13T01:53:12.071924464Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126789724759885-496660.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126789724759885-496660.raw
+source_sha256=f376ecc5b7926d2ca60287d7886ab2ae22754bce9fafb84641d32225eb04ebf2
+cert_sha256=40f189cf3eb21a87acf80c724885eab85eb53966c141bd8a55c9b6067e6ee40c
+
+book=proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-070-101.lisp status=PASS cert_pl_wall_s=5.736 process_wall_s=5.72 peak_rss_kib=623972 start=2026-12-13T01:53:10.577451816Z finish=2026-12-13T01:53:16.305359452Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126790575969906-496676.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126790575969906-496676.raw
+source_sha256=409a9162e4f2f877ca7f0dd58b8d70a07688d3cdb261da9b8bfaa82e89990e9b
+cert_sha256=62bbd4ea3de4be3caaba511d3346a4229f44a93ec0f88bf88113a11204ed619a
+
+book=proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-102-133.lisp status=PASS cert_pl_wall_s=5.750 process_wall_s=5.73 peak_rss_kib=623792 start=2026-12-13T01:53:10.743601814Z finish=2026-12-13T01:53:16.485794230Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126790742134143-496692.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126790742134143-496692.raw
+source_sha256=24aba19c8a35f27d4371ce8429a90ca0721e9966a395df68a4f47467021f58d7
+cert_sha256=8d57ff84f9f31becbde7f77d46cabd449e5fcfbe5bfb2f73f54acd9d45be75cc
+
+book=proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-134-167.lisp status=PASS cert_pl_wall_s=4.114 process_wall_s=4.10 peak_rss_kib=623964 start=2026-12-13T01:53:11.590050725Z finish=2026-12-13T01:53:15.695388094Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126791588448955-496708.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126791588448955-496708.raw
+source_sha256=113d6cb783e5ed8146f1c2c5a30c729e24bde398a1b46dea3b776d69f756d8a7
+cert_sha256=1544fd8ec331041551a84dc93b86ed0c4fafed77678ef51667a57cb5b326f014
+
+book=proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-168-199.lisp status=PASS cert_pl_wall_s=4.756 process_wall_s=4.74 peak_rss_kib=623904 start=2026-12-13T01:53:12.093110260Z finish=2026-12-13T01:53:16.842631000Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126792091851408-496724.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126792091851408-496724.raw
+source_sha256=747bddd444d7ad6d381b2427010b2d8c20f7aaa37100aef19e08271e2b0772f9
+cert_sha256=b6a18555ab7d8e6809ab369bc96c0cee2c64c1761d5464b0d11ae409369617ec
+
+book=proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-200-231.lisp status=PASS cert_pl_wall_s=5.541 process_wall_s=5.53 peak_rss_kib=624356 start=2026-12-13T01:53:15.716213572Z finish=2026-12-13T01:53:21.250614153Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126795714981470-496814.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126795714981470-496814.raw
+source_sha256=26c9aa28695420c8487d7b7b1df4ffe7b9f2b9e303fe2b76940bae393d9b357b
+cert_sha256=3a76aac4b2001497fb3e913c944a993d617a4fcce5493cb2336f2370f8a90556
+
+book=proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-232-263.lisp status=PASS cert_pl_wall_s=5.785 process_wall_s=5.77 peak_rss_kib=623748 start=2026-12-13T01:53:16.331832674Z finish=2026-12-13T01:53:22.109049718Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126796330326924-496830.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126796330326924-496830.raw
+source_sha256=4d380ebcebe6ec46f05431e3d091722f11ec1d2f062fb59ea6d43c8bd4999936
+cert_sha256=b8583c9b216e8ee0eecdda85f26748133d3be59ca711911624eb696661bf06d3
+
+book=proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es384-264-280.lisp status=PASS cert_pl_wall_s=3.335 process_wall_s=3.32 peak_rss_kib=623680 start=2026-12-13T01:53:16.507552122Z finish=2026-12-13T01:53:19.835841630Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126796506224970-496846.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126796506224970-496846.raw
+source_sha256=1ea0d67fb5a1e1f76370bac75506f0f802659bf308da72b0a859737b5c9e7f05
+cert_sha256=11d1d00bd41391ac5c42a8949aa95259ddae29549886e9056c1367ea32a1439f
+
+book=proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-003-037.lisp status=PASS cert_pl_wall_s=2.229 process_wall_s=2.21 peak_rss_kib=624172 start=2026-12-13T01:53:16.865327987Z finish=2026-12-13T01:53:19.086938131Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126796863450419-496862.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126796863450419-496862.raw
+source_sha256=024192fc809da6b74126ab46918da5b30b3e72b9fffa587ce55ee5d225ff61d1
+cert_sha256=46d578972794d3918c9aa556a13c6c8d77971258c8e191a83e833f46ab591ce2
+
+book=proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-038-069.lisp status=PASS cert_pl_wall_s=5.294 process_wall_s=5.28 peak_rss_kib=624664 start=2026-12-13T01:53:19.109102391Z finish=2026-12-13T01:53:24.396352997Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126799107782959-496878.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126799107782959-496878.raw
+source_sha256=9287274fa2a700a5bc086e03c85f8bda342955ac2a28ea1483cfb0d5414c6bf0
+cert_sha256=5b22c7c8cdb4017f773ca80e10ca1b6846337141e15a0dd436aa60859cd20179
+
+book=proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-070-101.lisp status=PASS cert_pl_wall_s=15.127 process_wall_s=15.11 peak_rss_kib=624228 start=2026-12-13T01:53:19.859050283Z finish=2026-12-13T01:53:34.978649349Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126799857810861-496894.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126799857810861-496894.raw
+source_sha256=b14e75d46942d6055b4cf70e0aeefeb1b0e8274c0c6178114106d9dba9ea372d
+cert_sha256=12676ce4e9fb6b8b3916118f09b878e7cb314e2e33818cefc5466721ff2b03b8
+
+book=proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-102-133.lisp status=PASS cert_pl_wall_s=15.176 process_wall_s=15.16 peak_rss_kib=624192 start=2026-12-13T01:53:21.271468051Z finish=2026-12-13T01:53:36.439359561Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126801270190509-496910.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126801270190509-496910.raw
+source_sha256=af55a1662f0b15e1147eb03f65730c92ab1e2b0a520d47908bf8e2df9f4a84f7
+cert_sha256=dbb021cd0c8f931ddbeedb04f2ec145d80a925b0e56d5f85da049f5a2aa8b163
+
+book=proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-134-165.lisp status=PASS cert_pl_wall_s=15.210 process_wall_s=15.19 peak_rss_kib=624196 start=2026-12-13T01:53:22.133994130Z finish=2026-12-13T01:53:37.333431520Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126802130538782-496926.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126802130538782-496926.raw
+source_sha256=2f0e7c749d062566d5a48e4b7168ddf6a37b169f6878ce13ad58c5c8e4de502b
+cert_sha256=9a70a34c4db0e33fbe9cc7b95b1f1c32d96a09bdf66b533d5f1bd1bab76d895d
+
+book=proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-166-199.lisp status=PASS cert_pl_wall_s=12.168 process_wall_s=12.15 peak_rss_kib=623696 start=2026-12-13T01:53:24.419848758Z finish=2026-12-13T01:53:36.580591187Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126804418518876-496942.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126804418518876-496942.raw
+source_sha256=eebfa2090de2aacfe7d906c99823fb809ae8bf5bd96a05ae28d8fbac5a93a43f
+cert_sha256=51ff007ff1a7fcef79496ef07aab41c288867b508dfca76fba44ddbe6c11c504
+
+book=proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-200-231.lisp status=PASS cert_pl_wall_s=10.413 process_wall_s=10.40 peak_rss_kib=624204 start=2026-12-13T01:53:34.999284468Z finish=2026-12-13T01:53:45.405489055Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126814998037526-497133.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126814998037526-497133.raw
+source_sha256=2277e91cd256234431cc3decc991f33db5028e0e288ccfbf226a633dcfe83a89
+cert_sha256=6a7e2a629a556272b82911106784b926e36ccfa451ea158a8e9503eb3fceb813
+
+book=proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-232-263.lisp status=PASS cert_pl_wall_s=14.672 process_wall_s=14.66 peak_rss_kib=624560 start=2026-12-13T01:53:36.462002687Z finish=2026-12-13T01:53:51.127757536Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126816460735915-497570.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126816460735915-497570.raw
+source_sha256=d00d2262a9702b6b441b0dcf92cab4249edf0831f3e3b7d75f3e59bce663f47b
+cert_sha256=4df9aad35bee37cb80ba030cc46d962357cf8b6aac8653d581a9087bb1947a5f
+
+book=proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-264-295.lisp status=PASS cert_pl_wall_s=14.744 process_wall_s=14.73 peak_rss_kib=623948 start=2026-12-13T01:53:36.603494522Z finish=2026-12-13T01:53:51.340921037Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126816602298499-497660.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126816602298499-497660.raw
+source_sha256=03191e64541781eca59e6ce18b6dfa5ab65f9437d85ee0078256a9032c9269b2
+cert_sha256=d72a314476411bf0923d8893a35610cde5b8d007491fe27c1f33ab77f8969989
+
+book=proofs/acl2/attachments/pkg4/ecdsa-tests/wycheproof-es512-296-318.lisp status=PASS cert_pl_wall_s=10.531 process_wall_s=10.52 peak_rss_kib=623844 start=2026-12-13T01:53:37.354706635Z finish=2026-12-13T01:53:47.878932895Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126817353395794-497681.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126817353395794-497681.raw
+source_sha256=5e8165bc612f1ee64ee9704625d19a7641115cc78e02e5ae579eac2e251c2239
+cert_sha256=eb70b007e149b2d020c49d697e2ae74e127269029c29a44cef5812e834065c65
+
+book=proofs/acl2/attachments/pkg4/group/affine-addition.lisp status=PASS cert_pl_wall_s=0.736 process_wall_s=0.72 peak_rss_kib=608928 start=2026-12-13T01:52:06.410834084Z finish=2026-12-13T01:52:07.139448941Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126726409410013-493702.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126726409410013-493702.raw
+source_sha256=6b7376ee2dbffa13918d5ed6306627bb28eaf8060cedf5269440eda3ebac4f96
+cert_sha256=13b4aeacae489cc06b1dccbf63de1a312c16039a21fbdec9000ebe5559a63b37
+
+book=proofs/acl2/attachments/pkg4/group/affine-cancellation.lisp status=PASS cert_pl_wall_s=0.801 process_wall_s=0.79 peak_rss_kib=609612 start=2026-12-13T01:53:53.721956022Z finish=2026-12-13T01:53:54.516884889Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126833720687990-498680.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126833720687990-498680.raw
+source_sha256=db27469eee497609fbcdde6f830f5378a5290c48e52fc5eb1122d63850f57148
+cert_sha256=f1d5502a9703a79626e7e7460852a4df2d9d51b6b28cd08d1faf8484f96e080e
+
+book=proofs/acl2/attachments/pkg4/group/assoc-exceptional.lisp status=PASS cert_pl_wall_s=0.714 process_wall_s=0.70 peak_rss_kib=608676 start=2026-12-13T01:53:49.171134384Z finish=2026-12-13T01:53:49.878956223Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126829169820792-498168.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126829169820792-498168.raw
+source_sha256=d32a8277afe3dc105cbc26b90f2f4e512214600b1c788c89efca35c4655572ff
+cert_sha256=ebb4e0e26d1f5316a7b68609e466209e8c8248091da94e867fd5a663150dd65a
+
+book=proofs/acl2/attachments/pkg4/group/associativity.lisp status=PASS cert_pl_wall_s=0.958 process_wall_s=0.94 peak_rss_kib=612512 start=2026-12-13T01:53:55.940444207Z finish=2026-12-13T01:53:56.891155937Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126835939203824-499181.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126835939203824-499181.raw
+source_sha256=b4eec8b6dada920979f6610f1a5605444b99ffa64604a8cf85377649f54aac6d
+cert_sha256=ed498c9cb3d205a83dbe0729e5f2033bef9581e3cedde21366b96fb2f0e1d849
+
+book=proofs/acl2/attachments/pkg4/group/chord-reversal.lisp status=PASS cert_pl_wall_s=0.710 process_wall_s=0.69 peak_rss_kib=608828 start=2026-12-13T01:53:52.124075019Z finish=2026-12-13T01:53:52.826004974Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126832122779657-498425.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126832122779657-498425.raw
+source_sha256=f7ffedfdc928da59ceb84b0c48f4cc9821926beeb09487059c2543e14c114f5b
+cert_sha256=856185d419a0935d8c1bd42007e61dd35fcf3b92513d7eb37b2ca88a7d0e294e
+
+book=proofs/acl2/attachments/pkg4/group/curve-negation.lisp status=PASS cert_pl_wall_s=0.699 process_wall_s=0.68 peak_rss_kib=609204 start=2026-12-13T01:52:08.428777918Z finish=2026-12-13T01:52:09.120650248Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126728427520986-493974.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126728427520986-493974.raw
+source_sha256=c9d80722967d848b8d0a4327b3546e2c1d562628c02f325bf81c99637262af3f
+cert_sha256=6c6d5bbab261f1baf907b69f03cc1e74e74138f79a332bf3790e8b35f6f454b6
+
+book=proofs/acl2/attachments/pkg4/group/generator-annihilation.lisp status=PASS cert_pl_wall_s=1.779 process_wall_s=1.77 peak_rss_kib=617324 start=2026-12-13T01:52:05.789004511Z finish=2026-12-13T01:52:07.561075302Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126725787604740-493670.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126725787604740-493670.raw
+source_sha256=5e3efad52a1ba051e17463298ed4e3ce4a05156c9f0619b61767427187e5ad1d
+cert_sha256=4a83c2f203081a746b507d8f2cf3e88ee98f030078a98164516bbc85c2299466
+
+book=proofs/acl2/attachments/pkg4/group/outer-vertical.lisp status=PASS cert_pl_wall_s=0.688 process_wall_s=0.67 peak_rss_kib=608288 start=2026-12-13T01:53:08.585638557Z finish=2026-12-13T01:53:09.267032613Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126788584358065-496564.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126788584358065-496564.raw
+source_sha256=c1a6b1d61e8de07b71b977fddf20d0c08053f031487ad973337f1fd497f662b8
+cert_sha256=d8e61c215c1b5ef5d56574ba60a933a1c32a1f8d55ef1531b51c6c309bceda96
+
+book=proofs/acl2/attachments/pkg4/group/scalar-binary.lisp status=PASS cert_pl_wall_s=0.633 process_wall_s=0.62 peak_rss_kib=573092 start=2026-12-13T01:52:06.233789835Z finish=2026-12-13T01:52:06.859959890Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126726232309984-493686.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126726232309984-493686.raw
+source_sha256=4a5faf10cd960c186b0f50868f27df71d6b44c081476e57b334263635988776f
+cert_sha256=02c96b8d6c627bb61af22cf30e473d0996be306625899ca723a834fedd3a4045
+
+book=proofs/acl2/attachments/pkg4/group/scalar-linearity.lisp status=PASS cert_pl_wall_s=0.707 process_wall_s=0.69 peak_rss_kib=609288 start=2026-12-13T01:52:08.240016833Z finish=2026-12-13T01:52:08.939450155Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126728238579562-493958.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126728238579562-493958.raw
+source_sha256=001e4acf16107868b2822b18e6e471700fb42a84577d5af68fa34edbad16cf55
+cert_sha256=6dfab5e5a3adce863b0f9a78c725c7d6fa43f98aceaf61c45ab2db1a54a00c49
+
+book=proofs/acl2/attachments/pkg4/group/scalar-periodicity.lisp status=PASS cert_pl_wall_s=1.481 process_wall_s=1.47 peak_rss_kib=619428 start=2026-12-13T01:53:08.231293820Z finish=2026-12-13T01:53:09.705091319Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126788229814399-496548.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126788229814399-496548.raw
+source_sha256=61eba45a599d0946442d0ea458f0b931a0c5e83b738a591dcf7583e21b19f618
+cert_sha256=35c5b876269363b0ea002fdc0c6e89e09841fc2a8d28dc608ebae42d5452188c
+
+book=proofs/acl2/attachments/pkg4/group/tangent-addition.lisp status=PASS cert_pl_wall_s=0.757 process_wall_s=0.74 peak_rss_kib=609784 start=2026-12-13T01:53:49.275344424Z finish=2026-12-13T01:53:50.025299936Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126829273764184-498184.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126829273764184-498184.raw
+source_sha256=1b84ad133cc40ebf5b8ea0d0da1c5db569faf708b00595d623ff5e0cca6b2e54
+cert_sha256=6793d35a76b6f24d0e53cb2e0f203e850e63b49d0185640ba56f565680decbda
+
+book=proofs/acl2/attachments/pkg4/group-regular/coordinate-kernel.lisp status=PASS cert_pl_wall_s=0.728 process_wall_s=0.71 peak_rss_kib=609656 start=2026-12-13T01:53:08.687578971Z finish=2026-12-13T01:53:09.408758165Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126788686077291-496580.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126788686077291-496580.raw
+source_sha256=c307ec9fcb68cc7eee2bd9547ae8ccfc2c632e7d313e2703de30a20a382cb7e0
+cert_sha256=28b7871c794196845923d8c0e3d9e16117a86063bd0711f585de22956ee938cf
+
+book=proofs/acl2/attachments/pkg4/group-regular/inner-tangent-associativity.lisp status=PASS cert_pl_wall_s=0.969 process_wall_s=0.96 peak_rss_kib=612688 start=2026-12-13T01:53:54.956231968Z finish=2026-12-13T01:53:55.918946203Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126834954956006-499030.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126834954956006-499030.raw
+source_sha256=421ebd3237a28fe5894dac2072eed6bd01cbbba1ed77f3e208de98771fd4cff8
+cert_sha256=3dc6fc0a41337b6aef220a6a382130da7e6e24164d37c17d483f0a2a2db3c91e
+
+book=proofs/acl2/attachments/pkg4/group-regular/line-intersection.lisp status=PASS cert_pl_wall_s=0.708 process_wall_s=0.69 peak_rss_kib=609188 start=2026-12-13T01:52:08.863795144Z finish=2026-12-13T01:52:09.564401108Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126728861892536-493990.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126728861892536-493990.raw
+source_sha256=8d0ccba9cd29df675a9e5c353b7a83d7e8a039aa17208ed4bed5263ad41034bd
+cert_sha256=a94aaa889c2e9022fed013ccee56bfa8d79eb0d395c9f4cf4b22c50c86bb3b4c
+
+book=proofs/acl2/attachments/pkg4/group-regular/nonsingularity.lisp status=PASS cert_pl_wall_s=0.696 process_wall_s=0.68 peak_rss_kib=608540 start=2026-12-13T01:53:08.731173125Z finish=2026-12-13T01:53:09.420663820Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126788729902943-496596.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126788729902943-496596.raw
+source_sha256=f13a5796e37efa8c3e912ab58a8b8a12a9f352de830933d6f3ff24820da02a2d
+cert_sha256=4f1e42c84300a2e985a8679712b44f561ce277fe19b5e73f2570864c6a1ce858
+
+book=proofs/acl2/attachments/pkg4/group-regular/outer-tangent-associativity.lisp status=PASS cert_pl_wall_s=0.937 process_wall_s=0.92 peak_rss_kib=611972 start=2026-12-13T01:53:53.899481988Z finish=2026-12-13T01:53:54.829847488Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126833898222466-498741.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126833898222466-498741.raw
+source_sha256=f55f15868a73a09171b9c6333bbf2fb216d38547e6536d392d32cb651865f803
+cert_sha256=ee0ab8fdf09d896882d12eff91800eef8d0c661e36dc1049ea074b2fe7c3fde1
+
+book=proofs/acl2/attachments/pkg4/group-regular/secant-associativity.lisp status=PASS cert_pl_wall_s=0.847 process_wall_s=0.83 peak_rss_kib=609644 start=2026-12-13T01:53:52.553261771Z finish=2026-12-13T01:53:53.393792240Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126832551889340-498441.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126832551889340-498441.raw
+source_sha256=5d4aa4ecb60776ee1a4c2d05ad6d087bd0a91999a4254a490e68a19accb64465
+cert_sha256=ac6f4f6d57252c47022fca6da3664c290343c94c8424d344a0f74f2d5396ac6d
+
+book=proofs/acl2/attachments/pkg4/group-regular/secant-slopes.lisp status=PASS cert_pl_wall_s=0.742 process_wall_s=0.73 peak_rss_kib=609252 start=2026-12-13T01:53:49.899366954Z finish=2026-12-13T01:53:50.634852057Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126829898113541-498200.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126829898113541-498200.raw
+source_sha256=3e42330a11cfadd611a58055bd379a8807964a524438ca5fc02b615a16dfb66e
+cert_sha256=973481f50e2809593aa58f976fb1ca6f81b261cb3e12230cbe1035f17d16f967
+
+book=proofs/acl2/attachments/pkg4/kdf/concat-kdf-tests.lisp status=PASS cert_pl_wall_s=0.166 process_wall_s=0.15 peak_rss_kib=314172 start=2026-12-13T01:52:04.575682163Z finish=2026-12-13T01:52:04.735726679Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126724574424541-493349.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126724574424541-493349.raw
+source_sha256=a3203bca099e268cc5cbb11a7e856107cdd381686fac8f1754d08c3354006ec0
+cert_sha256=facaaadd327db5d94bc69a075dd5d84f31d5bebd7700e0a0d5af77d32f6a41fc
+
+book=proofs/acl2/attachments/pkg4/kdf/concat-kdf.lisp status=PASS cert_pl_wall_s=0.193 process_wall_s=0.18 peak_rss_kib=326180 start=2026-12-13T01:52:02.296715171Z finish=2026-12-13T01:52:02.482577034Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722295330780-492790.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722295330780-492790.raw
+source_sha256=cbff464e20a5f445a7dbe3d3a1dbc92690d6e1a952132da330bf8348b266d684
+cert_sha256=bc59d0a7187bef0c7370c71e222de3f99b4e8fb38800f329c126507e2f962094
+
+book=proofs/acl2/attachments/pkg5/expand-message-xmd.lisp status=PASS cert_pl_wall_s=0.289 process_wall_s=0.28 peak_rss_kib=361024 start=2026-12-13T01:52:01.195443354Z finish=2026-12-13T01:52:01.478161113Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721194255911-492279.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721194255911-492279.raw
+source_sha256=fd06819271d7833b2f15a2a9008aabce9e0367ce80909b581d22471f5de64ee1
+cert_sha256=b8396783d6dd33e38124a059349bdd7f347a66fe6d33df136ce90df058d46a4c
+
+book=proofs/acl2/attachments/pkg5/hash-to-curve.lisp status=PASS cert_pl_wall_s=0.745 process_wall_s=0.73 peak_rss_kib=611648 start=2026-12-13T01:53:06.669828666Z finish=2026-12-13T01:53:07.407703014Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126786668486514-496233.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126786668486514-496233.raw
+source_sha256=2298b5b39158f1d10f6f8d39b0af510d0996d91945334bc1d69cd3db23012602
+cert_sha256=21ecf31c97574ccf78de6d58f4ac6231dcf08e87cbce1dfb0fce53f4a101a960
+
+book=proofs/acl2/attachments/pkg5/hash-to-field.lisp status=PASS cert_pl_wall_s=0.180 process_wall_s=0.17 peak_rss_kib=321764 start=2026-12-13T01:52:02.394039755Z finish=2026-12-13T01:52:02.567730685Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722392610444-492822.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722392610444-492822.raw
+source_sha256=a1eed9dc5d7c03319168e7bfeab750f6c41824c8420145149c7436b5af48c60a
+cert_sha256=a8303bbaef8c9ba6d63beedc699a98a66e08c75afe22425e179b4fdee108c124
+
+book=proofs/acl2/attachments/pkg5/rfc9380-curve-vectors.lisp status=PASS cert_pl_wall_s=0.784 process_wall_s=0.77 peak_rss_kib=615424 start=2026-12-13T01:53:45.427308267Z finish=2026-12-13T01:53:46.204261758Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126825426040975-497882.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126825426040975-497882.raw
+source_sha256=7af0bc301b6f88f5f05a1da7313981e1a7b4fb965f50e5e18be5908192fcce5d
+cert_sha256=1491520c7242715cbd42b0f155fcdc7b75f4f64d20cb82a6384e946c07c8f1e8
+
+book=proofs/acl2/attachments/pkg5/rfc9380-field-vectors.lisp status=PASS cert_pl_wall_s=0.178 process_wall_s=0.17 peak_rss_kib=345624 start=2026-12-13T01:52:04.620978816Z finish=2026-12-13T01:52:04.792710119Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126724619717464-493381.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126724619717464-493381.raw
+source_sha256=8f46468711e0ce870e100a7e596a47c5f6b0aa43ef43a968cec07a1f3a7532cf
+cert_sha256=8c61ce023a403d6b4f0c0473073f93345a0b42edd58324f0f41a5669ff143b76
+
+book=proofs/acl2/attachments/pkg5/rfc9380-map-vectors.lisp status=PASS cert_pl_wall_s=0.678 process_wall_s=0.66 peak_rss_kib=606972 start=2026-12-13T01:53:06.884583156Z finish=2026-12-13T01:53:07.555102271Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126786883110376-496292.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126786883110376-496292.raw
+source_sha256=254d5cbec50defc1acc33b4cb90e8ef74aaf57cea71c0b74e425c11c34e55526
+cert_sha256=d4c9afba6be7492fb94bd5865a852deed0dc7a8a8ccc2fb1cceb73fcfa4f7ca9
+
+book=proofs/acl2/attachments/pkg5/rfc9380-test-support.lisp status=PASS cert_pl_wall_s=0.047 process_wall_s=0.03 peak_rss_kib=216224 start=2026-12-13T01:52:01.206347805Z finish=2026-12-13T01:52:01.246675349Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721205049153-492302.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721205049153-492302.raw
+source_sha256=1f05663b78dfa5e01e6560cdc22ec4f239c924e5fdb6cd0db105916985fe0ed1
+cert_sha256=c46c977111666c5d3863e7c5ebba4184f4c6601b48b499d4bf7eda5451ee7043
+
+book=proofs/acl2/attachments/pkg5/rfc9380-xmd-vectors.lisp status=PASS cert_pl_wall_s=0.174 process_wall_s=0.16 peak_rss_kib=337184 start=2026-12-13T01:52:02.503685341Z finish=2026-12-13T01:52:02.670953302Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722502325289-492838.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722502325289-492838.raw
+source_sha256=2c6e95bf34880a16dcfd3992e09d0ab080443f0599e123c0759616f630976bb1
+cert_sha256=5dc2063cd89025eb91fa4f0a6256c88a6156b2ef1faedef3b86f0e3bc48e1f23
+
+book=proofs/acl2/attachments/pkg5/simple-swu.lisp status=PASS cert_pl_wall_s=0.160 process_wall_s=0.14 peak_rss_kib=307216 start=2026-12-13T01:52:01.205876667Z finish=2026-12-13T01:52:01.357984794Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721204354307-492299.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721204354307-492299.raw
+source_sha256=8e78f8a0a8af05a1489ed4fa9aa4e07aeecf3e2c619626c2c3cd504fd610379d
+cert_sha256=33d99616f470570a8b3103fb90a348830b934b40767eccb7efb166de79a75319
+
+book=proofs/acl2/attachments/pkg5/swu-curves.lisp status=PASS cert_pl_wall_s=0.762 process_wall_s=0.75 peak_rss_kib=610868 start=2026-12-13T01:52:06.880362251Z finish=2026-12-13T01:52:07.635690579Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126726879108399-493734.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126726879108399-493734.raw
+source_sha256=47e86289e5ef0666ef8e0666ad50ec7a39e93b716a41f0c5497f8835309229a7
+cert_sha256=c9faf49d241a400d6e217362f3ed8aa1922344436832a79680f60c96cf45a541
+
+book=proofs/acl2/attachments/pkg5/swu-map-correctness.lisp status=PASS cert_pl_wall_s=0.164 process_wall_s=0.15 peak_rss_kib=310080 start=2026-12-13T01:52:04.609582068Z finish=2026-12-13T01:52:04.767866816Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126724608389176-493369.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126724608389176-493369.raw
+source_sha256=3ec12becfc0cb2a7d67f9f4d049f31563253ce60ef178d7ac2fa98726a40998d
+cert_sha256=250c2e2e72920df83fad95df9792932d5460946be6ee50fbe0018815734d049e
+
+book=proofs/acl2/attachments/pkg5/swu-square-root.lisp status=PASS cert_pl_wall_s=0.210 process_wall_s=0.20 peak_rss_kib=334180 start=2026-12-13T01:52:02.339981767Z finish=2026-12-13T01:52:02.543321940Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722338688235-492806.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722338688235-492806.raw
+source_sha256=b2ed29642fbbeddce5f5197b71e35348bffe300cbb61396e4752f22fa68ebd0b
+cert_sha256=0d35ce07b2893c8cf78ef8666fcff9034de02406d01ec1b5d4b81a75555b5e07
+
+book=proofs/acl2/model/compromise/bound.lisp status=PASS cert_pl_wall_s=0.076 process_wall_s=0.06 peak_rss_kib=231492 start=2026-12-13T01:53:06.939975955Z finish=2026-12-13T01:53:07.009301467Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126786938423845-496308.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126786938423845-496308.raw
+source_sha256=6c4a4844e6208c69ddfea64aa5c8cc6cd45fb3f2295446844f1ac7b09b40f4ca
+cert_sha256=61608e24c5ccc395a532c51a71bec27053ad02652d7fd23ba9b1181790180ca3
+refresh=yes
+
+book=proofs/acl2/model/compromise/composition.lisp status=PASS cert_pl_wall_s=0.130 process_wall_s=0.12 peak_rss_kib=247304 start=2026-12-13T01:53:07.030090775Z finish=2026-12-13T01:53:07.153228155Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126787028757503-496324.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126787028757503-496324.raw
+source_sha256=34f3fd6ecc45ee3be129aa271d35e4b2c6aa212c063c6f2fb00db8dc21042aaf
+cert_sha256=d5d8ffa9dedbf96b2d8bf63fbdfdc9d6ec8198e4c1a886f44ac4130e445e9940
+refresh=yes
+
+book=proofs/acl2/model/compromise/coverage.lisp status=PASS cert_pl_wall_s=0.060 process_wall_s=0.05 peak_rss_kib=224900 start=2026-12-13T01:52:01.322424770Z finish=2026-12-13T01:52:01.375152236Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721321015448-492403.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721321015448-492403.raw
+source_sha256=dc507a73639639081fdfffc654dfb21a0ee72d66f3e5d83a628a180e9ea07ede
+cert_sha256=700c804b6c5177e65afdd66ae3ce5a213d1e958265da02874352e1174faee699
+
+book=proofs/acl2/model/compromise/erasure.lisp status=PASS cert_pl_wall_s=0.162 process_wall_s=0.15 peak_rss_kib=260772 start=2026-12-13T01:52:01.439102781Z finish=2026-12-13T01:52:01.594751275Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721437804729-492454.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721437804729-492454.raw
+source_sha256=4c4a2c9be87c0d5734cf999c5de635de0433fc0cd076edc2fa25644f6b323c36
+cert_sha256=ec29b9a1ccb65fc668793fcf0a153c8f1f960ab7be8ff6f0a766ff591695695d
+
+book=proofs/acl2/model/compromise/exposure.lisp status=PASS cert_pl_wall_s=0.127 process_wall_s=0.11 peak_rss_kib=250576 start=2026-12-13T01:53:54.437974859Z finish=2026-12-13T01:53:54.558626715Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126834436728027-498817.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126834436728027-498817.raw
+source_sha256=8d5fe384abfb532bab90609ef4d0060cccb6fd63b064ba6bae686cc85d5da2de
+cert_sha256=9a4c910cb87901571396a78eeba38d7cb99666e0b3529f1e07c42d8cfbf25702
+refresh=yes
+
+book=proofs/acl2/model/compromise/forward.lisp status=PASS cert_pl_wall_s=0.109 process_wall_s=0.10 peak_rss_kib=246436 start=2026-12-13T01:53:52.852066729Z finish=2026-12-13T01:53:52.954286772Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126832850825167-498459.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126832850825167-498459.raw
+source_sha256=19a8d7d3f4eb4d7765ad46b51d7ec291c4d09d8f25a679babc07bcccb99efb9f
+cert_sha256=094f542b5e6f542d2c37f2d542a7df892105059dcdfc5b0b92a978bb4730fc81
+refresh=yes
+
+book=proofs/acl2/model/compromise/interface.lisp status=PASS cert_pl_wall_s=0.264 process_wall_s=0.25 peak_rss_kib=298416 start=2026-12-13T01:52:04.756290209Z finish=2026-12-13T01:52:05.013562860Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126724754839909-493398.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126724754839909-493398.raw
+source_sha256=d329dc6cd4825ea9981c3eac3fa315efa04cc6da96f149e68ab252ade26a33c5
+cert_sha256=da26bbad37c0aa9d839a7146be2b7190c04d5534e218aa9f8fa749170be40159
+refresh=yes
+
+book=proofs/acl2/model/compromise/joint.lisp status=PASS cert_pl_wall_s=0.069 process_wall_s=0.06 peak_rss_kib=230052 start=2026-12-13T01:53:46.354618586Z finish=2026-12-13T01:53:46.416803082Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126826353290194-497914.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126826353290194-497914.raw
+source_sha256=f88321c4ba756b2b3c025b155a3e34f3147f8a9481fe61b0d79489593d586715
+cert_sha256=e514d4e90f62ce67e709aa36d893a920f905214e8ae087de87bc9a14ee9ad6a4
+refresh=yes
+
+book=proofs/acl2/model/compromise/schedule.lisp status=PASS cert_pl_wall_s=0.272 process_wall_s=0.26 peak_rss_kib=280124 start=2026-12-13T01:53:51.151389357Z finish=2026-12-13T01:53:51.415922662Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126831150046095-498248.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126831150046095-498248.raw
+source_sha256=b1a9d60931e16ed65cf40d9b39d18d6fcd15e307ae97ae1d1da62dd36cea227f
+cert_sha256=137344e10ed8c8cfb4359cc01280b39d48e779a28e89e95bf945d79a39e01781
+refresh=yes
+
+book=proofs/acl2/model/compromise/separation.lisp status=PASS cert_pl_wall_s=0.148 process_wall_s=0.13 peak_rss_kib=249196 start=2026-12-13T01:52:07.160623227Z finish=2026-12-13T01:52:07.301025708Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126727159241426-493750.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126727159241426-493750.raw
+source_sha256=9a0d2dd6f91a06053496ada861ddec3113d9656521762be0fdeae6a40250a3ee
+cert_sha256=3d1bad5192e9f6b7d8b4b4d5d6309fc6eb0d62ee925201307d9ad741b1e0644b
+refresh=yes
+
+book=proofs/acl2/model/compromise/witness.lisp status=PASS cert_pl_wall_s=0.426 process_wall_s=0.41 peak_rss_kib=460196 start=2026-12-13T01:53:56.062178386Z finish=2026-12-13T01:53:56.481846769Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126836060898894-499207.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126836060898894-499207.raw
+source_sha256=2128134b5d09fa274a99a8427887f8d1fc49ecd5d859237dc0a40ce86d4a55ef
+cert_sha256=7d36a89a5cf619ae323f5a6bf56c1c5de97c91a3c2dbe62c07f3c3e314520b02
+refresh=yes
+
+book=proofs/acl2/model/ctx-address.lisp status=PASS cert_pl_wall_s=0.375 process_wall_s=0.36 peak_rss_kib=428036 start=2026-12-13T01:52:05.209381251Z finish=2026-12-13T01:52:05.577557040Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126725208103049-493526.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126725208103049-493526.raw
+source_sha256=53d8b754e23c9d85ebc30b0af06fd71cad8eacec84defa5cf32a509f9c86f726
+cert_sha256=9168d9668306b72466409b82ebb225e4c2eb7587d0293a9b85d0de7629224131
+
+book=proofs/acl2/model/ctx-envelope.lisp status=PASS cert_pl_wall_s=0.372 process_wall_s=0.36 peak_rss_kib=429484 start=2026-12-13T01:52:07.622352624Z finish=2026-12-13T01:52:07.988459626Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126727621035142-493830.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126727621035142-493830.raw
+source_sha256=2344bbbf2bd75ea942146a228cab7eb449d628a4c12e1f0f75d05e429300da9f
+cert_sha256=505b006249bde2d5e72dc40131ad12acfa9a4c3c28925735df326be9add17b65
+refresh=yes
+
+book=proofs/acl2/model/ctx-isolation.lisp status=PASS cert_pl_wall_s=0.406 process_wall_s=0.39 peak_rss_kib=427564 start=2026-12-13T01:53:47.586938014Z finish=2026-12-13T01:53:47.985175073Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126827585468883-498010.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126827585468883-498010.raw
+source_sha256=a5fd83425d8275c993502e1abdca83540a88870a3f9e1f9c87432e48ff6cef2d
+cert_sha256=6ea9369ca6db2800c5f827e97d9d1499022ecc56f161f1cd7957007799c3be0c
+refresh=yes
+
+book=proofs/acl2/model/ctx-keys.lisp status=PASS cert_pl_wall_s=0.063 process_wall_s=0.05 peak_rss_kib=228524 start=2026-12-13T01:52:01.922528900Z finish=2026-12-13T01:52:01.978821974Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721921276238-492646.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721921276238-492646.raw
+source_sha256=32a5fe90b96973e5911a0b598739a9b340f951a1f22b89da28604e558702ed88
+cert_sha256=669ed9c0715c8ace36cc0e990eaad99d475844f1608aec558f25f3f66009ece3
+refresh=yes
+
+book=proofs/acl2/model/ctx-receiver.lisp status=PASS cert_pl_wall_s=0.444 process_wall_s=0.43 peak_rss_kib=463348 start=2026-12-13T01:53:07.431238665Z finish=2026-12-13T01:53:07.869100823Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126787429996713-496404.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126787429996713-496404.raw
+source_sha256=81887344311b75e70e4d487245e605e2d98a01b24e4a4469f17d8f1929c7d92f
+cert_sha256=98e9b7d6558643270f6f81d93f8e0f38c48268548dcb53074da2ab3a6a411676
+refresh=yes
+
+book=proofs/acl2/model/ctx-state.lisp status=PASS cert_pl_wall_s=0.057 process_wall_s=0.04 peak_rss_kib=222664 start=2026-12-13T01:52:01.999197405Z finish=2026-12-13T01:52:02.049104019Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721997876153-492665.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721997876153-492665.raw
+source_sha256=d4a70f7e046e80cea5538ffb6330438ebe613bcf6fe323667b734a87442384c1
+cert_sha256=89e6f9e8b276e7bcef0430d5b563c9ebaa52658ffb669625e964ffe6ae6473a4
+
+book=proofs/acl2/model/ctx-witness.lisp status=PASS cert_pl_wall_s=0.402 process_wall_s=0.39 peak_rss_kib=437220 start=2026-12-13T01:53:51.670352281Z finish=2026-12-13T01:53:52.063760930Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126831668483563-498345.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126831668483563-498345.raw
+source_sha256=afba8f56eec8bde3fd11d47a803ae80452d835eeef95ab630dbb27984b92f976
+cert_sha256=1d7b63b4373daf260c9f57909e8585aabfa4b178f1c1cf46999d4a4e13ec200e
+refresh=yes
+
+book=proofs/acl2/model/dy-analysis.lisp status=PASS cert_pl_wall_s=0.069 process_wall_s=0.06 peak_rss_kib=227832 start=2026-12-13T01:52:05.274801276Z finish=2026-12-13T01:52:05.337037172Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126725273381595-493542.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126725273381595-493542.raw
+source_sha256=60d4d7d2a60ac4fd2ee3d4e4cefe13b0a23d80f067cd5de9c76b99a8eadc5fa5
+cert_sha256=3045799ae10fe22814570e47d8ab01beae319964b8658eb702e38e4d649cc273
+
+book=proofs/acl2/model/dy-bound.lisp status=PASS cert_pl_wall_s=0.080 process_wall_s=0.07 peak_rss_kib=231692 start=2026-12-13T01:52:07.656134700Z finish=2026-12-13T01:52:07.730307450Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126727654940597-493846.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126727654940597-493846.raw
+source_sha256=e2d0d173cb5cbdeec0313adb3c765d956f6c8fbe88b5c57757e1de78f92c26e3
+cert_sha256=44b4a459c711d1122be73a1b4fcea73d6835b0818f9500ca436ec1c5b0efbf94
+
+book=proofs/acl2/model/dy-check.lisp status=PASS cert_pl_wall_s=0.094 process_wall_s=0.08 peak_rss_kib=236916 start=2026-12-13T01:53:07.575962139Z finish=2026-12-13T01:53:07.663282636Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126787574619547-496420.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126787574619547-496420.raw
+source_sha256=08c3ea10bb92dec5766a471dd250a740a2a27d9548c722ff90537a60932fb623
+cert_sha256=ff09398b5f6a741186f02b20d48f6e3c5b260bc0d5af4bd890980a21e47605f2
+
+book=proofs/acl2/model/dy-fido.lisp status=PASS cert_pl_wall_s=0.063 process_wall_s=0.05 peak_rss_kib=226700 start=2026-12-13T01:53:53.043924755Z finish=2026-12-13T01:53:53.100408327Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126833042619333-498523.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126833042619333-498523.raw
+source_sha256=1232fa3ad472cafc09480095dccddfec8b554913c7aa6dbf2e839b5dbc2bc588
+cert_sha256=93cb3e83601082f2846615a6dfb96159ed5f675a947fcc7d2fd63ee2e7109677
+
+book=proofs/acl2/model/dy-legacy.lisp status=PASS cert_pl_wall_s=0.072 process_wall_s=0.06 peak_rss_kib=227244 start=2026-12-13T01:53:47.899951492Z finish=2026-12-13T01:53:47.964022066Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126827898565661-498026.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126827898565661-498026.raw
+source_sha256=dee3b025ac5499e11274496710335c2464fee252906f51bfbc1219dc67cc2abf
+cert_sha256=5f9650b789d6422ea0b77ff0fe085fd337cb34b81cf5d15c1e8f6e7a8cef2bda
+
+book=proofs/acl2/model/dy-projections.lisp status=PASS cert_pl_wall_s=0.468 process_wall_s=0.45 peak_rss_kib=466196 start=2026-12-13T01:53:53.122480308Z finish=2026-12-13T01:53:53.583585928Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126833120559960-498539.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126833120559960-498539.raw
+source_sha256=073fcc3e3a5956ce4418c39695753a1bf1000393f9808361f4fedc252d11a490
+cert_sha256=04801633c8e76d1a4c232cb155de75d66b3f1bda5ceb13fa88e764e7cca8aba8
+refresh=yes
+
+book=proofs/acl2/model/dy-rules.lisp status=PASS cert_pl_wall_s=0.100 process_wall_s=0.08 peak_rss_kib=240168 start=2026-12-13T01:53:51.921772529Z finish=2026-12-13T01:53:52.013094311Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126831920247779-498361.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126831920247779-498361.raw
+source_sha256=97a1f5d13d02c080099651308bca3c984e287fd942d023fdc564cb6b5b1f7d76
+cert_sha256=aeec04d683b5b2e07041d0ef06226639c7ecd21261833583a0e53faaff176825
+
+book=proofs/acl2/model/dy-spike.lisp status=PASS cert_pl_wall_s=0.088 process_wall_s=0.07 peak_rss_kib=231248 start=2026-12-13T01:53:53.414179331Z finish=2026-12-13T01:53:53.493292290Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126833412616111-498606.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126833412616111-498606.raw
+source_sha256=6cd5b366df18f4b8fb3562aaeff2bb1229ebfa034acce792e20b3a6c8f96230e
+cert_sha256=fd3734480b9f99613f5508b5c366dde5f11e6182dddf030eae0cfca2fa5b963e
+refresh=yes
+
+book=proofs/acl2/model/dy-synthesis.lisp status=PASS cert_pl_wall_s=0.144 process_wall_s=0.13 peak_rss_kib=258028 start=2026-12-13T01:52:02.913565856Z finish=2026-12-13T01:52:03.050662868Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722911795217-492982.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722911795217-492982.raw
+source_sha256=cbfda5afd98aec7969723f65d6e80e029044210f71f85897d2c35aeea672da1e
+cert_sha256=ce7f852cf4751e46cbee408d25013fff315ad6e3a09934ff5d658d0b7cc34378
+
+book=proofs/acl2/model/dy-terms.lisp status=PASS cert_pl_wall_s=0.154 process_wall_s=0.14 peak_rss_kib=268804 start=2026-12-13T01:52:02.013257666Z finish=2026-12-13T01:52:02.160392854Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722011570617-492680.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722011570617-492680.raw
+source_sha256=3f754edc4612a980e7d4e228a9d9b9a10b73e583aa8566e32bafff6f682e33c6
+cert_sha256=f57a4d6771b3cf85720c7fdfb33fd78e7cdfe042356bcafc45d5fe4c5295cd20
+
+book=proofs/acl2/model/dy-witness.lisp status=PASS cert_pl_wall_s=0.454 process_wall_s=0.44 peak_rss_kib=462812 start=2026-12-13T01:53:55.228380725Z finish=2026-12-13T01:53:55.675354935Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126835226773605-499090.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126835226773605-499090.raw
+source_sha256=4c5a121536e753332f4903f41d02cedfe7273e8cdd297a4fa3fb7bcfd0e006a5
+cert_sha256=a6c835f64a0be82183f805f65f0e296d82a51bf6ecd82b080d3010b0a75ccb68
+refresh=yes
+
+book=proofs/acl2/model/fido/contracts.lisp status=PASS cert_pl_wall_s=0.082 process_wall_s=0.07 peak_rss_kib=240128 start=2026-12-13T01:52:01.604893251Z finish=2026-12-13T01:52:01.680913860Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721603580600-492521.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721603580600-492521.raw
+source_sha256=33077f2471ae51e6c1b804ff06cbaa9e357251a9961f193ac1706be29e1ed173
+cert_sha256=63bc5f176b9a6a6c35f06d01d1b9c0a2bfd7119ee87d2d41203badb18677fbe2
+
+book=proofs/acl2/model/fido/count.lisp status=PASS cert_pl_wall_s=0.072 process_wall_s=0.06 peak_rss_kib=230064 start=2026-12-13T01:53:51.455325112Z finish=2026-12-13T01:53:51.521279035Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126831453987651-498295.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126831453987651-498295.raw
+source_sha256=47c9a5a43385214ec725efaf724ce4e146ebfb0f87a641107e30addaf4d4d84b
+cert_sha256=c7dc8cdd1b90d8e96f1e5f8de719a551cc32f286fa57d601cb793ca6fe355cf7
+refresh=yes
+
+book=proofs/acl2/model/fido/events.lisp status=PASS cert_pl_wall_s=0.075 process_wall_s=0.06 peak_rss_kib=235848 start=2026-12-13T01:53:46.527747880Z finish=2026-12-13T01:53:46.596107777Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126826526369938-497946.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126826526369938-497946.raw
+source_sha256=aaf0fe0e24158a4e2bc42b0d7d0e1003ac42e4b5f85f630d232f9bf11ef54de0
+cert_sha256=0777aca8750f64b03860fafa5be8d86c19b04cc5b8fe8e4c8dd17c0616341c3f
+refresh=yes
+
+book=proofs/acl2/model/fido/evidence.lisp status=PASS cert_pl_wall_s=0.071 process_wall_s=0.06 peak_rss_kib=234488 start=2026-12-13T01:53:52.866861246Z finish=2026-12-13T01:53:52.931947494Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126832865605244-498472.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126832865605244-498472.raw
+source_sha256=9c4b3dd304c4ca3af1b67bce1b326d583bd4654961cb14cae5906f404eae970f
+cert_sha256=13b14da072b162e5f6f5c067ef76e32433cf2279f9ed3c0a9d6b5561701c63ab
+refresh=yes
+
+book=proofs/acl2/model/fido/server.lisp status=PASS cert_pl_wall_s=0.078 process_wall_s=0.07 peak_rss_kib=237356 start=2026-12-13T01:53:54.450203792Z finish=2026-12-13T01:53:54.521783468Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126834448927410-498839.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126834448927410-498839.raw
+source_sha256=ed5a1c386c42487690537988c12e016e09e844da4864db7d71b50c7becebef9a
+cert_sha256=18f446639bbfcf84068223a49ff445bea4c2570bb854f14b486b1ab4cc293f82
+refresh=yes
+
+book=proofs/acl2/model/fido/single-use.lisp status=PASS cert_pl_wall_s=0.075 process_wall_s=0.06 peak_rss_kib=232040 start=2026-12-13T01:53:52.954695480Z finish=2026-12-13T01:53:53.022949048Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126832953343858-498489.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126832953343858-498489.raw
+source_sha256=67973dddfeaee65512e91928c79f907cb3982fa4c0c7ef77f18c00b2dbe858a7
+cert_sha256=f4a515e91f8a547454ed7236576333d3eb602d2dd073c528e94fb4c191ffd9c2
+refresh=yes
+
+book=proofs/acl2/model/fido/store.lisp status=PASS cert_pl_wall_s=0.056 process_wall_s=0.04 peak_rss_kib=222276 start=2026-12-13T01:52:02.690073931Z finish=2026-12-13T01:52:02.740278353Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722688823478-492901.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722688823478-492901.raw
+source_sha256=cb8c3df517d4097a84c04ecffd748e7d49c6d923ff2b1cf5d7b809784a849380
+cert_sha256=00aeaf19ff9c876194ae2de78b3482a1d3053c1554c1bd216ad248dcbacbeae9
+
+book=proofs/acl2/model/fido/transition.lisp status=PASS cert_pl_wall_s=0.102 process_wall_s=0.09 peak_rss_kib=249192 start=2026-12-13T01:53:51.438647908Z finish=2026-12-13T01:53:51.531937638Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126831437355686-498281.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126831437355686-498281.raw
+source_sha256=291a1e56f0f259e4cb3a665eb731a7f23247703c665d00308ed66ade08161628
+cert_sha256=3d14a75b6be8f1da5024c29ccffd87060b5acdcc054bbf8e08aa6cd528cb8ac3
+refresh=yes
+
+book=proofs/acl2/model/fido/witness.lisp status=PASS cert_pl_wall_s=0.445 process_wall_s=0.43 peak_rss_kib=454156 start=2026-12-13T01:53:54.769868298Z finish=2026-12-13T01:53:55.207750995Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126834768267438-498979.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126834768267438-498979.raw
+source_sha256=2f47447037bae10999888c2cb7c06ce494feb501cde6fba2a3bb0a50423ee442
+cert_sha256=f2b8f7620368b97503bf27146edcd29cd75add7b4ab35a7c2b48ec4b8d71009c
+refresh=yes
+
+book=proofs/acl2/model/g7-binding.lisp status=PASS cert_pl_wall_s=0.340 process_wall_s=0.32 peak_rss_kib=311220 start=2026-12-13T01:53:48.006707486Z finish=2026-12-13T01:53:48.339441670Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126828005368945-498057.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126828005368945-498057.raw
+source_sha256=cbe61285e6c33c1df6e0f57e30d93c6cfa94d326ecfe24352d29422adba3fa32
+cert_sha256=5585f5a3d36e0155d019af547c109a83015022657c8049a489e04c3b2eb2ee63
+
+book=proofs/acl2/model/g7-commit.lisp status=PASS cert_pl_wall_s=3.010 process_wall_s=3.00 peak_rss_kib=570116 start=2026-12-13T01:52:07.751904204Z finish=2026-12-13T01:52:10.754793252Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126727750490962-493862.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126727750490962-493862.raw
+source_sha256=f087135b4c2e7abc08a24c718566a6790baaa494d7adf497ebc0589b46b59707
+cert_sha256=169f77b489a55c99a3fc929e674c197ba36393c1ba174d869e5dcac461f3c0c8
+
+book=proofs/acl2/model/g7-domain.lisp status=PASS cert_pl_wall_s=0.083 process_wall_s=0.07 peak_rss_kib=245564 start=2026-12-13T01:52:02.025958525Z finish=2026-12-13T01:52:02.103425715Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722024658403-492696.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722024658403-492696.raw
+source_sha256=0c47fcbd7aa7191b599869d0ef3ae8bd55bf3807643dc0b4f3e819b7a5d39d54
+cert_sha256=8ff0a23de0ca8e68acb5a18717ff38bf966aec6744fc2879b8c170f9e102fef4
+
+book=proofs/acl2/model/g7-fixture.lisp status=PASS cert_pl_wall_s=0.071 process_wall_s=0.06 peak_rss_kib=237868 start=2026-12-13T01:52:07.802629332Z finish=2026-12-13T01:52:07.867701061Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126727801381890-493878.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126727801381890-493878.raw
+source_sha256=96a283646bea7eba383f09ad7792773218c2daed3a8adafb7e9cbece470036b1
+cert_sha256=b7da05cd404d1669e55e8b8f4fd0a49b61bde43e849e332c7fd970d6a5b299ec
+
+book=proofs/acl2/model/g7-history.lisp status=PASS cert_pl_wall_s=0.061 process_wall_s=0.05 peak_rss_kib=227500 start=2026-12-13T01:53:07.683969115Z finish=2026-12-13T01:53:07.738425710Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126787682494655-496436.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126787682494655-496436.raw
+source_sha256=69c21b45bb284f873d7b1fcc68c075f3285b84596489ab73e179d95afca3a926
+cert_sha256=50569ea39d4ad9f8a7ddcaff513ce25421440db20782188fc314c701fbb0bf1d
+
+book=proofs/acl2/model/g7-lifecycle.lisp status=PASS cert_pl_wall_s=0.073 process_wall_s=0.06 peak_rss_kib=236076 start=2026-12-13T01:52:03.016582444Z finish=2026-12-13T01:52:03.082796964Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126723014958144-492998.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126723014958144-492998.raw
+source_sha256=862febdb6a3dcefae84a7515e239ede97805bfae14a20046c49507aea14db168
+cert_sha256=64803b08db1cbea246900c1bc22605dcfe7d70229744a5e5b7f5fbd4c4fc8003
+
+book=proofs/acl2/model/g7-origin.lisp status=PASS cert_pl_wall_s=0.150 process_wall_s=0.13 peak_rss_kib=259904 start=2026-12-13T01:53:07.757524339Z finish=2026-12-13T01:53:07.899034064Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126787755712291-496459.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126787755712291-496459.raw
+source_sha256=2f9689134cec90959d8fe31cf40e39f1666ec104357033bfb268bf6f47d61a4a
+cert_sha256=7849d7d271eeaef2db144db808808504899cb93328028e75d70cad71318bbf74
+
+book=proofs/acl2/model/g7-policy.lisp status=PASS cert_pl_wall_s=0.082 process_wall_s=0.07 peak_rss_kib=230028 start=2026-12-13T01:53:48.360799634Z finish=2026-12-13T01:53:48.435668350Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126828359243074-498074.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126828359243074-498074.raw
+source_sha256=7c617169ed247c8b6e472985becacc73c2913e5001b7db18074d53924c4f956f
+cert_sha256=7118b897454504d7c9d8ab6f2a8569a5ec033beb05932bc68b431e74edd4948e
+
+book=proofs/acl2/model/g7-scope.lisp status=PASS cert_pl_wall_s=0.059 process_wall_s=0.05 peak_rss_kib=222784 start=2026-12-13T01:53:07.758089436Z finish=2026-12-13T01:53:07.810428735Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126787756713295-496462.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126787756713295-496462.raw
+source_sha256=c47bd5e9e0d213647db761ff63198f23c339f9bfccacbb9e0708e96dfb66d770
+cert_sha256=e87dd0849f10068a1ebca267c8bde6b89b88c25d5e2ddc567626ebbb23a45f48
+
+book=proofs/acl2/model/g7-transition.lisp status=PASS cert_pl_wall_s=0.079 process_wall_s=0.06 peak_rss_kib=239240 start=2026-12-13T01:52:05.301325769Z finish=2026-12-13T01:52:05.373030955Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126725299995827-493558.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126725299995827-493558.raw
+source_sha256=f270d61638001815d4e3cfe5042799e16826386438dd979aeb5fd98e277740bd
+cert_sha256=5910d172143664bc40b0d74738a917954fe46085e66c3a7af111b9449c42eb27
+
+book=proofs/acl2/model/g7-witness.lisp status=PASS cert_pl_wall_s=0.072 process_wall_s=0.06 peak_rss_kib=233652 start=2026-12-13T01:53:52.036078746Z finish=2026-12-13T01:53:52.101118344Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126832034750874-498393.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126832034750874-498393.raw
+source_sha256=4d191dd22c1d715b1ea4d4a36e2177689936163cd8ee83a4d3022a728cfa6b53
+cert_sha256=d7fd496a65809fd35dd5f8ff83d74652616695b82bb4bcadb9dc481edfdb6039
+
+book=proofs/acl2/model/g9-enforce.lisp status=PASS cert_pl_wall_s=0.548 process_wall_s=0.53 peak_rss_kib=492120 start=2026-12-13T01:53:51.989473041Z finish=2026-12-13T01:53:52.531087032Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126831988251938-498377.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126831988251938-498377.raw
+source_sha256=8cd8d3e20a70b195868639f691743cd5b3e12519b8d82d247cd2880e010fa237
+cert_sha256=1f362ae456ad5b054f0b1ebbd96fec61ac8bc723bf4fe64e998661153716d795
+
+book=proofs/acl2/model/g9-history.lisp status=PASS cert_pl_wall_s=0.408 process_wall_s=0.40 peak_rss_kib=438356 start=2026-12-13T01:53:54.538312804Z finish=2026-12-13T01:53:54.940280639Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126834536970552-498860.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126834536970552-498860.raw
+source_sha256=76bac21e9e97113cb54d1657631982a7ff9b0b95e6376fca486bcc4bd587a90f
+cert_sha256=db761e1939957dc6ebf3c932c835b5c7c4d2a43d6b1def29edd8d4da3883603e
+refresh=yes
+
+book=proofs/acl2/model/g9-map.lisp status=PASS cert_pl_wall_s=0.071 process_wall_s=0.06 peak_rss_kib=240052 start=2026-12-13T01:52:02.035297946Z finish=2026-12-13T01:52:02.100034996Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722034104934-492708.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722034104934-492708.raw
+source_sha256=797db57191964bd2c498b458bdc3ef547cdfd0bdff4435213a72c5fb1a4d0e85
+cert_sha256=eb2d810738ac64e4087590006e0ec9ec85bd8947f98f0c97c4785aa19eebe80e
+
+book=proofs/acl2/model/g9-profile.lisp status=PASS cert_pl_wall_s=0.064 process_wall_s=0.05 peak_rss_kib=229612 start=2026-12-13T01:52:03.069699987Z finish=2026-12-13T01:52:03.127226183Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126723068472915-493024.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126723068472915-493024.raw
+source_sha256=f86ed0510f4aea3fdda6d2eb9cd2f824c63e3f3b8df06f3a707209c6731b6552
+cert_sha256=9ed85c58d0d1a3d6353c568e391babac1646a6235d71283c80397ba326f49721
+
+book=proofs/acl2/model/g9-wire.lisp status=PASS cert_pl_wall_s=0.420 process_wall_s=0.41 peak_rss_kib=442124 start=2026-12-13T01:53:47.986955531Z finish=2026-12-13T01:53:48.399531269Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126827985358281-498043.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126827985358281-498043.raw
+source_sha256=6b8a25e15e799ee0be6a19cc47e350b8fbad59515938a13c5124543b40639d4b
+cert_sha256=0520c8420a1387ff949272474658839d29f58aa486eb74ea1334bf6ed5024b74
+
+book=proofs/acl2/model/g9-witness.lisp status=PASS cert_pl_wall_s=0.470 process_wall_s=0.46 peak_rss_kib=472988 start=2026-12-13T01:53:53.415429213Z finish=2026-12-13T01:53:53.878348702Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126833413983672-498610.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126833413983672-498610.raw
+source_sha256=2765b1aae3e312aa914e462561a577dae5d392d266737cd7435b6bb94009f217
+cert_sha256=4c17056cab6bfeaf7161596ece1c9a249a44034d0bfc1de35b2ab6b990e561c0
+refresh=yes
+
+book=proofs/acl2/model/mi-contracts.lisp status=PASS cert_pl_wall_s=0.090 process_wall_s=0.08 peak_rss_kib=237196 start=2026-12-13T01:53:53.516993480Z finish=2026-12-13T01:53:53.599342468Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126833515642898-498632.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126833515642898-498632.raw
+source_sha256=57293a703141d05505a4da46bc4fd29981ac44095be72ae3bb073dcfc42003bd
+cert_sha256=b518a464575f2d32f0cd77ae832615fbc72e4e273e6ced8c75f2377d8acf3daa
+refresh=yes
+
+book=proofs/acl2/model/mi-forward.lisp status=PASS cert_pl_wall_s=0.100 process_wall_s=0.09 peak_rss_kib=239596 start=2026-12-13T01:53:53.607171619Z finish=2026-12-13T01:53:53.701113344Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126833605959366-498651.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126833605959366-498651.raw
+source_sha256=bdcfbaadbc0ea3e2178233f76114dc93f398294f3fe6dd886432838ee61ace0e
+cert_sha256=980913df540e9749bb1aede808f04df5ee814a1157666f294e3b270201bb6b8c
+refresh=yes
+
+book=proofs/acl2/model/mi-frame.lisp status=PASS cert_pl_wall_s=0.163 process_wall_s=0.15 peak_rss_kib=261088 start=2026-12-13T01:53:54.541825491Z finish=2026-12-13T01:53:54.698702388Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126834540631939-498871.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126834540631939-498871.raw
+source_sha256=c143e5f4c40706b8eaa8838cc8a492618b6c7671ca8cf1c887b32a89e451bc5e
+cert_sha256=c3b5270ad5517a438a107f0c9ad0e52076618623f756560d4cfd9490b9d8f3de
+refresh=yes
+
+book=proofs/acl2/model/mi-joined.lisp status=PASS cert_pl_wall_s=0.165 process_wall_s=0.15 peak_rss_kib=264016 start=2026-12-13T01:53:54.959849195Z finish=2026-12-13T01:53:55.118715779Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126834958631213-499041.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126834958631213-499041.raw
+source_sha256=12801367a416efff2ca1d53d15bdbc19ad6d2b7e48b2c25c99c5a7e5965deeac
+cert_sha256=bcdb1c91d775b2ba98bda3a9550283e701ced5246b7cfe21060c16988448d375
+refresh=yes
+
+book=proofs/acl2/model/mi-keys.lisp status=PASS cert_pl_wall_s=0.103 process_wall_s=0.09 peak_rss_kib=248500 start=2026-12-13T01:53:55.940852954Z finish=2026-12-13T01:53:56.036994665Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126835939587802-499182.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126835939587802-499182.raw
+source_sha256=1b65a7bbdf9d9cb663d611237f84f0637141853ac8cc273e1d33d59fe51597cd
+cert_sha256=056d712c7b7cca103bec18199222e68727e8acd3c1ed5b9611f2bbc714da3960
+refresh=yes
+
+book=proofs/acl2/model/mi-observations.lisp status=PASS cert_pl_wall_s=0.529 process_wall_s=0.51 peak_rss_kib=482500 start=2026-12-13T01:53:55.140725840Z finish=2026-12-13T01:53:55.662413267Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126835139382908-499059.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126835139382908-499059.raw
+source_sha256=b9c4716a31ec747377f4d5bd1938384842e7a5d68f9ab453100553443e9e76cd
+cert_sha256=c869474cd5e9d3dc61f7ce061ee6aa0d0e951c100ab6718e4be3fe7b642e734c
+refresh=yes
+
+book=proofs/acl2/model/mi-origin.lisp status=PASS cert_pl_wall_s=0.105 process_wall_s=0.09 peak_rss_kib=247252 start=2026-12-13T01:53:55.504069679Z finish=2026-12-13T01:53:55.601555452Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126835502321320-499107.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126835502321320-499107.raw
+source_sha256=3ba3a531c6572e2cba81d67082e42efd017d612360628824e62cf1c7c92c33d4
+cert_sha256=eae6c07761e6de755dbfe19ca150e4ee8e70f95967387c81661e54d8210c9f77
+refresh=yes
+
+book=proofs/acl2/model/mi-public.lisp status=PASS cert_pl_wall_s=0.092 process_wall_s=0.08 peak_rss_kib=241404 start=2026-12-13T01:53:54.849640253Z finish=2026-12-13T01:53:54.934937203Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126834848350901-499011.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126834848350901-499011.raw
+source_sha256=10d0089e883e4bcd3b1e5287da02a641187c753fd0e30d8976614bda7600c1b3
+cert_sha256=7fecf83d9760b66d638ed09d1605bbe448f3e9796b77f527a9642ad6e4196887
+refresh=yes
+
+book=proofs/acl2/model/mi-replies.lisp status=PASS cert_pl_wall_s=1.010 process_wall_s=0.99 peak_rss_kib=469784 start=2026-12-13T01:53:55.697291706Z finish=2026-12-13T01:53:56.698885115Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126835695570607-499156.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126835695570607-499156.raw
+source_sha256=3921e15bd0872a00902e79fcf0c2fb730582474c46480be79f4dbc2f07377593
+cert_sha256=8153f4e40d3888b8d206a7ce57318a62cb57cd5722dd12299db106da4b0a0c54
+refresh=yes
+
+book=proofs/acl2/model/mi-secrecy.lisp status=PASS cert_pl_wall_s=0.242 process_wall_s=0.23 peak_rss_kib=283756 start=2026-12-13T01:53:55.684081810Z finish=2026-12-13T01:53:55.919581279Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126835682757238-499144.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126835682757238-499144.raw
+source_sha256=fb2ff4520fa640c51c361441ea9225a4b0f95978de145f102861f2803d20851e
+cert_sha256=0ed3cbd80cf8172ae5ed2a94ae6e94e0e208123462032044743d09f481dd2eba
+refresh=yes
+
+book=proofs/acl2/model/mi-service.lisp status=PASS cert_pl_wall_s=0.075 process_wall_s=0.06 peak_rss_kib=233520 start=2026-12-13T01:53:54.578864247Z finish=2026-12-13T01:53:54.647702811Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126834577598705-498893.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126834577598705-498893.raw
+source_sha256=2a5c72dde650dfecccb9f76a417c9f35a37b0872ff2a2c004296a7ccaedc98d0
+cert_sha256=a3fcd5bda38374643307588066372cb81adfcb582d473c645e3c4a1c4a6b569a
+refresh=yes
+
+book=proofs/acl2/model/mi-window.lisp status=PASS cert_pl_wall_s=0.086 process_wall_s=0.07 peak_rss_kib=237252 start=2026-12-13T01:53:54.668446890Z finish=2026-12-13T01:53:54.748628862Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126834667258057-498947.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126834667258057-498947.raw
+source_sha256=62e943040e7b18ae5c682b1bc0394628880cc42bd05081e3a95f16801a958d5a
+cert_sha256=b69e1079f437dc7ded4c472830249bbbad185b40d28938d8ce8a9073d2859d34
+refresh=yes
+
+book=proofs/acl2/model/mi-witness.lisp status=PASS cert_pl_wall_s=0.482 process_wall_s=0.47 peak_rss_kib=490532 start=2026-12-13T01:53:56.719989951Z finish=2026-12-13T01:53:57.194995194Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126836718758029-499283.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126836718758029-499283.raw
+source_sha256=91f52795a988267bec53b05fc7cc2f5f3191bf66626b1f9d36b64d43ff7c2069
+cert_sha256=6ee706ce782b269b5fa523a7258451cd38f53dd13419589dd15d62842343cec8
+refresh=yes
+
+book=proofs/acl2/model/opa-cardinality.lisp status=PASS cert_pl_wall_s=0.052 process_wall_s=0.04 peak_rss_kib=220260 start=2026-12-13T01:52:01.699650061Z finish=2026-12-13T01:52:01.745205263Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721698427429-492561.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721698427429-492561.raw
+source_sha256=3426fb69e116b43baf998d68641664b97173e421f9abd2a2506d5a85fd82caff
+cert_sha256=5f137e8f2179194b5a171eb27984a597c4b6a4e7bced46554770f1deeb002776
+
+book=proofs/acl2/model/opa-domain.lisp status=PASS cert_pl_wall_s=0.088 process_wall_s=0.07 peak_rss_kib=234124 start=2026-12-13T01:52:01.697555294Z finish=2026-12-13T01:52:01.778763760Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721696345052-492554.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721696345052-492554.raw
+source_sha256=ea46ac9022c5410822dd9307402d2b991363d04fa36e19ef667080d51a2468c9
+cert_sha256=e2c533c8974c63328b2c7764703ac2a0f70846abccd905d17837c3eef68ba4a3
+
+book=proofs/acl2/model/opa-g5o.lisp status=PASS cert_pl_wall_s=0.558 process_wall_s=0.54 peak_rss_kib=338348 start=2026-12-13T01:53:07.280697868Z finish=2026-12-13T01:53:07.831374152Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126787279118898-496372.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126787279118898-496372.raw
+source_sha256=526e734082039a1b432d1801235d94f2dbae951763e3b4c2c711259888c53ba8
+cert_sha256=f71dcefcfeeab730804f6abc30b538efb9ff3688085cc94fb2c39b481eeb826a
+refresh=yes
+
+book=proofs/acl2/model/opa-interface.lisp status=PASS cert_pl_wall_s=0.070 process_wall_s=0.06 peak_rss_kib=234056 start=2026-12-13T01:52:05.018527859Z finish=2026-12-13T01:52:05.081721539Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126725017326087-493481.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126725017326087-493481.raw
+source_sha256=0ae91c9c04f8e6a9a6591a77210acdbaed7fafa1912c772f17ea8a69d7b33556
+cert_sha256=c53b99618af5eb1a7924dddb218b2a9908d91f6190e70edd0abfba6766f575e6
+
+book=proofs/acl2/model/opa-ledger.lisp status=PASS cert_pl_wall_s=0.083 process_wall_s=0.07 peak_rss_kib=237684 start=2026-12-13T01:52:02.760439405Z finish=2026-12-13T01:52:02.836501144Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722759266563-492921.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722759266563-492921.raw
+source_sha256=3651dc18b971993472bb2ff3898ad57dd36b85b14cd9d73577797c765ffe4aa4
+cert_sha256=c274b4258bef7837f6994b381b2d082bc7378a18b9965d1713001c229fd51242
+
+book=proofs/acl2/model/opa-parallel.lisp status=PASS cert_pl_wall_s=0.115 process_wall_s=0.10 peak_rss_kib=243212 start=2026-12-13T01:53:51.541701336Z finish=2026-12-13T01:53:51.648956867Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126831540250405-498315.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126831540250405-498315.raw
+source_sha256=2342a6643ef0905eb770e191f822a3f1f9b84ba1dc59a18dfa2d795bb79dc5d9
+cert_sha256=781114c7146bb1af907c7204c594129fb6a396710189f40a64bde87a65be388f
+refresh=yes
+
+book=proofs/acl2/model/opa-policy.lisp status=PASS cert_pl_wall_s=0.139 process_wall_s=0.13 peak_rss_kib=258596 start=2026-12-13T01:52:07.468682326Z finish=2026-12-13T01:52:07.601745684Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126727467391775-493798.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126727467391775-493798.raw
+source_sha256=54d19e324068abd202c5fce62a0043561a2edf4473eb9316a860975702c95e96
+cert_sha256=cca6dc93d5c50f5687f08a2d2bd261dfabd600ea2f729fec0da442167ed35bbb
+refresh=yes
+
+book=proofs/acl2/model/opa-witness.lisp status=PASS cert_pl_wall_s=0.076 process_wall_s=0.06 peak_rss_kib=236404 start=2026-12-13T01:53:46.617311583Z finish=2026-12-13T01:53:46.685671450Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126826615446474-497962.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126826615446474-497962.raw
+source_sha256=a398681e8bbee37ee201945a9df979b199cfc48098eacfcc0d4bca853a21a87a
+cert_sha256=0751f867bdf822bb0870a4976075d00d3e82594a995bfbb3496d53bd59969739
+refresh=yes
+
+book=proofs/acl2/model/response/envelope.lisp status=PASS cert_pl_wall_s=0.470 process_wall_s=0.45 peak_rss_kib=319912 start=2026-12-13T01:52:01.542627495Z finish=2026-12-13T01:52:02.006018782Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721541227794-492502.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721541227794-492502.raw
+source_sha256=427a8832ceb1597f699402da1a1a009d4553a7cf9d8ab3168ae43b67a65976be
+cert_sha256=7ab73409d58c8b17726b1d227c590d1f032203a039e915de5e61277ea5913a6a
+refresh=yes
+
+book=proofs/acl2/model/response/history.lisp status=PASS cert_pl_wall_s=0.086 process_wall_s=0.07 peak_rss_kib=235720 start=2026-12-13T01:52:02.675171935Z finish=2026-12-13T01:52:02.754852981Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722673963123-492888.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722673963123-492888.raw
+source_sha256=980f8609fdb43943c6fee2d9a117fe4934cd18fb261f8a8ebaeac5aef5b21a06
+cert_sha256=d521983794197193215ab370b9675319933ef13d1f505b1c33c767ad7c4a2c7f
+
+book=proofs/acl2/model/response/injective.lisp status=PASS cert_pl_wall_s=0.075 process_wall_s=0.06 peak_rss_kib=228868 start=2026-12-13T01:53:46.439079831Z finish=2026-12-13T01:53:46.507184670Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126826437775049-497930.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126826437775049-497930.raw
+source_sha256=3019c93888c4a63c2d975d682c936b75a4a5b7cdf2a27dacee391462aa57ce18
+cert_sha256=43232170a1ea41dbacae1571ada6e7fba60d9d3db3cee16a11c3f8cd92f559dd
+refresh=yes
+
+book=proofs/acl2/model/response/joint.lisp status=PASS cert_pl_wall_s=0.427 process_wall_s=0.41 peak_rss_kib=450560 start=2026-12-13T01:53:55.622123202Z finish=2026-12-13T01:53:56.041873405Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126835620715891-499125.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126835620715891-499125.raw
+source_sha256=5eedec955f3f6ccb85ab5a40f1d40f89105e0fdec5a60a7e9df349fa7e43aead
+cert_sha256=b078e9b31ee3f3bf593e03a4cc5b28e70fa970bdb0f36911d5ecaae6bf9942e2
+refresh=yes
+
+book=proofs/acl2/model/response/local.lisp status=PASS cert_pl_wall_s=0.365 process_wall_s=0.35 peak_rss_kib=285344 start=2026-12-13T01:52:07.424711235Z finish=2026-12-13T01:52:07.783232255Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126727423401233-493782.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126727423401233-493782.raw
+source_sha256=859a166f50eaac7fea6221c088d9b488065e5d28831dd152dc715b89505328ff
+cert_sha256=441e7e8f3995d6c368b478930458287dd234dd423767ae52e9f6af2f97c1898e
+refresh=yes
+
+book=proofs/acl2/model/response/origin.lisp status=PASS cert_pl_wall_s=0.156 process_wall_s=0.14 peak_rss_kib=248288 start=2026-12-13T01:53:07.173260289Z finish=2026-12-13T01:53:07.322390114Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126787171888257-496355.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126787171888257-496355.raw
+source_sha256=c0f181c0f98609013393f0275e6fa83a5f153d8efd54a66646e273ebaf1a84b3
+cert_sha256=6b06e915d32bd05f7618b9eb29fc35072db8847d51f13d86c99c1635526eaa3e
+refresh=yes
+
+book=proofs/acl2/model/response/pending.lisp status=PASS cert_pl_wall_s=0.091 process_wall_s=0.08 peak_rss_kib=237200 start=2026-12-13T01:52:01.498551404Z finish=2026-12-13T01:52:01.583019079Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721497229263-492486.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721497229263-492486.raw
+source_sha256=b85be47d0b20e5e8007114646797dcf713945d8e78df72057437302a257b53e6
+cert_sha256=d9c64665bb54ee3f18a04c7ca65a89a95a28bf41df89a3cb4ccbeffb6c14916c
+
+book=proofs/acl2/model/response/schema.lisp status=PASS cert_pl_wall_s=0.069 process_wall_s=0.06 peak_rss_kib=232868 start=2026-12-13T01:52:01.459301353Z finish=2026-12-13T01:52:01.521549549Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721457830512-492469.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721457830512-492469.raw
+source_sha256=8a776903ac92fe616880b0f97fc6b4f8b84e7a7cacfb84687702da4d47be4408
+cert_sha256=bf483df394455b7b88a84d3e647aa34030ad45dd201d3d9f5d148c4e3d3c2e7c
+
+book=proofs/acl2/model/response/source.lisp status=PASS cert_pl_wall_s=0.074 process_wall_s=0.06 peak_rss_kib=230388 start=2026-12-13T01:52:02.587096793Z finish=2026-12-13T01:52:02.652410849Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722585852070-492870.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722585852070-492870.raw
+source_sha256=dc5cb0fe7de4f68c78677b2b13ccb8b2795c475c9dff24e8cc814459a41de407
+cert_sha256=44288ad17e2a56e60a3827f71d5b14c849858cd393bf306317a77d7ead842f89
+refresh=yes
+
+book=proofs/acl2/model/response/trace.lisp status=PASS cert_pl_wall_s=0.079 process_wall_s=0.07 peak_rss_kib=240428 start=2026-12-13T01:52:04.923189153Z finish=2026-12-13T01:52:04.995808953Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126724921910661-493462.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126724921910661-493462.raw
+source_sha256=82b128d4da755dcc8bcce89430b4c2265d924e2fb5e2885ac6fcfd8e5ca48c9e
+cert_sha256=c3380b5386b459898ebfdd8eea1c8bd0223cbff2adddf3aba26715db188eb947
+refresh=yes
+
+book=proofs/acl2/model/response/witness.lisp status=PASS cert_pl_wall_s=0.079 process_wall_s=0.06 peak_rss_kib=235648 start=2026-12-13T01:53:51.368405953Z finish=2026-12-13T01:53:51.435842526Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126831366611394-498264.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126831366611394-498264.raw
+source_sha256=e82b6646f48b4329ffc886f29324362e40d8b6b0d145e5909cecf2bed58b30a0
+cert_sha256=019057a0d1ddfe1f62f28d4a8c2d722902a3d6310e7caf13b89656cfe936f52c
+refresh=yes
+
+book=proofs/acl2/policy/pkg10/challenge.lisp status=PASS cert_pl_wall_s=0.113 process_wall_s=0.10 peak_rss_kib=247660 start=2026-12-13T01:52:01.614811688Z finish=2026-12-13T01:52:01.720961576Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721613545216-492533.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721613545216-492533.raw
+source_sha256=133998d83325e34240986b1b8bb22f875c94f50a7ea29e4c4fae5567da870525
+cert_sha256=1fe80f1d7468b55373ef2101a4d5915d30f556cf6e6ff072d574534b17e429ea
+
+book=proofs/acl2/policy/pkg9/opaque.lisp status=PASS cert_pl_wall_s=0.288 process_wall_s=0.27 peak_rss_kib=305372 start=2026-12-13T01:52:01.395829465Z finish=2026-12-13T01:52:01.677460982Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721394505593-492437.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721394505593-492437.raw
+source_sha256=0cd148adc59cc2217d43f350594ba31cf75863907102ff0138d4d0b557648e80
+cert_sha256=9acd5fa151a9c9e7888b68d59cfaebe1654522a4d643db77578d40bf8b9bfd97
+
+book=proofs/acl2/spike/agreement.lisp status=PASS cert_pl_wall_s=0.105 process_wall_s=0.09 peak_rss_kib=236548 start=2026-12-13T01:53:07.160298091Z finish=2026-12-13T01:53:07.258688818Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126787159049878-496343.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126787159049878-496343.raw
+source_sha256=4e03ef4b6367c0421793af8d6d35ec04e947c09ea8239340a690b436648855e1
+cert_sha256=044f54a0eca567447f9363ec172f9eacbbdd717646a8441a174836d64667f00e
+refresh=yes
+
+book=proofs/acl2/spike/channel.lisp status=PASS cert_pl_wall_s=0.041 process_wall_s=0.03 peak_rss_kib=215724 start=2026-12-13T01:52:01.265568360Z finish=2026-12-13T01:52:01.300610627Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721264340467-492377.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721264340467-492377.raw
+source_sha256=8e222c89b7cb5fddbd6c19add02bc85808ef7b4a8f3af5bd87c105e04a8b963f
+cert_sha256=bd491d8bb15519efd6365a9cb47f7bb2c9e9c3277c5fd3dea9a519b570aada3f
+refresh=yes
+
+book=proofs/acl2/spike/deduction.lisp status=PASS cert_pl_wall_s=0.223 process_wall_s=0.21 peak_rss_kib=283776 start=2026-12-13T01:52:01.222791200Z finish=2026-12-13T01:52:01.438541924Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721221475999-492322.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721221475999-492322.raw
+source_sha256=9a3a0be6c05b4f989b865dd8d54291fd630bd0a5a2da9c8b3898c0a4e0840ffd
+cert_sha256=fd86b8888830763e2dc3bba8de7f5238272d5f3c22e8e47d4d9aee7057b7a0b9
+
+book=proofs/acl2/spike/end-to-end.lisp status=PASS cert_pl_wall_s=0.423 process_wall_s=0.41 peak_rss_kib=441708 start=2026-12-13T01:53:52.974711943Z finish=2026-12-13T01:53:53.391333275Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126832973495491-498504.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126832973495491-498504.raw
+source_sha256=332b4ee5b1d6f5adea3564ecac20cdbd56684580b7b402a221d0366edcb3191c
+cert_sha256=68e5841ac92b62f7849f7290fa44e5e7029efee42b83099a2ef924b97c6186d8
+refresh=yes
+
+book=proofs/acl2/spike/goals.lisp status=PASS cert_pl_wall_s=0.396 process_wall_s=0.38 peak_rss_kib=303612 start=2026-12-13T01:53:46.708165207Z finish=2026-12-13T01:53:47.096157411Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126826706800216-497978.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126826706800216-497978.raw
+source_sha256=2b46de73d61dc7ebacd8c828acf12ea46b91ffb29d5b66da25c930497f382687
+cert_sha256=cbd845632c1ecedfceb607c4792bded88c850f61e29fc04bfbadf60bd83c8eff
+refresh=yes
+
+book=proofs/acl2/spike/mode.lisp status=PASS cert_pl_wall_s=0.046 process_wall_s=0.03 peak_rss_kib=218300 start=2026-12-13T01:52:01.378967562Z finish=2026-12-13T01:52:01.418109584Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721377729799-492424.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721377729799-492424.raw
+source_sha256=28c56f84934295ab98bfc636ef3aa9003f751168611ad0be29e4494873ce8062
+cert_sha256=0867fa1980071136e12ad415300af3bebfa7562f2fec54cf3d4fa71d8201bf90
+
+book=proofs/acl2/spike/observations.lisp status=PASS cert_pl_wall_s=0.336 process_wall_s=0.32 peak_rss_kib=316872 start=2026-12-13T01:52:02.564214978Z finish=2026-12-13T01:52:02.893103985Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722562917396-492854.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722562917396-492854.raw
+source_sha256=5a11b8e60a89c905ad5ba9f3095aa9af53c186080ec3710769bfcce194d0cd4f
+cert_sha256=c5099e6ad5973a7939b66515d103342ce5e59103e4e99c55a7cf1a6d5b23f06f
+refresh=yes
+
+book=proofs/acl2/spike/origin.lisp status=PASS cert_pl_wall_s=0.325 process_wall_s=0.31 peak_rss_kib=285068 start=2026-12-13T01:52:04.869971830Z finish=2026-12-13T01:52:05.188824121Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126724868785267-493446.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126724868785267-493446.raw
+source_sha256=5ca1ca61a03758cbcdab5cf2a58d7e3c05e7d713c85db7dd264680127a7f971a
+cert_sha256=fbf425c9876688759a0d190602c3e733ca12a2c9afdbc84006f2224f6109a5c7
+refresh=yes
+
+book=proofs/acl2/spike/policy.lisp status=PASS cert_pl_wall_s=0.098 process_wall_s=0.09 peak_rss_kib=242820 start=2026-12-13T01:52:04.811957897Z finish=2026-12-13T01:52:04.903997174Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126724810667075-493430.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126724810667075-493430.raw
+source_sha256=16c3ad47c266723e562e964e0eec3280139d000aa13f30935b251861e4f52731
+cert_sha256=4092c6d62b03887ae86bdd27f71113d29acf5ce50c597d9cbc91dd143a47bf01
+refresh=yes
+
+book=proofs/acl2/spike/receiver.lisp status=PASS cert_pl_wall_s=0.069 process_wall_s=0.06 peak_rss_kib=232652 start=2026-12-13T01:52:04.786977565Z finish=2026-12-13T01:52:04.850198985Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126724785729163-493414.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126724785729163-493414.raw
+source_sha256=b76c920192aa69cefc15d2b6b911569b8cc5c4ad103f1bb368ca18d14856e992
+cert_sha256=1ff67176473464641cc15cbf94bc758a5f1f3f2f54412fc63817b6a950e6615f
+refresh=yes
+
+book=proofs/acl2/spike/server.lisp status=PASS cert_pl_wall_s=0.115 process_wall_s=0.10 peak_rss_kib=245112 start=2026-12-13T01:53:46.226396648Z finish=2026-12-13T01:53:46.334159275Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126826224938657-497898.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126826224938657-497898.raw
+source_sha256=cec0c8e7084152b6ddfe77a6d30ce3c40244c878a580f6085434602783d4ec56
+cert_sha256=a588cbade4c73c4c4d0b63e6ec5c4bebe52ce461a8af34e44b4c0ad2e73924d3
+refresh=yes
+
+book=proofs/acl2/spike/trace.lisp status=PASS cert_pl_wall_s=0.089 process_wall_s=0.08 peak_rss_kib=245500 start=2026-12-13T01:52:07.321993105Z finish=2026-12-13T01:52:07.404262704Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126727320559954-493766.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126727320559954-493766.raw
+source_sha256=8c9390213cc7dd26efe38af83381f145c21a31d08c40e77cbc3187504f252906
+cert_sha256=eb6a81981ad00b42916fbd2747042e652bd01e7bd9b19dcbee18d46ff8adcefd
+refresh=yes
+
+book=proofs/acl2/spike/wire.lisp status=PASS cert_pl_wall_s=0.451 process_wall_s=0.44 peak_rss_kib=451372 start=2026-12-13T01:53:47.118508340Z finish=2026-12-13T01:53:47.562367369Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126827117190288-497994.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126827117190288-497994.raw
+source_sha256=9e82e4d1070c59da9eb52f183d2b70652c2b98c253fd04471041733b5fd0771a
+cert_sha256=36bc261a86622c00ec8617985b2bebb725d5ee9bca310297a7388bb2e88d24f7
+refresh=yes
+
+book=proofs/acl2/spike/witness.lisp status=PASS cert_pl_wall_s=0.419 process_wall_s=0.40 peak_rss_kib=442504 start=2026-12-13T01:53:51.556327663Z finish=2026-12-13T01:53:51.968021806Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126831555024811-498327.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126831555024811-498327.raw
+source_sha256=cf2b828906878ebd11c20def6103df3cedf4ef590c7e47c43f3ef048b97b71af
+cert_sha256=417e90f226d4061797021912b1d5b5e13de48518d6079395e335368c923f9d08
+refresh=yes
+
+book=proofs/acl2/wire/pkg2/base64.lisp status=PASS cert_pl_wall_s=0.257 process_wall_s=0.24 peak_rss_kib=362668 start=2026-12-13T01:52:01.742075452Z finish=2026-12-13T01:52:01.992479167Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721740809661-492582.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721740809661-492582.raw
+source_sha256=bbffd15328591d169deff8daafc8762a491c08e1fcdde49f7a16ddc1545be43b
+cert_sha256=aaaca57b7ab910dcdc6da3c794a0afcf9269565a80f45083115d55e2f24d2c5d
+
+book=proofs/acl2/wire/pkg2/base64url.lisp status=PASS cert_pl_wall_s=0.297 process_wall_s=0.28 peak_rss_kib=382836 start=2026-12-13T01:52:02.774493236Z finish=2026-12-13T01:52:03.065905281Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722773260304-492933.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722773260304-492933.raw
+source_sha256=3e25f1d0d84443e283152fbb25294ee664e8dea4807735b3a68b862b18b8f24d
+cert_sha256=16258f8a5420d93fa2b3afa7189611f3d791eca192e19ffb2dc1e04780e33ebc
+
+book=proofs/acl2/wire/pkg2/lp-fields.lisp status=PASS cert_pl_wall_s=0.160 process_wall_s=0.15 peak_rss_kib=305688 start=2026-12-13T01:52:01.860577853Z finish=2026-12-13T01:52:02.014871066Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721859388920-492630.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721859388920-492630.raw
+source_sha256=6d9a101df2e1e175c231607f86c9abe9bf21d5ae9744a3e8d51c6a66f758aa01
+cert_sha256=6416cf7fa51a3bdfbec93913e1f95b7a75229320a3bd8df2d63d389f612335d2
+
+book=proofs/acl2/wire/pkg2/lp.lisp status=PASS cert_pl_wall_s=0.169 process_wall_s=0.16 peak_rss_kib=311208 start=2026-12-13T01:52:01.023826220Z finish=2026-12-13T01:52:01.186685789Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721022589008-492253.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721022589008-492253.raw
+source_sha256=d038568e1f781dd85b5bcaaf7928d6c2f507dadecfccc6a7fffab0407ab876f4
+cert_sha256=29445a5dda3e6f3b642e005f62c4fec62d7f6c0de585d4416b175f09475e19c7
+
+book=proofs/acl2/wire/pkg2/wire-tests.lisp status=PASS cert_pl_wall_s=0.306 process_wall_s=0.29 peak_rss_kib=383324 start=2026-12-13T01:52:05.357762661Z finish=2026-12-13T01:52:05.657247415Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126725356501409-493577.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126725356501409-493577.raw
+source_sha256=b5e341ce803ca95374e12d9ab57b6e32c9c0e2f029f0f2b75fe11a9184ee8394
+cert_sha256=c77ef304833f6f6308bd751c41d739be19c0af16ca6ce85de431a15e3e3aff38
+
+book=proofs/acl2/wire/pkg6/decimal.lisp status=PASS cert_pl_wall_s=0.049 process_wall_s=0.04 peak_rss_kib=218620 start=2026-12-13T01:52:01.797768600Z finish=2026-12-13T01:52:01.840805158Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721796535198-492614.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721796535198-492614.raw
+source_sha256=c73ec66d594e643152dce1ebd8d98e927af24c780377b95cea25612ed6b6fe85
+cert_sha256=670c44cf284270e85b0009371232e297afd1c7caabd3947ac4a4cbf96f78950e
+
+book=proofs/acl2/wire/pkg6/domain.lisp status=PASS cert_pl_wall_s=0.190 process_wall_s=0.18 peak_rss_kib=321572 start=2026-12-13T01:52:02.811498032Z finish=2026-12-13T01:52:02.995332568Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722810284140-492950.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722810284140-492950.raw
+source_sha256=43b11d917405b7ed933686c3e379024cfcf0774aff89411e8eb510fe6ad3a222
+cert_sha256=9aaa6ebc90ab8f53c53e868b1c6965f9e2407979aac17cad69b941a24629b205
+
+book=proofs/acl2/wire/pkg6/json-tests.lisp status=PASS cert_pl_wall_s=0.186 process_wall_s=0.17 peak_rss_kib=320876 start=2026-12-13T01:52:05.368061296Z finish=2026-12-13T01:52:05.547537430Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126725366912883-493589.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126725366912883-493589.raw
+source_sha256=1a010911e8ea942ae393098c470c6a4376be35e22f625abf7048ac69b4f135f7
+cert_sha256=e160ff97922feefe90952f6db26b6691079daa2e2148f3721484c6466ae535e1
+
+book=proofs/acl2/wire/pkg6/receive.lisp status=PASS cert_pl_wall_s=0.184 process_wall_s=0.17 peak_rss_kib=315496 start=2026-12-13T01:52:05.102287019Z finish=2026-12-13T01:52:05.280309892Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126725101046097-493510.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126725101046097-493510.raw
+source_sha256=bcddb94873123029d6500e3c9dc87e62f917b1b62137c29b5b2c1318395c8dc8
+cert_sha256=9f6014dbd06709cf584dfccb0ac708d36c3fcc84398b79de9c8352a7876905fc
+
+book=proofs/acl2/wire/pkg6/semantics.lisp status=PASS cert_pl_wall_s=0.208 process_wall_s=0.19 peak_rss_kib=329340 start=2026-12-13T01:52:03.071210188Z finish=2026-12-13T01:52:03.271850908Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126723069554518-493026.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126723069554518-493026.raw
+source_sha256=bc416d8d153bdba90f889e1c4604c345282eaac8e1cbe0d082b4579c7812c48d
+cert_sha256=352e3e82b238734b915f3b5ce27145a8372cc7e5e5319762a77a2955dcfc2d48
+
+book=proofs/acl2/wire/pkg6/utf8.lisp status=PASS cert_pl_wall_s=0.145 process_wall_s=0.13 peak_rss_kib=295436 start=2026-12-13T01:52:01.764185573Z finish=2026-12-13T01:52:01.903249802Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721762993900-492598.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126721762993900-492598.raw
+source_sha256=f758d5525a972ee48a57aae03a039890d7b10bd9b5ea1837967e6f3ceff952f1
+cert_sha256=63b9ff292234b6648995522f7240fe2661b7d018908c8106e1204e37fcb23bb7
+
+book=proofs/acl2/wire/pkg7/compact-tests.lisp status=PASS cert_pl_wall_s=0.387 process_wall_s=0.37 peak_rss_kib=430900 start=2026-12-13T01:53:07.830685136Z finish=2026-12-13T01:53:08.210334873Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126787829349695-496484.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126787829349695-496484.raw
+source_sha256=27ede0bbfe332a550d739d61db45de20b622c2286865e0802ef012b099272e96
+cert_sha256=784401f35ddcc17294bb422548cfa3a11ae1a156b9934b6463089ad5a1f16b5f
+
+book=proofs/acl2/wire/pkg7/compact.lisp status=PASS cert_pl_wall_s=0.322 process_wall_s=0.31 peak_rss_kib=390432 start=2026-12-13T01:52:05.033027147Z finish=2026-12-13T01:52:05.348518510Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126725031755115-493493.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126725031755115-493493.raw
+source_sha256=c6ca5e301bb0e71ab269b3a2f97a1aab68ebedf4ef9ab8ee8b0e61a0b3d1afd5
+cert_sha256=d762bb0b535ce4e1efe7ecb57887d0b7c95d12bcd5adc083a43e0f581a234bb2
+
+book=proofs/acl2/wire/pkg7/header.lisp status=PASS cert_pl_wall_s=0.395 process_wall_s=0.38 peak_rss_kib=431944 start=2026-12-13T01:53:07.342963224Z finish=2026-12-13T01:53:07.730880858Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126787341504583-496388.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126787341504583-496388.raw
+source_sha256=376e8b21ed0d4e9131bc1a8e5e4550634a03375e226a7d3ffbb09d8ec861e7e9
+cert_sha256=05b9e7511d002eeaaa134a1006560778318b362909ef2c39f1dca5c5e8630faa
+
+book=proofs/acl2/wire/pkg7/jwe-hash.lisp status=PASS cert_pl_wall_s=0.392 process_wall_s=0.38 peak_rss_kib=431316 start=2026-12-13T01:52:07.581312444Z finish=2026-12-13T01:52:07.967019441Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126727579925792-493814.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126727579925792-493814.raw
+source_sha256=0b683870cfef1009b9c2e2afe5c1075be6ed8b96f919a7f9665925d1c1c2d5eb
+cert_sha256=94baf33a63111e079043e03b7a0b0e8cff9142579b89440f9bd541c1b6d53130
+
+book=proofs/acl2/wire/pkg8/fido-framing.lisp status=PASS cert_pl_wall_s=0.212 process_wall_s=0.20 peak_rss_kib=321132 start=2026-12-13T01:52:02.069858167Z finish=2026-12-13T01:52:02.275662455Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722068555246-492726.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722068555246-492726.raw
+source_sha256=a477352437675148e1e0ec10bb4faab82d0d83afe483f7663aa93b0b57fd4f35
+cert_sha256=ed4d91c55787df763d75840dcbf726c99937f5f762237bd26b3239de59948cf9
+
+book=proofs/acl2/wire/pkg8/transcript-tests.lisp status=PASS cert_pl_wall_s=0.175 process_wall_s=0.16 peak_rss_kib=317860 start=2026-12-13T01:52:03.085386088Z finish=2026-12-13T01:52:03.253633803Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126723084049916-493045.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126723084049916-493045.raw
+source_sha256=808425a8bfefc625fc1f83c73be786d58c4f854bba63330a1467c771fa595098
+cert_sha256=a0d21061abb12b35d16c7c26dba29693fb2af98ec3efcd9ea8326cdc3afc52ed
+
+book=proofs/acl2/wire/pkg8/transcripts.lisp status=PASS cert_pl_wall_s=0.200 process_wall_s=0.19 peak_rss_kib=326784 start=2026-12-13T01:52:02.856838095Z finish=2026-12-13T01:52:03.049766833Z
+process_record=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722855302185-492966.time
+acl2_log=/home/peter/receipts/mi-dev/final.iM7R3wqD/job-1797126722855302185-492966.raw
+source_sha256=67a9c6259e09277e1e47bd6bc69619ba2135455aaef8011cdc4da34330d74410
+cert_sha256=c54271315e906ea6ffb810f9bfd5c6cf969d0d01dd223119f31d88d79f050eb7

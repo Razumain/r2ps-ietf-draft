@@ -1,0 +1,554 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
+ACL2=/home/peter/receipts/mi-dev/final.iM7R3wqD/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "mi-contracts.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "mi-frame" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/model/mi-frame
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "mi-contracts" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/mi-contracts.lisp"
+
+Summary
+Form:  ( DEFUN MI-PROTECTED-KEY ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+MI-PROTECTED-KEY
+
+Summary
+Form:  ( DEFUN MI-ENTRY ...)
+Rules: ((:TYPE-PRESCRIPTION DS-CHECK)
+        (:TYPE-PRESCRIPTION MI-PROTECTED-KEY))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+MI-ENTRY
+
+Summary
+Form:  ( DEFUN MI-FRAME ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+MI-FRAME
+Subgoal *1/4
+Subgoal *1/4'
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM MI-MEMBER ...)
+Rules: ((:DEFINITION ENDP)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION MI-FRAME)
+        (:DEFINITION NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION MEMBER-EQUAL)
+        (:INDUCTION MI-FRAME))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  545
+MI-MEMBER
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM MI-ONLY-PUBLISHED ...)
+Rules: ((:DEFINITION MEMBER-EQ-EXEC$GUARD-CHECK)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION MI-ENTRY)
+        (:DEFINITION MI-PROTECTED-KEY)
+        (:DEFINITION NOT)
+        (:DEFINITION RETURN-LAST)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL)
+        (:TYPE-PRESCRIPTION MI-FRAME))
+Hint-events: ((:USE MI-MEMBER))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  650
+MI-ONLY-PUBLISHED
+Subgoal *1/5
+Subgoal *1/5'
+Subgoal *1/4
+Subgoal *1/4'
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM MI-EMPTY-PUBLIC ...)
+Rules: ((:DEFINITION DS-CHECK)
+        (:DEFINITION EQ)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:INDUCTION DS-CHECK)
+        (:TYPE-PRESCRIPTION DS-CHECK)
+        (:TYPE-PRESCRIPTION DS-OP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  4052
+MI-EMPTY-PUBLIC
+Goal'
+
+Summary
+Form:  ( DEFTHM MI-HIDDEN ...)
+Rules: ((:DEFINITION DS-CHECK)
+        (:DEFINITION DS-OP)
+        (:DEFINITION EQ)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE MI-ONLY-PUBLISHED)
+        (:TYPE-PRESCRIPTION MI-FRAME))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  2152
+MI-HIDDEN
+
+Summary
+Form:  ( DEFTHM MI-PROTECTED-HIDDEN ...)
+Rules: ((:DEFINITION DS-CHECK)
+        (:DEFINITION DS-OP)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION MI-PROTECTED-KEY)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE MI-HIDDEN)
+        (:REWRITE MI-ONLY-PUBLISHED)
+        (:TYPE-PRESCRIPTION MI-FRAME))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1805
+MI-PROTECTED-HIDDEN
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM MI-ENTRY-READY ...)
+Rules: ((:DEFINITION DS-KEY)
+        (:DEFINITION DS-READY)
+        (:DEFINITION MI-ENTRY)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:TYPE-PRESCRIPTION DS-CHECK)
+        (:TYPE-PRESCRIPTION DS-READY)
+        (:TYPE-PRESCRIPTION MI-FRAME))
+Hint-events: ((:USE MI-EMPTY-PUBLIC)
+              (:USE MI-PROTECTED-HIDDEN))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1152
+MI-ENTRY-READY
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM MI-FRAME-READY ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION DS-ALL-READY)
+        (:DEFINITION DY-OLD-FRAME)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION MI-ENTRY)
+        (:DEFINITION MI-FRAME)
+        (:DEFINITION MI-PROTECTED-KEY)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION MI-FRAME)
+        (:REWRITE MI-ENTRY-READY)
+        (:REWRITE MI-MEMBER)
+        (:TYPE-PRESCRIPTION DS-ALL-READY)
+        (:TYPE-PRESCRIPTION DS-CHECK)
+        (:TYPE-PRESCRIPTION DY-OLD)
+        (:TYPE-PRESCRIPTION DY-OLD-FRAME)
+        (:TYPE-PRESCRIPTION MI-FRAME))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  6899
+MI-FRAME-READY
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM MI-EXACT ...)
+Rules: ((:DEFINITION IFF)
+        (:DEFINITION NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE MI-FRAME-READY)
+        (:TYPE-PRESCRIPTION DS-DERIVES)
+        (:TYPE-PRESCRIPTION DY-OLD)
+        (:TYPE-PRESCRIPTION MI-FRAME))
+Hint-events: ((:USE DS-IFF)
+              (:USE DY-IFF)
+              (:USE DY-LEGACY-EXACT)
+              (:USE MI-FRAME-READY))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  910
+MI-EXACT
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM MI-HIDDEN-ATOM ...)
+Rules: ((:DEFINITION DS-DERIVES)
+        (:DEFINITION DY-OLD)
+        (:DEFINITION EQ)
+        (:DEFINITION IFF)
+        (:DEFINITION NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION DERIVABLE-P)
+        (:TYPE-PRESCRIPTION DS-CHECK)
+        (:TYPE-PRESCRIPTION DY-DERIVES)
+        (:TYPE-PRESCRIPTION MI-FRAME))
+Hint-events: ((:USE MI-EXACT) (:USE MI-HIDDEN))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1611
+MI-HIDDEN-ATOM
+Goal'
+Goal''
+Subgoal 48
+Subgoal 48'
+Subgoal 47
+Subgoal 47'
+Subgoal 46
+Subgoal 46'
+Subgoal 45
+Subgoal 45'
+Subgoal 44
+Subgoal 44'
+Subgoal 43
+Subgoal 43'
+Subgoal 42
+Subgoal 41
+Subgoal 41'
+Subgoal 40
+Subgoal 40'
+Subgoal 39
+Subgoal 39'
+Subgoal 38
+Subgoal 38'
+Subgoal 37
+Subgoal 37'
+Subgoal 36
+Subgoal 36'
+Subgoal 35
+Subgoal 34
+Subgoal 34'
+Subgoal 33
+Subgoal 33'
+Subgoal 32
+Subgoal 32'
+Subgoal 31
+Subgoal 31'
+Subgoal 30
+Subgoal 30'
+Subgoal 29
+Subgoal 29'
+Subgoal 28
+Subgoal 27
+Subgoal 27'
+Subgoal 26
+Subgoal 26'
+Subgoal 25
+Subgoal 25'
+Subgoal 24
+Subgoal 24'
+Subgoal 23
+Subgoal 23'
+Subgoal 22
+Subgoal 22'
+Subgoal 21
+Subgoal 20
+Subgoal 20'
+Subgoal 19
+Subgoal 19'
+Subgoal 18
+Subgoal 18'
+Subgoal 17
+Subgoal 17'
+Subgoal 16
+Subgoal 16'
+Subgoal 15
+Subgoal 15'
+Subgoal 14
+Subgoal 14'
+Subgoal 13
+Subgoal 13'
+Subgoal 12
+Subgoal 12'
+Subgoal 11
+Subgoal 10
+Subgoal 10'
+Subgoal 9
+Subgoal 9'
+Subgoal 8
+Subgoal 8'
+Subgoal 7
+Subgoal 6
+Subgoal 6'
+Subgoal 5
+Subgoal 5'
+Subgoal 4
+Subgoal 4'
+Subgoal 3
+Subgoal 3'
+Subgoal 2
+Subgoal 2'
+Subgoal 1
+Subgoal 1'
+
+Summary
+Form:  ( DEFTHM MI-NATIVE-SECRECY ...)
+Rules: ((:DEFINITION DS-OP)
+        (:DEFINITION DY-OLD)
+        (:DEFINITION DY-OPAQUE)
+        (:DEFINITION EQ)
+        (:DEFINITION IFF)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION MI-CEK)
+        (:DEFINITION MI-PROTECTED-KEY)
+        (:DEFINITION MI-RKEY)
+        (:DEFINITION NOT)
+        (:DEFINITION RA-CAK)
+        (:DEFINITION RA-INPUT)
+        (:DEFINITION RA-SSK)
+        (:DEFINITION RA-WRAP-KEY)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART DY-OLD)
+        (:EXECUTABLE-COUNTERPART EQ)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART MI-FRAME)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE MI-HIDDEN)
+        (:REWRITE MI-ONLY-PUBLISHED)
+        (:TYPE-PRESCRIPTION DERIVABLE-P)
+        (:TYPE-PRESCRIPTION DY-DERIVES)
+        (:TYPE-PRESCRIPTION DY-OLD)
+        (:TYPE-PRESCRIPTION MI-FRAME))
+Hint-events: ((:USE MI-EXACT)
+              (:USE MI-HIDDEN-ATOM)
+              (:USE MI-PROTECTED-HIDDEN))
+Time:  0.05 seconds (prove: 0.05, print: 0.00, other: 0.00)
+Prover steps counted:  101387
+MI-NATIVE-SECRECY
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM MI-NO-CEK ...)
+Rules: ((:DEFINITION DS-OP)
+        (:DEFINITION DY-FI-CEK)
+        (:DEFINITION DY-FREE)
+        (:DEFINITION DY-HKDF)
+        (:DEFINITION DY-OLD)
+        (:DEFINITION DY-OPAQUE)
+        (:DEFINITION DY-PUBLIC-LABEL)
+        (:DEFINITION DY-ROW)
+        (:DEFINITION IFF)
+        (:DEFINITION MI-PROTECTED-KEY)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART EQ)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE DY-DESTRUCTIBLE-TAG)
+        (:REWRITE MI-PROTECTED-HIDDEN)
+        (:TYPE-PRESCRIPTION DERIVABLE-P)
+        (:TYPE-PRESCRIPTION MI-FRAME))
+Hint-events: ((:USE MI-EXACT) (:USE MI-HIDDEN))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  2190
+MI-NO-CEK
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM MI-SIG-UNAVAILABLE ...)
+Rules: ((:DEFINITION DS-CHECK)
+        (:DEFINITION DS-OP)
+        (:DEFINITION DY-OLD)
+        (:DEFINITION EQ)
+        (:DEFINITION IFF)
+        (:DEFINITION MI-ENTRY)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE DY-DESTRUCTIBLE-TAG)
+        (:REWRITE MI-ONLY-PUBLISHED)
+        (:TYPE-PRESCRIPTION DERIVABLE-P)
+        (:TYPE-PRESCRIPTION DY-OLD)
+        (:TYPE-PRESCRIPTION MI-FRAME))
+Hint-events: ((:USE MI-EXACT)
+              (:USE MI-HIDDEN)
+              (:USE MI-MEMBER))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  4809
+MI-SIG-UNAVAILABLE
+Goal'
+Goal''
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM MI-NO-JWS ...)
+Rules: ((:DEFINITION DS-OP)
+        (:DEFINITION DY-OLD)
+        (:DEFINITION EQ)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION RA-INPUT)
+        (:DEFINITION RA-JWS)
+        (:DEFINITION RA-SSK)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART MI-FRAME)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE MI-ONLY-PUBLISHED)
+        (:TYPE-PRESCRIPTION MI-FRAME))
+Hint-events: ((:USE MI-SIG-UNAVAILABLE))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  11910
+MI-NO-JWS
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "mi-frame" ...)
+Rules: NIL
+Time:  0.12 seconds (prove: 0.10, print: 0.00, other: 0.02)
+Prover steps counted:  140072
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.12 seconds realtime, 0.12 seconds runtime
+; (50,123,216 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 6115 Dec 13 02:53 mi-frame.cert

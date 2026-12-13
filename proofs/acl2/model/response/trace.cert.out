@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/g4-codex/final/stage/proofs/acl2/model/response
+/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/response
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/night2-dev/books
-ACL2=/home/peter/receipts/g4-codex/measure
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
+ACL2=/home/peter/receipts/mi-dev/final.iM7R3wqD/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -63,7 +63,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -72,7 +72,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -88,7 +88,7 @@ NIL
 ACL2 !> T
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -97,7 +97,7 @@ ACL2 !>>Bye.
  :EOF
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -110,13 +110,13 @@ Summary
 Form:  ( INCLUDE-BOOK "schema" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-"/home/peter/receipts/g4-codex/final/stage/proofs/acl2/model/response/schema.lisp"
+"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/response/schema.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "source" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-"/home/peter/receipts/g4-codex/final/stage/proofs/acl2/model/response/source.lisp"
+"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/response/source.lisp"
 
 Summary
 Form:  ( DEFUN RA-CONFIGURED ...)
@@ -173,7 +173,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 5607)
+(:NUMBER-OF-ENABLED-RUNES 5611)
 Subgoal *1/3
 Subgoal *1/3'
 Subgoal *1/2
@@ -255,6 +255,6 @@ Time:  0.04 seconds (prove: 0.01, print: 0.00, other: 0.03)
 Prover steps counted:  7656
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.04 seconds realtime, 0.04 seconds runtime
-; (28,455,632 bytes allocated).
+; (28,681,248 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 6746 Dec 13 02:25 trace.cert
+-rw-rw-r-- 1 peter peter 6951 Dec 13 02:52 trace.cert

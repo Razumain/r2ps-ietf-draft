@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w49-dev/final.dXS3CA7j/stage/proofs/acl2/model
+/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/night2-dev/books
-ACL2=/home/peter/receipts/w49-dev/final.dXS3CA7j/measure
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
+ACL2=/home/peter/receipts/mi-dev/final.iM7R3wqD/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -62,7 +62,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -71,7 +71,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -87,7 +87,7 @@ NIL
 ACL2 !> T
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -100,7 +100,7 @@ Summary
 Form:  ( INCLUDE-BOOK "opa-witness" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
-"/home/peter/receipts/w49-dev/final.dXS3CA7j/stage/proofs/acl2/model/opa-witness.lisp"
+"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/opa-witness.lisp"
 
 Summary
 Form:  ( DEFUN OA-TWO-BUDGET ...)
@@ -372,10 +372,10 @@ OA-G5O-NK-EXPLICIT
 Summary
 Form:  (CERTIFY-BOOK "opa-parallel" ...)
 Rules: NIL
-Time:  0.06 seconds (prove: 0.03, print: 0.00, other: 0.03)
+Time:  0.07 seconds (prove: 0.03, print: 0.00, other: 0.04)
 Prover steps counted:  27194
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.06 seconds realtime, 0.06 seconds runtime
-; (31,028,128 bytes allocated).
+; 0.07 seconds realtime, 0.07 seconds runtime
+; (31,199,392 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 7149 Dec 13 01:53 opa-parallel.cert
+-rw-rw-r-- 1 peter peter 7234 Dec 13 02:53 opa-parallel.cert

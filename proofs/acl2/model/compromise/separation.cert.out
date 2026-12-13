@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/g6-codex/final/stage/proofs/acl2/model/compromise
+/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/compromise
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/night2-dev/books
-ACL2=/home/peter/receipts/g6-codex/measure
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
+ACL2=/home/peter/receipts/mi-dev/final.iM7R3wqD/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -62,7 +62,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -71,7 +71,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -87,7 +87,7 @@ NIL
 ACL2 !> T
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -100,7 +100,7 @@ Summary
 Form:  ( INCLUDE-BOOK "interface" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-"/home/peter/receipts/g6-codex/final/stage/proofs/acl2/model/compromise/interface.lisp"
+"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/compromise/interface.lisp"
 Subgoal 9
 Subgoal 8
 Subgoal 7
@@ -134,7 +134,7 @@ Rules: ((:DEFINITION CP-CHANNEL-AT)
         (:REWRITE CDR-CONS)
         (:TYPE-PRESCRIPTION DS-ALL-READY)
         (:TYPE-PRESCRIPTION DS-CHECK))
-Time:  0.03 seconds (prove: 0.03, print: 0.00, other: 0.00)
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
 Prover steps counted:  38176
 CP-VIEW-READY
 Subgoal *1/2
@@ -366,7 +366,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 5632)
+(:NUMBER-OF-ENABLED-RUNES 5640)
 Subgoal *1/2
 Subgoal *1/2'
 Subgoal *1/2.19
@@ -649,10 +649,10 @@ CP-GAP8B-CHANNEL
 Summary
 Form:  (CERTIFY-BOOK "separation" ...)
 Rules: NIL
-Time:  0.11 seconds (prove: 0.10, print: 0.00, other: 0.01)
+Time:  0.11 seconds (prove: 0.09, print: 0.00, other: 0.01)
 Prover steps counted:  162174
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.11 seconds realtime, 0.11 seconds runtime
-; (37,055,376 bytes allocated).
+; (37,260,848 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 2745 Dec 13 02:37 separation.cert
+-rw-rw-r-- 1 peter peter 2909 Dec 13 02:52 separation.cert

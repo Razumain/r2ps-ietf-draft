@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/wg9-dev/final.yIfB38qq/stage/proofs/acl2/model
+/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/night2-dev/books
-ACL2=/home/peter/receipts/wg9-dev/final.yIfB38qq/measure
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
+ACL2=/home/peter/receipts/mi-dev/final.iM7R3wqD/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -66,7 +66,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -75,7 +75,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -91,7 +91,7 @@ NIL
 ACL2 !> T
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -100,7 +100,7 @@ ACL2 !>>Bye.
  :EOF
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -110,48 +110,48 @@ Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
 Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
- "/home/peter/receipts/night2-dev/books/std/portcullis.lisp"
+ "/home/peter/receipts/mi-dev/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
- "/home/peter/receipts/night2-dev/books/cowles/portcullis.lisp"
+ "/home/peter/receipts/mi-dev/books/cowles/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
 Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
- "/home/peter/receipts/night2-dev/books/data-structures/portcullis.lisp"
+ "/home/peter/receipts/mi-dev/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
- "/home/peter/receipts/night2-dev/books/centaur/fty/portcullis.lisp"
+ "/home/peter/receipts/mi-dev/books/centaur/fty/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
- "/home/peter/receipts/night2-dev/books/kestrel/crypto/sha-2/portcullis.lisp"
+ "/home/peter/receipts/mi-dev/books/kestrel/crypto/sha-2/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
- "/home/peter/receipts/night2-dev/books/kestrel/crypto/padding/portcullis.lisp"
+ "/home/peter/receipts/mi-dev/books/kestrel/crypto/padding/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
- "/home/peter/receipts/night2-dev/books/std/typed-lists/portcullis.lisp"
+ "/home/peter/receipts/mi-dev/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>Bye.
  :EOF
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -160,7 +160,7 @@ ACL2 !>>Bye.
  :EOF
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -169,7 +169,7 @@ ACL2 !>>Bye.
  :EOF
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -245,31 +245,31 @@ Summary
 Form:  ( INCLUDE-BOOK "dy-rules" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
-"/home/peter/receipts/wg9-dev/final.yIfB38qq/stage/proofs/acl2/model/dy-rules.lisp"
+"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/dy-rules.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "ctx-envelope" ...)
 Rules: NIL
-Time:  0.23 seconds (prove: 0.00, print: 0.00, other: 0.23)
-"/home/peter/receipts/wg9-dev/final.yIfB38qq/stage/proofs/acl2/model/ctx-envelope.lisp"
+Time:  0.25 seconds (prove: 0.00, print: 0.00, other: 0.25)
+"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/ctx-envelope.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "opa-interface" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-"/home/peter/receipts/wg9-dev/final.yIfB38qq/stage/proofs/acl2/model/opa-interface.lisp"
+"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/opa-interface.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "g7-transition" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
-"/home/peter/receipts/wg9-dev/final.yIfB38qq/stage/proofs/acl2/model/g7-transition.lisp"
+"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/g7-transition.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "g9-enforce" ...)
 Rules: NIL
 Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
-"/home/peter/receipts/wg9-dev/final.yIfB38qq/stage/proofs/acl2/model/g9-enforce.lisp"
+"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/g9-enforce.lisp"
 
 Summary
 Form:  ( DEFUN DY-OA ...)
@@ -347,9 +347,10 @@ Rules: ((:DEFINITION DY-G7-FINAL)
         (:DEFINITION G7-AUTHORITY)
         (:DEFINITION G7-OUTPUT)
         (:DEFINITION G7-RUN)
+        (:DEFINITION MI-CEK)
         (:DEFINITION NOT))
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-Prover steps counted:  124
+Prover steps counted:  130
 DY-NO-EXTRA-FINAL
 
 Summary
@@ -371,14 +372,13 @@ Form:  ( DEFTHM DY-CX-DIRECT ...)
 Rules: ((:DEFINITION CX-CHANNEL)
         (:DEFINITION CX-ENVELOPE)
         (:DEFINITION DY-CX-BOX)
-        (:DEFINITION DY-OPAQUE)
         (:DEFINITION DY-SEAL)
         (:EXECUTABLE-COUNTERPART EQUAL)
         (:FAKE-RUNE-FOR-TYPE-SET NIL)
         (:REWRITE CAR-CONS)
         (:REWRITE CDR-CONS))
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-Prover steps counted:  261
+Prover steps counted:  231
 DY-CX-DIRECT
 Goal'
 
@@ -424,10 +424,10 @@ DY-SUITE-CHECKED
 Summary
 Form:  (CERTIFY-BOOK "dy-projections" ...)
 Rules: NIL
-Time:  0.32 seconds (prove: 0.01, print: 0.00, other: 0.31)
-Prover steps counted:  3015
+Time:  0.35 seconds (prove: 0.01, print: 0.00, other: 0.34)
+Prover steps counted:  2991
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.32 seconds realtime, 0.32 seconds runtime
-; (198,519,168 bytes allocated).
+; 0.35 seconds realtime, 0.35 seconds runtime
+; (197,830,592 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 47587 Dec 13 02:33 dy-projections.cert
+-rw-rw-r-- 1 peter peter 47584 Dec 13 02:53 dy-projections.cert

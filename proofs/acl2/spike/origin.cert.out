@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w32-dev/final.ktfetA79/stage/proofs/acl2/spike
+/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/spike
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/night2-dev/books
-ACL2=/home/peter/receipts/w32-dev/final.ktfetA79/measure
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
+ACL2=/home/peter/receipts/mi-dev/final.iM7R3wqD/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -62,7 +62,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -71,7 +71,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -87,7 +87,7 @@ NIL
 ACL2 !> T
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -100,7 +100,7 @@ Summary
 Form:  ( INCLUDE-BOOK "observations" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-"/home/peter/receipts/w32-dev/final.ktfetA79/stage/proofs/acl2/spike/observations.lisp"
+"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/spike/observations.lisp"
 
 Summary
 Form:  ( DEFUN SP-Q ...)
@@ -201,11 +201,13 @@ Form:  ( DEFTHM SP-NO-ABILITY ...)
 Rules: ((:DEFINITION ATOM)
         (:DEFINITION BINARY-APPEND)
         (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION MI-CEK)
         (:DEFINITION NOT)
         (:DEFINITION NTH)
         (:DEFINITION SP-BOX)
         (:DEFINITION SP-CAK)
         (:DEFINITION SP-CAP)
+        (:DEFINITION SP-CEK)
         (:DEFINITION SP-DATA)
         (:DEFINITION SP-FIRST)
         (:DEFINITION SP-H1)
@@ -246,7 +248,7 @@ Rules: ((:DEFINITION ATOM)
         (:TYPE-PRESCRIPTION MEMBER-EQUAL)
         (:TYPE-PRESCRIPTION SP-VIEWS))
 Time:  0.03 seconds (prove: 0.03, print: 0.00, other: 0.00)
-Prover steps counted:  60232
+Prover steps counted:  60824
 SP-NO-ABILITY
 Subgoal *1/2
 Subgoal *1/2'
@@ -359,11 +361,13 @@ Summary
 Form:  ( DEFTHM SP-SIGNATURE-SOURCE ...)
 Rules: ((:DEFINITION ATOM)
         (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION MI-CEK)
         (:DEFINITION NOT)
         (:DEFINITION NTH)
         (:DEFINITION SP-BOX)
         (:DEFINITION SP-CAK)
         (:DEFINITION SP-CAP)
+        (:DEFINITION SP-CEK)
         (:DEFINITION SP-DATA)
         (:DEFINITION SP-EVENT-Q)
         (:DEFINITION SP-FIND)
@@ -398,8 +402,8 @@ Rules: ((:DEFINITION ATOM)
         (:REWRITE SP-MEMBER-APPEND)
         (:TYPE-PRESCRIPTION MEMBER-EQUAL)
         (:TYPE-PRESCRIPTION SP-FIND))
-Time:  0.25 seconds (prove: 0.25, print: 0.00, other: 0.00)
-Prover steps counted:  555400
+Time:  0.24 seconds (prove: 0.24, print: 0.00, other: 0.00)
+Prover steps counted:  562846
 SP-SIGNATURE-SOURCE
 Goal'
 Goal''
@@ -408,12 +412,15 @@ Summary
 Form:  ( DEFTHM SP-UNFORGEABLE ...)
 Rules: ((:DEFINITION DS-CHECK)
         (:DEFINITION DS-OP)
+        (:DEFINITION MI-CEK)
         (:DEFINITION NOT)
         (:DEFINITION SP-BOX)
         (:DEFINITION SP-CAP)
+        (:DEFINITION SP-CEK)
         (:DEFINITION SP-FRAME)
         (:DEFINITION SP-KEY)
         (:DEFINITION SP-SIG)
+        (:EXECUTABLE-COUNTERPART CAR)
         (:EXECUTABLE-COUNTERPART EQUAL)
         (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
         (:REWRITE CAR-CONS)
@@ -423,7 +430,7 @@ Rules: ((:DEFINITION DS-CHECK)
 Hint-events: ((:USE SP-NO-ABILITY)
               (:USE SP-SIGNATURE-SOURCE))
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-Prover steps counted:  741
+Prover steps counted:  862
 SP-UNFORGEABLE
 Goal'
 
@@ -441,10 +448,10 @@ SP-ORIGIN
 Summary
 Form:  (CERTIFY-BOOK "origin" ...)
 Rules: NIL
-Time:  0.30 seconds (prove: 0.28, print: 0.00, other: 0.01)
-Prover steps counted:  618173
+Time:  0.28 seconds (prove: 0.27, print: 0.00, other: 0.01)
+Prover steps counted:  626332
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.30 seconds realtime, 0.30 seconds runtime
-; (73,999,248 bytes allocated).
+; 0.29 seconds realtime, 0.29 seconds runtime
+; (74,658,288 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 3719 Dec 13 01:41 origin.cert
+-rw-rw-r-- 1 peter peter 3843 Dec 13 02:52 origin.cert

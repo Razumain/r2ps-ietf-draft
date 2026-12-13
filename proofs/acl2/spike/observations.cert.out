@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w32-dev/final.ktfetA79/stage/proofs/acl2/spike
+/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/spike
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/night2-dev/books
-ACL2=/home/peter/receipts/w32-dev/final.ktfetA79/measure
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
+ACL2=/home/peter/receipts/mi-dev/final.iM7R3wqD/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -31,6 +31,7 @@ Temp lisp file:
 (acl2::assign acl2::skip-reset-prehistory acl2::t)
 ; portculli for included books:
 (acl2::ld "deduction.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "channel.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
 #!ACL2 (set-ld-error-action (quote :continue) state)
 
 ; certify-book command flags: ? t
@@ -62,7 +63,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -71,7 +72,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -87,7 +88,16 @@ NIL
 ACL2 !> T
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -100,7 +110,13 @@ Summary
 Form:  ( INCLUDE-BOOK "deduction" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-"/home/peter/receipts/w32-dev/final.ktfetA79/stage/proofs/acl2/spike/deduction.lisp"
+"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/spike/deduction.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "channel" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/spike/channel.lisp"
 
 Summary
 Form:  ( DEFUN SP-HONEST ...)
@@ -126,6 +142,12 @@ Form:  ( DEFUN SP-KEY ...)
 Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 SP-KEY
+
+Summary
+Form:  ( DEFUN SP-CEK ...)
+Rules: ((:TYPE-PRESCRIPTION MI-CEK))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-CEK
 
 Summary
 Form:  ( DEFUN SP-CAP ...)
@@ -317,7 +339,7 @@ Rules: ((:DEFINITION ATOM)
         (:REWRITE CDR-CONS)
         (:TYPE-PRESCRIPTION DS-ALL-READY)
         (:TYPE-PRESCRIPTION DS-CHECK))
-Time:  0.09 seconds (prove: 0.09, print: 0.00, other: 0.00)
+Time:  0.10 seconds (prove: 0.10, print: 0.00, other: 0.00)
 Prover steps counted:  113405
 SP-READY-APPEND
 Goal'
@@ -348,11 +370,13 @@ Summary
 Form:  ( DEFTHM SP-KEY-SOURCE ...)
 Rules: ((:DEFINITION ATOM)
         (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION MI-CEK)
         (:DEFINITION NOT)
         (:DEFINITION NTH)
         (:DEFINITION SP-BOX)
         (:DEFINITION SP-CAK)
         (:DEFINITION SP-CAP)
+        (:DEFINITION SP-CEK)
         (:DEFINITION SP-DATA)
         (:DEFINITION SP-FIRST)
         (:DEFINITION SP-H1)
@@ -383,7 +407,7 @@ Rules: ((:DEFINITION ATOM)
         (:REWRITE CONS-EQUAL)
         (:REWRITE SP-MEMBER-APPEND))
 Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
-Prover steps counted:  30729
+Prover steps counted:  31121
 SP-KEY-SOURCE
 Goal'
 Goal''
@@ -418,11 +442,13 @@ Form:  ( DEFTHM SP-DATA-SOURCE ...)
 Rules: ((:DEFINITION ATOM)
         (:DEFINITION EQ)
         (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION MI-CEK)
         (:DEFINITION NOT)
         (:DEFINITION NTH)
         (:DEFINITION SP-BOX)
         (:DEFINITION SP-CAK)
         (:DEFINITION SP-CAP)
+        (:DEFINITION SP-CEK)
         (:DEFINITION SP-DATA)
         (:DEFINITION SP-FIRST)
         (:DEFINITION SP-H1)
@@ -454,7 +480,7 @@ Rules: ((:DEFINITION ATOM)
         (:REWRITE CONS-EQUAL)
         (:REWRITE SP-MEMBER-APPEND))
 Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
-Prover steps counted:  35330
+Prover steps counted:  35770
 SP-DATA-SOURCE
 
 Summary
@@ -495,11 +521,13 @@ Form:  ( DEFTHM SP-PRIVATE-SOURCE ...)
 Rules: ((:DEFINITION ATOM)
         (:DEFINITION BINARY-APPEND)
         (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION MI-CEK)
         (:DEFINITION NOT)
         (:DEFINITION NTH)
         (:DEFINITION SP-BOX)
         (:DEFINITION SP-CAK)
         (:DEFINITION SP-CAP)
+        (:DEFINITION SP-CEK)
         (:DEFINITION SP-DATA)
         (:DEFINITION SP-FIRST)
         (:DEFINITION SP-H1)
@@ -537,7 +565,7 @@ Rules: ((:DEFINITION ATOM)
         (:TYPE-PRESCRIPTION MEMBER-EQUAL)
         (:TYPE-PRESCRIPTION SP-VIEWS))
 Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
-Prover steps counted:  27362
+Prover steps counted:  27658
 SP-PRIVATE-SOURCE
 Goal'
 Subgoal *1/2
@@ -567,11 +595,13 @@ Form:  ( DEFTHM SP-CAK-SOURCE ...)
 Rules: ((:DEFINITION ATOM)
         (:DEFINITION EQ)
         (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION MI-CEK)
         (:DEFINITION NOT)
         (:DEFINITION NTH)
         (:DEFINITION SP-BOX)
         (:DEFINITION SP-CAK)
         (:DEFINITION SP-CAP)
+        (:DEFINITION SP-CEK)
         (:DEFINITION SP-DATA)
         (:DEFINITION SP-FIRST)
         (:DEFINITION SP-H1)
@@ -600,7 +630,7 @@ Rules: ((:DEFINITION ATOM)
         (:REWRITE CDR-CONS)
         (:REWRITE SP-MEMBER-APPEND))
 Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
-Prover steps counted:  31707
+Prover steps counted:  32099
 SP-CAK-SOURCE
 
 Summary
@@ -608,6 +638,70 @@ Form:  ( DEFUN SP-KEYS-OK ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 SP-KEYS-OK
+Goal'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2.17
+Subgoal *1/2.16
+Subgoal *1/2.15
+Subgoal *1/2.14
+Subgoal *1/2.13
+Subgoal *1/2.12
+Subgoal *1/2.11
+Subgoal *1/2.10
+Subgoal *1/2.9
+Subgoal *1/2.8
+Subgoal *1/2.7
+Subgoal *1/2.6
+Subgoal *1/2.5
+Subgoal *1/2.4
+Subgoal *1/2.3
+Subgoal *1/2.2
+Subgoal *1/2.1
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM SP-CEK-ABSENT ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION MI-CEK)
+        (:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:DEFINITION SP-BOX)
+        (:DEFINITION SP-CAK)
+        (:DEFINITION SP-CAP)
+        (:DEFINITION SP-CEK)
+        (:DEFINITION SP-DATA)
+        (:DEFINITION SP-FIRST)
+        (:DEFINITION SP-H1)
+        (:DEFINITION SP-H2)
+        (:DEFINITION SP-HASH)
+        (:DEFINITION SP-INPUT)
+        (:DEFINITION SP-KEY)
+        (:DEFINITION SP-PUB)
+        (:DEFINITION SP-RESPONSE)
+        (:DEFINITION SP-RSIG)
+        (:DEFINITION SP-SIG)
+        (:DEFINITION SP-SIG1)
+        (:DEFINITION SP-VIEW)
+        (:DEFINITION SP-VIEWS)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART SP-CAK)
+        (:EXECUTABLE-COUNTERPART SP-PUB)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION SP-VIEWS)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE SP-MEMBER-APPEND))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  31348
+SP-CEK-ABSENT
 Goal'
 Subgoal 28
 Subgoal 27
@@ -647,11 +741,13 @@ Rules: ((:CONGRUENCE IFF-IMPLIES-EQUAL-NOT)
         (:DEFINITION DS-OP)
         (:DEFINITION DS-READY)
         (:DEFINITION EQ)
+        (:DEFINITION MI-CEK)
         (:DEFINITION NOT)
         (:DEFINITION NTH)
         (:DEFINITION SP-BOX)
         (:DEFINITION SP-CAK)
         (:DEFINITION SP-CAP)
+        (:DEFINITION SP-CEK)
         (:DEFINITION SP-DATA)
         (:DEFINITION SP-FIRST)
         (:DEFINITION SP-H1)
@@ -685,8 +781,8 @@ Rules: ((:CONGRUENCE IFF-IMPLIES-EQUAL-NOT)
         (:REWRITE CDR-CONS)
         (:TYPE-PRESCRIPTION MEMBER-EQUAL)
         (:TYPE-PRESCRIPTION SP-LOST))
-Time:  0.04 seconds (prove: 0.04, print: 0.00, other: 0.00)
-Prover steps counted:  96771
+Time:  0.05 seconds (prove: 0.05, print: 0.00, other: 0.00)
+Prover steps counted:  101791
 SP-READY-ONE
 Subgoal *1/4
 Subgoal *1/4'
@@ -817,9 +913,11 @@ Rules: ((:DEFINITION ATOM)
         (:EXECUTABLE-COUNTERPART CONSP)
         (:EXECUTABLE-COUNTERPART EQUAL)
         (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
         (:FAKE-RUNE-FOR-TYPE-SET NIL)
         (:INDUCTION SP-VIEWS)
         (:REWRITE SP-CAK-SOURCE)
+        (:REWRITE SP-CEK-ABSENT)
         (:REWRITE SP-KEY-SOURCE)
         (:REWRITE SP-PRIVATE-SOURCE)
         (:REWRITE SP-READY-APPEND)
@@ -830,7 +928,7 @@ Rules: ((:DEFINITION ATOM)
         (:TYPE-PRESCRIPTION SUBSETP-EQUAL))
 Hint-events: ((:USE SP-READY-ONE))
 Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
-Prover steps counted:  18957
+Prover steps counted:  19044
 SP-ALL-READY
 Goal'
 Goal''
@@ -887,8 +985,8 @@ Rules: ((:DEFINITION DS-CHECK)
 Hint-events: ((:USE SP-DATA-SOURCE)
               (:USE SP-DECISION)
               (:USE SP-KEY-SOURCE))
-Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
-Prover steps counted:  38661
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  39173
 SP-NONDISCLOSURE
 
 
@@ -896,10 +994,10 @@ SP-NONDISCLOSURE
 Summary
 Form:  (CERTIFY-BOOK "observations" ...)
 Rules: NIL
-Time:  0.28 seconds (prove: 0.23, print: 0.00, other: 0.05)
-Prover steps counted:  400133
+Time:  0.29 seconds (prove: 0.24, print: 0.00, other: 0.05)
+Prover steps counted:  438620
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.28 seconds realtime, 0.28 seconds runtime
-; (101,991,664 bytes allocated).
+; 0.29 seconds realtime, 0.29 seconds runtime
+; (107,174,960 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 11713 Dec 13 01:41 observations.cert
+-rw-rw-r-- 1 peter peter 12144 Dec 13 02:52 observations.cert

@@ -1,0 +1,521 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
+ACL2=/home/peter/receipts/mi-dev/final.iM7R3wqD/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "mi-origin.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "mi-secrecy" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/model/mi-secrecy
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "mi-origin" ...)
+Rules: NIL
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/mi-origin.lisp"
+
+Summary
+Form:  ( DEFUN MI-PRIVATE-FORM ...)
+Rules: ((:TYPE-PRESCRIPTION MEMBER-EQUAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+MI-PRIVATE-FORM
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2.80
+Subgoal *1/2.80'
+Subgoal *1/2.79
+Subgoal *1/2.78
+Subgoal *1/2.78'
+Subgoal *1/2.77
+Subgoal *1/2.77.2
+Subgoal *1/2.77.1
+Subgoal *1/2.76
+Subgoal *1/2.75
+Subgoal *1/2.75'
+Subgoal *1/2.74
+Subgoal *1/2.74.6
+Subgoal *1/2.74.5
+Subgoal *1/2.74.4
+Subgoal *1/2.74.3
+Subgoal *1/2.74.2
+Subgoal *1/2.74.1
+Subgoal *1/2.73
+Subgoal *1/2.73.2
+Subgoal *1/2.73.1
+Subgoal *1/2.72
+Subgoal *1/2.72.2
+Subgoal *1/2.72.1
+Subgoal *1/2.71
+Subgoal *1/2.71.6
+Subgoal *1/2.71.5
+Subgoal *1/2.71.4
+Subgoal *1/2.71.3
+Subgoal *1/2.71.2
+Subgoal *1/2.71.1
+Subgoal *1/2.70
+Subgoal *1/2.70.2
+Subgoal *1/2.70.1
+Subgoal *1/2.69
+Subgoal *1/2.69.6
+Subgoal *1/2.69.5
+Subgoal *1/2.69.4
+Subgoal *1/2.69.3
+Subgoal *1/2.69.2
+Subgoal *1/2.69.1
+Subgoal *1/2.68
+Subgoal *1/2.67
+Subgoal *1/2.66
+Subgoal *1/2.65
+Subgoal *1/2.64
+Subgoal *1/2.64'
+Subgoal *1/2.63
+Subgoal *1/2.62
+Subgoal *1/2.62'
+Subgoal *1/2.61
+Subgoal *1/2.61.2
+Subgoal *1/2.61.1
+Subgoal *1/2.60
+Subgoal *1/2.59
+Subgoal *1/2.59'
+Subgoal *1/2.58
+Subgoal *1/2.58.6
+Subgoal *1/2.58.5
+Subgoal *1/2.58.4
+Subgoal *1/2.58.3
+Subgoal *1/2.58.2
+Subgoal *1/2.58.1
+Subgoal *1/2.57
+Subgoal *1/2.57.2
+Subgoal *1/2.57.1
+Subgoal *1/2.56
+Subgoal *1/2.56.2
+Subgoal *1/2.56.1
+Subgoal *1/2.55
+Subgoal *1/2.55.6
+Subgoal *1/2.55.5
+Subgoal *1/2.55.4
+Subgoal *1/2.55.3
+Subgoal *1/2.55.2
+Subgoal *1/2.55.1
+Subgoal *1/2.54
+Subgoal *1/2.54.2
+Subgoal *1/2.54.1
+Subgoal *1/2.53
+Subgoal *1/2.53.6
+Subgoal *1/2.53.5
+Subgoal *1/2.53.4
+Subgoal *1/2.53.3
+Subgoal *1/2.53.2
+Subgoal *1/2.53.1
+Subgoal *1/2.52
+Subgoal *1/2.51
+Subgoal *1/2.50
+Subgoal *1/2.49
+Subgoal *1/2.48
+Subgoal *1/2.48'
+Subgoal *1/2.47
+Subgoal *1/2.46
+Subgoal *1/2.46'
+Subgoal *1/2.45
+Subgoal *1/2.45.2
+Subgoal *1/2.45.1
+Subgoal *1/2.44
+Subgoal *1/2.43
+Subgoal *1/2.43'
+Subgoal *1/2.42
+Subgoal *1/2.42.6
+Subgoal *1/2.42.5
+Subgoal *1/2.42.4
+Subgoal *1/2.42.3
+Subgoal *1/2.42.2
+Subgoal *1/2.42.1
+Subgoal *1/2.41
+Subgoal *1/2.41.2
+Subgoal *1/2.41.1
+Subgoal *1/2.40
+Subgoal *1/2.40.2
+Subgoal *1/2.40.1
+Subgoal *1/2.39
+Subgoal *1/2.39.6
+Subgoal *1/2.39.5
+Subgoal *1/2.39.4
+Subgoal *1/2.39.3
+Subgoal *1/2.39.2
+Subgoal *1/2.39.1
+Subgoal *1/2.38
+Subgoal *1/2.38.2
+Subgoal *1/2.38.1
+Subgoal *1/2.37
+Subgoal *1/2.37.6
+Subgoal *1/2.37.5
+Subgoal *1/2.37.4
+Subgoal *1/2.37.3
+Subgoal *1/2.37.2
+Subgoal *1/2.37.1
+Subgoal *1/2.36
+Subgoal *1/2.35
+Subgoal *1/2.34
+Subgoal *1/2.33
+Subgoal *1/2.32
+Subgoal *1/2.32'
+Subgoal *1/2.31
+Subgoal *1/2.30
+Subgoal *1/2.30'
+Subgoal *1/2.29
+Subgoal *1/2.29.2
+Subgoal *1/2.29.1
+Subgoal *1/2.28
+Subgoal *1/2.27
+Subgoal *1/2.27'
+Subgoal *1/2.26
+Subgoal *1/2.26.6
+Subgoal *1/2.26.5
+Subgoal *1/2.26.4
+Subgoal *1/2.26.3
+Subgoal *1/2.26.2
+Subgoal *1/2.26.1
+Subgoal *1/2.25
+Subgoal *1/2.25.2
+Subgoal *1/2.25.1
+Subgoal *1/2.24
+Subgoal *1/2.24.2
+Subgoal *1/2.24.1
+Subgoal *1/2.23
+Subgoal *1/2.23.6
+Subgoal *1/2.23.5
+Subgoal *1/2.23.4
+Subgoal *1/2.23.3
+Subgoal *1/2.23.2
+Subgoal *1/2.23.1
+Subgoal *1/2.22
+Subgoal *1/2.22.2
+Subgoal *1/2.22.1
+Subgoal *1/2.21
+Subgoal *1/2.21.6
+Subgoal *1/2.21.5
+Subgoal *1/2.21.4
+Subgoal *1/2.21.3
+Subgoal *1/2.21.2
+Subgoal *1/2.21.1
+Subgoal *1/2.20
+Subgoal *1/2.19
+Subgoal *1/2.18
+Subgoal *1/2.17
+Subgoal *1/2.16
+Subgoal *1/2.16'
+Subgoal *1/2.15
+Subgoal *1/2.14
+Subgoal *1/2.14'
+Subgoal *1/2.13
+Subgoal *1/2.13.2
+Subgoal *1/2.13.1
+Subgoal *1/2.12
+Subgoal *1/2.11
+Subgoal *1/2.11'
+Subgoal *1/2.10
+Subgoal *1/2.10.6
+Subgoal *1/2.10.5
+Subgoal *1/2.10.4
+Subgoal *1/2.10.3
+Subgoal *1/2.10.2
+Subgoal *1/2.10.1
+Subgoal *1/2.9
+Subgoal *1/2.9.2
+Subgoal *1/2.9.1
+Subgoal *1/2.8
+Subgoal *1/2.8.2
+Subgoal *1/2.8.1
+Subgoal *1/2.7
+Subgoal *1/2.7.6
+Subgoal *1/2.7.5
+Subgoal *1/2.7.4
+Subgoal *1/2.7.3
+Subgoal *1/2.7.2
+Subgoal *1/2.7.1
+Subgoal *1/2.6
+Subgoal *1/2.6.2
+Subgoal *1/2.6.1
+Subgoal *1/2.5
+Subgoal *1/2.5.6
+Subgoal *1/2.5.5
+Subgoal *1/2.5.4
+Subgoal *1/2.5.3
+Subgoal *1/2.5.2
+Subgoal *1/2.5.1
+Subgoal *1/2.4
+Subgoal *1/2.3
+Subgoal *1/2.2
+Subgoal *1/2.1
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM MI-SERVICE-PRIVATE ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION BINARY-APPEND)
+        (:DEFINITION DY-SEAL)
+        (:DEFINITION DY-SIGN)
+        (:DEFINITION DY-WRAP)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION MI-PRIVATE-FORM)
+        (:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:DEFINITION SP-CAP)
+        (:DEFINITION SP-DATA)
+        (:DEFINITION SP-H1)
+        (:DEFINITION SP-H2)
+        (:DEFINITION SP-HASH)
+        (:DEFINITION SP-INPUT)
+        (:DEFINITION SP-KEY)
+        (:DEFINITION SP-PUB)
+        (:DEFINITION SP-RSIG)
+        (:DEFINITION SP-SHAPE)
+        (:DEFINITION SP-SHAPES)
+        (:DEFINITION SP-SIG)
+        (:DEFINITION SP-SIG1)
+        (:DEFINITION SP-VIEW)
+        (:DEFINITION SP-VIEWS)
+        (:DEFINITION SUBSETP-EQUAL)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART MI-FRAME)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART SP-CAK)
+        (:EXECUTABLE-COUNTERPART SP-PUB)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION SP-VIEWS)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE DEFAULT-CAR)
+        (:REWRITE DY-SP-BOX)
+        (:REWRITE DY-SP-FIRST)
+        (:REWRITE DY-SP-RESPONSE)
+        (:REWRITE MI-ONLY-PUBLISHED)
+        (:REWRITE MI-RESERVED)
+        (:REWRITE SP-MEMBER-APPEND)
+        (:TYPE-PRESCRIPTION SP-VIEWS))
+Time:  0.14 seconds (prove: 0.14, print: 0.00, other: 0.00)
+Prover steps counted:  240901
+MI-SERVICE-PRIVATE
+Goal'
+Goal''
+Subgoal 10
+Subgoal 9
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM MI-JOIN-PRIVATE ...)
+Rules: ((:DEFINITION DS-CHECK)
+        (:DEFINITION DS-OP)
+        (:DEFINITION DY-OLD)
+        (:DEFINITION IFF)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION MI-JOIN)
+        (:DEFINITION MI-PRIVATE-FORM)
+        (:DEFINITION NOT)
+        (:DEFINITION SP-FRAME)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART MI-FRAME)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE DEFAULT-CAR)
+        (:REWRITE MI-ONLY-PUBLISHED)
+        (:REWRITE MI-RESERVED)
+        (:REWRITE SP-MEMBER-APPEND)
+        (:REWRITE SP-SUBSET-SELF)
+        (:TYPE-PRESCRIPTION DERIVABLE-P)
+        (:TYPE-PRESCRIPTION DS-DERIVES)
+        (:TYPE-PRESCRIPTION MI-FRAME)
+        (:TYPE-PRESCRIPTION SP-SHAPES))
+Hint-events: ((:USE MI-JOIN-EXACT)
+              (:USE MI-SERVICE-PRIVATE))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  7234
+MI-JOIN-PRIVATE
+Goal'
+Goal''
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM MI-JOIN-WRAPPING-KEY ...)
+Rules: ((:DEFINITION DS-OP)
+        (:DEFINITION DY-OLD)
+        (:DEFINITION IFF)
+        (:DEFINITION MI-CEK)
+        (:DEFINITION MI-PROTECTED-KEY)
+        (:DEFINITION MI-RKEY)
+        (:DEFINITION NOT)
+        (:DEFINITION RA-WRAP-KEY)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART DY-OLD)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION DERIVABLE-P)
+        (:TYPE-PRESCRIPTION DS-DERIVES)
+        (:TYPE-PRESCRIPTION DY-OLD)
+        (:TYPE-PRESCRIPTION MI-FRAME)
+        (:TYPE-PRESCRIPTION SP-SHAPES))
+Hint-events: ((:USE MI-EXTRA-HIDDEN)
+              (:USE MI-JOIN-EXACT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  6008
+MI-JOIN-WRAPPING-KEY
+Goal'
+Goal''
+Subgoal 4
+Subgoal 4'
+Subgoal 3
+Subgoal 3'
+Subgoal 2
+Subgoal 2'
+Subgoal 1
+Subgoal 1'
+
+Summary
+Form:  ( DEFTHM MI-RESPONSE-SECRECY ...)
+Rules: ((:DEFINITION MI-CEK)
+        (:DEFINITION MI-PRIVATE-FORM)
+        (:DEFINITION MI-RKEY)
+        (:DEFINITION NOT)
+        (:DEFINITION RA-INPUT)
+        (:DEFINITION RA-SSK)
+        (:DEFINITION RA-WRAP-KEY)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE MI-FI-SHAPES)
+        (:TYPE-PRESCRIPTION FI-VALID)
+        (:TYPE-PRESCRIPTION MI-FRAME)
+        (:TYPE-PRESCRIPTION RA-VALID))
+Hint-events: ((:USE MI-JOIN-PRIVATE)
+              (:USE MI-JOIN-WRAPPING-KEY)
+              (:USE MI-PUBLIC-FRAME))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  8391
+MI-RESPONSE-SECRECY
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "mi-secrecy" ...)
+Rules: NIL
+Time:  0.20 seconds (prove: 0.15, print: 0.00, other: 0.04)
+Prover steps counted:  262534
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.20 seconds realtime, 0.20 seconds runtime
+; (73,246,384 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 8988 Dec 13 02:53 mi-secrecy.cert

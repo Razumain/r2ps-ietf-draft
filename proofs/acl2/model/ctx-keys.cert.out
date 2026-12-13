@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w43-dev/final.tbM2Fz4w/stage/proofs/acl2/model
+/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/night2-dev/books
-ACL2=/home/peter/receipts/w43-dev/final.tbM2Fz4w/measure
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
+ACL2=/home/peter/receipts/mi-dev/final.iM7R3wqD/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -30,6 +30,7 @@ Temp lisp file:
 ; Prevent reset-prehistory while loading .port files
 (acl2::assign acl2::skip-reset-prehistory acl2::t)
 ; portculli for included books:
+(acl2::ld "../spike/channel.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
 #!ACL2 (set-ld-error-action (quote :continue) state)
 
 ; certify-book command flags: ? t
@@ -61,7 +62,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -70,7 +71,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -84,8 +85,23 @@ ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
 Contact the ACL2 developers if you would like to help add such support.
 NIL
 ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
 ACL2 !> :CONTINUE
 ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "../spike/channel" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/spike/channel.lisp"
+
 Summary
 Form:  ( DEFUN CX-ROLE-SUITE ...)
 Rules: NIL
@@ -201,7 +217,7 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 
 Summary
 Form:  ( DEFUN CX-CEK ...)
-Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Rules: ((:TYPE-PRESCRIPTION MI-CEK))
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 (:DEFUND CX-CEK)
 
@@ -241,13 +257,14 @@ Goal''
 Summary
 Form:  ( DEFTHM CX-CEK-SCOPED ...)
 Rules: ((:DEFINITION CX-CEK)
+        (:DEFINITION MI-CEK)
         (:DEFINITION NOT)
         (:EXECUTABLE-COUNTERPART CONS)
         (:EXECUTABLE-COUNTERPART CX-ROLE-SUITE)
         (:REWRITE CONS-EQUAL))
 Hint-events: ((:USE CX-FACTOR-SCOPED))
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-Prover steps counted:  156
+Prover steps counted:  216
 CX-CEK-SCOPED
 Goal'
 Goal''
@@ -270,9 +287,9 @@ Summary
 Form:  (CERTIFY-BOOK "ctx-keys" ...)
 Rules: NIL
 Time:  0.02 seconds (prove: 0.01, print: 0.00, other: 0.02)
-Prover steps counted:  9012
+Prover steps counted:  9072
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.02 seconds realtime, 0.02 seconds runtime
-; (16,064,928 bytes allocated).
+; 0.03 seconds realtime, 0.02 seconds runtime
+; (16,687,152 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 4397 Dec 13 02:03 ctx-keys.cert
+-rw-rw-r-- 1 peter peter 4565 Dec 13 02:52 ctx-keys.cert

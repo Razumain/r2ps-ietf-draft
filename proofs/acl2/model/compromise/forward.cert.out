@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/g6-codex/final/stage/proofs/acl2/model/compromise
+/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/compromise
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/night2-dev/books
-ACL2=/home/peter/receipts/g6-codex/measure
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
+ACL2=/home/peter/receipts/mi-dev/final.iM7R3wqD/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -62,7 +62,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -71,7 +71,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -87,7 +87,7 @@ NIL
 ACL2 !> T
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -100,7 +100,7 @@ Summary
 Form:  ( INCLUDE-BOOK "schedule" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
-"/home/peter/receipts/g6-codex/final/stage/proofs/acl2/model/compromise/schedule.lisp"
+"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/compromise/schedule.lisp"
 
 Summary
 Form:  ( DEFUN CP-EXTENDED ...)
@@ -114,7 +114,52 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 5943)
+(:NUMBER-OF-ENABLED-RUNES 5951)
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2.8
+Subgoal *1/2.7
+Subgoal *1/2.6
+Subgoal *1/2.5
+Subgoal *1/2.4
+Subgoal *1/2.3
+Subgoal *1/2.2
+Subgoal *1/2.1
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM CP-NO-WRAPPING-KEY-IN-TAIL ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION CP-AKE)
+        (:DEFINITION CP-LATE)
+        (:DEFINITION CP-LATE-VIEW)
+        (:DEFINITION CP-REMAINING)
+        (:DEFINITION CP-SNAPSHOT)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION MI-CEK)
+        (:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:DEFINITION SP-CEK)
+        (:DEFINITION SP-KEY)
+        (:DEFINITION SP-PUB)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION CP-LATE)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE SP-MEMBER-APPEND))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  5351
+CP-NO-WRAPPING-KEY-IN-TAIL
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 5951)
 Goal'
 Goal''
 Subgoal 2
@@ -128,10 +173,13 @@ Rules: ((:CONGRUENCE IFF-IMPLIES-EQUAL-NOT)
         (:DEFINITION NOT)
         (:DEFINITION SP-FRAME)
         (:DEFINITION SP-KEYS-OK)
+        (:EXECUTABLE-COUNTERPART NOT)
         (:FAKE-RUNE-FOR-TYPE-SET NIL)
         (:REWRITE CP-NO-PRIVATE-IN-LATE)
         (:REWRITE CP-NO-SESSION-IN-LATE)
+        (:REWRITE CP-NO-WRAPPING-KEY-IN-TAIL)
         (:REWRITE SP-CAK-SOURCE)
+        (:REWRITE SP-CEK-ABSENT)
         (:REWRITE SP-KEY-SOURCE)
         (:REWRITE SP-MEMBER-APPEND)
         (:REWRITE SP-PRIVATE-SOURCE)
@@ -144,7 +192,7 @@ Rules: ((:CONGRUENCE IFF-IMPLIES-EQUAL-NOT)
 Hint-events: ((:USE SP-READY-ONE)
               (:USE SP-SHARED-VIEW))
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-Prover steps counted:  1278
+Prover steps counted:  1385
 CP-ANALYSIS-ONE
 Subgoal *1/2
 Subgoal *1/2'
@@ -366,7 +414,7 @@ Rules: ((:DEFINITION ATOM)
         (:REWRITE CDR-CONS)
         (:REWRITE SP-MEMBER-APPEND))
 Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
-Prover steps counted:  29460
+Prover steps counted:  29226
 CP-NO-MESSAGE-IN-HISTORY
 Subgoal *1/2
 Subgoal *1/2'
@@ -403,7 +451,7 @@ Rules: ((:DEFINITION ATOM)
         (:REWRITE CAR-CONS)
         (:REWRITE CDR-CONS)
         (:REWRITE SP-MEMBER-APPEND))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  6146
 CP-NO-MESSAGE-IN-TAIL
 Goal'
@@ -512,10 +560,10 @@ CP-G3F-V1-PRIVATE-DATA
 Summary
 Form:  (CERTIFY-BOOK "forward" ...)
 Rules: NIL
-Time:  0.06 seconds (prove: 0.04, print: 0.00, other: 0.02)
-Prover steps counted:  61202
+Time:  0.07 seconds (prove: 0.05, print: 0.00, other: 0.02)
+Prover steps counted:  66426
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.06 seconds realtime, 0.07 seconds runtime
-; (32,476,928 bytes allocated).
+; 0.07 seconds realtime, 0.07 seconds runtime
+; (34,554,080 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 5201 Dec 13 02:37 forward.cert
+-rw-rw-r-- 1 peter peter 5609 Dec 13 02:53 forward.cert

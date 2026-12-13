@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/g4-codex/final/stage/proofs/acl2/model/response
+/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/response
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/night2-dev/books
-ACL2=/home/peter/receipts/g4-codex/measure
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
+ACL2=/home/peter/receipts/mi-dev/final.iM7R3wqD/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -30,6 +30,7 @@ Temp lisp file:
 ; Prevent reset-prehistory while loading .port files
 (acl2::assign acl2::skip-reset-prehistory acl2::t)
 ; portculli for included books:
+(acl2::ld "../../spike/channel.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
 #!ACL2 (set-ld-error-action (quote :continue) state)
 
 ; certify-book command flags: ? t
@@ -61,7 +62,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -70,7 +71,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -84,8 +85,23 @@ ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
 Contact the ACL2 developers if you would like to help add such support.
 NIL
 ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
 ACL2 !> :CONTINUE
 ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "../../spike/channel" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/spike/channel.lisp"
+
 Summary
 Form:  ( DEFUN RA-FIELD ...)
 Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
@@ -158,7 +174,8 @@ RA-JWS
 Summary
 Form:  ( DEFUN RA-WRAP-KEY ...)
 Rules: ((:EXECUTABLE-COUNTERPART NATP)
-        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION MI-CEK))
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 RA-WRAP-KEY
 
@@ -282,6 +299,7 @@ Subgoal 1
 Summary
 Form:  ( DEFTHM RA-OPEN-ROUNDTRIP ...)
 Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION MI-CEK)
         (:DEFINITION NATP)
         (:DEFINITION NOT)
         (:DEFINITION NTH)
@@ -316,7 +334,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
 Hint-events: ((:USE RA-PEER-REBUILD)
               (:USE RA-REBUILD))
 Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
-Prover steps counted:  16418
+Prover steps counted:  16424
 RA-OPEN-ROUNDTRIP
 Goal'
 Subgoal 3
@@ -567,9 +585,9 @@ Summary
 Form:  (CERTIFY-BOOK "envelope" ...)
 Rules: NIL
 Time:  0.42 seconds (prove: 0.40, print: 0.00, other: 0.02)
-Prover steps counted:  238070
+Prover steps counted:  238076
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.42 seconds realtime, 0.42 seconds runtime
-; (110,668,384 bytes allocated).
+; 0.43 seconds realtime, 0.43 seconds runtime
+; (110,840,896 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 7501 Dec 13 02:25 envelope.cert
+-rw-rw-r-- 1 peter peter 7648 Dec 13 02:52 envelope.cert

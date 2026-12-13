@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w41-codex/final/stage/proofs/acl2/model/fido
+/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/fido
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/night2-dev/books
-ACL2=/home/peter/receipts/w41-codex/measure
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
+ACL2=/home/peter/receipts/mi-dev/final.iM7R3wqD/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -62,7 +62,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -71,7 +71,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -87,7 +87,7 @@ NIL
 ACL2 !> T
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -100,13 +100,13 @@ Summary
 Form:  ( INCLUDE-BOOK "transition" ...)
 Rules: NIL
 Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
-"/home/peter/receipts/w41-codex/final/stage/proofs/acl2/model/fido/transition.lisp"
+"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/fido/transition.lisp"
 
 Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 5999)
+(:NUMBER-OF-ENABLED-RUNES 6007)
 
 Summary
 Form:  ( DEFUN FI-CHECKED ...)
@@ -204,10 +204,10 @@ FI-AGREEMENT-BOUND
 Summary
 Form:  (CERTIFY-BOOK "evidence" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.01, print: 0.00, other: 0.03)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
 Prover steps counted:  3207
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.03 seconds realtime, 0.03 seconds runtime
-; (22,243,600 bytes allocated).
+; (22,530,576 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 6068 Dec 13 02:13 evidence.cert
+-rw-rw-r-- 1 peter peter 6320 Dec 13 02:53 evidence.cert
