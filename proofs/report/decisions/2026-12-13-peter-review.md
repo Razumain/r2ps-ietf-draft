@@ -158,3 +158,14 @@ Peter answered "B, C".
 | G5 disclosure timing | **C**, Claude's option (iii) in its conservative form. G5p ends at factor disclosure, disclosure of the OPRF seed or key, any uncharged evaluation under the installed key, or server control. For now G5p also ends at records-only disclosure. Continuing after records-only disclosure is deferred until the separate contract C5r and its proof exist. Disclosure of the server AKE key, or loss of the DE-PWD key alone, does not end G5p. G5o attempt accounting is separate and holds while server integrity holds. |
 
 Approval of the exact text remains separate.
+
+## W1.9 timing clarifications G8 and G9 (relayed by `codex-p-verify-work`, 13 December 2026)
+
+Peter answered "AA" on the timing rows of candidate `92f9f79` (GOALS L145–146).
+
+| Goal | Timing |
+|---|---|
+| G8 | **A.** An honest receiver and an authenticated local namespace through each relevant decision or state transition, including transitions without message acceptance. |
+| G9 | **A.** An honest receiver and an authenticated role map through each successful validation stage, even when a later stage rejects the message. The full applicable checks still apply at acceptance when it occurs. |
+
+This approves these two clarifications only. Approval of the exact text and hashes, the freeze and any merges remain separate.
