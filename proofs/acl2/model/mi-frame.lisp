@@ -1,0 +1,102 @@
+; Passive publication interface. Public metadata and validated points
+; are synthesizable. Only assertion signatures and sealed objects need
+; explicit observations. No private local evidence or raw trace is given.
+(in-package "ACL2")
+(include-book "mi-contracts")
+
+(defun mi-protected-key (k)
+  (or (member-eq (car k) '(:opaque :ecdh-es))
+      (and (eq (car k) :kdf) (eq (car (cadr k)) :opaque))))
+(defun mi-entry (x)
+  (and (dy-old x)
+       (case (car x)
+         (:aead (mi-protected-key (cadr x)))
+         (:sig (and (eq (car (cadr x)) :opaque) (ds-check (caddr x) nil)))
+         (otherwise nil))))
+(defun mi-frame (xs)
+  (if (atom xs) t (and (mi-entry (car xs)) (mi-frame (cdr xs)))))
+(defthm mi-member
+  (implies (and (mi-frame xs) (member-equal x xs))
+           (mi-entry x))
+  :hints (("Goal" :in-theory (disable mi-entry))))
+(defthm mi-only-published
+  (implies (and (mi-frame xs) (not (member-eq (car x) '(:sig :aead))))
+           (not (member-equal x xs)))
+  :hints (("Goal" :use mi-member :in-theory (disable mi-member mi-frame))))
+(defthm mi-empty-public
+  (implies (ds-check x nil) (ds-check x f))
+  :hints (("Goal" :induct (ds-check x nil)
+           :expand ((ds-check x nil) (ds-check x f))))
+  :rule-classes nil)
+(defthm mi-hidden
+  (implies (and (mi-frame f) (not (eq (car x) :public)) (not (ds-op x)))
+           (not (ds-check x f)))
+  :hints (("Goal" :expand (ds-check x f)
+           :in-theory (enable ds-op))))
+(defthm mi-protected-hidden
+  (implies (and (mi-frame f) (mi-protected-key k)) (not (ds-check k f)))
+  :hints (("Goal" :expand ((ds-check k f) (ds-check (cadr k) f))
+           :in-theory (enable ds-op))))
+(defthm mi-entry-ready
+  (implies (and (mi-frame f) (mi-entry x)) (ds-ready x f))
+  :hints (("Goal" :use ((:instance mi-empty-public (x (caddr x)))
+                         (:instance mi-protected-hidden (k (cadr x))))
+           :in-theory (e/d (ds-ready ds-key ds-op)
+                           (mi-protected-hidden mi-protected-key ds-check dy-old)))))
+(defthm mi-frame-ready
+  (implies (and (mi-frame f) (mi-frame xs))
+           (and (dy-old-frame xs) (ds-all-ready xs f)))
+  :hints (("Goal" :induct (mi-frame xs)
+           :in-theory (e/d (ds-all-ready) (ds-ready dy-old ds-check)))))
+(defthm mi-exact
+  (implies (and (mi-frame f) (dy-old x))
+           (and (equal (derivable-p x f) (ds-check x f))
+                (iff (derivable-p x f) (ds-derives x f))
+                (iff (derivable-p x f) (dy-derives x f))))
+  :hints (("Goal" :use (dy-legacy-exact (:instance ds-iff (frame f))
+                         (:instance dy-iff (frame f))
+                         (:instance mi-frame-ready (xs f)))
+           :in-theory (disable derivable-p ds-check ds-derives dy-derives)))
+  :rule-classes nil)
+(defthm mi-hidden-atom
+  (implies (and (mi-frame f) (not (eq (car x) :public))
+                (not (eq (car x) :dh)) (not (ds-op x)))
+           (not (derivable-p x f)))
+  :hints (("Goal" :use (mi-exact mi-hidden)
+           :in-theory (disable derivable-p ds-check mi-hidden))))
+(defthm mi-native-secrecy
+  (implies (mi-frame f)
+           (and (not (derivable-p (mi-rkey a) f))
+                (not (derivable-p (ra-ssk peer) f))
+                (not (derivable-p (ra-input fix a) f))
+                (not (derivable-p (dy-opaque kind obj) f))))
+  :hints (("Goal" :use ((:instance mi-exact (x (mi-rkey a)))
+                         (:instance mi-protected-hidden (k (mi-rkey a)))
+                         (:instance mi-hidden-atom (x (ra-ssk peer)))
+                         (:instance mi-hidden-atom (x (ra-input fix a)))
+                         (:instance mi-hidden-atom (x (dy-opaque kind obj))))
+           :in-theory (e/d (ds-op ra-input) (derivable-p ds-check ds-derives dy-derives mi-protected-hidden mi-hidden-atom ra-field ra-digest))))
+  :rule-classes nil)
+(defthm mi-no-cek
+  (implies (mi-frame f)
+           (not (derivable-p (dy-fi-cek ka suite (dy-public-label nonce) (dy-public-label info)) f)))
+  :hints (("Goal" :use ((:instance mi-exact (x (dy-fi-cek ka suite (dy-public-label nonce) (dy-public-label info))))
+                         (:instance mi-hidden (x (dy-opaque :agreement-result ka))))
+           :in-theory (e/d (ds-op) (derivable-p mi-hidden))))
+  :rule-classes nil)
+
+(defthm mi-sig-unavailable
+  (implies (and (mi-frame f) (eq (car k) :ssk) (dy-old x))
+           (not (derivable-p (list :sig k x) f)))
+  :hints (("Goal" :use ((:instance mi-member (xs f) (x (list :sig k x)))
+                         (:instance mi-exact (x (list :sig k x)))
+                         (:instance mi-hidden (x k)))
+           :expand (ds-check (list :sig k x) f)
+           :in-theory (e/d (ds-op) (derivable-p mi-member mi-hidden))))
+  :rule-classes nil)
+(defthm mi-no-jws
+  (implies (mi-frame f) (not (derivable-p (ra-jws fix a) f)))
+  :hints (("Goal" :use ((:instance mi-sig-unavailable
+                                    (k (ra-ssk (ra-field 0 a))) (x (ra-input fix a))))
+           :in-theory (e/d (ds-op ra-input) (derivable-p ra-field ra-digest))))
+  :rule-classes nil)

@@ -19,7 +19,7 @@
           (list :client-ephemeral server "ce" :ce)
           (list :server-ephemeral server "se" :se)
           (list :opaque server "opaque" :generation)
-          (list :direct :a256gcm "sid" :session-key))))
+          (list :direct :a256gcm "sid" :derived-cek))))
 (defconst *g9-mixed* (g9-sample-map :s384 :s256 :s384))
 (defconst *g9-device* (g9-sample-map :s384 :s256 :s256))
 (defconst *g9-primary* (g9-sample-map :s384 :s384 :s384))
@@ -64,7 +64,7 @@
   :rule-classes nil)
 ; Independently written rows, including a positive check of fixed roles.
 (defconst *g9-actual*
-  '(((:open :direct) :rx3 :v1 "ctx" "client" :a256gcm :session-key "sid"
+  '(((:open :direct) :rx3 :v1 "ctx" "client" :a256gcm :derived-cek "sid"
      :oct nil (:dir :a256gcm 32 :protected-aad))
     ((:verify :csk) :rx3 :v1 "ctx" "client" :s256 :client-sign "csk"
      :ec "P-256" (:jws "ES256" :jwe-hash-sha256))))

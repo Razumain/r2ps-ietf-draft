@@ -3,11 +3,13 @@
 ; One ctx and server. SID is the fresh name of a session, not its key.
 (in-package "ACL2")
 (include-book "deduction")
+(include-book "channel")
 
 (defun sp-honest (c) (or (eq c :c1) (eq c :c2)))
 (defun sp-client (c) (or (sp-honest c) (eq c :m)))
 (defun sp-pub (x) (list :public x))
 (defun sp-key (sid) (list :key sid))
+(defun sp-cek (sid) (mi-cek (sp-key sid)))
 (defun sp-cap (c) (list :signing-ability c))
 (defun sp-data (sid d)
   (if (and (consp d) (eq (car d) :public)) d (list :data sid d)))
@@ -34,7 +36,7 @@
 (defun sp-sig (c sid d n)
   (list :sig (sp-cap c) (sp-input c sid d n)))
 (defun sp-box (c sid d n iv)
-  (list :aead (sp-key sid) (sp-sig c sid d n) iv (sp-h2 sid)))
+  (list :aead (sp-cek sid) (sp-sig c sid d n) iv (sp-h2 sid)))
 
 ; Establishment is an ideal authenticated contract. Exposures are
 ; abstract facts. A matched outcome is attached only to a paid release.
@@ -132,11 +134,15 @@
   (implies (not (member-equal '(:server-control :ctx) tr))
            (not (member-equal '(:private (:public :kid-s)) f))))
 
+(defthm sp-cek-absent
+  (not (member-equal (sp-cek sid) (sp-views xs tr)))
+  :hints (("Goal" :in-theory (disable sp-lost))))
 (defthm sp-ready-one
   (implies (and (sp-keys-ok f tr)
                 (implies (not (eq (cadr e) :m))
                          (not (member-equal (list :private (sp-cak (cadr e))) f)))
                 (subsetp-equal (sp-view e tr) f)
+                (not (member-equal (sp-cek (caddr e)) f))
                 (implies (not (sp-lost (caddr e) tr))
                          (not (member-equal (sp-key (caddr e)) f))))
            (ds-all-ready (sp-view e tr) f))
@@ -163,7 +169,7 @@
   (implies (and (sp-shapes tr) (subsetp-equal xs tr))
            (ds-all-ready (sp-views xs tr) (sp-frame tr)))
   :hints (("Goal" :induct (sp-views xs tr)
-           :in-theory (disable sp-view sp-lost sp-key sp-data sp-shapes sp-cak))
+           :in-theory (disable sp-cek sp-view sp-lost sp-key sp-data sp-shapes sp-cak))
           ("Subgoal *1/2" :use ((:instance sp-ready-one
                                    (e (car xs)) (f (sp-frame tr)))))))
 (defthm sp-frame-ready

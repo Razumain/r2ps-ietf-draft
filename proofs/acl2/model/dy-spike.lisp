@@ -5,7 +5,7 @@
 (include-book "dy-rules")
 (defthm dy-sp-box
   (equal (sp-box c sid d n iv)
-         (dy-seal (sp-key sid) iv (sp-h2 sid)
+         (dy-seal (sp-cek sid) iv (sp-h2 sid)
                   (dy-sign (sp-cap c) (sp-input c sid d n)))))
 (defthm dy-sp-first
   (equal (sp-first c epk n)

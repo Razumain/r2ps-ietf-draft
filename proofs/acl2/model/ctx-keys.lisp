@@ -2,6 +2,7 @@
 ; A reference names actual verification or opening material. A local
 ; kid is only a selector and can repeat freely in another configuration.
 (in-package "ACL2")
+(include-book "../spike/channel")
 (defun cx-role-suite (role)
   (case role
     ((:csk :ssk) :es256)
@@ -42,7 +43,7 @@
   (list :completed (cx-ref c (if (eq f :opaque) :opaque :credential) x)
         (cx-signing t c x) (cx-signing nil c x) f run))
 (defund cx-cek (c x f run)
-  (list :session-cek (cx-factor c x f run) (cx-role-suite :session)))
+  (mi-cek (list :context-session (cx-factor c x f run) (cx-role-suite :session))))
 (defund cx-record (c x sid f run)
   (list :live x sid f run (cx-cek c x f run)))
 (defthm cx-factor-scoped

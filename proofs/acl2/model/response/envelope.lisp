@@ -10,6 +10,7 @@
 ;; those premises at the trace layer.
 
 (in-package "ACL2")
+(include-book "../../spike/channel")
 
 ;; Total field lookup even on untrusted terms.
 (defun ra-field (n xs)
@@ -85,8 +86,8 @@
   (declare (xargs :guard t))
   (if (equal mode :1fa)
       (list :ecdh-es (ra-cak peer) (ra-field 3 header))
-    (list :dir (list :session-cek (ra-field 1 peer) (ra-field 2 peer)
-                     (ra-field 3 peer)) sid)))
+    (mi-cek (list :opaque (ra-field 1 peer) (ra-field 2 peer)
+                  (ra-field 3 peer) sid))))
 
 (defun ra-seal (peer mode sid jws iv header)
   (declare (xargs :guard t))

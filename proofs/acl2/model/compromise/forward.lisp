@@ -10,6 +10,12 @@
                     sp-shapes sp-trace-p sp-chain sp-owner sp-before
                     cp-tail-ok cp-order cp-late cp-binding ds-derives))
 
+(defthm cp-no-wrapping-key-in-tail
+  (not (member-equal (sp-cek sid) (cp-late b fs post)))
+  :hints (("Goal" :induct (cp-late b fs post)
+           :in-theory (e/d (cp-late sp-key)
+                           (cp-both-erased cp-disclosure)))))
+(in-theory (disable sp-cek))
 (defthm cp-analysis-one
   (implies (and fs (cp-tail-ok b post) (sp-shapes tr) (member-equal e tr))
            (ds-all-ready (sp-view e tr) (cp-extended tr b fs post)))

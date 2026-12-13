@@ -18,13 +18,21 @@
   :hints (("Goal" :induct (cp-frame s prior tr)
            :in-theory (enable cp-channel-at cp-effective-at))))
 
+(defthm cp-initial-no-v1-cek
+  (not (member-equal (sp-cek sid) (cp-initial s prior)))
+  :hints (("Goal" :in-theory (enable cp-effective cp-effective-at cp-raw))))
+(defthm cp-no-v1-cek
+  (not (member-equal (sp-cek sid) (cp-frame s prior tr)))
+  :hints (("Goal" :induct (cp-frame s prior tr)
+           :in-theory (enable cp-channel-at cp-effective-at cp-raw))
+          ("Subgoal *1/1" :use cp-initial-no-v1-cek)))
 (defthm cp-no-device-in-v1
   (implies (member-eq (car x) '(:device-shared :kdf))
            (not (member-equal x (sp-views events xs))))
   :hints (("Goal" :induct (sp-views events xs)
            :in-theory (e/d (sp-view sp-views sp-data sp-key) (sp-lost)))))
 
-(in-theory (disable sp-view sp-views sp-lost sp-shapes sp-cak
+(in-theory (disable sp-cek sp-view sp-views sp-lost sp-shapes sp-cak
                     cp-frame cp-effective-at cp-channel-at cp-raw ds-derives))
 
 (defthm cp-combined-one

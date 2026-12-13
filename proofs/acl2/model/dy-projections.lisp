@@ -29,7 +29,7 @@
     (dy-public-label (cadr (g7-offer p)))))
 (defun dy-g7-final (q e now s iv header)
   (and (g7-output q e now s)
-       (dy-seal (dy-opaque :task-key (g7-authority e)) iv header
+       (dy-seal (mi-cek (dy-opaque :task-root (g7-authority e))) iv header
                 (dy-opaque :final-response (g7-output q e now s)))))
 (defthm dy-no-extra-final
   (implies (not (g7-authorized q e now s))
@@ -47,12 +47,12 @@
 (defun dy-cx-box (box iv)
   (let ((ad (car box)) (ch (cadr box)) (body (dy-cx-inner (caddr box))))
     (if (eq (car ch) :dir)
-        (dy-seal (dy-opaque :session-key (cadr ch)) iv ad body)
+        (dy-seal (cadr ch) iv ad body)
       (dy-wrap (dy-public-label (cadr ch)) ad body))))
 (defthm dy-cx-direct
   (let ((box (cx-envelope :2fa kind c x sid f run epk n data)))
     (equal (dy-cx-box box iv)
-           (dy-seal (dy-opaque :session-key (cx-cek c x f run)) iv
+           (dy-seal (cx-cek c x f run) iv
                     (car box) (dy-cx-inner (caddr box)))))
   :hints (("Goal" :in-theory (e/d (cx-envelope cx-channel) (dy-cx-inner)))))
 (defthm dy-cx-first
