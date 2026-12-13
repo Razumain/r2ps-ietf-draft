@@ -414,6 +414,36 @@ A deployment profile, including a remote wallet or a high-assurance profile, ins
 
 The FIDO2 G5 claim names A8 for the local guessing bound. PI-F1 governs the server's challenge handling and supplies no local retry limit.
 
+### Trust contracts (A3)
+
+**W1.2i · Draft for Peter’s review.** Each contract has a provider, an authenticated input, a check at its point of use and a limit on the conclusion. The provider may be internal to the operator. Its assurance is external to the protocol.
+
+| Contract and owner | External guarantee | Receiver obligation and scope |
+| --- | --- | --- |
+| A3a · Configuration provider | Authenticate the context, peer, registration, public key and key role bindings, suite map and service-to-mode map. Supply the applicable mechanism profile, including relying party and allowed origins for FIDO2. | Use the applicable trusted version at the decision point. Resolve local identifiers within that context. If no unambiguous binding exists, the corresponding check cannot pass. G1–G4 and G7–G9 require the relevant bindings. G5–G6 rely on the selected credential and device profile. |
+| A3b · Out-of-band authority and delivery provider | Declare issuance authority, delivery endpoint and protection, grant strength, validity period, trusted time source, intended operation and actual bindings. | At first enrolment or recovery check the applicable grant against the target, expiry and expected state. Consume it once with the G7 commit. A3 supplies the authenticity of the grant. A7a supplies atomicity of local consumption. |
+| A3c · Administrator identity and audit providers | Authenticate the designated credential administrator and reliably record the authorized unlock and its target. | The WSCA verifies the authority for that slot and generation at application. PI-O1 limits its effect. G5 still counts the reopening. G7 still requires its own change authority. Automatic expiry uses A5. |
+| A3d · External compliance verifier, where required | Supply a trusted result scoped to the configured subject, binding, purpose and validity conditions. | Use only the result applicable to this operation. PI-1 preserves all other protocol checks. G1, G2 or G7 invokes this premise only if the claim includes the compliance condition. No guarantee about verifier internals is inferred. |
+
+**I1 · Recommendation.** Preserve full G7 for grants bound to the principal, security context and registration, with expiry and single use. A registered-address delivery alone supports only a separately labelled claim about control of the grant. If the external provider offers fewer bindings, list them and state a weaker grant-redemption result, or omit that enrolment branch. Never infer the recipient’s identity solely from delivery. Grant format and carrier remain deployment choices.
+
+The authenticated map is the reference for G2. Its provision precedes dispatch and is independent of request fields and of an additional PI-1 refusal. Keyed lookups and policy checks are protocol obligations. A3 does not assume their success.
+
+Draft *Bootstrapping the protocol*, L176–184, *Protection modes and sessions*, L186–195, *2fa_registration*, L414–434 and L641–651, *Compliance tokens and RATS*, L712–721. PLAN §§2, 5.4 and 15. Assumptions A3a–d refine the inventory below.
+
+### Out of scope
+
+**W1.2j · Draft for Peter’s review.** These limits apply to all goal statements unless a future, explicitly separate claim enlarges the model.
+
+- Availability, delivery, prompt completion, denial of service and recovery after logical server restart are outside scope. Safety still applies to every accepted prefix, including one ending in a timeout or interrupted exchange.
+- Metadata privacy and implementation side channels are outside scope. List public fields, lengths, error classes and observable protocol steps for G3. PI-8 still limits what policy effects may disclose. Protocol deadlines remain relevant under A5.
+- Use classical adversaries. A quantum claim requires a separate suite and analysis. Physical compromise of a secure element is represented only by named key extraction. No assurance rating, physical resistance estimate or implementation evaluation follows.
+- Compliance verification is external under A3d. No claim authenticates a person from local verification alone or establishes consent to particular service data. The assurance mapping belongs to W1.6.
+- Model the specific capabilities available to co-resident software under §Corruption. Deployment advice and the limits of any cumulative estimate appear in [WSCA-POLICY.md](WSCA-POLICY.md). No lifetime malware bound is asserted.
+- A2 addresses request acceptance. An external business effect needs a separate commit contract. An erased endpoint secret and an application’s retained copy of service data have different lifetimes.
+
+Basis: WORKPLAN W1.2 decisions 1–6, PLAN §§4.3, 5.2, 5.4 and 15, and W1.1 reuse report §§3, 5–6.
+
 ### Assumptions
 
 **A1, online guessing policy (interface).** For each enabled OPAQUE slot the WSCA policy meets PI-2 to PI-4. The WSCA operator owns A1. OPAQUE G5 needs the resulting bound on useful evaluations. See the [recommended instance](WSCA-POLICY.md#attempt-accounting) for one implementation.
@@ -433,3 +463,41 @@ The FIDO2 G5 claim names A8 for the local guessing bound. PI-F1 governs the serv
 - Bootstrapping of context keys and configuration, including the per-role suite map.
 
 **A8, FIDO2 local verification (proposed external assumption).** The authenticator enforces the local UV retry limits stated in the FIDO2 G5 claim. The authenticator provider owns this guarantee. It bounds local attempts that the WSCA cannot observe or count. The claim must state the covered verification method and any reset conditions.
+
+#### Operational register
+
+**W1.2k · Draft for Peter’s review.** This index identifies the responsible party and the part of a claim that depends on each premise. Definitions in the cited sections control. Use a premise only for the affected branch. A failed premise removes the corresponding inference, while independent receiver checks remain obligations.
+
+| ID | Owner | Required property and use |
+| --- | --- | --- |
+| A1 | WSCA operator | PI-2–PI-4 bound OPAQUE releases in G5. The same charge history is needed wherever G6 relies on a pre-disclosure budget. |
+| A2 | WSCA operator | Freshness and durable duplicate rejection give G1 at-most-once acceptance. The independent effect contract is required only for a stronger external-effect claim. |
+| A3a–d | Providers named in §Trust contracts | Preserve the particular configuration, grant, unlock or compliance premise called out there. State the actual bindings in each dependent claim. |
+| A4 | Peter, as user-behaviour assumption owner | Honest factor entry keeps disclosure separate from guessing in G5 and G6. It supplies no service consent. |
+| A5 | WSCA operator | Consistent server time supports replay windows and deadlines in G1, G5 and G7. G2 and G8 use it where a live session is required. G3 uses it only for deadline-dependent state, never as evidence of local erasure. |
+| A6a / A6b | Client implementation / WSCA operator respectively | Effective local erasure at the separately observed endpoints in G3, and in G5 or G6 where residual secrets matter. See §Erasure for each material class. |
+| A7a | WSCA operator | Persistent, linearizable state supports G1, G5, G7 and G8. Other goals use it for the particular atomic policy effects they depend on. |
+| A7b | Client implementation | Integrity and single consumption of pending state support G4. When a G3 response branch invokes pending-state validation, require that integrity there too. |
+| A9 · proposed | Device, authenticator and HSM providers | Enforce the selected export and operation permissions, trusted origin of local flags and applicable key-use separation in G1, G3–G7. Model each loss at its event. This guarantee gives no local retry bound. |
+| A10 · proposed | Implementers of the linked components | A transfer from abstract traces to byte handlers or computational games requires the named observation, acceptance, state and disclosure correspondences in PLAN §4.3. Apply per transferred G1–G9 result only. Trace replay alone does not establish a correspondence theorem. |
+
+**A8 stays separate and proposed. K1.** Recommend a parameterized local FIDO2 G5 only for a stated verification method and authenticator retry, reset and recovery contract. Alternative: retain server-side challenge and assertion checks without a numeric local G5. Neither PI-F1 nor OPAQUE counters supply A8.
+
+**H1 · Proposed A7a interpretation for W1.2h.** Require continuity of one logical history. A replica switch, migration or restore is admissible only when it preserves that history, committed invalidations and applicable deadlines. A logical server restart ends the modelled execution. Alternative: omit restore entirely until a separate recovery model is specified. Neither option allows rollback in an admitted trace.
+
+**Policy applicability.** The WSCA operator owns conformance. PI-1, PI-5, PI-6 and PI-7 form the core. PI-2–PI-4 apply per enabled OPAQUE slot and PI-F1 per enabled FIDO2 slot. PI-O1, PI-O2 and PI-O3 apply when their respective features are offered. PI-8 is required for G3 only. The table in §Policy interface gives direct goal dependencies. Stronger PI-X assumptions require a separately named claim. A1 refers to the OPAQUE module and adds no second budget.
+
+#### Cryptographic premises
+
+**Proposed, separate from operational trust.** The external primitive or profile provider supplies the stated guarantee, and the proof author must justify the exact instantiation, resource bounds and composition. Symbolic constructors have only the deduction rules in the chosen model. Computational premises below are obligations for the corresponding reductions. No numerical advantage or implementation security is assumed from a symbolic result.
+
+| ID | Owner and proposed premise | Why needed |
+| --- | --- | --- |
+| C1 | External entropy source and endpoint implementers. Fresh draws at the required sizes with independence across roles unless explicitly shared. | G1, G3–G5, G7. Account for collisions, including IVs per key across both directions. |
+| C2 | External signature and hash providers. Unforgeability for new signing inputs and the binding properties of the configured digests and key identifiers. | G1, G4, G7, G8. Signature byte uniqueness is unnecessary for signed-input provenance. |
+| C3 | External authenticated encryption provider. Confidentiality and integrity with associated data under the actual nonce and key-use limits. | G1, G3, G4, G8. Include envelopes and protected challenge state where used. |
+| C4 | External agreement and KDF providers. The selected validated group, DH and derivation assumptions, complete transcript, role and context binding for the profile. | G1, G3, G6, G8. CAK cross-use and FIDO2 transcript separation remain conditional on gaps 8b and 7 respectively. |
+| C5 | External OPAQUE profile provider. Authenticated key establishment, explicit completion, relevant forward secrecy and one effective test per covered evaluation under the chosen ideal interface. | G1, G3, G5–G8. Multi-key, cross-context and registration interfaces need separate justification under PLAN §5.3 and LN-O. |
+| C6 | External FIDO2 profile provider. Registered assertion origin, challenge binding and, where selected, authenticated ephemeral agreement with the stated forward-secrecy guarantee. | G1, G3, G5, G7 and G8. Local retry behaviour remains A8. Profile choice is open under gap 11. |
+
+G2 and G9 are local validation predicates on independently supplied inputs. Stronger provenance conclusions would additionally require the corresponding cryptographic premises. See PLAN §§4.1–4.3, 5.1–5.4 and 8, W1.1 reuse report §§1–7 and draft *Outer JWE object*, L200–245, *Inner JWS object*, L248–278, authentication profiles L469–598 and DE-PWD L685–710.
