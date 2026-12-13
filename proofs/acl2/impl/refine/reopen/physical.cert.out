@@ -1,0 +1,1819 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/w74c-codex/final/stage/proofs/acl2/impl/refine/reopen
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
+ACL2=/home/peter/receipts/w74c-codex/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "start.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "settle.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "expiry.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "physical" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/impl/refine/reopen/physical
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/std/typed-lists/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/w66-codex/vectors-test/books/cowles/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/aes/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/aes/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/data-structures/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/w66-codex/vectors-test/books/centaur/fty/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/sha-2/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/padding/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/ecurve/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/hmac/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/hmac/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/omaps/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/std/omaps/portcullis.lisp"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+The event ( INCLUDE-BOOK "std/typed-lists/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "cowles/portcullis" ...) is redundant.  See
+:DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/aes/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/aes/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "data-structures/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "centaur/fty/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...) is
+redundant.  See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...) is
+redundant.  See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...) is
+redundant.  See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/hmac/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/hmac/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "std/omaps/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "std/omaps/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+The event ( INCLUDE-BOOK "std/typed-lists/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "cowles/portcullis" ...) is redundant.  See
+:DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/aes/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/aes/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "data-structures/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "centaur/fty/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...) is
+redundant.  See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...) is
+redundant.  See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...) is
+redundant.  See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/hmac/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/hmac/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "std/omaps/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "std/omaps/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "start" ...)
+Rules: NIL
+Time:  1.20 seconds (prove: 0.00, print: 0.00, other: 1.20)
+"/home/peter/receipts/w74c-codex/final/stage/proofs/acl2/impl/refine/reopen/start.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "settle" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+"/home/peter/receipts/w74c-codex/final/stage/proofs/acl2/impl/refine/reopen/settle.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "expiry" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+"/home/peter/receipts/w74c-codex/final/stage/proofs/acl2/impl/refine/reopen/expiry.lisp"
+Subgoal 7
+Subgoal 6
+Subgoal 6'
+Subgoal 6.2
+Subgoal 6.2.2
+Subgoal 6.2.2.2
+Subgoal 6.2.2.2.2
+Subgoal 6.2.2.2.1
+Subgoal 6.2.2.1
+Subgoal 6.2.2.1.2
+Subgoal 6.2.2.1.1
+Subgoal 6.2.1
+Subgoal 6.2.1.2
+Subgoal 6.2.1.2.2
+Subgoal 6.2.1.2.1
+Subgoal 6.2.1.1
+Subgoal 6.2.1.1.2
+Subgoal 6.2.1.1.1
+Subgoal 6.1
+Subgoal 6.1.2
+Subgoal 6.1.2.2
+Subgoal 6.1.2.2.2
+Subgoal 6.1.2.2.1
+Subgoal 6.1.2.1
+Subgoal 6.1.2.1.2
+Subgoal 6.1.2.1.1
+Subgoal 6.1.1
+Subgoal 6.1.1.2
+Subgoal 6.1.1.2.2
+Subgoal 6.1.1.2.1
+Subgoal 6.1.1.1
+Subgoal 6.1.1.1.2
+Subgoal 6.1.1.1.1
+Subgoal 5
+Subgoal 5'
+Subgoal 5.2
+Subgoal 5.2.2
+Subgoal 5.2.2.2
+Subgoal 5.2.2.2.2
+Subgoal 5.2.2.2.1
+Subgoal 5.2.2.1
+Subgoal 5.2.2.1.2
+Subgoal 5.2.2.1.1
+Subgoal 5.2.1
+Subgoal 5.2.1.2
+Subgoal 5.2.1.2.2
+Subgoal 5.2.1.2.1
+Subgoal 5.2.1.1
+Subgoal 5.2.1.1.2
+Subgoal 5.2.1.1.1
+Subgoal 5.1
+Subgoal 5.1.2
+Subgoal 5.1.2.2
+Subgoal 5.1.2.2.2
+Subgoal 5.1.2.2.1
+Subgoal 5.1.2.1
+Subgoal 5.1.2.1.2
+Subgoal 5.1.2.1.1
+Subgoal 5.1.1
+Subgoal 5.1.1.2
+Subgoal 5.1.1.2.2
+Subgoal 5.1.1.2.1
+Subgoal 5.1.1.1
+Subgoal 5.1.1.1.2
+Subgoal 5.1.1.1.1
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 2.2
+Subgoal 2.2.2
+Subgoal 2.2.2.2
+Subgoal 2.2.2.1
+Subgoal 2.2.1
+Subgoal 2.2.1.2
+Subgoal 2.2.1.1
+Subgoal 2.1
+Subgoal 2.1.2
+Subgoal 2.1.2.2
+Subgoal 2.1.2.1
+Subgoal 2.1.1
+Subgoal 2.1.1.2
+Subgoal 2.1.1.1
+Subgoal 1
+Subgoal 1.2
+Subgoal 1.2.2
+Subgoal 1.2.2.2
+Subgoal 1.2.2.1
+Subgoal 1.2.1
+Subgoal 1.2.1.2
+Subgoal 1.2.1.1
+Subgoal 1.1
+Subgoal 1.1.2
+Subgoal 1.1.2.2
+Subgoal 1.1.2.1
+Subgoal 1.1.1
+Subgoal 1.1.1.2
+Subgoal 1.1.1.1
+
+Summary
+Form:  ( DEFTHM WC-PARAMS-KEPT ...)
+Rules: ((:DEFINITION H-COMMIT)
+        (:DEFINITION H-CURRENT-ID)
+        (:DEFINITION H-DELETE)
+        (:DEFINITION H-EVICT)
+        (:DEFINITION H-FINISH)
+        (:DEFINITION H-PENDING)
+        (:DEFINITION H-RUN-ID)
+        (:DEFINITION H-RUN-KEY)
+        (:DEFINITION H-SAVE)
+        (:DEFINITION H-SLOT)
+        (:DEFINITION H-SLOT-ID)
+        (:DEFINITION H-SWAP)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE H-FIELD-STORE)
+        (:REWRITE H-GET-PUT))
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Prover steps counted:  25603
+WC-PARAMS-KEPT
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 13839)
+Goal'
+Goal''
+Goal'''
+Subgoal 20
+Subgoal 20'
+Subgoal 20''
+Subgoal 20'''
+Subgoal 20'4'
+Subgoal 20'5'
+Subgoal 20'6'
+Subgoal 20'7'
+Subgoal 19
+Subgoal 19'
+Subgoal 19.3
+Subgoal 19.2
+Subgoal 19.2'
+Subgoal 19.2''
+Subgoal 19.2'''
+Subgoal 19.2'4'
+Subgoal 19.2'5'
+Subgoal 19.2'6'
+Subgoal 19.2'7'
+Subgoal 19.2'8'
+Subgoal 19.1
+Subgoal 19.1'
+Subgoal 19.1''
+Subgoal 19.1'''
+Subgoal 19.1'4'
+Subgoal 19.1'5'
+Subgoal 19.1'6'
+Subgoal 19.1'7'
+Subgoal 19.1'8'
+Subgoal 18
+Subgoal 18'
+Subgoal 18''
+Subgoal 18'''
+Subgoal 18'4'
+Subgoal 18'5'
+Subgoal 18'6'
+Subgoal 18'7'
+Subgoal 18'8'
+Subgoal 18'9'
+Subgoal 17
+Subgoal 17'
+Subgoal 17.2
+Subgoal 17.2.2
+Subgoal 17.2.2'
+Subgoal 17.2.2''
+Subgoal 17.2.2'''
+Subgoal 17.2.2'4'
+Subgoal 17.2.2'5'
+Subgoal 17.2.2'6'
+Subgoal 17.2.2'7'
+Subgoal 17.2.1
+Subgoal 17.2.1'
+Subgoal 17.2.1''
+Subgoal 17.2.1'''
+Subgoal 17.2.1'4'
+Subgoal 17.2.1'5'
+Subgoal 17.2.1'6'
+Subgoal 17.2.1'7'
+Subgoal 17.1
+Subgoal 16
+Subgoal 16'
+Subgoal 16.2
+Subgoal 16.2.2
+Subgoal 16.2.2'
+Subgoal 16.2.2''
+Subgoal 16.2.2'''
+Subgoal 16.2.2'4'
+Subgoal 16.2.2'5'
+Subgoal 16.2.2'6'
+Subgoal 16.2.2'7'
+Subgoal 16.2.1
+Subgoal 16.2.1'
+Subgoal 16.2.1''
+Subgoal 16.2.1'''
+Subgoal 16.2.1'4'
+Subgoal 16.2.1'5'
+Subgoal 16.2.1'6'
+Subgoal 16.2.1'7'
+Subgoal 16.1
+Subgoal 15
+Subgoal 15'
+Subgoal 15.6
+Subgoal 15.6'
+Subgoal 15.6.2
+Subgoal 15.6.2'
+Subgoal 15.6.2''
+Subgoal 15.6.2'''
+Subgoal 15.6.2'4'
+Subgoal 15.6.2'5'
+Subgoal 15.6.2'6'
+Subgoal 15.6.2'7'
+Subgoal 15.6.1
+Subgoal 15.6.1'
+Subgoal 15.6.1''
+Subgoal 15.6.1'''
+Subgoal 15.6.1'4'
+Subgoal 15.6.1'5'
+Subgoal 15.6.1'6'
+Subgoal 15.6.1'7'
+Subgoal 15.5
+Subgoal 15.5'
+Subgoal 15.5.2
+Subgoal 15.5.2'
+Subgoal 15.5.2''
+Subgoal 15.5.2'''
+Subgoal 15.5.2'4'
+Subgoal 15.5.2'5'
+Subgoal 15.5.2'6'
+Subgoal 15.5.2'7'
+Subgoal 15.5.1
+Subgoal 15.5.1'
+Subgoal 15.5.1''
+Subgoal 15.5.1'''
+Subgoal 15.5.1'4'
+Subgoal 15.5.1'5'
+Subgoal 15.5.1'6'
+Subgoal 15.5.1'7'
+Subgoal 15.4
+Subgoal 15.4'
+Subgoal 15.4.2
+Subgoal 15.4.2'
+Subgoal 15.4.2''
+Subgoal 15.4.2'''
+Subgoal 15.4.2'4'
+Subgoal 15.4.2'5'
+Subgoal 15.4.2'6'
+Subgoal 15.4.2'7'
+Subgoal 15.4.1
+Subgoal 15.4.1'
+Subgoal 15.4.1''
+Subgoal 15.4.1'''
+Subgoal 15.4.1'4'
+Subgoal 15.4.1'5'
+Subgoal 15.4.1'6'
+Subgoal 15.4.1'7'
+Subgoal 15.3
+Subgoal 15.3'
+Subgoal 15.3.2
+Subgoal 15.3.2'
+Subgoal 15.3.2''
+Subgoal 15.3.2'''
+Subgoal 15.3.2'4'
+Subgoal 15.3.2'5'
+Subgoal 15.3.2'6'
+Subgoal 15.3.2'7'
+Subgoal 15.3.1
+Subgoal 15.3.1'
+Subgoal 15.3.1''
+Subgoal 15.3.1'''
+Subgoal 15.3.1'4'
+Subgoal 15.3.1'5'
+Subgoal 15.3.1'6'
+Subgoal 15.3.1'7'
+Subgoal 15.2
+Subgoal 15.2'
+Subgoal 15.2.2
+Subgoal 15.2.2'
+Subgoal 15.2.2''
+Subgoal 15.2.2'''
+Subgoal 15.2.2'4'
+Subgoal 15.2.2'5'
+Subgoal 15.2.2'6'
+Subgoal 15.2.2'7'
+Subgoal 15.2.1
+Subgoal 15.2.1'
+Subgoal 15.2.1''
+Subgoal 15.2.1'''
+Subgoal 15.2.1'4'
+Subgoal 15.2.1'5'
+Subgoal 15.2.1'6'
+Subgoal 15.2.1'7'
+Subgoal 15.1
+Subgoal 15.1'
+Subgoal 15.1.2
+Subgoal 15.1.2'
+Subgoal 15.1.2''
+Subgoal 15.1.2'''
+Subgoal 15.1.2'4'
+Subgoal 15.1.2'5'
+Subgoal 15.1.2'6'
+Subgoal 15.1.2'7'
+Subgoal 15.1.1
+Subgoal 15.1.1'
+Subgoal 15.1.1''
+Subgoal 15.1.1'''
+Subgoal 15.1.1'4'
+Subgoal 15.1.1'5'
+Subgoal 15.1.1'6'
+Subgoal 15.1.1'7'
+Subgoal 14
+Subgoal 14'
+Subgoal 14.2
+Subgoal 14.2.6
+Subgoal 14.2.6'
+Subgoal 14.2.6.2
+Subgoal 14.2.6.2'
+Subgoal 14.2.6.2''
+Subgoal 14.2.6.2'''
+Subgoal 14.2.6.2'4'
+Subgoal 14.2.6.2'5'
+Subgoal 14.2.6.2'6'
+Subgoal 14.2.6.2'7'
+Subgoal 14.2.6.1
+Subgoal 14.2.6.1'
+Subgoal 14.2.6.1''
+Subgoal 14.2.6.1'''
+Subgoal 14.2.6.1'4'
+Subgoal 14.2.6.1'5'
+Subgoal 14.2.6.1'6'
+Subgoal 14.2.6.1'7'
+Subgoal 14.2.5
+Subgoal 14.2.5'
+Subgoal 14.2.5.2
+Subgoal 14.2.5.2'
+Subgoal 14.2.5.2''
+Subgoal 14.2.5.2'''
+Subgoal 14.2.5.2'4'
+Subgoal 14.2.5.2'5'
+Subgoal 14.2.5.2'6'
+Subgoal 14.2.5.2'7'
+Subgoal 14.2.5.1
+Subgoal 14.2.5.1'
+Subgoal 14.2.5.1''
+Subgoal 14.2.5.1'''
+Subgoal 14.2.5.1'4'
+Subgoal 14.2.5.1'5'
+Subgoal 14.2.5.1'6'
+Subgoal 14.2.5.1'7'
+Subgoal 14.2.4
+Subgoal 14.2.4'
+Subgoal 14.2.4.2
+Subgoal 14.2.4.2'
+Subgoal 14.2.4.2''
+Subgoal 14.2.4.2'''
+Subgoal 14.2.4.2'4'
+Subgoal 14.2.4.2'5'
+Subgoal 14.2.4.2'6'
+Subgoal 14.2.4.2'7'
+Subgoal 14.2.4.1
+Subgoal 14.2.4.1'
+Subgoal 14.2.4.1''
+Subgoal 14.2.4.1'''
+Subgoal 14.2.4.1'4'
+Subgoal 14.2.4.1'5'
+Subgoal 14.2.4.1'6'
+Subgoal 14.2.4.1'7'
+Subgoal 14.2.3
+Subgoal 14.2.3'
+Subgoal 14.2.3.2
+Subgoal 14.2.3.2'
+Subgoal 14.2.3.2''
+Subgoal 14.2.3.2'''
+Subgoal 14.2.3.2'4'
+Subgoal 14.2.3.2'5'
+Subgoal 14.2.3.2'6'
+Subgoal 14.2.3.2'7'
+Subgoal 14.2.3.1
+Subgoal 14.2.3.1'
+Subgoal 14.2.3.1''
+Subgoal 14.2.3.1'''
+Subgoal 14.2.3.1'4'
+Subgoal 14.2.3.1'5'
+Subgoal 14.2.3.1'6'
+Subgoal 14.2.3.1'7'
+Subgoal 14.2.2
+Subgoal 14.2.2'
+Subgoal 14.2.2.2
+Subgoal 14.2.2.2'
+Subgoal 14.2.2.2''
+Subgoal 14.2.2.2'''
+Subgoal 14.2.2.2'4'
+Subgoal 14.2.2.2'5'
+Subgoal 14.2.2.2'6'
+Subgoal 14.2.2.2'7'
+Subgoal 14.2.2.1
+Subgoal 14.2.2.1'
+Subgoal 14.2.2.1''
+Subgoal 14.2.2.1'''
+Subgoal 14.2.2.1'4'
+Subgoal 14.2.2.1'5'
+Subgoal 14.2.2.1'6'
+Subgoal 14.2.2.1'7'
+Subgoal 14.2.1
+Subgoal 14.2.1'
+Subgoal 14.2.1.2
+Subgoal 14.2.1.2'
+Subgoal 14.2.1.2''
+Subgoal 14.2.1.2'''
+Subgoal 14.2.1.2'4'
+Subgoal 14.2.1.2'5'
+Subgoal 14.2.1.2'6'
+Subgoal 14.2.1.2'7'
+Subgoal 14.2.1.1
+Subgoal 14.2.1.1'
+Subgoal 14.2.1.1''
+Subgoal 14.2.1.1'''
+Subgoal 14.2.1.1'4'
+Subgoal 14.2.1.1'5'
+Subgoal 14.2.1.1'6'
+Subgoal 14.2.1.1'7'
+Subgoal 14.1
+Subgoal 14.1.6
+Subgoal 14.1.6'
+Subgoal 14.1.6.2
+Subgoal 14.1.6.2'
+Subgoal 14.1.6.2''
+Subgoal 14.1.6.2'''
+Subgoal 14.1.6.2'4'
+Subgoal 14.1.6.2'5'
+Subgoal 14.1.6.2'6'
+Subgoal 14.1.6.2'7'
+Subgoal 14.1.6.1
+Subgoal 14.1.6.1'
+Subgoal 14.1.6.1''
+Subgoal 14.1.6.1'''
+Subgoal 14.1.6.1'4'
+Subgoal 14.1.6.1'5'
+Subgoal 14.1.6.1'6'
+Subgoal 14.1.6.1'7'
+Subgoal 14.1.5
+Subgoal 14.1.5'
+Subgoal 14.1.5.2
+Subgoal 14.1.5.2'
+Subgoal 14.1.5.2''
+Subgoal 14.1.5.2'''
+Subgoal 14.1.5.2'4'
+Subgoal 14.1.5.2'5'
+Subgoal 14.1.5.2'6'
+Subgoal 14.1.5.2'7'
+Subgoal 14.1.5.1
+Subgoal 14.1.5.1'
+Subgoal 14.1.5.1''
+Subgoal 14.1.5.1'''
+Subgoal 14.1.5.1'4'
+Subgoal 14.1.5.1'5'
+Subgoal 14.1.5.1'6'
+Subgoal 14.1.5.1'7'
+Subgoal 14.1.4
+Subgoal 14.1.4'
+Subgoal 14.1.4.2
+Subgoal 14.1.4.2'
+Subgoal 14.1.4.2''
+Subgoal 14.1.4.2'''
+Subgoal 14.1.4.2'4'
+Subgoal 14.1.4.2'5'
+Subgoal 14.1.4.2'6'
+Subgoal 14.1.4.2'7'
+Subgoal 14.1.4.1
+Subgoal 14.1.4.1'
+Subgoal 14.1.4.1''
+Subgoal 14.1.4.1'''
+Subgoal 14.1.4.1'4'
+Subgoal 14.1.4.1'5'
+Subgoal 14.1.4.1'6'
+Subgoal 14.1.4.1'7'
+Subgoal 14.1.3
+Subgoal 14.1.3'
+Subgoal 14.1.3.2
+Subgoal 14.1.3.2'
+Subgoal 14.1.3.2''
+Subgoal 14.1.3.2'''
+Subgoal 14.1.3.2'4'
+Subgoal 14.1.3.2'5'
+Subgoal 14.1.3.2'6'
+Subgoal 14.1.3.2'7'
+Subgoal 14.1.3.1
+Subgoal 14.1.3.1'
+Subgoal 14.1.3.1''
+Subgoal 14.1.3.1'''
+Subgoal 14.1.3.1'4'
+Subgoal 14.1.3.1'5'
+Subgoal 14.1.3.1'6'
+Subgoal 14.1.3.1'7'
+Subgoal 14.1.2
+Subgoal 14.1.2'
+Subgoal 14.1.2.2
+Subgoal 14.1.2.2'
+Subgoal 14.1.2.2''
+Subgoal 14.1.2.2'''
+Subgoal 14.1.2.2'4'
+Subgoal 14.1.2.2'5'
+Subgoal 14.1.2.2'6'
+Subgoal 14.1.2.2'7'
+Subgoal 14.1.2.1
+Subgoal 14.1.2.1'
+Subgoal 14.1.2.1''
+Subgoal 14.1.2.1'''
+Subgoal 14.1.2.1'4'
+Subgoal 14.1.2.1'5'
+Subgoal 14.1.2.1'6'
+Subgoal 14.1.2.1'7'
+Subgoal 14.1.1
+Subgoal 14.1.1'
+Subgoal 14.1.1.2
+Subgoal 14.1.1.2'
+Subgoal 14.1.1.2''
+Subgoal 14.1.1.2'''
+Subgoal 14.1.1.2'4'
+Subgoal 14.1.1.2'5'
+Subgoal 14.1.1.2'6'
+Subgoal 14.1.1.2'7'
+Subgoal 14.1.1.1
+Subgoal 14.1.1.1'
+Subgoal 14.1.1.1''
+Subgoal 14.1.1.1'''
+Subgoal 14.1.1.1'4'
+Subgoal 14.1.1.1'5'
+Subgoal 14.1.1.1'6'
+Subgoal 14.1.1.1'7'
+Subgoal 13
+Subgoal 13'
+Subgoal 12
+Subgoal 12'
+Subgoal 12.4
+Subgoal 12.4'
+Subgoal 12.4''
+Subgoal 12.4'''
+Subgoal 12.4'4'
+Subgoal 12.4'5'
+Subgoal 12.4'6'
+Subgoal 12.4'7'
+Subgoal 12.4'8'
+Subgoal 12.4'9'
+Subgoal 12.4'10'
+Subgoal 12.4'11'
+Subgoal 12.4'12'
+Subgoal 12.4'13'
+Subgoal 12.4'14'
+Subgoal 12.4'15'
+Subgoal 12.3
+Subgoal 12.3'
+Subgoal 12.3.2
+Subgoal 12.3.2'
+Subgoal 12.3.2''
+Subgoal 12.3.2'''
+Subgoal 12.3.2'4'
+Subgoal 12.3.2'5'
+Subgoal 12.3.2'6'
+Subgoal 12.3.2'7'
+Subgoal 12.3.2'8'
+Subgoal 12.3.2'9'
+Subgoal 12.3.2'10'
+Subgoal 12.3.2'11'
+Subgoal 12.3.2'12'
+Subgoal 12.3.2'13'
+Subgoal 12.3.2'14'
+Subgoal 12.3.2'15'
+Subgoal 12.3.1
+Subgoal 12.3.1'
+Subgoal 12.3.1''
+Subgoal 12.3.1'''
+Subgoal 12.3.1'4'
+Subgoal 12.3.1'5'
+Subgoal 12.3.1'6'
+Subgoal 12.3.1'7'
+Subgoal 12.3.1'8'
+Subgoal 12.3.1'9'
+Subgoal 12.3.1'10'
+Subgoal 12.3.1'11'
+Subgoal 12.3.1'12'
+Subgoal 12.3.1'13'
+Subgoal 12.3.1'14'
+Subgoal 12.3.1'15'
+Subgoal 12.2
+Subgoal 12.2'
+Subgoal 12.2.2
+Subgoal 12.2.2'
+Subgoal 12.2.2''
+Subgoal 12.2.2'''
+Subgoal 12.2.2'4'
+Subgoal 12.2.2'5'
+Subgoal 12.2.2'6'
+Subgoal 12.2.2'7'
+Subgoal 12.2.2'8'
+Subgoal 12.2.2'9'
+Subgoal 12.2.2'10'
+Subgoal 12.2.2'11'
+Subgoal 12.2.2'12'
+Subgoal 12.2.2'13'
+Subgoal 12.2.2'14'
+Subgoal 12.2.2'15'
+Subgoal 12.2.1
+Subgoal 12.2.1'
+Subgoal 12.2.1''
+Subgoal 12.2.1'''
+Subgoal 12.2.1'4'
+Subgoal 12.2.1'5'
+Subgoal 12.2.1'6'
+Subgoal 12.2.1'7'
+Subgoal 12.2.1'8'
+Subgoal 12.2.1'9'
+Subgoal 12.2.1'10'
+Subgoal 12.2.1'11'
+Subgoal 12.2.1'12'
+Subgoal 12.2.1'13'
+Subgoal 12.2.1'14'
+Subgoal 12.2.1'15'
+Subgoal 12.1
+Subgoal 12.1'
+Subgoal 12.1.2
+Subgoal 12.1.2'
+Subgoal 12.1.2''
+Subgoal 12.1.2'''
+Subgoal 12.1.2'4'
+Subgoal 12.1.2'5'
+Subgoal 12.1.2'6'
+Subgoal 12.1.2'7'
+Subgoal 12.1.2'8'
+Subgoal 12.1.2'9'
+Subgoal 12.1.2'10'
+Subgoal 12.1.2'11'
+Subgoal 12.1.2'12'
+Subgoal 12.1.2'13'
+Subgoal 12.1.2'14'
+Subgoal 12.1.2'15'
+Subgoal 12.1.1
+Subgoal 12.1.1'
+Subgoal 12.1.1''
+Subgoal 12.1.1'''
+Subgoal 12.1.1'4'
+Subgoal 12.1.1'5'
+Subgoal 12.1.1'6'
+Subgoal 12.1.1'7'
+Subgoal 12.1.1'8'
+Subgoal 12.1.1'9'
+Subgoal 12.1.1'10'
+Subgoal 12.1.1'11'
+Subgoal 12.1.1'12'
+Subgoal 12.1.1'13'
+Subgoal 12.1.1'14'
+Subgoal 12.1.1'15'
+Subgoal 11
+Subgoal 11'
+Subgoal 11''
+Subgoal 11'''
+Subgoal 11'4'
+Subgoal 11'5'
+Subgoal 11'6'
+Subgoal 11'7'
+Subgoal 11'8'
+Subgoal 11'9'
+Subgoal 11'10'
+Subgoal 11'11'
+Subgoal 11'12'
+Subgoal 11'13'
+Subgoal 11'14'
+Subgoal 11'15'
+Subgoal 11'16'
+Subgoal 11'17'
+Subgoal 11'18'
+Subgoal 10
+Subgoal 10'
+Subgoal 10.4
+Subgoal 10.4'
+Subgoal 10.4''
+Subgoal 10.4'''
+Subgoal 10.4'4'
+Subgoal 10.4'5'
+Subgoal 10.4'6'
+Subgoal 10.4'7'
+Subgoal 10.4'8'
+Subgoal 10.4'9'
+Subgoal 10.4'10'
+Subgoal 10.4'11'
+Subgoal 10.4'12'
+Subgoal 10.4'13'
+Subgoal 10.4'14'
+Subgoal 10.4'15'
+Subgoal 10.4'16'
+Subgoal 10.4'17'
+Subgoal 10.3
+Subgoal 10.3'
+Subgoal 10.3.2
+Subgoal 10.3.2'
+Subgoal 10.3.2''
+Subgoal 10.3.2'''
+Subgoal 10.3.2'4'
+Subgoal 10.3.2'5'
+Subgoal 10.3.2'6'
+Subgoal 10.3.2'7'
+Subgoal 10.3.2'8'
+Subgoal 10.3.2'9'
+Subgoal 10.3.2'10'
+Subgoal 10.3.2'11'
+Subgoal 10.3.2'12'
+Subgoal 10.3.2'13'
+Subgoal 10.3.2'14'
+Subgoal 10.3.2'15'
+Subgoal 10.3.2'16'
+Subgoal 10.3.2'17'
+Subgoal 10.3.1
+Subgoal 10.3.1'
+Subgoal 10.3.1''
+Subgoal 10.3.1'''
+Subgoal 10.3.1'4'
+Subgoal 10.3.1'5'
+Subgoal 10.3.1'6'
+Subgoal 10.3.1'7'
+Subgoal 10.3.1'8'
+Subgoal 10.3.1'9'
+Subgoal 10.3.1'10'
+Subgoal 10.3.1'11'
+Subgoal 10.3.1'12'
+Subgoal 10.3.1'13'
+Subgoal 10.3.1'14'
+Subgoal 10.3.1'15'
+Subgoal 10.3.1'16'
+Subgoal 10.3.1'17'
+Subgoal 10.2
+Subgoal 10.2'
+Subgoal 10.2.2
+Subgoal 10.2.2'
+Subgoal 10.2.2''
+Subgoal 10.2.2'''
+Subgoal 10.2.2'4'
+Subgoal 10.2.2'5'
+Subgoal 10.2.2'6'
+Subgoal 10.2.2'7'
+Subgoal 10.2.2'8'
+Subgoal 10.2.2'9'
+Subgoal 10.2.2'10'
+Subgoal 10.2.2'11'
+Subgoal 10.2.2'12'
+Subgoal 10.2.2'13'
+Subgoal 10.2.2'14'
+Subgoal 10.2.2'15'
+Subgoal 10.2.2'16'
+Subgoal 10.2.2'17'
+Subgoal 10.2.1
+Subgoal 10.2.1'
+Subgoal 10.2.1''
+Subgoal 10.2.1'''
+Subgoal 10.2.1'4'
+Subgoal 10.2.1'5'
+Subgoal 10.2.1'6'
+Subgoal 10.2.1'7'
+Subgoal 10.2.1'8'
+Subgoal 10.2.1'9'
+Subgoal 10.2.1'10'
+Subgoal 10.2.1'11'
+Subgoal 10.2.1'12'
+Subgoal 10.2.1'13'
+Subgoal 10.2.1'14'
+Subgoal 10.2.1'15'
+Subgoal 10.2.1'16'
+Subgoal 10.2.1'17'
+Subgoal 10.1
+Subgoal 10.1'
+Subgoal 10.1.2
+Subgoal 10.1.2'
+Subgoal 10.1.2''
+Subgoal 10.1.2'''
+Subgoal 10.1.2'4'
+Subgoal 10.1.2'5'
+Subgoal 10.1.2'6'
+Subgoal 10.1.2'7'
+Subgoal 10.1.2'8'
+Subgoal 10.1.2'9'
+Subgoal 10.1.2'10'
+Subgoal 10.1.2'11'
+Subgoal 10.1.2'12'
+Subgoal 10.1.2'13'
+Subgoal 10.1.2'14'
+Subgoal 10.1.2'15'
+Subgoal 10.1.2'16'
+Subgoal 10.1.2'17'
+Subgoal 10.1.1
+Subgoal 10.1.1'
+Subgoal 10.1.1''
+Subgoal 10.1.1'''
+Subgoal 10.1.1'4'
+Subgoal 10.1.1'5'
+Subgoal 10.1.1'6'
+Subgoal 10.1.1'7'
+Subgoal 10.1.1'8'
+Subgoal 10.1.1'9'
+Subgoal 10.1.1'10'
+Subgoal 10.1.1'11'
+Subgoal 10.1.1'12'
+Subgoal 10.1.1'13'
+Subgoal 10.1.1'14'
+Subgoal 10.1.1'15'
+Subgoal 10.1.1'16'
+Subgoal 10.1.1'17'
+Subgoal 9
+Subgoal 9'
+Subgoal 9''
+Subgoal 9'''
+Subgoal 9'4'
+Subgoal 9'5'
+Subgoal 9'6'
+Subgoal 9'7'
+Subgoal 9'8'
+Subgoal 9'9'
+Subgoal 9'10'
+Subgoal 9'11'
+Subgoal 9'12'
+Subgoal 9'13'
+Subgoal 9'14'
+Subgoal 9'15'
+Subgoal 9'16'
+Subgoal 9'17'
+Subgoal 9'18'
+Subgoal 9'19'
+Subgoal 9'20'
+Subgoal 8
+Subgoal 8'
+Subgoal 7
+Subgoal 7'
+Subgoal 7.6
+Subgoal 7.6'
+Subgoal 7.6.2
+Subgoal 7.6.2'
+Subgoal 7.6.2''
+Subgoal 7.6.2'''
+Subgoal 7.6.2'4'
+Subgoal 7.6.2'5'
+Subgoal 7.6.2'6'
+Subgoal 7.6.2'7'
+Subgoal 7.6.1
+Subgoal 7.6.1'
+Subgoal 7.6.1''
+Subgoal 7.6.1'''
+Subgoal 7.6.1'4'
+Subgoal 7.6.1'5'
+Subgoal 7.6.1'6'
+Subgoal 7.6.1'7'
+Subgoal 7.5
+Subgoal 7.5'
+Subgoal 7.5.2
+Subgoal 7.5.2'
+Subgoal 7.5.2''
+Subgoal 7.5.2'''
+Subgoal 7.5.2'4'
+Subgoal 7.5.2'5'
+Subgoal 7.5.2'6'
+Subgoal 7.5.2'7'
+Subgoal 7.5.1
+Subgoal 7.5.1'
+Subgoal 7.5.1''
+Subgoal 7.5.1'''
+Subgoal 7.5.1'4'
+Subgoal 7.5.1'5'
+Subgoal 7.5.1'6'
+Subgoal 7.5.1'7'
+Subgoal 7.4
+Subgoal 7.4'
+Subgoal 7.4.2
+Subgoal 7.4.2'
+Subgoal 7.4.2''
+Subgoal 7.4.2'''
+Subgoal 7.4.2'4'
+Subgoal 7.4.2'5'
+Subgoal 7.4.2'6'
+Subgoal 7.4.2'7'
+Subgoal 7.4.1
+Subgoal 7.4.1'
+Subgoal 7.4.1''
+Subgoal 7.4.1'''
+Subgoal 7.4.1'4'
+Subgoal 7.4.1'5'
+Subgoal 7.4.1'6'
+Subgoal 7.4.1'7'
+Subgoal 7.3
+Subgoal 7.3'
+Subgoal 7.3.2
+Subgoal 7.3.2'
+Subgoal 7.3.2''
+Subgoal 7.3.2'''
+Subgoal 7.3.2'4'
+Subgoal 7.3.2'5'
+Subgoal 7.3.2'6'
+Subgoal 7.3.2'7'
+Subgoal 7.3.1
+Subgoal 7.3.1'
+Subgoal 7.3.1''
+Subgoal 7.3.1'''
+Subgoal 7.3.1'4'
+Subgoal 7.3.1'5'
+Subgoal 7.3.1'6'
+Subgoal 7.3.1'7'
+Subgoal 7.2
+Subgoal 7.2'
+Subgoal 7.2.2
+Subgoal 7.2.2'
+Subgoal 7.2.2''
+Subgoal 7.2.2'''
+Subgoal 7.2.2'4'
+Subgoal 7.2.2'5'
+Subgoal 7.2.2'6'
+Subgoal 7.2.2'7'
+Subgoal 7.2.1
+Subgoal 7.2.1'
+Subgoal 7.2.1''
+Subgoal 7.2.1'''
+Subgoal 7.2.1'4'
+Subgoal 7.2.1'5'
+Subgoal 7.2.1'6'
+Subgoal 7.2.1'7'
+Subgoal 7.1
+Subgoal 7.1'
+Subgoal 7.1.2
+Subgoal 7.1.2'
+Subgoal 7.1.2''
+Subgoal 7.1.2'''
+Subgoal 7.1.2'4'
+Subgoal 7.1.2'5'
+Subgoal 7.1.2'6'
+Subgoal 7.1.2'7'
+Subgoal 7.1.1
+Subgoal 7.1.1'
+Subgoal 7.1.1''
+Subgoal 7.1.1'''
+Subgoal 7.1.1'4'
+Subgoal 7.1.1'5'
+Subgoal 7.1.1'6'
+Subgoal 7.1.1'7'
+Subgoal 6
+Subgoal 6'
+Subgoal 5
+Subgoal 5'
+Subgoal 4
+Subgoal 4'
+Subgoal 3
+Subgoal 3'
+Subgoal 2
+Subgoal 2'
+Subgoal 1
+Subgoal 1'
+Subgoal 1''
+Subgoal 1'''
+Subgoal 1'4'
+Subgoal 1'5'
+Subgoal 1'6'
+Subgoal 1'7'
+Subgoal 1'8'
+Subgoal 1'9'
+Subgoal 1'10'
+
+Summary
+Form:  ( DEFTHM WC-EARLY ...)
+Rules: ((:COMPOUND-RECOGNIZER BOOLEANP-COMPOUND-RECOGNIZER)
+        (:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:CONGRUENCE STR::CHARLISTEQV-IMPLIES-CHARLISTEQV-APPEND-2)
+        (:CONGRUENCE STR::CHARLISTEQV-IMPLIES-CHARLISTEQV-CONS-2)
+        (:DEFINITION CHARACTER-LISTP)
+        (:DEFINITION EQ)
+        (:DEFINITION H-ADMISSION)
+        (:DEFINITION H-ASSERTION)
+        (:DEFINITION H-B64)
+        (:DEFINITION H-CURRENT-ID)
+        (:DEFINITION H-DECIDE)
+        (:DEFINITION H-DENY)
+        (:DEFINITION H-EXCHANGE)
+        (:DEFINITION H-EXPLICIT-BOOL)
+        (:DEFINITION H-INSTALLATION)
+        (:DEFINITION H-KE3)
+        (:DEFINITION H-LEDGER)
+        (:DEFINITION H-LOGIN)
+        (:DEFINITION H-OPAQUE)
+        (:DEFINITION H-PDATA)
+        (:DEFINITION H-QUOTED-B64)
+        (:DEFINITION H-SIGN)
+        (:DEFINITION H-SLOT-ID)
+        (:DEFINITION H-START)
+        (:DEFINITION H-STOP)
+        (:DEFINITION H-UPDATE)
+        (:DEFINITION HIDE)
+        (:DEFINITION NATP)
+        (:DEFINITION NFIX)
+        (:DEFINITION NOT)
+        (:DEFINITION R-ENTER)
+        (:DEFINITION R2PS-BASE64-ENCODE)
+        (:DEFINITION RR-ENTER)
+        (:DEFINITION STRING-APPEND)
+        (:DEFINITION STRING-APPEND-LST)
+        (:EXECUTABLE-COUNTERPART BINARY-APPEND)
+        (:EXECUTABLE-COUNTERPART BOOLEANP)
+        (:EXECUTABLE-COUNTERPART CHARACTER-LISTP)
+        (:EXECUTABLE-COUNTERPART CHARACTERP)
+        (:EXECUTABLE-COUNTERPART COERCE)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART EXPLODE$INLINE)
+        (:EXECUTABLE-COUNTERPART H-GET)
+        (:EXECUTABLE-COUNTERPART H-QUOTE)
+        (:EXECUTABLE-COUNTERPART H-REFUSE)
+        (:EXECUTABLE-COUNTERPART H-STOP)
+        (:EXECUTABLE-COUNTERPART IMPLODE$INLINE)
+        (:EXECUTABLE-COUNTERPART STR::NAT-TO-DEC-STRING$INLINE)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART STRING-APPEND-LST)
+        (:EXECUTABLE-COUNTERPART STRINGP)
+        (:EXECUTABLE-COUNTERPART TRUE-LISTP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE APPEND-ASSOCIATIVE)
+        (:REWRITE APPEND-OF-CONS-ARG1)
+        (:REWRITE APPEND-OF-NIL-ARG1)
+        (:REWRITE APPEND-WHEN-NOT-CONSP-ARG1-CHEAP)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE CHARACTER-LISTP-APPEND)
+        (:REWRITE CHARACTER-LISTP-OF-EXPLODE)
+        (:REWRITE STR::COERCE-TO-LIST-REMOVAL)
+        (:REWRITE STR::COERCE-TO-STRING-REMOVAL)
+        (:REWRITE STR::EXPLODE-OF-IMPLODE)
+        (:REWRITE H-OP-OF-PLAN)
+        (:REWRITE STR::IMPLODE-OF-EXPLODE)
+        (:REWRITE STR::MAKE-CHARACTER-LIST-IS-IDENTITY-UNDER-CHARLISTEQV)
+        (:REWRITE STR::MAKE-CHARACTER-LIST-WHEN-CHARACTER-LISTP)
+        (:TYPE-PRESCRIPTION BINARY-APPEND)
+        (:TYPE-PRESCRIPTION H-FIRST-OK)
+        (:TYPE-PRESCRIPTION H-LIVE-CEREMONY)
+        (:TYPE-PRESCRIPTION H-RECORD-MATCH)
+        (:TYPE-PRESCRIPTION H-REPLAY-ERROR)
+        (:TYPE-PRESCRIPTION H-STATE-P)
+        (:TYPE-PRESCRIPTION R-REAL)
+        (:TYPE-PRESCRIPTION STRING-APPEND-LST)
+        (:TYPE-PRESCRIPTION STRINGP-OF-IMPLODE)
+        (:TYPE-PRESCRIPTION TRUE-LISTP-APPEND)
+        (:TYPE-PRESCRIPTION STR::TRUE-LISTP-OF-EXPLODE))
+Hint-events: ((:USE R-REAL-PROJECTIONS)
+              (:USE RE-EARLY))
+Time:  5.17 seconds (prove: 5.17, print: 0.00, other: 0.00)
+Prover steps counted:  2413235
+WC-EARLY
+Goal'
+Goal''
+Subgoal 2
+Subgoal 2'
+Subgoal 2''
+Subgoal 2'''
+Subgoal 2'4'
+Subgoal 1
+Subgoal 1'
+Subgoal 1''
+Subgoal 1'''
+Subgoal 1'4'
+Subgoal 1'5'
+Subgoal 1'6'
+Subgoal 1'7'
+Subgoal 1'8'
+
+Summary
+Form:  ( DEFTHM WC-PARAMETERS ...)
+Rules: ((:DEFINITION HIDE)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE WC-EARLY)
+        (:REWRITE WC-PARAMS-KEPT)
+        (:TYPE-PRESCRIPTION R-REAL)
+        (:TYPE-PRESCRIPTION WC-SCOPE))
+Hint-events: ((:USE R-REAL-COMMIT) (:USE WC-BEFORE))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  6050
+WC-PARAMETERS
+Goal'
+
+Summary
+Form:  ( DEFTHM WC-RX-CLASS ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION MEMBER-EQ-EXEC$GUARD-CHECK)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION RETURN-LAST)
+        (:DEFINITION WC-RX-KIND)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION H-FINAL)
+        (:TYPE-PRESCRIPTION UL-LAPSE)
+        (:TYPE-PRESCRIPTION WC-SCOPE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1074
+WC-RX-CLASS
+Subgoal 4
+Subgoal 4'
+Subgoal 4.4
+Subgoal 4.3
+Subgoal 4.2
+Subgoal 4.1
+Subgoal 3
+Subgoal 3'
+Subgoal 3.2
+Subgoal 3.1
+Subgoal 2
+Subgoal 2'
+Subgoal 2''
+Subgoal 1
+Subgoal 1'
+Subgoal 1.9
+Subgoal 1.8
+Subgoal 1.7
+Subgoal 1.6
+Subgoal 1.5
+Subgoal 1.4
+Subgoal 1.3
+Subgoal 1.2
+Subgoal 1.1
+
+Summary
+Form:  ( DEFTHM WC-ACTUAL-ROW ...)
+Rules: ((:CONGRUENCE IFF-IMPLIES-EQUAL-NOT)
+        (:DEFINITION EQ)
+        (:DEFINITION IFF)
+        (:DEFINITION MEMBER-EQ-EXEC$GUARD-CHECK)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION RETURN-LAST)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE WC-EARLY)
+        (:TYPE-PRESCRIPTION R-REAL)
+        (:TYPE-PRESCRIPTION UL-LAPSE)
+        (:TYPE-PRESCRIPTION WC-RX-KIND)
+        (:TYPE-PRESCRIPTION WC-SCOPE)
+        (:TYPE-PRESCRIPTION WC-VALID))
+Hint-events: ((:USE RE-DENY)
+              (:USE WC-BEFORE)
+              (:USE WC-PARAMETERS)
+              (:USE WC-RESERVE)
+              (:USE WC-RX-CLASS)
+              (:USE WC-SETTLE))
+Time:  0.03 seconds (prove: 0.03, print: 0.00, other: 0.00)
+Prover steps counted:  20727
+WC-ACTUAL-ROW
+Goal'
+Goal''
+Subgoal 98
+Subgoal 97
+Subgoal 96
+Subgoal 96'
+Subgoal 95
+Subgoal 95'
+Subgoal 94
+Subgoal 94'
+Subgoal 93
+Subgoal 93'
+Subgoal 92
+Subgoal 91
+Subgoal 90
+Subgoal 90'
+Subgoal 89
+Subgoal 89'
+Subgoal 88
+Subgoal 88'
+Subgoal 87
+Subgoal 87'
+Subgoal 86
+Subgoal 85
+Subgoal 84
+Subgoal 84'
+Subgoal 83
+Subgoal 83'
+Subgoal 82
+Subgoal 82'
+Subgoal 81
+Subgoal 81'
+Subgoal 80
+Subgoal 79
+Subgoal 78
+Subgoal 78'
+Subgoal 77
+Subgoal 77'
+Subgoal 76
+Subgoal 76'
+Subgoal 75
+Subgoal 75'
+Subgoal 74
+Subgoal 73
+Subgoal 72
+Subgoal 72'
+Subgoal 71
+Subgoal 71'
+Subgoal 70
+Subgoal 70'
+Subgoal 69
+Subgoal 69'
+Subgoal 68
+Subgoal 67
+Subgoal 66
+Subgoal 66'
+Subgoal 65
+Subgoal 65'
+Subgoal 64
+Subgoal 64'
+Subgoal 63
+Subgoal 63'
+Subgoal 62
+Subgoal 61
+Subgoal 60
+Subgoal 60'
+Subgoal 59
+Subgoal 59'
+Subgoal 58
+Subgoal 58'
+Subgoal 57
+Subgoal 57'
+Subgoal 56
+Subgoal 56'
+Subgoal 55
+Subgoal 55'
+Subgoal 54
+Subgoal 54'
+Subgoal 53
+Subgoal 53'
+Subgoal 52
+Subgoal 52'
+Subgoal 51
+Subgoal 51'
+Subgoal 50
+Subgoal 50'
+Subgoal 49
+Subgoal 49'
+Subgoal 48
+Subgoal 48'
+Subgoal 47
+Subgoal 47'
+Subgoal 46
+Subgoal 46'
+Subgoal 45
+Subgoal 45'
+Subgoal 44
+Subgoal 44'
+Subgoal 43
+Subgoal 43'
+Subgoal 42
+Subgoal 42'
+Subgoal 42.2
+Subgoal 42.1
+Subgoal 41
+Subgoal 41'
+Subgoal 40
+Subgoal 40'
+Subgoal 39
+Subgoal 39'
+Subgoal 39.2
+Subgoal 39.1
+Subgoal 38
+Subgoal 38'
+Subgoal 37
+Subgoal 37'
+Subgoal 36
+Subgoal 36'
+Subgoal 35
+Subgoal 35'
+Subgoal 34
+Subgoal 34'
+Subgoal 33
+Subgoal 33'
+Subgoal 32
+Subgoal 32'
+Subgoal 31
+Subgoal 31'
+Subgoal 30
+Subgoal 30'
+Subgoal 29
+Subgoal 29'
+Subgoal 28
+Subgoal 28'
+Subgoal 28.2
+Subgoal 28.1
+Subgoal 27
+Subgoal 27'
+Subgoal 26
+Subgoal 26'
+Subgoal 25
+Subgoal 25'
+Subgoal 25.2
+Subgoal 25.1
+Subgoal 24
+Subgoal 24'
+Subgoal 23
+Subgoal 23'
+Subgoal 22
+Subgoal 22'
+Subgoal 21
+Subgoal 21'
+Subgoal 21.2
+Subgoal 21.1
+Subgoal 20
+Subgoal 20'
+Subgoal 19
+Subgoal 19'
+Subgoal 18
+Subgoal 18'
+Subgoal 18.2
+Subgoal 18.1
+Subgoal 17
+Subgoal 17'
+Subgoal 16
+Subgoal 16'
+Subgoal 15
+Subgoal 15'
+Subgoal 14
+Subgoal 14'
+Subgoal 14.2
+Subgoal 14.1
+Subgoal 13
+Subgoal 13'
+Subgoal 12
+Subgoal 12'
+Subgoal 11
+Subgoal 11'
+Subgoal 11.2
+Subgoal 11.1
+Subgoal 10
+Subgoal 10'
+Subgoal 9
+Subgoal 9'
+Subgoal 8
+Subgoal 8'
+Subgoal 7
+Subgoal 7'
+Subgoal 7.2
+Subgoal 7.1
+Subgoal 6
+Subgoal 6'
+Subgoal 5
+Subgoal 5'
+Subgoal 4
+Subgoal 4'
+Subgoal 4.2
+Subgoal 4.1
+Subgoal 3
+Subgoal 3'
+Subgoal 2
+Subgoal 2'
+Subgoal 1
+Subgoal 1'
+
+Summary
+Form:  ( DEFTHM WC-PHYSICAL-STEP ...)
+Rules: ((:CONGRUENCE IFF-IMPLIES-EQUAL-NOT)
+        (:DEFINITION EQ)
+        (:DEFINITION MEMBER-EQ-EXEC$GUARD-CHECK)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION RETURN-LAST)
+        (:DEFINITION WC-DOMAIN)
+        (:DEFINITION WC-KIND)
+        (:DEFINITION WC-L3-STEP)
+        (:DEFINITION WC-PHYSICAL)
+        (:DEFINITION WC-POST)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART IF)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE WC-EARLY)
+        (:TYPE-PRESCRIPTION R-REAL)
+        (:TYPE-PRESCRIPTION WC-RX-KIND))
+Hint-events: ((:USE WC-ACTUAL-ROW)
+              (:USE WC-RX-CLASS)
+              (:USE WC-UNLOCK))
+Time:  0.17 seconds (prove: 0.17, print: 0.00, other: 0.00)
+Prover steps counted:  141148
+WC-PHYSICAL-STEP
+
+Summary
+Form:  ( INCLUDE-BOOK "physical" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "physical" ...)
+Rules: NIL
+Time:  6.63 seconds (prove: 5.40, print: 0.01, other: 1.22)
+Prover steps counted:  2607837
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 6.63 seconds realtime, 6.63 seconds runtime
+; (2,263,689,360 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 109558 Dec 13 05:14 physical.cert
