@@ -89,6 +89,9 @@ import Statements
 #print axioms Statements.W789.Witness.pairedBindings
 #print axioms Statements.W789.Witness.extraResult
 #print axioms Statements.W789.Witness.effectsMatch
+#print axioms Statements.W789.Witness.freshCreated
+#print axioms Statements.W789.Witness.effectsRefused
+#print axioms Statements.W789.Witness.refusedCreationRejected
 #print axioms Statements.W789.Witness.allAffectedRejected
 #print axioms Statements.W789.Witness.rotationLinks
 #print axioms Statements.W789.Witness.rotationStage
@@ -103,6 +106,8 @@ import Statements
 #print axioms Statements.BindingWitness.permissionRotation
 #print axioms Statements.BindingWitness.admittedRotation
 #print axioms Statements.BindingWitness.changedInterpretation
+#print axioms Statements.BindingWitness.twoFAFresh
+#print axioms Statements.BindingWitness.twoFAControls
 #print axioms Statements.Goals
 #print axioms Statements.TraceClaims
 #print axioms Statements.GameClaims

@@ -1,7 +1,7 @@
 import Statements.Transport
 
 /-!
-W1.8. Statement signatures only, GOALS e96dcb9 lines 806–848.
+W1.8. Statement signatures only, GOALS f4ac9c2 lines 806–848.
 View collects the independent observations supplied for a history by a variant,
 configuration, policy and adversary. Its fields do not assert these goals.
 The history never receives extra wire arguments. See the report for the
@@ -426,7 +426,10 @@ def BindingAt (i : Index) (id : Occurrence) (e : Event) (l : Local) (d : Ctx) :=
   (boundPeer e).isSome = true
 
 /-- L622, L832. All actual calls must be listed, and all results (including
-additional ones) must belong to a listed call and its selected namespace. -/
+additional ones) must belong to a listed call and its selected namespace.
+For a completed lookup with no match the adapter returns a scoped sentinel
+ObjectRef, distinct from real objects. configuredResult must allow absence
+for that lookup. A missing observation is never a negative result. -/
 def LookupChecks (a : IsolationView) (id : Occurrence) (l : Local) : Prop :=
   (∀ k, a.invoked id k ↔ k ∈ a.calls id) ∧
   (∀ k ∈ a.calls id, k.ctx = l.peer.ctx ∧ k.reg = l.peer.reg ∧
@@ -481,10 +484,12 @@ def EffectChecks (a : IsolationView) (t : History) (i : Index) (id : Occurrence)
       ok = true ∧ s.ctx = c ∧ a.mayDisplace i peer s ∧ s ∈ a.admissionScope i peer action src
     peer.ctx = c ∧ peer.reg = reg ∧
     (ok = true → ∃ fresh b, Has t i src (.SessionCreated fresh b) ∧
-      b.subject.peer = peer ∧ fresh.ctx = c ∧ ¬ permitted fresh) ∧
+      b.subject.peer = peer ∧ fresh.ctx = c ∧ ¬ permitted fresh ∧
+      ∀ s, s ≠ fresh → ¬ permitted s →
+        a.sessionState id s false = a.sessionState id s true) ∧
     (∀ s, s ∈ reported ↔ permitted s) ∧
     (∀ s, a.affectedSession id s ↔ permitted s) ∧
-    ∀ s, ¬ permitted s → a.sessionState id s false = a.sessionState id s true)
+    (ok = false → ∀ s, a.sessionState id s false = a.sessionState id s true))
 
 /-- L145, L830–836. Local transitions need no message or acceptance.
 Retain the event-driven projection as well as independent store observations. -/
@@ -756,7 +761,9 @@ def isolation (revoked displaced : Bool) : IsolationView where
   affectedRegistration _ r := r = ⟨0⟩
   affectedSession _ s := s = sid 0
   registrationState _ r b := if b && r == ⟨0⟩ then ⟨[2]⟩ else ⟨[1]⟩
-  sessionState _ s b := if b && s == sid 0 then ⟨[2]⟩ else ⟨[1]⟩
+  sessionState _ s b :=
+    if displaced && s == ⟨⟨0⟩,1⟩ then (if b then ⟨[3]⟩ else ⟨[]⟩)
+    else if b && s == sid 0 then ⟨[2]⟩ else ⟨[1]⟩
   authorizedTarget _ _ := if revoked then some (peer 0) else none
   mayRevoke _ p auth := p = peer 0 ∧ auth = ⟨7⟩
   mayDisplace _ p s := p = peer 0 ∧ s = sid 0
@@ -1168,12 +1175,64 @@ theorem effectsMatch (d : Bool) :
       · exact fun h => h.2.2.1.2
     refine ⟨rfl,rfl,?_,fun s => List.mem_singleton.trans (affected s),affected,?_⟩
     · intro _
-      exact ⟨⟨⟨0⟩,1⟩,{setupBinding .opq with run := ⟨4⟩,key := ⟨11⟩,transcript := ⟨4⟩},
-        by decide +kernel,rfl,rfl,fun h => (by decide : (⟨⟨0⟩,1⟩ : Session) ≠ sid 0)
-          ((affected _).mpr h)⟩
-    · intro s outside
+      refine ⟨⟨⟨0⟩,1⟩,{setupBinding .opq with run := ⟨4⟩,key := ⟨11⟩,transcript := ⟨4⟩},
+        by decide +kernel,rfl,rfl,(fun h => (by decide : (⟨⟨0⟩,1⟩ : Session) ≠ sid 0)
+          ((affected _).mpr h)),?_⟩
+      intro s other outside
       have ne : s ≠ sid 0 := fun eq => outside ((affected _).mp eq)
-      simp [isolation,ne]
+      simp [isolation,ne,other]
+    · intro no
+      contradiction
+
+/-- The new session changes from absent to present and is not displaced. -/
+theorem freshCreated :
+    let a := isolation false true
+    let fresh := (⟨⟨0⟩,1⟩ : Session)
+    EffectChecks a (terminal .opq true true) ⟨8⟩ ⟨8⟩ ⟨0⟩ ⟨0⟩ ∧
+    a.sessionState ⟨8⟩ fresh false = ⟨[]⟩ ∧ a.sessionState ⟨8⟩ fresh true = ⟨[3]⟩ ∧
+    ¬ a.affectedSession ⟨8⟩ fresh :=
+  ⟨effectsMatch true,rfl,rfl,by intro eq; cases eq⟩
+
+/-- Keep the same policy scope on refusal. Even the session that would
+have been displaced remains unchanged. -/
+def refusedAdmission : IsolationView :=
+  {isolation false true with
+    affectedSession := fun _ _ => False
+    sessionState := fun _ s _ => if s = sid 0 then ⟨[1]⟩ else ⟨[]⟩}
+
+-- The old session is in the pre-state. The new run finishes its factor
+-- check, but no session is created for that run.
+def refusalTrace := fixture [
+  .FactorCompleted (subject .opq) ⟨4⟩ ⟨1⟩ ⟨4⟩,
+  .PolicyApplied (peer 0) ⟨1⟩ ⟨0⟩ false ⟨[]⟩]
+
+theorem effectsRefused :
+    EffectChecks refusedAdmission refusalTrace ⟨1⟩ ⟨1⟩ ⟨0⟩ ⟨0⟩ ∧
+    ∀ s, ¬ refusedAdmission.affectedSession ⟨1⟩ s ∧
+      refusedAdmission.sessionState ⟨1⟩ s false = refusedAdmission.sessionState ⟨1⟩ s true := by
+  refine ⟨⟨?_,?_⟩,fun _ => ⟨id,rfl⟩⟩
+  · intro p auth evt
+    simp [Has,refusalTrace,fixture,List.zipIdx] at evt
+  · intro p act src ok reported evt _
+    simp [Has,refusalTrace,fixture,List.zipIdx] at evt
+    obtain ⟨rfl,rfl,rfl,rfl,rfl⟩ := evt
+    refine ⟨rfl,rfl,(by intro yes; contradiction),?_,?_,fun _ _ => rfl⟩
+    · intro s
+      change s ∈ ([] : List Session) ↔ _
+      simp
+    · intro s
+      simp [refusedAdmission]
+
+/-- A refused admission cannot use the successful admission's exception
+to create the proposed session, even with no displacement reported. -/
+theorem refusedCreationRejected :
+    let a := { refusedAdmission with sessionState := fun id s after =>
+      if s = ⟨⟨0⟩,1⟩ ∧ after then ⟨[3]⟩ else refusedAdmission.sessionState id s after }
+    ¬ EffectChecks a refusalTrace ⟨1⟩ ⟨1⟩ ⟨0⟩ ⟨0⟩ := by
+  intro a h
+  have check := h.2 (peer 0) ⟨1⟩ ⟨0⟩ false ⟨[]⟩ (by decide +kernel) trivial
+  have eq := check.2.2.2.2.2 rfl ⟨⟨0⟩,1⟩
+  exact (by decide : (⟨[]⟩ : Bytes) ≠ ⟨[3]⟩) eq
 
 /-- allAffected fails separately on PI-O2 and PI-O3. Even another
 session in the same context is outside this admission's displacement set. -/
