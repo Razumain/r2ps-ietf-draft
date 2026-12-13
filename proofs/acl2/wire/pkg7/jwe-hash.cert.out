@@ -1,0 +1,670 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/r2ps-wt-night2/proofs/acl2/wire/pkg7
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/night2-dev/books
+ACL2=/home/peter/receipts/night2-dev/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "compact.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "kestrel/crypto/sha-2/sha-256.port" :dir :SYSTEM :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "kestrel/utilities/strings/chars-codes.port" :dir :SYSTEM :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "kestrel/bv-lists/unsigned-byte-listp.port" :dir :SYSTEM :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "jwe-hash" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: jwe-hash
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/night2-dev/books/std/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/night2-dev/books/cowles/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/night2-dev/books/data-structures/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/night2-dev/books/centaur/fty/portcullis.lisp"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/night2-dev/books/kestrel/crypto/sha-2/portcullis.lisp"
+ACL2 !>>
+The event ( INCLUDE-BOOK "std/portcullis" ...) is redundant.  See :DOC
+redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "std/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "cowles/portcullis" ...) is redundant.  See
+:DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "data-structures/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/night2-dev/books/kestrel/crypto/padding/portcullis.lisp"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+The event ( INCLUDE-BOOK "std/portcullis" ...) is redundant.  See :DOC
+redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "std/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/night2-dev/books/std/typed-lists/portcullis.lisp"
+ACL2 !>>
+The event ( INCLUDE-BOOK "cowles/portcullis" ...) is redundant.  See
+:DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "data-structures/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "centaur/fty/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+The event ( INCLUDE-BOOK "std/portcullis" ...) is redundant.  See :DOC
+redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "std/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "cowles/portcullis" ...) is redundant.  See
+:DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "compact" ...)
+Rules: NIL
+Time:  0.15 seconds (prove: 0.00, print: 0.00, other: 0.15)
+"/home/peter/r2ps-wt-night2/proofs/acl2/wire/pkg7/compact.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/sha-256" ...)
+Rules: NIL
+Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
+"/home/peter/receipts/night2-dev/books/kestrel/crypto/sha-2/sha-256.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/utilities/strings/chars-codes" ...)
+Rules: NIL
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+"/home/peter/receipts/night2-dev/books/kestrel/utilities/strings/chars-codes.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/bv-lists/unsigned-byte-listp" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+"/home/peter/receipts/night2-dev/books/kestrel/bv-lists/unsigned-byte-listp.lisp"
+Subgoal *1/4
+Subgoal *1/4'
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM R2PS-B64U-ALPHABET-IS-ASCII ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION CHARS=>NATS)
+        (:DEFINITION INTEGER-RANGE-P)
+        (:DEFINITION NOT)
+        (:DEFINITION R2PS-B64U-ALPHABET-P)
+        (:DEFINITION SYNP)
+        (:DEFINITION UNSIGNED-BYTE-P)
+        (:EXECUTABLE-COUNTERPART <)
+        (:EXECUTABLE-COUNTERPART CHAR-CODE)
+        (:EXECUTABLE-COUNTERPART CHARACTERP)
+        (:EXECUTABLE-COUNTERPART CHARS=>NATS)
+        (:EXECUTABLE-COUNTERPART CODE-CHAR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART EXPT)
+        (:EXECUTABLE-COUNTERPART INTEGERP)
+        (:EXECUTABLE-COUNTERPART NATP)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART UNSIGNED-BYTE-LISTP)
+        (:EXECUTABLE-COUNTERPART UNSIGNED-BYTE-P)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION R2PS-B64U-ALPHABET-P)
+        (:REWRITE STR::EQUAL-OF-CHAR-CODE-AND-CONSTANT)
+        (:REWRITE UNSIGNED-BYTE-LISTP-OF-CONS)
+        (:REWRITE UNSIGNED-BYTE-LISTP-WHEN-UNSIGNED-BYTE-LISTP-AND-<=)
+        (:TYPE-PRESCRIPTION UNSIGNED-BYTE-LISTP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1934
+R2PS-B64U-ALPHABET-IS-ASCII
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 7485)
+Goal'
+Goal''
+Goal'''
+Goal'4'
+
+Summary
+Form:  ( DEFTHM CHARACTER-LISTP-OF-R2PS-FIRST-SEGMENT ...)
+Rules: ((:DEFINITION HIDE)
+        (:DEFINITION NOT)
+        (:REWRITE CHARACTER-LISTP-OF-EXPLODE)
+        (:REWRITE CHARACTER-LISTP-OF-MV-NTH-1-OF-SPLIT-CHARS)
+        (:TYPE-PRESCRIPTION CHARACTER-LISTP))
+Hint-events: ((:USE R2PS-COMPACT-FIRST-SEGMENT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  2462
+CHARACTER-LISTP-OF-R2PS-FIRST-SEGMENT
+Goal'
+
+Summary
+Form:  ( DEFUN R2PS-JWE-AAD ...)
+Rules: ((:DEFINITION NOT)
+        (:REWRITE CHARACTER-LISTP-OF-R2PS-FIRST-SEGMENT)
+        (:TYPE-PRESCRIPTION CHARS=>NATS)
+        (:TYPE-PRESCRIPTION R2PS-COMPACT-SPLIT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  35
+R2PS-JWE-AAD
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM R2PS-ACCEPTED-JWE-AAD-IS-ASCII ...)
+Rules: ((:DEFINITION NOT)
+        (:DEFINITION R2PS-JWE-AAD)
+        (:REWRITE R2PS-B64U-ALPHABET-IS-ASCII)
+        (:REWRITE R2PS-COMPACT-FIRST-SEGMENT-ALPHABET)
+        (:TYPE-PRESCRIPTION R2PS-COMPACT-PARSE)
+        (:TYPE-PRESCRIPTION UNSIGNED-BYTE-LISTP))
+Hint-events: ((:USE R2PS-COMPACT-FIRST-SEGMENT-ALPHABET))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  100
+R2PS-ACCEPTED-JWE-AAD-IS-ASCII
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM R2PS-JWE-AAD-BEFORE-FIRST-DOT ...)
+Rules: ((:DEFINITION NOT)
+        (:DEFINITION R2PS-JWE-AAD)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Hint-events: ((:USE R2PS-COMPACT-FIRST-SEGMENT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  160
+R2PS-JWE-AAD-BEFORE-FIRST-DOT
+
+Summary
+Form:  ( DEFTHM R2PS-BYTE-LISTP-OF-SHA256 ...)
+Rules: ((:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:REWRITE SHA2::ALL-UNSIGNED-BYTE-P-OF-SHA-256-BYTES)
+        (:REWRITE UNSIGNED-BYTE-LISTP-REWRITE)
+        (:TYPE-PRESCRIPTION UNSIGNED-BYTE-LISTP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  14
+R2PS-BYTE-LISTP-OF-SHA256
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2''
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM R2PS-OCTETS-OF-CHARS ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION CHARS=>NATS)
+        (:DEFINITION ENDP)
+        (:DEFINITION INTEGER-RANGE-P)
+        (:DEFINITION NOT)
+        (:DEFINITION UNSIGNED-BYTE-P)
+        (:EXECUTABLE-COUNTERPART <)
+        (:EXECUTABLE-COUNTERPART ALL-UNSIGNED-BYTE-P)
+        (:EXECUTABLE-COUNTERPART EXPT)
+        (:EXECUTABLE-COUNTERPART INTEGERP)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION CHARS=>NATS)
+        (:REWRITE ALL-UNSIGNED-BYTE-P-FROM-ALL-UNSIGNED-BYTE-P-NARROWER)
+        (:REWRITE ALL-UNSIGNED-BYTE-P-OF-CONS)
+        (:TYPE-PRESCRIPTION ALL-UNSIGNED-BYTE-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  572
+R2PS-OCTETS-OF-CHARS
+Goal'
+
+Summary
+Form:  ( DEFUN R2PS-JWE-DIGEST ...)
+Rules: ((:DEFINITION NOT)
+        (:DEFINITION R2PS-JWE-AAD)
+        (:REWRITE LEN-OF-CHARS=>NATS)
+        (:REWRITE R2PS-OCTETS-OF-CHARS)
+        (:TYPE-PRESCRIPTION CHARS=>NATS)
+        (:TYPE-PRESCRIPTION LEN)
+        (:TYPE-PRESCRIPTION SHA2::SHA-256-BYTES))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  143
+(:DEFUND R2PS-JWE-DIGEST)
+Goal'
+
+Summary
+Form:  ( DEFTHM R2PS-JWE-DIGEST-SIZE ...)
+Rules: ((:DEFINITION NOT)
+        (:DEFINITION R2PS-JWE-AAD)
+        (:DEFINITION R2PS-JWE-DIGEST)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:REWRITE LEN-OF-CHARS=>NATS)
+        (:REWRITE SHA2::LEN-OF-SHA-256-BYTES)
+        (:REWRITE R2PS-BYTE-LISTP-OF-SHA256)
+        (:TYPE-PRESCRIPTION UNSIGNED-BYTE-LISTP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  177
+R2PS-JWE-DIGEST-SIZE
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFUN R2PS-JWE-HASH ...)
+Rules: ((:DEFINITION NOT)
+        (:DEFINITION R2PS-JWE-AAD)
+        (:DEFINITION R2PS-JWE-DIGEST)
+        (:REWRITE CHARACTER-LISTP-OF-NATS=>CHARS)
+        (:REWRITE LEN-OF-CHARS=>NATS)
+        (:REWRITE R2PS-BYTE-LISTP-OF-SHA256)
+        (:TYPE-PRESCRIPTION R2PS-BASE64-ENCODE)
+        (:TYPE-PRESCRIPTION STRINGP-OF-IMPLODE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  237
+(:DEFUND R2PS-JWE-HASH)
+Goal'
+
+Summary
+Form:  ( DEFTHM R2PS-JWE-HASH-ONLY-FIRST-SEGMENT ...)
+Rules: ((:DEFINITION R2PS-BASE64-ENCODE)
+        (:DEFINITION R2PS-JWE-AAD)
+        (:DEFINITION R2PS-JWE-DIGEST)
+        (:DEFINITION R2PS-JWE-HASH)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE LEN-OF-CHARS=>NATS))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  206
+R2PS-JWE-HASH-ONLY-FIRST-SEGMENT
+Goal'
+
+Summary
+Form:  ( DEFTHM R2PS-SHA256-NONEMPTY ...)
+Rules: ((:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART LEN)
+        (:TYPE-PRESCRIPTION SHA2::SHA-256-BYTES))
+Hint-events: ((:USE SHA2::LEN-OF-SHA-256-BYTES))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  24
+R2PS-SHA256-NONEMPTY
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM R2PS-JWE-HASH-OF-PREFIX ...)
+Rules: ((:DEFINITION NOT)
+        (:DEFINITION R2PS-BASE64-ENCODE)
+        (:DEFINITION R2PS-JWE-AAD)
+        (:DEFINITION R2PS-JWE-DIGEST)
+        (:DEFINITION R2PS-JWE-HASH)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:REWRITE LEN-OF-CHARS=>NATS)
+        (:REWRITE R2PS-B64U-ALPHABET-PROPERTIES)
+        (:REWRITE R2PS-COMPACT-FIRST-SEGMENT-OF-PREFIX)
+        (:TYPE-PRESCRIPTION CHARACTER-LISTP)
+        (:TYPE-PRESCRIPTION R2PS-B64U-ALPHABET-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  982
+R2PS-JWE-HASH-OF-PREFIX
+
+Summary
+Form:  ( DEFUN R2PS-CHECK-JWE-HASH ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+R2PS-CHECK-JWE-HASH
+
+Summary
+Form:  ( DEFTHM R2PS-JWE-HASH-REJECTS-MISMATCH ...)
+Rules: ((:DEFINITION NOT)
+        (:DEFINITION R2PS-CHECK-JWE-HASH)
+        (:DEFINITION R2PS-DIRECT-JWE-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  125
+R2PS-JWE-HASH-REJECTS-MISMATCH
+Goal'
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM R2PS-JWE-HASH-STANDARD-BASE64 ...)
+Rules: ((:DEFINITION NOT)
+        (:DEFINITION R2PS-JWE-AAD)
+        (:DEFINITION R2PS-JWE-DIGEST)
+        (:DEFINITION R2PS-JWE-HASH)
+        (:EXECUTABLE-COUNTERPART R2PS-BASE64-DECODE)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE LEN-OF-CHARS=>NATS)
+        (:REWRITE R2PS-BASE64-DECODE-OF-ENCODE)
+        (:TYPE-PRESCRIPTION STRINGP-OF-IMPLODE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  335
+R2PS-JWE-HASH-STANDARD-BASE64
+Subgoal 2
+Subgoal 1
+Subgoal 1'
+Subgoal 1''
+
+Summary
+Form:  ( DEFTHM R2PS-FIRST-TWO-SEGMENTS-TYPED ...)
+Rules: ((:DEFINITION CHARACTER-LIST-LISTP)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CHARACTER-LISTP)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION CHARACTER-LISTP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  5904
+R2PS-FIRST-TWO-SEGMENTS-TYPED
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFUN R2PS-JWS-SIGNING-INPUT ...)
+Rules: ((:DEFINITION NOT)
+        (:DEFINITION R2PS-COMPACT-PARSE)
+        (:DEFINITION R2PS-COMPACT-SPLIT)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CHARACTER-LIST-LISTP-SPLIT-CHARS-REPEATEDLY)
+        (:REWRITE CHARACTER-LISTP-OF-EXPLODE)
+        (:REWRITE R2PS-FIRST-TWO-SEGMENTS-TYPED)
+        (:TYPE-PRESCRIPTION BINARY-APPEND)
+        (:TYPE-PRESCRIPTION CHARS=>NATS)
+        (:TYPE-PRESCRIPTION R2PS-COMPACT-PARTS-P)
+        (:TYPE-PRESCRIPTION TRUE-LISTP-APPEND))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1640
+(:DEFUND R2PS-JWS-SIGNING-INPUT)
+Subgoal 2
+Subgoal 2'
+Subgoal 1
+Subgoal 1'
+
+Summary
+Form:  ( DEFTHM R2PS-JWS-SIGNING-INPUT-OF-JOIN ...)
+Rules: ((:DEFINITION NOT)
+        (:DEFINITION R2PS-COMPACT-JOIN)
+        (:DEFINITION R2PS-COMPACT-PARTS-P)
+        (:DEFINITION R2PS-COMPACT-SEGMENTS-P)
+        (:DEFINITION R2PS-JWS-SIGNING-INPUT)
+        (:EXECUTABLE-COUNTERPART BINARY-APPEND)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CHARS=>NATS)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART IMPLODE$INLINE)
+        (:EXECUTABLE-COUNTERPART LEN)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART R2PS-JOIN-CHARS)
+        (:EXECUTABLE-COUNTERPART R2PS-JWS-SIGNING-INPUT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE R2PS-COMPACT-PARSE-OF-JOIN)
+        (:TYPE-PRESCRIPTION R2PS-COMPACT-PARTS-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  293
+R2PS-JWS-SIGNING-INPUT-OF-JOIN
+Goal'
+
+Summary
+Form:  ( DEFTHM R2PS-DIRECT-JWE-FRAMING ...)
+Rules: ((:DEFINITION NULL)
+        (:DEFINITION R2PS-COMPACT-PARSE)
+        (:DEFINITION R2PS-COMPACT-PARTS-P)
+        (:DEFINITION R2PS-DIRECT-JWE-P)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:TYPE-PRESCRIPTION R2PS-COMPACT-SEGMENTS-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  924
+R2PS-DIRECT-JWE-FRAMING
+Goal'
+Goal''
+Subgoal 2
+Subgoal 1
+Subgoal 1'
+Subgoal 1''
+
+Summary
+Form:  ( DEFTHM R2PS-DIRECT-JWE-HASH-CHECK-IFF ...)
+Rules: ((:DEFINITION IFF)
+        (:DEFINITION LEN)
+        (:DEFINITION NOT)
+        (:DEFINITION NULL)
+        (:DEFINITION R2PS-BASE64-ENCODE)
+        (:DEFINITION R2PS-CHECK-JWE-HASH)
+        (:DEFINITION R2PS-COMPACT-SEGMENT-P)
+        (:DEFINITION R2PS-COMPACT-SEGMENTS-P)
+        (:DEFINITION R2PS-JWE-DIGEST)
+        (:DEFINITION R2PS-JWE-HASH)
+        (:DEFINITION SYNP)
+        (:EXECUTABLE-COUNTERPART STR::BASE64-ENCODE)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART IMPLODE$INLINE)
+        (:EXECUTABLE-COUNTERPART NATS=>CHARS)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART R2PS-COMPACT-SEGMENT-P)
+        (:EXECUTABLE-COUNTERPART STRINGP)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE FOLD-CONSTS-IN-+)
+        (:TYPE-PRESCRIPTION R2PS-COMPACT-SPLIT)
+        (:TYPE-PRESCRIPTION R2PS-DIRECT-JWE-P)
+        (:TYPE-PRESCRIPTION STR::STRINGP-OF-BASE64-ENCODE))
+Hint-events: ((:USE R2PS-DIRECT-JWE-FRAMING)
+              (:USE R2PS-JWE-AAD-BEFORE-FIRST-DOT))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  6040
+R2PS-DIRECT-JWE-HASH-CHECK-IFF
+
+Summary
+Form:  ( INCLUDE-BOOK "jwe-hash" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "jwe-hash" ...)
+Rules: NIL
+Time:  0.27 seconds (prove: 0.04, print: 0.00, other: 0.23)
+Prover steps counted:  22307
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.27 seconds realtime, 0.27 seconds runtime
+; (163,338,416 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 39134 Dec 13 01:09 jwe-hash.cert

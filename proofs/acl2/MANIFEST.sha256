@@ -448,3 +448,50 @@ a3203bca099e268cc5cbb11a7e856107cdd381686fac8f1754d08c3354006ec0  proofs/acl2/at
 # cert_pl_wall_s=0.203 process_wall_s=0.17 peak_rss_kib=326668 receipt=/home/peter/receipts/d1eb92d-9950-night1-pkg4.log
 cbff464e20a5f445a7dbe3d3a1dbc92690d6e1a952132da330bf8348b266d684  proofs/acl2/attachments/pkg4/kdf/concat-kdf.lisp
 5f475201fed39cb90c858f695193d6d30682f0f4b9d34074f995d87909b57d2a  proofs/acl2/attachments/pkg4/kdf/concat-kdf.cert
+
+# Night 2 provisional at /home/peter/r2ps-wt-night2 using /home/peter/receipts/night2-dev/books (bc6f4f49)
+
+# pkg6 source_commit=9317041c4093238c3997dc837e92219086805573 receipt=/home/peter/receipts/9317041-9950-night2-pkg6.log
+# cert_pl_wall_s=0.044 process_wall_s=0.04 peak_rss_kib=218884 receipt=/home/peter/receipts/9317041-9950-night2-pkg6.log
+c73ec66d594e643152dce1ebd8d98e927af24c780377b95cea25612ed6b6fe85  proofs/acl2/wire/pkg6/decimal.lisp
+6e5337a2438bbd0e7ba44bf7ee237a89aba1554f719e4de9dd0ae3ef47bc9943  proofs/acl2/wire/pkg6/decimal.cert
+# cert_pl_wall_s=0.137 process_wall_s=0.13 peak_rss_kib=295692 receipt=/home/peter/receipts/9317041-9950-night2-pkg6.log
+f758d5525a972ee48a57aae03a039890d7b10bd9b5ea1837967e6f3ceff952f1  proofs/acl2/wire/pkg6/utf8.lisp
+9cb3560813a95e804879ad3e25d4b3ef1e6b051f76e3c330be54bf837eb5d0df  proofs/acl2/wire/pkg6/utf8.cert
+# cert_pl_wall_s=0.190 process_wall_s=0.18 peak_rss_kib=321348 receipt=/home/peter/receipts/9317041-9950-night2-pkg6.log
+43b11d917405b7ed933686c3e379024cfcf0774aff89411e8eb510fe6ad3a222  proofs/acl2/wire/pkg6/domain.lisp
+aecd1655a7af76de6215476819fe7ada6d4196bd9696c2c1fcbc17cb9da039ce  proofs/acl2/wire/pkg6/domain.cert
+# cert_pl_wall_s=0.168 process_wall_s=0.16 peak_rss_kib=315168 receipt=/home/peter/receipts/9317041-9950-night2-pkg6.log
+bcddb94873123029d6500e3c9dc87e62f917b1b62137c29b5b2c1318395c8dc8  proofs/acl2/wire/pkg6/receive.lisp
+15d396ea2a20528cb3cf4d35935a9f90a2ed52cd3e8c31cab4025be2a96dbc6f  proofs/acl2/wire/pkg6/receive.cert
+# cert_pl_wall_s=0.188 process_wall_s=0.18 peak_rss_kib=328624 receipt=/home/peter/receipts/9317041-9950-night2-pkg6.log
+bc416d8d153bdba90f889e1c4604c345282eaac8e1cbe0d082b4579c7812c48d  proofs/acl2/wire/pkg6/semantics.lisp
+3adca83ac8802f98c433c432be6de380cb4f10cb2bd8c471db6c0ebb35a49826  proofs/acl2/wire/pkg6/semantics.cert
+# cert_pl_wall_s=0.172 process_wall_s=0.16 peak_rss_kib=321252 receipt=/home/peter/receipts/9317041-9950-night2-pkg6.log
+1a010911e8ea942ae393098c470c6a4376be35e22f625abf7048ac69b4f135f7  proofs/acl2/wire/pkg6/json-tests.lisp
+f49a44f9fb17386c0e10cb6fed1436cacab23d8905bc6da34b93a3f92a6fc708  proofs/acl2/wire/pkg6/json-tests.cert
+
+# pkg7 source_commit=9317041c4093238c3997dc837e92219086805573 receipt=/home/peter/receipts/9317041-9950-night2-pkg7.log
+# cert_pl_wall_s=0.315 process_wall_s=0.30 peak_rss_kib=390336 receipt=/home/peter/receipts/9317041-9950-night2-pkg7.log
+c6ca5e301bb0e71ab269b3a2f97a1aab68ebedf4ef9ab8ee8b0e61a0b3d1afd5  proofs/acl2/wire/pkg7/compact.lisp
+99ed45026237c3d284d0c59adb74208c037086eeb1593163ca9d4a9568e35723  proofs/acl2/wire/pkg7/compact.cert
+# cert_pl_wall_s=0.373 process_wall_s=0.36 peak_rss_kib=431228 receipt=/home/peter/receipts/9317041-9950-night2-pkg7.log
+0b683870cfef1009b9c2e2afe5c1075be6ed8b96f919a7f9665925d1c1c2d5eb  proofs/acl2/wire/pkg7/jwe-hash.lisp
+4db0d402b43ba6952e7bba58180711417d7fac9f52a7fcd1669c5d0a4970ff0a  proofs/acl2/wire/pkg7/jwe-hash.cert
+# cert_pl_wall_s=0.344 process_wall_s=0.33 peak_rss_kib=432388 receipt=/home/peter/receipts/9317041-9950-night2-pkg7.log
+376e8b21ed0d4e9131bc1a8e5e4550634a03375e226a7d3ffbb09d8ec861e7e9  proofs/acl2/wire/pkg7/header.lisp
+832ae8446339540c7cef27564154b5baf63a1372b236c2b01d675acc5502994c  proofs/acl2/wire/pkg7/header.cert
+# cert_pl_wall_s=0.341 process_wall_s=0.33 peak_rss_kib=431876 receipt=/home/peter/receipts/9317041-9950-night2-pkg7.log
+27ede0bbfe332a550d739d61db45de20b622c2286865e0802ef012b099272e96  proofs/acl2/wire/pkg7/compact-tests.lisp
+350298b4ab3e4d7f5de8bbc950d96e67209032cd948d989efb3e2fbb5d755cd5  proofs/acl2/wire/pkg7/compact-tests.cert
+
+# pkg8 source_commit=9317041c4093238c3997dc837e92219086805573 receipt=/home/peter/receipts/9317041-9950-night2-pkg8.log
+# cert_pl_wall_s=0.186 process_wall_s=0.18 peak_rss_kib=327940 receipt=/home/peter/receipts/9317041-9950-night2-pkg8.log
+67a9c6259e09277e1e47bd6bc69619ba2135455aaef8011cdc4da34330d74410  proofs/acl2/wire/pkg8/transcripts.lisp
+a5504923e7320f8d86d43dd34aa745bc6387ed95ac6a4e2ef5e5159bf6058e88  proofs/acl2/wire/pkg8/transcripts.cert
+# cert_pl_wall_s=0.200 process_wall_s=0.19 peak_rss_kib=320636 receipt=/home/peter/receipts/9317041-9950-night2-pkg8.log
+a477352437675148e1e0ec10bb4faab82d0d83afe483f7663aa93b0b57fd4f35  proofs/acl2/wire/pkg8/fido-framing.lisp
+fcbce41c235631bdbaf68352f72a39cb46b7455f06ed89d8944b3204e00b4bd1  proofs/acl2/wire/pkg8/fido-framing.cert
+# cert_pl_wall_s=0.162 process_wall_s=0.15 peak_rss_kib=317756 receipt=/home/peter/receipts/9317041-9950-night2-pkg8.log
+808425a8bfefc625fc1f83c73be786d58c4f854bba63330a1467c771fa595098  proofs/acl2/wire/pkg8/transcript-tests.lisp
+aea7c3b2d65ea183979770f5949d1c2dfa1d609912330a8ae16370be12e2d3c5  proofs/acl2/wire/pkg8/transcript-tests.cert
