@@ -337,3 +337,8 @@ Search before new proofs on `1e20007` for policy variants, decision logs and sta
 - Searched Kestrel and Community Books projects for the same terms. The left/right matches in ATC and Leo describe syntax and evaluation. Use ACL2 list equality, finite plans and the existing certified producer results.
 - Checked the [W1.1 survey](report/reuse/W1.1-reuse.md) and [symbolic inventory](report/reuse/W3.1-dsym-reuse.md). The PAKE and WebAuthn results do not give a two-choice service authorization or physical error encoding. Keep those assumptions explicit.
 - Reuse C3's full WB executions, annotated test bindings, CX interpretation and provisioning, the W5.10a policy sequence, Phase 4 P projection and displacement results, and Lean Privacy.trialOK, scheduled, selected and view. Compare the projected frames separately from raw ciphertext observations.
+
+## 2026-12-13 · W5.10f client transport failures
+
+- Reused the W4.6b response machine, RA pending and closure predicates, and W5.10b export. ACL2 checks the actual receiver on the same protected reply under three local dispositions.
+- Extended Joint with a client state and kept its server decision function. Reused the W1.9 Pending, response, event and history types, the trace 1.2 serializer and the W5.10d comparison. The existing Transport.Example controls describe finite observations. The new transition proofs also track the origin and irreversible retirement of each entry.

@@ -1,0 +1,196 @@
+; G4transport/one. The transport indication and timeout close a local
+; pending entry. Silence is represented by withholding a delivery.
+(in-package "ACL2")
+(include-book "../w46b/cases")
+(include-book "../w510b/export")
+
+(defthm wf-transport-closes-named-entry
+  (let ((e (list :transport now id)))
+    (implies (and (rb-valid fix cfg tr) (rb-step fix cfg e tr))
+             (and (ra-pending id tr)
+                  (rb-valid fix cfg (cons e tr))
+                  (equal (rb-now (cons e tr)) (rb-now tr))
+                  (ra-closed id (cons e tr))
+                  (not (ra-pending id (cons e tr))))))
+  :hints (("Goal" :in-theory (enable rb-valid rb-step ra-disposition
+                                   ra-closed ra-pending rb-now)))
+  :rule-classes nil)
+
+(defthm wf-local-closure-preserves-other-pending
+  (implies (and (member-eq (car e) '(:transport :timeout))
+                (not (equal id (caddr e)))
+                (ra-pending id tr))
+           (ra-pending id (cons e tr)))
+  :hints (("Goal" :use ((:instance ra-at-preserved (i id)))
+           :in-theory (e/d (ra-pending ra-closed) (ra-at-preserved))))
+  :rule-classes nil)
+
+(defthm wf-local-closure-adds-no-response-or-source
+  (implies (member-eq (car e) '(:transport :timeout))
+           (and (equal (w17-occurrences :accept (cons e tr))
+                       (w17-occurrences :accept tr))
+                (equal (w17-occurrences :deliver (cons e tr))
+                       (w17-occurrences :deliver tr))
+                (equal (rb-source fix input (cons e tr))
+                       (rb-source fix input tr))))
+  :hints (("Goal" :in-theory (enable rb-source)))
+  :rule-classes nil)
+
+(local (defthm wf-closed-under-extension
+         (implies (ra-closed id tr)
+                  (ra-closed id (append newer tr)))
+         :hints (("Goal" :induct (len newer)
+                  :in-theory (enable len binary-append ra-closed)))))
+
+(defthm wf-closed-entry-rejects-any-later-acceptance
+  (implies (ra-closed id tr)
+           (not (rb-step fix cfg (list :accept rx id answer now)
+                         (append newer tr))))
+  :hints (("Goal" :in-theory (enable rb-step ra-disposition)))
+  :rule-classes nil)
+
+(defconst *wf-map* (rw-map :mixed))
+(defconst *wf-request* (rw-request nil *wf-map*))
+(defconst *wf-answer* (rw-answer *wf-request* :success))
+(defconst *wf-wire* (rb-wire t *wf-answer* '(:iv :g4transport)))
+(defconst *wf-send* (list (list :send *wf-request* 102) '(:tick 100)))
+(defconst *wf-transport* '(:transport 100 1))
+(defconst *wf-timeout* '(:timeout 102 1))
+(defconst *wf-local-failure* (cons *wf-transport* *wf-send*))
+(defconst *wf-wait*
+  (list* (list :reply 2 *wf-answer* *wf-wire*)
+         (list :request *wf-request*) *wf-send*))
+(defconst *wf-delivery* (list :deliver "client" :route *wf-wire*))
+
+(defthm wf-exported-transport-closure
+  (let* ((events (wb-local-transport))
+         (spec (assoc-equal "G4transport/one" *wb-cases*)))
+    (and (rb-valid t nil *wf-local-failure*)
+         (ra-pending 1 *wf-send*)
+         (equal (ra-at 2 *wf-local-failure*) *wf-transport*)
+         (ra-closed 1 *wf-local-failure*)
+         (not (ra-pending 1 *wf-local-failure*))
+         (equal (w17-occurrences :request *wf-local-failure*) 0)
+         (equal (w17-occurrences :reply *wf-local-failure*) 0)
+         (equal (w17-occurrences :deliver *wf-local-failure*) 0)
+         (equal (w17-occurrences :accept *wf-local-failure*) 0)
+         (equal events
+                (list (tx-event "ClientSend" "client" "c0" '(1 nil nil)
+                                '("iat" 100) "ok" nil 1 nil)
+                      (tx-event "PendingCreated" "client" "c0" '(1)
+                                '("sent" 1 "live" :true "expires" 102) "ok" nil 1 nil)
+                      (tx-event "TrustChecked" "client" "c0"
+                                '("client0" "local-transport" 1 1 :false)
+                                '("closed" :true "accepts" 0) "local" "transport" 2 nil)))
+         (equal (tx-frame events) nil)
+         (consp spec) (consp (wb-file spec))
+         (equal (wb-file spec) (ec12-export (car spec) events nil))))
+  :rule-classes nil)
+
+; The same delivered envelope reaches the actual receiver in all three
+; schedules. Its originating reply has index 3 in each schedule.
+(defun wf-authentic-delivery (tr)
+  (let* ((q (cadr (ra-at 1 tr))) (wire (cadddr (car tr)))
+         (rx (len (cdr tr))))
+    (and (equal (car tr) *wf-delivery*)
+         (rb-c2 t tr) (rb-safe (car q) tr)
+         (rb-emitted nil 3 tr) (equal (rb-origin t rx tr) 3)
+         (equal (cadddr (ra-at 3 tr)) wire)
+         (equal (rb-open t (car q) (nth 2 q) (nth 3 q) wire) *wf-answer*))))
+
+(defthm wf-timely-delivery-accepted
+  (let* ((tr (list* *wf-delivery* '(:tick 101) *wf-wait*))
+         (obs (rw-obs tr :mixed)) (post (rw-client nil tr *wf-map* obs))
+         (e (list :accept 5 1 *wf-answer* 101)))
+    (and (rb-valid t nil tr) (wf-authentic-delivery tr)
+         (ra-pending 1 tr) (rb-eligible 1 *wf-answer* 101 tr)
+         (rb-admit nil e tr *wf-map* obs)
+         (rb-local-result t nil e tr) (rb-peer-result nil e tr)
+         (rb-same-request e tr)
+         (equal post (cons e tr)) (rb-valid t nil post)
+         (equal (w17-occurrences :accept post) 1)
+         (ra-closed 1 post) (not (ra-pending 1 post))))
+  :rule-classes nil)
+
+(defthm wf-transport-rejects-delivery-before-deadline
+  (let* ((failed (cons *wf-transport* *wf-wait*))
+         (tr (list* *wf-delivery* '(:tick 101) failed))
+         (e (list :accept 6 1 *wf-answer* 101))
+         (obs (rw-obs tr :mixed)))
+    (and (rb-valid t nil failed) (rb-valid t nil tr)
+         (ra-pending 1 *wf-wait*) (ra-closed 1 failed)
+         (wf-authentic-delivery tr) (equal (rb-now tr) 101)
+         (< (rb-now tr) (caddr (ra-at 1 tr)))
+         (ra-closed 1 tr) (not (ra-pending 1 tr))
+         (not (rb-eligible 1 *wf-answer* 101 tr))
+         (not (rb-step t nil e tr))
+         (equal (rw-client nil tr *wf-map* obs) tr)
+         (equal (w17-occurrences :deliver tr) 1)
+         (equal (w17-occurrences :accept tr) 0)))
+  :rule-classes nil)
+
+(defthm wf-silence-remains-pending-until-timeout
+  (let* ((silent (cons '(:tick 101) *wf-wait*))
+         (deadline (cons '(:tick 102) silent))
+         (expired (cons *wf-timeout* deadline)))
+    (and (rb-valid t nil silent) (rb-valid t nil deadline) (rb-valid t nil expired)
+         (ra-pending 1 silent) (rb-eligible 1 *wf-answer* 101 silent)
+         (not (rb-step t nil '(:timeout 101 1) silent))
+         (ra-pending 1 deadline) (not (ra-closed 1 deadline))
+         (not (rb-eligible 1 *wf-answer* 102 deadline))
+         (ra-closed 1 expired) (not (ra-pending 1 expired))
+         (rb-emitted nil 3 expired)
+         (equal (w17-occurrences :deliver expired) 0)
+         (equal (w17-occurrences :accept expired) 0)
+         (equal (w17-occurrences :transport expired) 0)))
+  :rule-classes nil)
+
+(defthm wf-timeout-rejects-later-delivery
+  (let* ((tr (list* *wf-delivery* *wf-timeout* '(:tick 102) '(:tick 101) *wf-wait*))
+         (e (list :accept 7 1 *wf-answer* 102))
+         (obs (rw-obs tr :mixed)))
+    (and (rb-valid t nil tr) (wf-authentic-delivery tr)
+         (equal (rb-now tr) 102) (ra-closed 1 tr) (not (ra-pending 1 tr))
+         (not (rb-eligible 1 *wf-answer* 102 tr))
+         (not (rb-step t nil e tr))
+         (equal (rw-client nil tr *wf-map* obs) tr)
+         (equal (w17-occurrences :deliver tr) 1)
+         (equal (w17-occurrences :accept tr) 0)))
+  :rule-classes nil)
+
+; Compare each failure with the same client history in two executions.
+; Server request receipt and emission differ while local evidence agrees.
+(defun wf-client-history (tr)
+  (if (atom tr) nil
+    (if (member-eq (caar tr) '(:send :tick :transport :timeout :lost :deliver :accept))
+        (cons (car tr) (wf-client-history (cdr tr)))
+      (wf-client-history (cdr tr)))))
+
+(defthm wf-failures-do-not-determine-server-processing
+  (let* ((notified (cons *wf-transport* *wf-wait*))
+         (quiet (list* *wf-timeout* '(:tick 102) *wf-send*))
+         (quiet-with-reply (list* *wf-timeout* '(:tick 102) *wf-wait*))
+         (input (rb-input t *wf-answer*)))
+    (and (rb-valid t nil *wf-local-failure*) (rb-valid t nil notified)
+         (rb-valid t nil quiet) (rb-valid t nil quiet-with-reply)
+         (equal (wf-client-history *wf-local-failure*) (wf-client-history notified))
+         (equal (wf-client-history quiet) (wf-client-history quiet-with-reply))
+         (equal (w17-occurrences :request *wf-local-failure*) 0)
+         (equal (w17-occurrences :request quiet) 0)
+         (not (rb-source t input *wf-local-failure*)) (not (rb-source t input quiet))
+         (equal (rb-source t input notified) 3)
+         (equal (rb-source t input quiet-with-reply) 3)
+         (rb-emitted nil 3 notified) (rb-emitted nil 3 quiet-with-reply)))
+  :rule-classes nil)
+
+(defthm wf-two-live-entries-isolated
+  (let* ((q (rb-request-at (car *wf-request*) :second :public nil :query 100))
+         (tr (cons (list :send q 104) *wf-send*))
+         (failed (cons *wf-transport* tr))
+         (expired (list* *wf-timeout* '(:tick 102) tr)))
+    (and (rb-valid t nil tr) (ra-pending 1 tr) (ra-pending 2 tr)
+         (rb-valid t nil failed) (ra-closed 1 failed) (ra-pending 2 failed)
+         (rb-valid t nil expired) (ra-closed 1 expired) (ra-pending 2 expired)
+         (equal (ra-at 2 failed) (ra-at 2 tr))
+         (equal (ra-at 2 expired) (ra-at 2 tr))))
+  :rule-classes nil)
