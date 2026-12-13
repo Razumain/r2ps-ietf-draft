@@ -305,3 +305,10 @@ Search before new proofs on `1e20007` for policy variants, decision logs and sta
 - Searched VCVio and its dependencies for paired worlds and indistinguishability, and LeanDY and DyLean for attacker knowledge. Perfect secrecy and symbolic closures lack the candidate's session, delivery and provider observations.
 - Searched Kestrel and Community Books projects for key inventories, erasure and paired worlds. No matching adapter surfaced. The [published model survey](report/reuse/W1.1-reuse.md) records Cryptis OPAQUE's different disclosure game.
 - Reuse the full W5.10b transition function and plan inputs, Package C, Phase 4 P producers, per-cut frame, cleanup, P2 boundary and role lemmas. Check the actual rows independently of the earlier classifications. Use the existing Privacy predicates on the Lean side.
+
+## 2026-12-13 · W5.10c C1
+
+- Reviewed the local VCVio audit (W8.1), the published OPAQUE and WebAuthn models in W1.1 and the W3.1 symbolic comparison. The authentication interfaces separate signing authority from agreement. They do not model these pending, effect or registration stores.
+- Searched DyLean Trace and TraceRuntime and LeanDY SimpleAuth and TraceOperations. Reused the repository's typed histories and replay12 source binding since they already represent the W1.9 predicates and the exact exports.
+- Searched Community Books projects and Kestrel alists-light for lookup and replay results. Used the certified Package B cache and first-completion lemmas for the actual scoped receiver. Used the existing G9 public framing fixtures with a separate provider schedule.
+- Inspected Phase 4 P at 08e399f for cp-history, cp-linked-accept, cp-consumed-once and cp-local-disposition. Transfer of the continuous client history remains an explicit dependency. No Phase 4 files changed.

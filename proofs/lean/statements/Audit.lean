@@ -355,3 +355,23 @@ import Statements
 #print axioms Statements.W510c3.Ordinary.controls
 #print axioms Statements.W510c3.Ordinary.concrete
 #print axioms Statements.W510c3.Ordinary.allKeys
+
+#print axioms Statements.W510c.Flight.locate
+#print axioms Statements.W510c.Flight.member
+#print axioms Statements.W510c.Flight.eligible
+#print axioms Statements.W510c.Flight.localGoal
+#print axioms Statements.W510c.Flight.fullOrigin
+#print axioms Statements.W510c.Flight.certify
+#print axioms Statements.W510c.externalCommit
+#print axioms Statements.W510c.Reject.received
+#print axioms Statements.W510c.Reject.invalid
+#print axioms Statements.W510c.Reject.noCommit
+#print axioms Statements.W510c.Auth.reached
+#print axioms Statements.W510c.Auth.only
+#print axioms Statements.W510c.Auth.liveFactor
+#print axioms Statements.W510c.Auth.mode41
+#print axioms Statements.W510c.Auth.mode42
+#print axioms Statements.W510c.Auth.modeDecisions
+#print axioms Statements.W510c.Auth.pairAnte
+#print axioms Statements.W510c.Auth.pairCases
+#print axioms Statements.W510c.Auth.origin
