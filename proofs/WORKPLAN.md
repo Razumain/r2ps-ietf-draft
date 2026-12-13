@@ -84,7 +84,7 @@ Scope decisions by Peter (2026-12-11):
 
 | ID | Item | Depends | Done when | Owner | Status |
 |----|------|---------|-----------|-------|--------|
-| W2.1 | `GAPS-LEDGER.md`: one current row per gap, with disposition (spec fix, assumption, "proof obligation assigned" or editorial), owner, closure evidence (PLAN §5.5) and goals; history kept separately; gap 8 split into 8a and 8b; gap 2 closes through the OPAQUE module of the policy interface (PI-2 to PI-4) | W1.5 | Ledger committed and matching the gaps table | Agent | todo |
+| W2.1 | `GAPS-LEDGER.md`: one current row per gap, with disposition (spec fix, assumption, "proof obligation assigned" or editorial), owner, closure evidence (PLAN §5.5) and goals; history kept separately; gap 8 split into 8a and 8b; gap 2 closes through the OPAQUE module of the policy interface (PI-2 to PI-4) | W1.5 | Ledger committed and matching the gaps table | Agent | draft for Peter’s review. 17 rows covering 1–16 with 8a and 8b. Live-table reconciliation pending |
 | W2.2 | Fix text for each spec-fix gap, one local commit per gap | W2.1 | Commits on `formal-proof` | Agent | todo |
 | W2.3 | Settle the fixes with Stefan | W2.2 | Ledger dispositions final | Peter, Stefan | todo |
 | W2.4 | Reuse search: ES384 and ES512 support in FIDO2 authenticators; Apple and Google P-384 hardware status (Peter's report) | W0.5 | `REUSE.md` entry | Agent | todo |
