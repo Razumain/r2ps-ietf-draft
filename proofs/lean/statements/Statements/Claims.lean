@@ -285,5 +285,47 @@ theorem changedInterpretation :
   have wrong : msg = req .two 2 := ok.1.2.1
   exact (by decide : msg ≠ req .two 2) wrong
 
+/-- L749, L838. Reuse the 2FA pending entry, send and reply. The server
+checks its replay history. The client checks its own pending and session state. -/
+def twoFAView : W789.IsolationView :=
+  { W789.Witness.isolation false false with transport := serverView .opq }
+
+def serverStep := Event.ServiceAccepted ⟨0⟩ msg (some ⟨0⟩) ⟨100⟩
+def clientStep := Event.ResponseAcceptedAndConsumed ⟨4⟩ ⟨1⟩ (ans .two .success) ⟨100⟩
+def serverLocal : W789.Local := ⟨⟨1⟩,peer,⟨0⟩,⟨0⟩⟩
+def clientLocal : W789.Local := ⟨⟨0⟩,peer,⟨4⟩,⟨0⟩⟩
+
+theorem twoFAFresh :
+    let request := fixture (receive 0 1)
+    let response := fixture (reply .two .success)
+    Has request ⟨5⟩ ⟨5⟩ serverStep ∧
+    W789.Fresh twoFAView request ⟨5⟩ ⟨5⟩ serverLocal serverStep ∧
+    Has response ⟨7⟩ ⟨7⟩ clientStep ∧
+    W789.Fresh twoFAView response ⟨7⟩ ⟨7⟩ clientLocal clientStep := by
+  dsimp only
+  refine ⟨by decide +kernel,?_,by decide +kernel,?_⟩
+  · change Replay (serverView .opq) (fixture (receive 0 1)) (acc 0 1)
+    refine ⟨⟨4⟩,⟨4⟩,⟨100⟩,by decide,by decide +kernel,by decide,by decide,?_,?_⟩
+    · intro j oid iat stamp evt
+      simp [Has,fixture,receive,List.zipIdx,acc] at evt
+      exact evt.2.1.symm
+    · intro j oid rx iat stamp _ _ evt
+      simp [Has,fixture,receive,List.zipIdx,acc] at evt
+      exact evt.2.1.symm
+  · exact ⟨pending .two,sid,bind .opq,rfl,(replyAnte .two .success).2.1,rfl,rfl,rfl,rfl⟩
+
+theorem twoFAControls :
+    let noRecord := {twoFAView with transport := {twoFAView.transport with
+      record := fun _ _ _ => none}}
+    (¬ W789.Fresh twoFAView (fixture [.RequestReceived peer.server default (bytes 31),
+      serverStep]) ⟨1⟩ ⟨1⟩ serverLocal serverStep) ∧
+    ¬ W789.Fresh noRecord (fixture (reply .two .success)) ⟨7⟩ ⟨7⟩ clientLocal clientStep := by
+  intro noRecord
+  constructor
+  · rintro ⟨i,id,now,_,evt,_⟩
+    simp [Has,fixture,List.zipIdx,serverStep] at evt
+  · rintro ⟨p,s,b,_,_,_,_,record,_⟩
+    contradiction
+
 end BindingWitness
 end Statements
