@@ -9,7 +9,7 @@ Decisions taken by Peter in the morning review of the overnight provisional run 
 | A1 · D-sym (W3.4) | **Both, ACL2 primary.** ACL2 carries the symbolic model. DyLean is kept as a cross-check for selected goals. | W3.4 settled. `codex/w3.3` merged as cross-check evidence. Cross-check scope: the V1 goals already compared (G1, G2, G3s), extended only on request. |
 | A2 · Shared certificates | **Yes.** Certify `unicode/utf8-decode`, `kestrel/json-parser/parse-json`, `kestrel/strings-light/split-chars-repeatedly` and `kestrel/crypto/primes/nist-p-256-base-prime` in `/home/peter/acl2/books`. | Receipt and SHA-256 digests in `~/receipts/shared-certs-2026-12-13/` on the 9950. |
 | A3 · Merge plan | **Follow the plan, all batches.** Local commits only, no push. | `formal-proof` takes `codex/provisional-final` (night-2, policy-check, W1.8, LN4, W6.6, W7.x, model line, generic G7), then W3.1, W8.1, W3.3 and W8.9. W1.2 and W2.2 wait for A4 and Stefan. Final-path rebuild follows. |
-| A4 · Statement decisions | **Pending.** Protocol-changing items (#18, #22–#25, #27) first, then the rest in groups. Peter sends some decisions through the Codex machines. | W1.9 stays blocked. |
+| A4 · Statement decisions | **In progress (1–9 decided, see below).** Protocol-changing items (#18, #22–#25, #27) first, then the rest in groups. Peter sends some decisions through the Codex machines. | W1.9 stays blocked. |
 
 ## B · From the final report
 
@@ -31,3 +31,21 @@ Decisions taken by Peter in the morning review of the overnight provisional run 
 | C5 · Gaps 15–19 | **Ratified** as open rows in the gaps table. |
 | C6 · Weakened-receiver checks, gaps 1, 4–6, 13 | **Claude runs them** on the 9950 as local ACL2 books on a scratch branch. |
 | C7 · Bounded heap | **Ratified.** Added to `AUDIT.md` §3. |
+
+## A4 · Statement decisions, part 1 (HANDOVER 1–9)
+
+Peter answered these on the Codex review machines, as he said he would in this review. They were relayed by `codex-p-verify-work` on 13 December 2026 against the W1.2 handover at `cd3f1c4`. Peter chose option A, the recommended option, for all nine.
+
+| # | Decision |
+|---|---|
+| 1 | One pending OPAQUE login per client and context. Reject overlapping starts. |
+| 2 | Allow adaptive compromise. Distinguish signing access, extraction, factor disclosure and full control by exposure time. |
+| 3 | Permit migration and restore with continuous logical state, including replay records, counters and deadlines. A logical restart ends the proof history. |
+| 4 | Each acceptance requires a unique earlier client send bound to the session owner's CSK, client identity and context. |
+| 5 | Enforce the trusted mode map at dispatch and acceptance. Reject unknown or missing permissions and duplicate JSON names at every depth. |
+| 6 | Declare public metadata and permitted service outcomes. Include later observable policy effects in the confidentiality analysis. |
+| 7 | Establish ordinary session-key secrecy first. Treat the derived CEK separately. Require explicit erasure and cryptographic guarantees for forward secrecy. No forward-secrecy claim for the 1FA recipient key. |
+| 8 | **With an explicit scope note in the text, as Peter requested.** Cover the seven scenarios (stolen device, phished PIN, malware, database breach, server compromise, malicious insider, compromised out-of-band channel), each subject to its claim's exposure and timing limits. Malware has only modeled access. Protected operations and cryptographic primitives are contracts, with A9, A10 and C1–C6 as separate premises. Excluded: availability, side channels, physical attacks beyond modeled extraction, quantum attacks, user consent, external compliance and secrecy of public metadata. |
+| 9 | Require independent message, authority, event and state-change evidence, and executable witnesses for claimed scenarios. Keep unsupported branches open. |
+
+Decisions 10–30 are open. These answers approve no goal hash, freeze, merge or release. The candidate threat-model hash in `bec0eaf` must be recomputed after the decision 8 scope note is added.
