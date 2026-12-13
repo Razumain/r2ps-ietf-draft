@@ -1,0 +1,123 @@
+;; Handler profile ded0c8c S2, E1. Shape checks only, no authority changes.
+(in-package "ACL2")
+(include-book "../pkg11/common")
+(include-book "../pkg11/pdata")
+
+(defund wp-route-p (dir mode svc mech phase)
+  (declare (xargs :guard t))
+  (and (or (eq dir :request) (eq dir :response))
+       (if (equal svc "private")
+           (and (eq mode :2fa) (not mech) (not phase))
+         (and (not (eq (wp-p-row svc mech phase dir) :invalid))
+              (eq mode (if (equal svc "2fa_update") :2fa :1fa))))))
+
+(defund wp-registration-error (phase d)
+  (declare (xargs :guard t))
+  (let ((auth (wp-get "authorization" d))
+        (kind (wp-get "authorization_type" d)))
+    (cond ((not (wp-only '("protocol" "state" "p_data" "authorization"
+                            "authorization_type") d)) :registration-members)
+          ((and (equal phase "evaluate") (or auth kind)) :premature-authorization)
+          ((and (equal phase "finalize") (not auth)) :missing-authorization)
+          ((and auth (not (wp-p-octets auth))) :authorization)
+          ((and kind (not (and auth (equal kind "otp")))) :authorization-type)
+          (t nil))))
+
+(defund wp-parameters-error (svc phase d)
+  (declare (xargs :guard t))
+  (cond ((equal svc "2fa_registration") (wp-registration-error phase d))
+        ((and (equal svc "create_session") (not (equal phase "finalize")))
+         (let ((task (wp-get "task" d)) (duration (wp-get "session_duration" d)))
+           (cond ((not (wp-only '("protocol" "state" "p_data" "task"
+                                   "session_duration") d)) :creation-members)
+                 ((and task (not (stringp task))) :task)
+                 ((and duration (not (integerp duration))) :duration)
+                 (t nil))))
+        ((not (wp-only '("protocol" "state" "p_data") d)) :request-parameters)
+        (t nil)))
+
+(defund wp-session-error (phase sid task d)
+  (declare (xargs :guard t))
+  (let ((id (wp-get "session_id" d)))
+    (cond ((not (stringp id)) :session-id)
+          ((not (equal phase "finalize"))
+           (if (wp-only '("success" "p_data" "session_id") d) nil :early-result))
+          ((not (equal id sid)) :session-changed)
+          ((not (and (or (not task) (stringp task))
+                     (equal (wp-get "task" d) task))) :task-confirmation)
+          ((not (integerp (wp-get "session_expiration_time" d))) :expiration)
+          ((not (wp-only '("success" "p_data" "session_id" "task"
+                           "session_expiration_time") d)) :session-members)
+          (t nil))))
+
+;; Local example mapping for the handler's "private" service.
+(defund wp-private-error (dir d)
+  (declare (xargs :guard t))
+  (if (and (stringp (wp-get "value" d))
+           (if (eq dir :request)
+               (wp-only '("value") d)
+             (wp-only '("value" "success") d)))
+      nil :private-schema))
+
+(defconst *wp-failure* '(:object (("success" . :false))))
+
+(defund wp-service-error (dir mode svc mech phase curve sid task d)
+  (declare (xargs :guard t))
+  (cond ((not (wp-route-p dir mode svc mech phase)) :route)
+        ((not (and (wp-object d) (r2ps-json-valuep d))) :service-object)
+        ((and (eq dir :response) (equal (wp-get "success" d) :false))
+         (if (equal d *wp-failure*) nil :failure-members))
+        ((and (eq dir :response) (not (equal (wp-get "success" d) :true)))
+         :success-flag)
+        ((equal svc "private") (wp-private-error dir d))
+        (t (or (cond ((eq dir :request)
+                      (cond ((not (equal (wp-get "protocol" d) mech)) :protocol)
+                            ((not (equal (wp-get "state" d) phase)) :phase)
+                            (t (wp-parameters-error svc phase d))))
+                     ((equal svc "create_session") (wp-session-error phase sid task d))
+                     ((not (wp-only '("success" "p_data") d)) :response-parameters)
+                     (t nil))
+               (wp-pdata-error svc mech phase dir curve (wp-get "p_data" d))))))
+
+;; Gap 14 applies also to intermediate and final refusals.
+(defthm wp-response-failure-or-success
+  (implies (not (wp-service-error :response mode svc mech phase curve sid task d))
+           (or (equal d *wp-failure*) (equal (wp-get "success" d) :true)))
+  :hints (("Goal" :in-theory (enable wp-service-error)))
+  :rule-classes nil)
+
+(defthm wp-protocol-service-obligations
+  (implies (and (not (wp-service-error dir mode svc mech phase curve sid task d))
+                (not (equal svc "private"))
+                (or (equal dir :request) (not (equal d *wp-failure*))))
+           (and (wp-route-p dir mode svc mech phase)
+                (not (wp-pdata-error svc mech phase dir curve (wp-get "p_data" d)))
+                (if (equal dir :request)
+                    (and (equal (wp-get "protocol" d) mech)
+                         (equal (wp-get "state" d) phase)
+                         (not (wp-parameters-error svc phase d)))
+                  (implies (equal svc "create_session")
+                           (not (wp-session-error phase sid task d))))))
+  :hints (("Goal" :in-theory (enable wp-service-error)))
+  :rule-classes nil)
+
+(defthm wp-final-session-repeats-id-and-task
+  (implies (not (wp-session-error "finalize" sid task d))
+           (and (stringp sid) (equal (wp-get "session_id" d) sid)
+                (equal (wp-get "task" d) task)
+                (integerp (wp-get "session_expiration_time" d))))
+  :hints (("Goal" :in-theory (enable wp-session-error)))
+  :rule-classes nil)
+
+(defthm wp-final-registration-needs-authorization
+  (implies (not (wp-parameters-error "2fa_registration" "finalize" d))
+           (wp-p-octets (wp-get "authorization" d)))
+  :hints (("Goal" :in-theory (e/d (wp-parameters-error wp-registration-error)
+                                  (wp-p-octets))))
+  :rule-classes nil)
+
+(defthm wp-update-needs-2fa
+  (implies (wp-route-p dir mode "2fa_update" mech phase)
+           (equal mode :2fa))
+  :hints (("Goal" :in-theory (e/d (wp-route-p) (wp-p-row))))
+  :rule-classes nil)

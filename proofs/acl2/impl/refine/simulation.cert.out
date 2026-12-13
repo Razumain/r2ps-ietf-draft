@@ -1,0 +1,373 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
+ACL2=/home/peter/receipts/w74b-codex/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "project.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "simulation" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/impl/refine/simulation
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/std/typed-lists/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/w66-codex/vectors-test/books/cowles/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/aes/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/aes/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/data-structures/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/w66-codex/vectors-test/books/centaur/fty/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/sha-2/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/padding/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/ecurve/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/hmac/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/hmac/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/omaps/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/std/omaps/portcullis.lisp"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "project" ...)
+Rules: NIL
+Time:  1.04 seconds (prove: 0.00, print: 0.00, other: 1.04)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/project.lisp"
+
+Summary
+Form:  ( DEFUN R-INITIAL ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+R-INITIAL
+
+Summary
+Form:  ( DEFUN R-LAST-STATE ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+R-LAST-STATE
+
+Summary
+Form:  ( DEFUN R-CONCRETE ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION R-INITIAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+R-CONCRETE
+
+Summary
+Form:  ( DEFUN R-CALLS ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+R-CALLS
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM R-CALLS-SHAPED ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION FP-CONTRACT)
+        (:DEFINITION NOT)
+        (:DEFINITION R-CALLS)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION R-CALLS)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION FP-CONTRACT)
+        (:TYPE-PRESCRIPTION R-CALLS))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  271
+R-CALLS-SHAPED
+
+Summary
+Form:  ( DEFUN R-SCHEDULE ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION R-COMMON-WINDOW)
+        (:TYPE-PRESCRIPTION R-FIDO-WINDOW)
+        (:TYPE-PRESCRIPTION R-FRESH)
+        (:TYPE-PRESCRIPTION R-OPAQUE-WINDOW))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+R-SCHEDULE
+
+Summary
+Form:  ( DEFUN R-LOCAL-CHECKS ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+R-LOCAL-CHECKS
+
+Summary
+Form:  ( DEFUN R-COUPLED ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+R-COUPLED
+
+Summary
+Form:  ( DEFUN R-VALID ...)
+Rules: ((:TYPE-PRESCRIPTION FI-VALID)
+        (:TYPE-PRESCRIPTION SP-TRACE-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+R-VALID
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 13128)
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM R-SCHEDULE-STEP ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION NOT)
+        (:DEFINITION R-SCHEDULE))
+Hint-events: ((:USE R-COMMON-FIDO-ENABLED)
+              (:USE R-FIDO-ENABLED)
+              (:USE R-OPAQUE-ENABLED))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  189
+R-SCHEDULE-STEP
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 13127)
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2''
+Subgoal *1/1
+Subgoal *1/1'
+Subgoal *1/1.2
+Subgoal *1/1.1
+
+Summary
+Form:  ( DEFTHM R-STUTTERING-SIMULATION ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION FI-VALID)
+        (:DEFINITION NOT)
+        (:DEFINITION R-LOCAL-CHECKS)
+        (:DEFINITION R-VALID)
+        (:DEFINITION SP-TRACE-P)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION R-LOCAL-CHECKS)
+        (:REWRITE APPEND-WHEN-NOT-CONSP-ARG1-CHEAP)
+        (:REWRITE CAR-OF-APPEND)
+        (:REWRITE CDR-OF-APPEND-WHEN-CONSP)
+        (:REWRITE CONSP-OF-APPEND)
+        (:REWRITE SP-TRACE-PREFIX)
+        (:TYPE-PRESCRIPTION FI-STEP)
+        (:TYPE-PRESCRIPTION FI-VALID)
+        (:TYPE-PRESCRIPTION R-SCHEDULE)
+        (:TYPE-PRESCRIPTION R-VALID)
+        (:TYPE-PRESCRIPTION SP-STEP-P)
+        (:TYPE-PRESCRIPTION SP-TRACE-P))
+Hint-events: ((:USE R-SCHEDULE-STEP))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  1731
+R-STUTTERING-SIMULATION
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM R-INDUCTION ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION NOT)
+        (:DEFINITION R-ALPHA)
+        (:DEFINITION R-COUPLED)
+        (:DEFINITION R-VALID)
+        (:EXECUTABLE-COUNTERPART FI-VALID)
+        (:EXECUTABLE-COUNTERPART SP-TRACE-P)
+        (:INDUCTION R-COUPLED)
+        (:REWRITE R-STUTTERING-SIMULATION)
+        (:TYPE-PRESCRIPTION R-LOCAL-CHECKS)
+        (:TYPE-PRESCRIPTION R-VALID))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  1125
+R-INDUCTION
+
+Summary
+Form:  ( DEFUN R-TRACE ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION R-COUPLED))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+R-TRACE
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM R-SIMULATION ...)
+Rules: ((:DEFINITION FP-PROFILE)
+        (:DEFINITION FP-VALID)
+        (:DEFINITION NOT)
+        (:DEFINITION R-TRACE)
+        (:DEFINITION R-VALID)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART FP-PROFILE)
+        (:REWRITE R-CALLS-SHAPED)
+        (:TYPE-PRESCRIPTION FI-VALID)
+        (:TYPE-PRESCRIPTION SP-TRACE-P))
+Hint-events: ((:USE R-INDUCTION))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  652
+R-SIMULATION
+
+Summary
+Form:  ( INCLUDE-BOOK "simulation" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "simulation" ...)
+Rules: NIL
+Time:  1.10 seconds (prove: 0.03, print: 0.00, other: 1.07)
+Prover steps counted:  3968
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 1.10 seconds realtime, 1.10 seconds runtime
+; (554,209,344 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 105432 Dec 13 04:48 simulation.cert

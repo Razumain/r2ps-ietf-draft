@@ -1,0 +1,605 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/w66-codex/final/stage/proofs/acl2/wire/pkg12
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/night2-dev/books
+ACL2=/home/peter/receipts/w66-codex/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "service.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "../pkg11/headers.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "../pkg11/codec.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "parser" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/wire/pkg12/parser
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/night2-dev/books/std/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/night2-dev/books/cowles/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/night2-dev/books/data-structures/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/night2-dev/books/centaur/fty/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/night2-dev/books/kestrel/crypto/sha-2/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/night2-dev/books/kestrel/crypto/padding/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/night2-dev/books/std/typed-lists/portcullis.lisp"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+The event ( INCLUDE-BOOK "std/portcullis" ...) is redundant.  See :DOC
+redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "std/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "cowles/portcullis" ...) is redundant.  See
+:DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "data-structures/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "centaur/fty/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...) is
+redundant.  See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...) is
+redundant.  See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "std/typed-lists/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+The event ( INCLUDE-BOOK "std/portcullis" ...) is redundant.  See :DOC
+redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "std/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "cowles/portcullis" ...) is redundant.  See
+:DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "data-structures/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "centaur/fty/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...) is
+redundant.  See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...) is
+redundant.  See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "std/typed-lists/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "service" ...)
+Rules: NIL
+Time:  0.26 seconds (prove: 0.00, print: 0.00, other: 0.26)
+"/home/peter/receipts/w66-codex/final/stage/proofs/acl2/wire/pkg12/service.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "../pkg11/headers" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+"/home/peter/receipts/w66-codex/final/stage/proofs/acl2/wire/pkg11/headers.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "../pkg11/codec" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+"/home/peter/receipts/w66-codex/final/stage/proofs/acl2/wire/pkg11/codec.lisp"
+
+Summary
+Form:  ( DEFUN WP-CONFIG ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+WP-CONFIG
+
+Summary
+Form:  ( DEFMACRO WP-DIR ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+WP-DIR
+
+Summary
+Form:  ( DEFMACRO WP-MODE ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+WP-MODE
+
+Summary
+Form:  ( DEFMACRO WP-SVC ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+WP-SVC
+
+Summary
+Form:  ( DEFMACRO WP-MECH ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+WP-MECH
+
+Summary
+Form:  ( DEFMACRO WP-PHASE ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+WP-PHASE
+
+Summary
+Form:  ( DEFMACRO WP-CLIENT ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+WP-CLIENT
+
+Summary
+Form:  ( DEFMACRO WP-CTX ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+WP-CTX
+
+Summary
+Form:  ( DEFMACRO WP-RECIPIENT ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+WP-RECIPIENT
+
+Summary
+Form:  ( DEFMACRO WP-CURVE ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+WP-CURVE
+
+Summary
+Form:  ( DEFMACRO WP-SIGNER ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+WP-SIGNER
+
+Summary
+Form:  ( DEFMACRO WP-ALG ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+WP-ALG
+
+Summary
+Form:  ( DEFMACRO WP-FIDO-CURVE ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+WP-FIDO-CURVE
+
+Summary
+Form:  ( DEFMACRO WP-ECHO ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+WP-ECHO
+
+Summary
+Form:  ( DEFMACRO WP-SID ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+WP-SID
+
+Summary
+Form:  ( DEFMACRO WP-TASK ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+WP-TASK
+
+Summary
+Form:  ( DEFUN WP-CONFIG-P ...)
+Rules: ((:EXECUTABLE-COUNTERPART NATP)
+        (:EXECUTABLE-COUNTERPART TRUE-LISTP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND WP-CONFIG-P)
+
+Summary
+Form:  ( DEFUN WP-ENVELOPE-ERROR ...)
+Rules: ((:EXECUTABLE-COUNTERPART NATP)
+        (:TYPE-PRESCRIPTION WP-OUTER-ERROR))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND WP-ENVELOPE-ERROR)
+
+Summary
+Form:  ( DEFUN WP-SIGNATURE-ERROR ...)
+Rules: ((:EXECUTABLE-COUNTERPART NATP)
+        (:TYPE-PRESCRIPTION WP-INNER-ERROR))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND WP-SIGNATURE-ERROR)
+
+Summary
+Form:  ( DEFUN WP-DATA-ERROR ...)
+Rules: ((:EXECUTABLE-COUNTERPART NATP)
+        (:TYPE-PRESCRIPTION WP-COMMON-ERROR)
+        (:TYPE-PRESCRIPTION WP-SERVICE-ERROR))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND WP-DATA-ERROR)
+
+Summary
+Form:  ( DEFUN WP-ERROR ...)
+Rules: ((:TYPE-PRESCRIPTION WP-DATA-ERROR)
+        (:TYPE-PRESCRIPTION WP-ENVELOPE-ERROR)
+        (:TYPE-PRESCRIPTION WP-SIGNATURE-ERROR))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND WP-ERROR)
+
+Summary
+Form:  ( DEFUN WP-VIEW ...)
+Rules: ((:EXECUTABLE-COUNTERPART NATP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND WP-VIEW)
+
+Summary
+Form:  ( DEFUN WP-ALPHA ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND WP-ALPHA)
+
+Summary
+Form:  ( DEFUN WP-GAMMA ...)
+Rules: ((:EXECUTABLE-COUNTERPART NATP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND WP-GAMMA)
+
+Summary
+Form:  ( DEFUN WP-MESSAGE-P ...)
+Rules: ((:EXECUTABLE-COUNTERPART NATP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND WP-MESSAGE-P)
+
+Summary
+Form:  ( DEFTHM WP-VALID-FRAMING ...)
+Rules: ((:DEFINITION NOT)
+        (:DEFINITION WP-ENVELOPE-ERROR)
+        (:DEFINITION WP-ERROR)
+        (:DEFINITION WP-SIGNATURE-ERROR)
+        (:TYPE-PRESCRIPTION R2PS-COMPACT-PARSE)
+        (:TYPE-PRESCRIPTION WP-CONFIG-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  108
+WP-VALID-FRAMING
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM WP-NODE-PROJECTIONS ...)
+Rules: ((:DEFINITION WP-AT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE NTH-0-CONS)
+        (:REWRITE NTH-ADD1))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  160
+WP-NODE-PROJECTIONS
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM WP-ALPHA-TYPED ...)
+Rules: ((:DEFINITION NOT)
+        (:DEFINITION WP-ALPHA)
+        (:DEFINITION WP-ERROR)
+        (:DEFINITION WP-MESSAGE-P)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE WP-NODE-PROJECTIONS)
+        (:REWRITE WP-PRINT-READ)
+        (:TYPE-PRESCRIPTION R2PS-COMPACT-PARSE)
+        (:TYPE-PRESCRIPTION WP-DATA-ERROR)
+        (:TYPE-PRESCRIPTION WP-ENVELOPE-ERROR)
+        (:TYPE-PRESCRIPTION WP-SIGNATURE-ERROR))
+Hint-events: ((:USE WP-VALID-FRAMING))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  381
+WP-ALPHA-TYPED
+
+Summary
+Form:  ( DEFTHM WP-ALPHA-GAMMA ...)
+Rules: ((:DEFINITION WP-ALPHA)
+        (:DEFINITION WP-ERROR)
+        (:DEFINITION WP-GAMMA)
+        (:DEFINITION WP-MESSAGE-P)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE WP-READ-PRINT)
+        (:TYPE-PRESCRIPTION WP-OCTETS-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  184
+WP-ALPHA-GAMMA
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM WP-GAMMA-ALPHA ...)
+Rules: ((:DEFINITION NOT)
+        (:DEFINITION WP-ALPHA)
+        (:DEFINITION WP-GAMMA)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE WP-NODE-PROJECTIONS)
+        (:REWRITE WP-PRINT-READ)
+        (:TYPE-PRESCRIPTION R2PS-COMPACT-PARSE))
+Hint-events: ((:USE WP-VALID-FRAMING))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  266
+WP-GAMMA-ALPHA
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM WP-ALPHA-INJECTIVE ...)
+Rules: ((:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CONS-EQUAL)
+        (:TYPE-PRESCRIPTION WP-ALPHA))
+Hint-events: ((:USE WP-GAMMA-ALPHA))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  320
+WP-ALPHA-INJECTIVE
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM WP-ORIGINAL-CRYPTO-INPUTS ...)
+Rules: ((:DEFINITION NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION WP-ALPHA))
+Hint-events: ((:USE WP-GAMMA-ALPHA))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  274
+WP-ORIGINAL-CRYPTO-INPUTS
+
+Summary
+Form:  ( DEFUN WP-CONSTRUCT ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND WP-CONSTRUCT)
+Goal'
+
+Summary
+Form:  ( DEFTHM WP-CONSTRUCT-TYPED ...)
+Rules: ((:DEFINITION WP-CONSTRUCT)
+        (:DEFINITION WP-GAMMA)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE WP-NODE-PROJECTIONS)
+        (:TYPE-PRESCRIPTION WP-MESSAGE-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  628
+WP-CONSTRUCT-TYPED
+
+Summary
+Form:  ( INCLUDE-BOOK "parser" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "parser" ...)
+Rules: NIL
+Time:  0.31 seconds (prove: 0.01, print: 0.00, other: 0.30)
+Prover steps counted:  2321
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.31 seconds realtime, 0.31 seconds runtime
+; (206,236,352 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 47978 Dec 13 03:05 parser.cert

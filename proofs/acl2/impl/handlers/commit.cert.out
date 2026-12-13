@@ -1,0 +1,715 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
+ACL2=/home/peter/receipts/w73-codex/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "state.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "accounting.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "commit" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/impl/handlers/commit
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/std/typed-lists/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/w66-codex/vectors-test/books/cowles/portcullis.lisp"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "state" ...)
+Rules: NIL
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+"/home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/state.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "accounting" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+"/home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/accounting.lisp"
+
+Summary
+Form:  ( DEFUN H-INIT ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION H-SLOT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND H-INIT)
+
+Summary
+Form:  ( DEFUN H-PURGE ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+H-PURGE
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM H-PURGE-TYPE ...)
+Rules: ((:DEFINITION ALISTP)
+        (:DEFINITION ATOM)
+        (:DEFINITION H-PURGE)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART ALISTP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION H-PURGE)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION ALISTP)
+        (:TYPE-PRESCRIPTION H-PURGE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  561
+H-PURGE-TYPE
+
+Summary
+Form:  ( DEFUN H-NO-AUTHORITY ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+H-NO-AUTHORITY
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM H-PURGE-REMOVES-AUTHORITY ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION H-NO-AUTHORITY)
+        (:DEFINITION H-PURGE)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION H-PURGE)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION H-NO-AUTHORITY)
+        (:TYPE-PRESCRIPTION H-PURGE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  624
+H-PURGE-REMOVES-AUTHORITY
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 6033)
+
+Summary
+Form:  ( DEFUN H-EVICT ...)
+Rules: ((:TYPE-PRESCRIPTION H-PUT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND H-EVICT)
+
+Summary
+Form:  ( DEFTHM H-STATE-EVICT ...)
+Rules: ((:DEFINITION H-EVICT)
+        (:EXECUTABLE-COUNTERPART H-TABLE)
+        (:REWRITE H-PURGE-TYPE)
+        (:REWRITE H-STATE-PUT)
+        (:TYPE-PRESCRIPTION H-STATE-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  81
+H-STATE-EVICT
+
+Summary
+Form:  ( DEFUN H-CURRENT-ID ...)
+Rules: ((:TYPE-PRESCRIPTION H-SLOT-ID))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+H-CURRENT-ID
+
+Summary
+Form:  ( DEFUN H-RUN-KEY ...)
+Rules: ((:TYPE-PRESCRIPTION H-RUN-ID))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+H-RUN-KEY
+
+Summary
+Form:  ( DEFUN H-PENDING ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+H-PENDING
+
+Summary
+Form:  ( DEFUN H-SAVE ...)
+Rules: ((:TYPE-PRESCRIPTION H-STORE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND H-SAVE)
+Subgoal 2
+Subgoal 2'
+Subgoal 2.2
+Subgoal 2.2.2
+Subgoal 2.2.2.2
+Subgoal 2.2.2.2.2
+Subgoal 2.2.2.2.1
+Subgoal 2.2.2.1
+Subgoal 2.2.2.1.2
+Subgoal 2.2.2.1.1
+Subgoal 2.2.1
+Subgoal 2.2.1.2
+Subgoal 2.2.1.2.2
+Subgoal 2.2.1.2.1
+Subgoal 2.2.1.1
+Subgoal 2.2.1.1.2
+Subgoal 2.2.1.1.1
+Subgoal 2.1
+Subgoal 2.1.2
+Subgoal 2.1.2.2
+Subgoal 2.1.2.2.2
+Subgoal 2.1.2.2.1
+Subgoal 2.1.2.1
+Subgoal 2.1.2.1.2
+Subgoal 2.1.2.1.1
+Subgoal 2.1.1
+Subgoal 2.1.1.2
+Subgoal 2.1.1.2.2
+Subgoal 2.1.1.2.1
+Subgoal 2.1.1.1
+Subgoal 2.1.1.1.2
+Subgoal 2.1.1.1.1
+Subgoal 1
+Subgoal 1'
+Subgoal 1.2
+Subgoal 1.2.2
+Subgoal 1.2.2.2
+Subgoal 1.2.2.2.2
+Subgoal 1.2.2.2.1
+Subgoal 1.2.2.1
+Subgoal 1.2.2.1.2
+Subgoal 1.2.2.1.1
+Subgoal 1.2.1
+Subgoal 1.2.1.2
+Subgoal 1.2.1.2.2
+Subgoal 1.2.1.2.1
+Subgoal 1.2.1.1
+Subgoal 1.2.1.1.2
+Subgoal 1.2.1.1.1
+Subgoal 1.1
+Subgoal 1.1.2
+Subgoal 1.1.2.2
+Subgoal 1.1.2.2.2
+Subgoal 1.1.2.2.1
+Subgoal 1.1.2.1
+Subgoal 1.1.2.1.2
+Subgoal 1.1.2.1.1
+Subgoal 1.1.1
+Subgoal 1.1.1.2
+Subgoal 1.1.1.2.2
+Subgoal 1.1.1.2.1
+Subgoal 1.1.1.1
+Subgoal 1.1.1.1.2
+Subgoal 1.1.1.1.1
+
+Summary
+Form:  ( DEFTHM H-STATE-SAVE ...)
+Rules: ((:DEFINITION H-CURRENT-ID)
+        (:DEFINITION H-RUN-ID)
+        (:DEFINITION H-RUN-KEY)
+        (:DEFINITION H-SAVE)
+        (:DEFINITION H-SLOT-ID)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART H-TABLE)
+        (:REWRITE H-STATE-STORE)
+        (:TYPE-PRESCRIPTION H-STATE-P))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  13867
+H-STATE-SAVE
+
+Summary
+Form:  ( DEFUN H-FINISH ...)
+Rules: ((:TYPE-PRESCRIPTION H-DELETE)
+        (:TYPE-PRESCRIPTION H-STORE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND H-FINISH)
+Subgoal 2
+Subgoal 2.2
+Subgoal 2.2.2
+Subgoal 2.2.2.2
+Subgoal 2.2.2.1
+Subgoal 2.2.1
+Subgoal 2.2.1.2
+Subgoal 2.2.1.1
+Subgoal 2.1
+Subgoal 2.1.2
+Subgoal 2.1.2.2
+Subgoal 2.1.2.1
+Subgoal 2.1.1
+Subgoal 2.1.1.2
+Subgoal 2.1.1.1
+Subgoal 1
+Subgoal 1.2
+Subgoal 1.2.2
+Subgoal 1.2.2.2
+Subgoal 1.2.2.1
+Subgoal 1.2.1
+Subgoal 1.2.1.2
+Subgoal 1.2.1.1
+Subgoal 1.1
+Subgoal 1.1.2
+Subgoal 1.1.2.2
+Subgoal 1.1.2.1
+Subgoal 1.1.1
+Subgoal 1.1.1.2
+Subgoal 1.1.1.1
+
+Summary
+Form:  ( DEFTHM H-STATE-FINISH ...)
+Rules: ((:DEFINITION H-CURRENT-ID)
+        (:DEFINITION H-FINISH)
+        (:DEFINITION H-PENDING)
+        (:DEFINITION H-RUN-ID)
+        (:DEFINITION H-RUN-KEY)
+        (:DEFINITION H-SLOT-ID)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART H-TABLE)
+        (:REWRITE H-STATE-DELETE)
+        (:REWRITE H-STATE-STORE)
+        (:TYPE-PRESCRIPTION H-STATE-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  6181
+H-STATE-FINISH
+
+Summary
+Form:  ( DEFUN H-SWAP ...)
+Rules: ((:TYPE-PRESCRIPTION H-PUT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND H-SWAP)
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM H-STATE-SWAP ...)
+Rules: ((:DEFINITION H-CURRENT-ID)
+        (:DEFINITION H-PENDING)
+        (:DEFINITION H-RUN-ID)
+        (:DEFINITION H-RUN-KEY)
+        (:DEFINITION H-SLOT)
+        (:DEFINITION H-SLOT-ID)
+        (:DEFINITION H-SWAP)
+        (:EXECUTABLE-COUNTERPART H-TABLE)
+        (:REWRITE H-STATE-DELETE)
+        (:REWRITE H-STATE-EVICT)
+        (:REWRITE H-STATE-PUT)
+        (:REWRITE H-STATE-STORE)
+        (:TYPE-PRESCRIPTION ALISTP)
+        (:TYPE-PRESCRIPTION H-STATE-P)
+        (:TYPE-PRESCRIPTION H-TABLE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  784
+H-STATE-SWAP
+Goal'
+Subgoal 9
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM H-ATOMIC-WRITE ...)
+Rules: ((:DEFINITION H-CURRENT-ID)
+        (:DEFINITION H-DELETE)
+        (:DEFINITION H-EVICT)
+        (:DEFINITION H-PENDING)
+        (:DEFINITION H-ROW)
+        (:DEFINITION H-RUN-ID)
+        (:DEFINITION H-RUN-KEY)
+        (:DEFINITION H-SLOT)
+        (:DEFINITION H-SLOT-ID)
+        (:DEFINITION H-SWAP)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE H-FIELD-STORE)
+        (:REWRITE H-GET-PUT)
+        (:REWRITE H-PURGE-REMOVES-AUTHORITY))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  2491
+H-ATOMIC-WRITE
+
+Summary
+Form:  ( DEFUN H-PLAN ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+H-PLAN
+
+Summary
+Form:  ( DEFUN H-DENY ...)
+Rules: ((:TYPE-PRESCRIPTION H-PLAN))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+H-DENY
+
+Summary
+Form:  ( DEFCONST *H-REFUSAL* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*H-REFUSAL*
+
+Summary
+Form:  ( DEFUN H-REFUSE ...)
+Rules: ((:TYPE-PRESCRIPTION H-DENY))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+H-REFUSE
+
+Summary
+Form:  ( DEFUN H-COMMIT ...)
+Rules: ((:EXECUTABLE-COUNTERPART EQLABLEP)
+        (:TYPE-PRESCRIPTION H-FINISH)
+        (:TYPE-PRESCRIPTION H-PUT)
+        (:TYPE-PRESCRIPTION H-SAVE)
+        (:TYPE-PRESCRIPTION H-SWAP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND H-COMMIT)
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM H-STATE-COMMIT ...)
+Rules: ((:DEFINITION H-COMMIT)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART H-TABLE)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:REWRITE H-STATE-DELETE)
+        (:REWRITE H-STATE-PUT)
+        (:TYPE-PRESCRIPTION ALISTP)
+        (:TYPE-PRESCRIPTION H-STATE-P)
+        (:TYPE-PRESCRIPTION H-TABLE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  248
+H-STATE-COMMIT
+Subgoal 10
+Subgoal 9
+Subgoal 8
+Subgoal 8'
+Subgoal 8.2
+Subgoal 8.2.2
+Subgoal 8.2.2.2
+Subgoal 8.2.2.2.2
+Subgoal 8.2.2.2.1
+Subgoal 8.2.2.1
+Subgoal 8.2.2.1.2
+Subgoal 8.2.2.1.1
+Subgoal 8.2.1
+Subgoal 8.2.1.2
+Subgoal 8.2.1.2.2
+Subgoal 8.2.1.2.1
+Subgoal 8.2.1.1
+Subgoal 8.2.1.1.2
+Subgoal 8.2.1.1.1
+Subgoal 8.1
+Subgoal 8.1.2
+Subgoal 8.1.2.2
+Subgoal 8.1.2.2.2
+Subgoal 8.1.2.2.1
+Subgoal 8.1.2.1
+Subgoal 8.1.2.1.2
+Subgoal 8.1.2.1.1
+Subgoal 8.1.1
+Subgoal 8.1.1.2
+Subgoal 8.1.1.2.2
+Subgoal 8.1.1.2.1
+Subgoal 8.1.1.1
+Subgoal 8.1.1.1.2
+Subgoal 8.1.1.1.1
+Subgoal 7
+Subgoal 7'
+Subgoal 7.2
+Subgoal 7.2.2
+Subgoal 7.2.2.2
+Subgoal 7.2.2.2.2
+Subgoal 7.2.2.2.1
+Subgoal 7.2.2.1
+Subgoal 7.2.2.1.2
+Subgoal 7.2.2.1.1
+Subgoal 7.2.1
+Subgoal 7.2.1.2
+Subgoal 7.2.1.2.2
+Subgoal 7.2.1.2.1
+Subgoal 7.2.1.1
+Subgoal 7.2.1.1.2
+Subgoal 7.2.1.1.1
+Subgoal 7.1
+Subgoal 7.1.2
+Subgoal 7.1.2.2
+Subgoal 7.1.2.2.2
+Subgoal 7.1.2.2.1
+Subgoal 7.1.2.1
+Subgoal 7.1.2.1.2
+Subgoal 7.1.2.1.1
+Subgoal 7.1.1
+Subgoal 7.1.1.2
+Subgoal 7.1.1.2.2
+Subgoal 7.1.1.2.1
+Subgoal 7.1.1.1
+Subgoal 7.1.1.1.2
+Subgoal 7.1.1.1.1
+Subgoal 6
+Subgoal 6'
+Subgoal 6.2
+Subgoal 6.2.2
+Subgoal 6.2.2.2
+Subgoal 6.2.2.2.2
+Subgoal 6.2.2.2.1
+Subgoal 6.2.2.1
+Subgoal 6.2.2.1.2
+Subgoal 6.2.2.1.1
+Subgoal 6.2.1
+Subgoal 6.2.1.2
+Subgoal 6.2.1.2.2
+Subgoal 6.2.1.2.1
+Subgoal 6.2.1.1
+Subgoal 6.2.1.1.2
+Subgoal 6.2.1.1.1
+Subgoal 6.1
+Subgoal 6.1.2
+Subgoal 6.1.2.2
+Subgoal 6.1.2.2.2
+Subgoal 6.1.2.2.1
+Subgoal 6.1.2.1
+Subgoal 6.1.2.1.2
+Subgoal 6.1.2.1.1
+Subgoal 6.1.1
+Subgoal 6.1.1.2
+Subgoal 6.1.1.2.2
+Subgoal 6.1.1.2.1
+Subgoal 6.1.1.1
+Subgoal 6.1.1.1.2
+Subgoal 6.1.1.1.1
+Subgoal 5
+Subgoal 5'
+Subgoal 5.2
+Subgoal 5.2.2
+Subgoal 5.2.2.2
+Subgoal 5.2.2.2.2
+Subgoal 5.2.2.2.1
+Subgoal 5.2.2.1
+Subgoal 5.2.2.1.2
+Subgoal 5.2.2.1.1
+Subgoal 5.2.1
+Subgoal 5.2.1.2
+Subgoal 5.2.1.2.2
+Subgoal 5.2.1.2.1
+Subgoal 5.2.1.1
+Subgoal 5.2.1.1.2
+Subgoal 5.2.1.1.1
+Subgoal 5.1
+Subgoal 5.1.2
+Subgoal 5.1.2.2
+Subgoal 5.1.2.2.2
+Subgoal 5.1.2.2.1
+Subgoal 5.1.2.1
+Subgoal 5.1.2.1.2
+Subgoal 5.1.2.1.1
+Subgoal 5.1.1
+Subgoal 5.1.1.2
+Subgoal 5.1.1.2.2
+Subgoal 5.1.1.2.1
+Subgoal 5.1.1.1
+Subgoal 5.1.1.1.2
+Subgoal 5.1.1.1.1
+Subgoal 4
+Subgoal 4.2
+Subgoal 4.2.2
+Subgoal 4.2.2.2
+Subgoal 4.2.2.1
+Subgoal 4.2.1
+Subgoal 4.2.1.2
+Subgoal 4.2.1.1
+Subgoal 4.1
+Subgoal 4.1.2
+Subgoal 4.1.2.2
+Subgoal 4.1.2.1
+Subgoal 4.1.1
+Subgoal 4.1.1.2
+Subgoal 4.1.1.1
+Subgoal 3
+Subgoal 3.2
+Subgoal 3.2.2
+Subgoal 3.2.2.2
+Subgoal 3.2.2.1
+Subgoal 3.2.1
+Subgoal 3.2.1.2
+Subgoal 3.2.1.1
+Subgoal 3.1
+Subgoal 3.1.2
+Subgoal 3.1.2.2
+Subgoal 3.1.2.1
+Subgoal 3.1.1
+Subgoal 3.1.1.2
+Subgoal 3.1.1.1
+Subgoal 2
+Subgoal 2.2
+Subgoal 2.2.2
+Subgoal 2.2.2.2
+Subgoal 2.2.2.1
+Subgoal 2.2.1
+Subgoal 2.2.1.2
+Subgoal 2.2.1.1
+Subgoal 2.1
+Subgoal 2.1.2
+Subgoal 2.1.2.2
+Subgoal 2.1.2.1
+Subgoal 2.1.1
+Subgoal 2.1.1.2
+Subgoal 2.1.1.1
+Subgoal 1
+Subgoal 1.2
+Subgoal 1.2.2
+Subgoal 1.2.2.2
+Subgoal 1.2.2.1
+Subgoal 1.2.1
+Subgoal 1.2.1.2
+Subgoal 1.2.1.1
+Subgoal 1.1
+Subgoal 1.1.2
+Subgoal 1.1.2.2
+Subgoal 1.1.2.1
+Subgoal 1.1.1
+Subgoal 1.1.1.2
+Subgoal 1.1.1.1
+
+Summary
+Form:  ( DEFTHM H-NONINSTALLATION ...)
+Rules: ((:DEFINITION H-COMMIT)
+        (:DEFINITION H-CURRENT-ID)
+        (:DEFINITION H-DELETE)
+        (:DEFINITION H-FINISH)
+        (:DEFINITION H-PENDING)
+        (:DEFINITION H-RUN-ID)
+        (:DEFINITION H-RUN-KEY)
+        (:DEFINITION H-SAVE)
+        (:DEFINITION H-SLOT-ID)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE H-FIELD-STORE)
+        (:REWRITE H-GET-PUT))
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Prover steps counted:  49095
+H-NONINSTALLATION
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "commit" ...)
+Rules: NIL
+Time:  0.10 seconds (prove: 0.04, print: 0.00, other: 0.06)
+Prover steps counted:  73932
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.10 seconds realtime, 0.10 seconds runtime
+; (52,487,888 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 13412 Dec 13 03:49 commit.cert

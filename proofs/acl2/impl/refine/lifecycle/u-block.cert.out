@@ -1,0 +1,842 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/lifecycle
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
+ACL2=/home/peter/receipts/w74b-codex/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "u-index.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "u-block" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/impl/refine/lifecycle/u-block
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/std/typed-lists/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/w66-codex/vectors-test/books/cowles/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/aes/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/aes/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/data-structures/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/w66-codex/vectors-test/books/centaur/fty/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/sha-2/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/padding/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/ecurve/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/hmac/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/hmac/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/omaps/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/std/omaps/portcullis.lisp"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "u-index" ...)
+Rules: NIL
+Time:  1.10 seconds (prove: 0.00, print: 0.00, other: 1.10)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/lifecycle/u-index.lisp"
+
+Summary
+Form:  ( DEFUN UL-CHUNK ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION R-OPAQUE-FINISH)
+        (:TYPE-PRESCRIPTION R-OPAQUE-START)
+        (:TYPE-PRESCRIPTION R-TOUCH))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+UL-CHUNK
+
+Summary
+Form:  ( DEFTHM UL-FINAL-LIST ...)
+Rules: ((:DEFINITION NK-EPOCH)
+        (:DEFINITION PO-DATA)
+        (:DEFINITION R-OPAQUE-FINISH)
+        (:DEFINITION R-TASK-VIEW)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION TRUE-LISTP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  288
+UL-FINAL-LIST
+Goal'
+Subgoal 27
+Subgoal 26
+Subgoal 25
+Subgoal 24
+Subgoal 23
+Subgoal 22
+Subgoal 21
+Subgoal 20
+Subgoal 19
+Subgoal 18
+Subgoal 17
+Subgoal 16
+Subgoal 15
+Subgoal 14
+Subgoal 13
+Subgoal 12
+Subgoal 11
+Subgoal 10
+Subgoal 9
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM UL-BLOCK ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION NOT)
+        (:DEFINITION R-BLOCK)
+        (:DEFINITION R-EXPIRY-VIEW)
+        (:DEFINITION R-LOGIN)
+        (:DEFINITION UL-CHUNK)
+        (:DEFINITION UL-KIND)
+        (:DEFINITION UL-LAPSE)
+        (:EXECUTABLE-COUNTERPART BINARY-APPEND)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:EXECUTABLE-COUNTERPART TRUE-LIST-FIX)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE APPEND-OF-NIL-ARG2)
+        (:REWRITE APPEND-WHEN-NOT-CONSP-ARG1-CHEAP)
+        (:REWRITE LIST-FIX-WHEN-TRUE-LISTP)
+        (:REWRITE UL-FINAL-LIST)
+        (:TYPE-PRESCRIPTION R-OPAQUE-START)
+        (:TYPE-PRESCRIPTION R-SIGN-ROW))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  6037
+UL-BLOCK
+
+Summary
+Form:  ( IN-THEORY (E/D ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 13257)
+Goal'
+Goal''
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM UL-OPEN-STEP ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION LEN)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NATP)
+        (:DEFINITION NK-EPOCH)
+        (:DEFINITION NOT)
+        (:DEFINITION PO-DATA)
+        (:DEFINITION R-COMMON-WINDOW)
+        (:DEFINITION R-FRESH)
+        (:DEFINITION R-LOCAL-CHECKS)
+        (:DEFINITION R-N)
+        (:DEFINITION R-OPAQUE-START)
+        (:DEFINITION R-OPAQUE-WINDOW)
+        (:DEFINITION R-SCHEDULE)
+        (:DEFINITION SP-ACCOUNT-STEP)
+        (:DEFINITION SP-INSERTION)
+        (:DEFINITION SP-PHASE)
+        (:DEFINITION SP-SHAPE)
+        (:DEFINITION SYNP)
+        (:DEFINITION UL-A)
+        (:DEFINITION UL-AT)
+        (:DEFINITION UL-B)
+        (:DEFINITION UL-CACHE)
+        (:DEFINITION UL-CHUNK)
+        (:DEFINITION UL-CLOCK-OK)
+        (:DEFINITION UL-DRAW)
+        (:DEFINITION UL-EPS)
+        (:DEFINITION UL-IDS)
+        (:DEFINITION UL-LABELS)
+        (:DEFINITION UL-LIVE-ID)
+        (:DEFINITION UL-NEXT)
+        (:DEFINITION UL-NS)
+        (:DEFINITION UL-OPEN)
+        (:DEFINITION UL-STATE)
+        (:DEFINITION UL-SYNC)
+        (:DEFINITION UL-TIME)
+        (:DEFINITION UL-UNTIL)
+        (:DEFINITION UL-USED)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NATP)
+        (:EXECUTABLE-COUNTERPART NTH)
+        (:EXECUTABLE-COUNTERPART SP-CLIENT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE APPEND-OF-CONS-ARG1)
+        (:REWRITE APPEND-WHEN-NOT-CONSP-ARG1-CHEAP)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE DY-REFLEXIVE)
+        (:REWRITE FOLD-CONSTS-IN-+)
+        (:REWRITE NTH-0-CONS)
+        (:REWRITE NTH-ADD1)
+        (:REWRITE OA-MEMBER-SUBSET)
+        (:REWRITE UL-NEW-EPK)
+        (:REWRITE UL-NEW-NONCE)
+        (:TYPE-PRESCRIPTION LEN)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL)
+        (:TYPE-PRESCRIPTION SP-CURRENT)
+        (:TYPE-PRESCRIPTION UL-LABELS))
+Hint-events: ((:USE UL-CURRENT) (:USE UL-NEW-NONCE))
+Time:  0.08 seconds (prove: 0.08, print: 0.00, other: 0.00)
+Prover steps counted:  49129
+UL-OPEN-STEP
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM UL-ADMIT-STEP ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION LEN)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NATP)
+        (:DEFINITION NK-EPOCH)
+        (:DEFINITION NOT)
+        (:DEFINITION PO-DATA)
+        (:DEFINITION R-COMMON-WINDOW)
+        (:DEFINITION R-LOCAL-CHECKS)
+        (:DEFINITION R-OPAQUE-FINISH)
+        (:DEFINITION R-OPAQUE-WINDOW)
+        (:DEFINITION R-SCHEDULE)
+        (:DEFINITION R-TASK-VIEW)
+        (:DEFINITION SP-PHASE)
+        (:DEFINITION SP-RECORD)
+        (:DEFINITION SP-SHAPE)
+        (:DEFINITION SYNP)
+        (:DEFINITION UL-ACTIVE)
+        (:DEFINITION UL-ADMIT)
+        (:DEFINITION UL-AT)
+        (:DEFINITION UL-CACHE)
+        (:DEFINITION UL-CHUNK)
+        (:DEFINITION UL-END)
+        (:DEFINITION UL-EPS)
+        (:DEFINITION UL-ID)
+        (:DEFINITION UL-IDS)
+        (:DEFINITION UL-LABELS)
+        (:DEFINITION UL-LIVE-ID)
+        (:DEFINITION UL-NEXT)
+        (:DEFINITION UL-NO-IV)
+        (:DEFINITION UL-NS)
+        (:DEFINITION UL-SESSION)
+        (:DEFINITION UL-STATE)
+        (:DEFINITION UL-SYNC)
+        (:DEFINITION UL-TIME)
+        (:DEFINITION UL-UNTIL)
+        (:DEFINITION UL-USED)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NTH)
+        (:EXECUTABLE-COUNTERPART SP-CLIENT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE APPEND-OF-CONS-ARG1)
+        (:REWRITE APPEND-WHEN-NOT-CONSP-ARG1-CHEAP)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE DY-REFLEXIVE)
+        (:REWRITE FOLD-CONSTS-IN-+)
+        (:REWRITE NTH-0-CONS)
+        (:REWRITE NTH-ADD1)
+        (:REWRITE OA-MEMBER-SUBSET)
+        (:REWRITE UL-NEW-ID)
+        (:TYPE-PRESCRIPTION LEN)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL))
+Hint-events: ((:USE UL-NEW-ID))
+Time:  0.04 seconds (prove: 0.04, print: 0.00, other: 0.00)
+Prover steps counted:  15794
+UL-ADMIT-STEP
+Goal'
+Subgoal 236
+Subgoal 235
+Subgoal 234
+Subgoal 233
+Subgoal 232
+Subgoal 231
+Subgoal 230
+Subgoal 229
+Subgoal 228
+Subgoal 227
+Subgoal 226
+Subgoal 225
+Subgoal 224
+Subgoal 223
+Subgoal 222
+Subgoal 221
+Subgoal 220
+Subgoal 219
+Subgoal 218
+Subgoal 217
+Subgoal 216
+Subgoal 215
+Subgoal 214
+Subgoal 213
+Subgoal 212
+Subgoal 211
+Subgoal 210
+Subgoal 209
+Subgoal 208
+Subgoal 207
+Subgoal 206
+Subgoal 205
+Subgoal 204
+Subgoal 203
+Subgoal 202
+Subgoal 201
+Subgoal 200
+Subgoal 199
+Subgoal 198
+Subgoal 197
+Subgoal 196
+Subgoal 195
+Subgoal 194
+Subgoal 193
+Subgoal 192
+Subgoal 191
+Subgoal 190
+Subgoal 189
+Subgoal 188
+Subgoal 187
+Subgoal 186
+Subgoal 185
+Subgoal 184
+Subgoal 183
+Subgoal 182
+Subgoal 181
+Subgoal 180
+Subgoal 179
+Subgoal 178
+Subgoal 177
+Subgoal 176
+Subgoal 175
+Subgoal 174
+Subgoal 173
+Subgoal 172
+Subgoal 171
+Subgoal 170
+Subgoal 169
+Subgoal 168
+Subgoal 167
+Subgoal 166
+Subgoal 165
+Subgoal 164
+Subgoal 163
+Subgoal 162
+Subgoal 161
+Subgoal 160
+Subgoal 159
+Subgoal 158
+Subgoal 157
+Subgoal 156
+Subgoal 155
+Subgoal 154
+Subgoal 153
+Subgoal 152
+Subgoal 151
+Subgoal 150
+Subgoal 149
+Subgoal 148
+Subgoal 147
+Subgoal 146
+Subgoal 145
+Subgoal 144
+Subgoal 143
+Subgoal 142
+Subgoal 141
+Subgoal 140
+Subgoal 139
+Subgoal 138
+Subgoal 137
+Subgoal 136
+Subgoal 135
+Subgoal 134
+Subgoal 133
+Subgoal 132
+Subgoal 131
+Subgoal 130
+Subgoal 129
+Subgoal 128
+Subgoal 127
+Subgoal 126
+Subgoal 125
+Subgoal 124
+Subgoal 123
+Subgoal 122
+Subgoal 121
+Subgoal 120
+Subgoal 119
+Subgoal 118
+Subgoal 117
+Subgoal 116
+Subgoal 115
+Subgoal 114
+Subgoal 113
+Subgoal 112
+Subgoal 111
+Subgoal 110
+Subgoal 109
+Subgoal 108
+Subgoal 107
+Subgoal 106
+Subgoal 105
+Subgoal 104
+Subgoal 103
+Subgoal 102
+Subgoal 101
+Subgoal 100
+Subgoal 99
+Subgoal 98
+Subgoal 97
+Subgoal 96
+Subgoal 95
+Subgoal 94
+Subgoal 93
+Subgoal 92
+Subgoal 91
+Subgoal 90
+Subgoal 89
+Subgoal 88
+Subgoal 87
+Subgoal 86
+Subgoal 85
+Subgoal 84
+Subgoal 83
+Subgoal 82
+Subgoal 81
+Subgoal 80
+Subgoal 79
+Subgoal 78
+Subgoal 77
+Subgoal 76
+Subgoal 75
+Subgoal 74
+Subgoal 73
+Subgoal 72
+Subgoal 71
+Subgoal 70
+Subgoal 69
+Subgoal 68
+Subgoal 67
+Subgoal 66
+Subgoal 65
+Subgoal 64
+Subgoal 63
+Subgoal 62
+Subgoal 61
+Subgoal 60
+Subgoal 59
+Subgoal 58
+Subgoal 57
+Subgoal 56
+Subgoal 55
+Subgoal 54
+Subgoal 53
+Subgoal 52
+Subgoal 51
+Subgoal 50
+Subgoal 49
+Subgoal 48
+Subgoal 47
+Subgoal 46
+Subgoal 45
+Subgoal 44
+Subgoal 43
+Subgoal 42
+Subgoal 41
+Subgoal 40
+Subgoal 39
+Subgoal 38
+Subgoal 37
+Subgoal 36
+Subgoal 35
+Subgoal 34
+Subgoal 33
+Subgoal 32
+Subgoal 31
+Subgoal 30
+Subgoal 29
+Subgoal 28
+Subgoal 27
+Subgoal 26
+Subgoal 25
+Subgoal 24
+Subgoal 23
+Subgoal 22
+Subgoal 21
+Subgoal 20
+Subgoal 19
+Subgoal 18
+Subgoal 17
+Subgoal 16
+Subgoal 15
+Subgoal 14
+Subgoal 13
+Subgoal 12
+Subgoal 11
+Subgoal 10
+Subgoal 9
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM UL-EMIT-STEP ...)
+Rules: ((:DEFINITION DY-SEAL)
+        (:DEFINITION DY-SIGN)
+        (:DEFINITION LEN)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION MI-CEK)
+        (:DEFINITION NATP)
+        (:DEFINITION NTH)
+        (:DEFINITION R-COMMON-WINDOW)
+        (:DEFINITION R-ELIGIBLE)
+        (:DEFINITION R-ENVELOPE)
+        (:DEFINITION R-FRESH)
+        (:DEFINITION R-IV-UNIQUE)
+        (:DEFINITION R-LOCAL-CHECKS)
+        (:DEFINITION R-N)
+        (:DEFINITION R-NO-AEAD-FORGERY)
+        (:DEFINITION R-NO-FORGERY)
+        (:DEFINITION R-OPAQUE-WINDOW)
+        (:DEFINITION R-RECEIPT)
+        (:DEFINITION R-REQUEST)
+        (:DEFINITION R-SCHEDULE)
+        (:DEFINITION SP-ACCOUNT-STEP)
+        (:DEFINITION SP-CAP)
+        (:DEFINITION SP-CEK)
+        (:DEFINITION SP-CLIENT)
+        (:DEFINITION SP-H2)
+        (:DEFINITION SP-HASH)
+        (:DEFINITION SP-HONEST)
+        (:DEFINITION SP-INPUT)
+        (:DEFINITION SP-PHASE)
+        (:DEFINITION SP-PUB)
+        (:DEFINITION SP-RECORD)
+        (:DEFINITION SP-SHAPE)
+        (:DEFINITION SP-SIG)
+        (:DEFINITION UL-ACTIVE)
+        (:DEFINITION UL-AT)
+        (:DEFINITION UL-CACHE)
+        (:DEFINITION UL-CHUNK)
+        (:DEFINITION UL-EMIT)
+        (:DEFINITION UL-EPS)
+        (:DEFINITION UL-IDS)
+        (:DEFINITION UL-LABELS)
+        (:DEFINITION UL-LIVE-ID)
+        (:DEFINITION UL-NEXT)
+        (:DEFINITION UL-NS)
+        (:DEFINITION UL-SID)
+        (:DEFINITION UL-STATE)
+        (:DEFINITION UL-SYNC)
+        (:DEFINITION UL-TIME)
+        (:DEFINITION UL-UNTIL)
+        (:DEFINITION UL-USED)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART SP-PUB)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE APPEND-OF-CONS-ARG1)
+        (:REWRITE APPEND-WHEN-NOT-CONSP-ARG1-CHEAP)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE CONS-EQUAL)
+        (:REWRITE DY-SP-BOX)
+        (:REWRITE NTH-0-CONS)
+        (:REWRITE NTH-ADD1)
+        (:REWRITE UL-NEW-ID)
+        (:REWRITE UL-NEW-IV)
+        (:TYPE-PRESCRIPTION LEN)
+        (:TYPE-PRESCRIPTION SP-UNUSED-EPK)
+        (:TYPE-PRESCRIPTION UL-ACTIVE)
+        (:TYPE-PRESCRIPTION UL-NO-IV))
+Time:  2.08 seconds (prove: 2.07, print: 0.01, other: 0.00)
+Prover steps counted:  844983
+UL-EMIT-STEP
+Goal'
+Goal''
+Subgoal 26
+Subgoal 25
+Subgoal 24
+Subgoal 23
+Subgoal 22
+Subgoal 21
+Subgoal 20
+Subgoal 19
+Subgoal 18
+Subgoal 17
+Subgoal 16
+Subgoal 15
+Subgoal 14
+Subgoal 13
+Subgoal 12
+Subgoal 11
+Subgoal 10
+Subgoal 9
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 6'
+Subgoal 5
+Subgoal 5'
+Subgoal 4
+Subgoal 4'
+Subgoal 3
+Subgoal 3'
+Subgoal 2
+Subgoal 2'
+Subgoal 1
+Subgoal 1'
+
+Summary
+Form:  ( DEFTHM UL-COMMIT-STEP ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION DY-SEAL)
+        (:DEFINITION DY-SIGN)
+        (:DEFINITION LEN)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION MI-CEK)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:DEFINITION R-COMMON-WINDOW)
+        (:DEFINITION R-ELIGIBLE)
+        (:DEFINITION R-FRESH)
+        (:DEFINITION R-LOCAL-CHECKS)
+        (:DEFINITION R-N)
+        (:DEFINITION R-OPAQUE-WINDOW)
+        (:DEFINITION R-RECEIPT)
+        (:DEFINITION R-REQUEST)
+        (:DEFINITION R-SCHEDULE)
+        (:DEFINITION R-TOUCH)
+        (:DEFINITION SP-CEK)
+        (:DEFINITION SP-H2)
+        (:DEFINITION SP-HASH)
+        (:DEFINITION SP-INPUT)
+        (:DEFINITION SP-INSERTION)
+        (:DEFINITION SP-PHASE)
+        (:DEFINITION SP-PUB)
+        (:DEFINITION SP-RECORD)
+        (:DEFINITION SP-SHAPE)
+        (:DEFINITION SYNP)
+        (:DEFINITION UL-ACTIVE)
+        (:DEFINITION UL-AT)
+        (:DEFINITION UL-CACHE)
+        (:DEFINITION UL-CHUNK)
+        (:DEFINITION UL-CLOCK-OK)
+        (:DEFINITION UL-COMMIT)
+        (:DEFINITION UL-DRAW)
+        (:DEFINITION UL-EPS)
+        (:DEFINITION UL-IDS)
+        (:DEFINITION UL-LABELS)
+        (:DEFINITION UL-LIVE-ID)
+        (:DEFINITION UL-NEXT)
+        (:DEFINITION UL-NS)
+        (:DEFINITION UL-SID)
+        (:DEFINITION UL-STATE)
+        (:DEFINITION UL-SYNC)
+        (:DEFINITION UL-TIME)
+        (:DEFINITION UL-UNTIL)
+        (:DEFINITION UL-USED)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NATP)
+        (:EXECUTABLE-COUNTERPART NTH)
+        (:EXECUTABLE-COUNTERPART SP-CAP)
+        (:EXECUTABLE-COUNTERPART SP-PUB)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE APPEND-OF-CONS-ARG1)
+        (:REWRITE APPEND-WHEN-NOT-CONSP-ARG1-CHEAP)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE DEFAULT-<-2)
+        (:REWRITE DY-REFLEXIVE)
+        (:REWRITE DY-SP-BOX)
+        (:REWRITE FOLD-CONSTS-IN-+)
+        (:REWRITE NTH-0-CONS)
+        (:REWRITE NTH-ADD1)
+        (:REWRITE OA-MEMBER-SUBSET)
+        (:REWRITE UL-NEW-NONCE)
+        (:TYPE-PRESCRIPTION LEN)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL)
+        (:TYPE-PRESCRIPTION R-ENVELOPE)
+        (:TYPE-PRESCRIPTION SP-CURRENT)
+        (:TYPE-PRESCRIPTION UL-ACTIVE))
+Hint-events: ((:USE UL-CURRENT) (:USE UL-NEW-NONCE))
+Time:  0.30 seconds (prove: 0.30, print: 0.00, other: 0.00)
+Prover steps counted:  159941
+UL-COMMIT-STEP
+
+Summary
+Form:  ( INCLUDE-BOOK "u-block" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "u-block" ...)
+Rules: NIL
+Time:  3.63 seconds (prove: 2.50, print: 0.01, other: 1.12)
+Prover steps counted:  1076172
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 3.63 seconds realtime, 3.63 seconds runtime
+; (1,110,039,248 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 103503 Dec 13 04:49 u-block.cert

@@ -1,0 +1,528 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/l1ext
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
+ACL2=/home/peter/receipts/w74b-codex/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "conservative.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "../reply-model.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "frame" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/impl/refine/l1ext/frame
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/std/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/w66-codex/vectors-test/books/cowles/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/data-structures/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/w66-codex/vectors-test/books/centaur/fty/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/sha-2/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/padding/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/std/typed-lists/portcullis.lisp"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "conservative" ...)
+Rules: NIL
+Time:  0.34 seconds (prove: 0.00, print: 0.00, other: 0.34)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/l1ext/conservative.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "../reply-model" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/reply-model.lisp"
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 9415)
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM RX-FRAME-OPEN ...)
+Rules: ((:CONGRUENCE IFF-IMPLIES-EQUAL-IMPLIES-1)
+        (:DEFINITION LEN)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:DEFINITION RA-PROFILE)
+        (:DEFINITION RA-SCOPE)
+        (:DEFINITION RX-MATCH)
+        (:DEFINITION TRUE-LISTP)
+        (:EXECUTABLE-COUNTERPART <)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART INTEGERP)
+        (:EXECUTABLE-COUNTERPART LEN)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART NTH)
+        (:EXECUTABLE-COUNTERPART RA-HEADER-P)
+        (:EXECUTABLE-COUNTERPART RA-SCOPE)
+        (:EXECUTABLE-COUNTERPART RA-SCOPE-P)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CONS-EQUAL)
+        (:TYPE-PRESCRIPTION RA-HEADER-P)
+        (:TYPE-PRESCRIPTION RA-OPEN)
+        (:TYPE-PRESCRIPTION RX-SCHEMA-BOOLEAN))
+Hint-events: ((:USE RA-OPEN-ROUNDTRIP))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  4199
+RX-FRAME-OPEN
+Subgoal 2
+Subgoal 2.3
+Subgoal 2.3'
+Subgoal 2.2
+Subgoal 2.1
+Subgoal 2.1'
+Subgoal 1
+Subgoal 1.3
+Subgoal 1.3'
+Subgoal 1.2
+Subgoal 1.1
+Subgoal 1.1'
+
+Summary
+Form:  ( DEFTHM RX-FRAME-WIRE ...)
+Rules: ((:DEFINITION MI-CEK)
+        (:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:DEFINITION RA-CAK)
+        (:DEFINITION RA-FIELD)
+        (:DEFINITION RA-IV)
+        (:DEFINITION RA-JWS)
+        (:DEFINITION RA-SEAL)
+        (:DEFINITION RA-WIRE)
+        (:DEFINITION RA-WIRE-INPUT)
+        (:DEFINITION RA-WIRE-JWS)
+        (:DEFINITION RA-WRAP-KEY)
+        (:DEFINITION TRUE-LISTP)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NTH)
+        (:EXECUTABLE-COUNTERPART RA-FIELD)
+        (:EXECUTABLE-COUNTERPART RA-INPUT)
+        (:EXECUTABLE-COUNTERPART RA-SSK)
+        (:EXECUTABLE-COUNTERPART RA-WRAP-KEY)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE NTH-0-CONS)
+        (:REWRITE NTH-ADD1)
+        (:TYPE-PRESCRIPTION RA-SEAL))
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  3828
+RX-FRAME-WIRE
+Goal'
+Goal''
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 4'
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM RX-FRAME-VALID ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:CONGRUENCE IFF-IMPLIES-EQUAL-IMPLIES-1)
+        (:DEFINITION LEN)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:DEFINITION R4-EVENT)
+        (:DEFINITION R4-PREFIX)
+        (:DEFINITION RA-AT)
+        (:DEFINITION RA-CLOSED)
+        (:DEFINITION RA-DISPOSITION)
+        (:DEFINITION RA-LATEST)
+        (:DEFINITION RA-NOW)
+        (:DEFINITION RA-PENDING)
+        (:DEFINITION RA-VACANT)
+        (:DEFINITION RX-CLIENT)
+        (:DEFINITION RX-EXTENSION-EMISSION)
+        (:DEFINITION RX-STEP)
+        (:DEFINITION RX-VALID)
+        (:EXECUTABLE-COUNTERPART <)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART LEN)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NATP)
+        (:EXECUTABLE-COUNTERPART RA-CLOSED)
+        (:EXECUTABLE-COUNTERPART RA-NOW)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE NTH-0-CONS)
+        (:REWRITE NTH-ADD1)
+        (:REWRITE RA-AT-PRESERVED)
+        (:REWRITE RX-FRAME-WIRE)
+        (:TYPE-PRESCRIPTION RA-CONFIGURED)
+        (:TYPE-PRESCRIPTION RA-OPEN)
+        (:TYPE-PRESCRIPTION RA-PROFILE)
+        (:TYPE-PRESCRIPTION RX-MATCH)
+        (:TYPE-PRESCRIPTION RX-REQUEST-P)
+        (:TYPE-PRESCRIPTION RX-SCHEMA-BOOLEAN))
+Hint-events: ((:USE RX-FRAME-OPEN))
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Prover steps counted:  15301
+RX-FRAME-VALID
+Goal'
+
+Summary
+Form:  ( DEFTHM RX-FRAME-ORIGIN ...)
+Rules: ((:DEFINITION LEN)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION R4-PREFIX)
+        (:DEFINITION RA-C2)
+        (:DEFINITION RA-SAFE)
+        (:DEFINITION RA-SOURCE)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART LEN)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART RA-C2)
+        (:EXECUTABLE-COUNTERPART RA-SSK)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE RX-FRAME-WIRE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1752
+RX-FRAME-ORIGIN
+Goal'
+Goal''
+Subgoal 28
+Subgoal 27
+Subgoal 26
+Subgoal 25
+Subgoal 24
+Subgoal 23
+Subgoal 22
+Subgoal 21
+Subgoal 20
+Subgoal 19
+Subgoal 18
+Subgoal 17
+Subgoal 16
+Subgoal 15
+Subgoal 14
+Subgoal 13
+Subgoal 12
+Subgoal 11
+Subgoal 10
+Subgoal 9
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM RX-FRAME-RESULTS ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION R4-EVENT)
+        (:DEFINITION RA-CLOSED)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART EQ)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE NTH-0-CONS)
+        (:REWRITE NTH-ADD1)
+        (:REWRITE RA-AT-NO-NIL)
+        (:TYPE-PRESCRIPTION R4-PREFIX)
+        (:TYPE-PRESCRIPTION RA-C2)
+        (:TYPE-PRESCRIPTION RA-CONFIGURED)
+        (:TYPE-PRESCRIPTION RA-PROFILE)
+        (:TYPE-PRESCRIPTION RA-SAFE)
+        (:TYPE-PRESCRIPTION RX-LOCAL-RESULT)
+        (:TYPE-PRESCRIPTION RX-MATCH)
+        (:TYPE-PRESCRIPTION RX-PEER-RESULT)
+        (:TYPE-PRESCRIPTION RX-REQUEST-P)
+        (:TYPE-PRESCRIPTION RX-STEP))
+Hint-events: ((:USE RX-FRAME-ORIGIN)
+              (:USE RX-FRAME-VALID)
+              (:USE RX-G4A)
+              (:USE RX-G4B-ORIGIN))
+Time:  0.03 seconds (prove: 0.03, print: 0.00, other: 0.00)
+Prover steps counted:  21938
+RX-FRAME-RESULTS
+Subgoal 2
+Subgoal 2.2
+Subgoal 2.1
+Subgoal 1
+Subgoal 1.2
+Subgoal 1.1
+
+Summary
+Form:  ( DEFTHM RX-FRAME-HISTORY ...)
+Rules: ((:DEFINITION R4-PREFIX)
+        (:DEFINITION RA-LATEST)
+        (:DEFINITION RA-REQUEST-AUTH)
+        (:DEFINITION RA-SENT)
+        (:DEFINITION RA-UNIQUE)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1745
+RX-FRAME-HISTORY
+Goal'
+Goal''
+Subgoal 56
+Subgoal 55
+Subgoal 54
+Subgoal 53
+Subgoal 52
+Subgoal 51
+Subgoal 50
+Subgoal 49
+Subgoal 48
+Subgoal 47
+Subgoal 46
+Subgoal 45
+Subgoal 44
+Subgoal 43
+Subgoal 42
+Subgoal 41
+Subgoal 40
+Subgoal 39
+Subgoal 38
+Subgoal 37
+Subgoal 36
+Subgoal 35
+Subgoal 34
+Subgoal 33
+Subgoal 32
+Subgoal 31
+Subgoal 30
+Subgoal 29
+Subgoal 28
+Subgoal 27
+Subgoal 26
+Subgoal 25
+Subgoal 24
+Subgoal 23
+Subgoal 22
+Subgoal 21
+Subgoal 20
+Subgoal 19
+Subgoal 18
+Subgoal 17
+Subgoal 16
+Subgoal 15
+Subgoal 14
+Subgoal 13
+Subgoal 12
+Subgoal 11
+Subgoal 10
+Subgoal 9
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM RX-EXTENSION-TRANSFER ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION R4-EVENT)
+        (:DEFINITION RA-SAME-REQUEST)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION RA-C2)
+        (:TYPE-PRESCRIPTION RA-CLOSED)
+        (:TYPE-PRESCRIPTION RA-CONFIGURED)
+        (:TYPE-PRESCRIPTION RA-PROFILE)
+        (:TYPE-PRESCRIPTION RA-SAFE)
+        (:TYPE-PRESCRIPTION RX-ELIGIBLE)
+        (:TYPE-PRESCRIPTION RX-LOCAL-RESULT)
+        (:TYPE-PRESCRIPTION RX-MATCH)
+        (:TYPE-PRESCRIPTION RX-PEER-RESULT)
+        (:TYPE-PRESCRIPTION RX-REQUEST-P))
+Hint-events: ((:USE RX-FRAME-HISTORY)
+              (:USE RX-FRAME-ORIGIN)
+              (:USE RX-FRAME-RESULTS)
+              (:USE RX-G4B-FULL))
+Time:  0.04 seconds (prove: 0.04, print: 0.00, other: 0.00)
+Prover steps counted:  43998
+RX-EXTENSION-TRANSFER
+
+Summary
+Form:  ( INCLUDE-BOOK "frame" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "frame" ...)
+Rules: NIL
+Time:  0.46 seconds (prove: 0.11, print: 0.00, other: 0.35)
+Prover steps counted:  92761
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.47 seconds realtime, 0.46 seconds runtime
+; (271,912,704 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 49937 Dec 13 04:48 frame.cert

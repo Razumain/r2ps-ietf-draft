@@ -1,0 +1,316 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/l1ext
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
+ACL2=/home/peter/receipts/w74b-codex/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "injective.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "conservative" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/impl/refine/l1ext/conservative
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/std/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/w66-codex/vectors-test/books/cowles/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/data-structures/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/w66-codex/vectors-test/books/centaur/fty/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/sha-2/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/padding/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/std/typed-lists/portcullis.lisp"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "injective" ...)
+Rules: NIL
+Time:  0.34 seconds (prove: 0.00, print: 0.00, other: 0.34)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/l1ext/injective.lisp"
+
+Summary
+Form:  ( DEFUN RX-LEGACY-EVENT ...)
+Rules: ((:TYPE-PRESCRIPTION RX-OLD))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND RX-LEGACY-EVENT)
+
+Summary
+Form:  ( DEFUN RX-LEGACY ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+RX-LEGACY
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM RX-OLD-AT ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION EQ)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION RA-AT)
+        (:DEFINITION RX-LEGACY)
+        (:DEFINITION RX-LEGACY-EVENT)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION RA-AT)
+        (:TYPE-PRESCRIPTION RX-OLD))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  3106
+RX-OLD-AT
+Goal'
+
+Summary
+Form:  ( DEFTHM RX-OLD-PENDING ...)
+Rules: ((:DEFINITION RA-PENDING)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE RX-OLD-AT)
+        (:TYPE-PRESCRIPTION RX-LEGACY)
+        (:TYPE-PRESCRIPTION RX-OLD))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  141
+RX-OLD-PENDING
+
+Summary
+Form:  ( DEFTHM RX-OLD-SCHEMA ...)
+Rules: ((:DEFINITION RA-MATCH)
+        (:DEFINITION RX-MATCH)
+        (:DEFINITION RX-REQUEST-P)
+        (:DEFINITION RX-SCHEMA)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION RX-OLD))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  309
+RX-OLD-SCHEMA
+
+Summary
+Form:  ( DEFTHM RX-CHECKS ...)
+Rules: ((:DEFINITION NATP)
+        (:DEFINITION RA-CLIENT)
+        (:DEFINITION RA-ELIGIBLE)
+        (:DEFINITION RA-EMISSION)
+        (:DEFINITION RA-EMITTED)
+        (:DEFINITION RX-CLIENT)
+        (:DEFINITION RX-ELIGIBLE)
+        (:DEFINITION RX-EMITTED)
+        (:DEFINITION RX-EXTENSION-EMISSION)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE RX-OLD-AT)
+        (:REWRITE RX-OLD-PENDING)
+        (:REWRITE RX-OLD-SCHEMA)
+        (:TYPE-PRESCRIPTION RA-PENDING)
+        (:TYPE-PRESCRIPTION RX-LEGACY))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1678
+RX-CHECKS
+
+Summary
+Form:  ( DEFTHM RX-RESULTS-RESTRICTION ...)
+Rules: ((:DEFINITION NATP)
+        (:DEFINITION RA-LOCAL-RESULT)
+        (:DEFINITION RA-PEER-RESULT)
+        (:DEFINITION RX-LOCAL-RESULT)
+        (:DEFINITION RX-PEER-RESULT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE RX-CHECKS)
+        (:REWRITE RX-OLD-AT)
+        (:REWRITE RX-OLD-SCHEMA)
+        (:TYPE-PRESCRIPTION RA-ORIGIN)
+        (:TYPE-PRESCRIPTION RX-LEGACY))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1651
+RX-RESULTS-RESTRICTION
+Goal'
+Goal''
+Subgoal 2
+Subgoal 2'
+Subgoal 1
+Subgoal 1'
+
+Summary
+Form:  ( DEFTHM RX-STEP-RESTRICTION ...)
+Rules: ((:DEFINITION LEN)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION RA-STEP)
+        (:DEFINITION RX-LEGACY-EVENT)
+        (:DEFINITION RX-STEP)
+        (:DEFINITION SYNP)
+        (:DEFINITION TRUE-LISTP)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE FOLD-CONSTS-IN-+)
+        (:REWRITE RX-CHECKS)
+        (:REWRITE RX-OLD-SCHEMA)
+        (:TYPE-PRESCRIPTION RX-LEGACY)
+        (:TYPE-PRESCRIPTION RX-OLD))
+Hint-events: ((:USE RX-REQUEST-RESTRICTION))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  5220
+RX-STEP-RESTRICTION
+Subgoal *1/2
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM RX-VALID-RESTRICTION ...)
+Rules: ((:DEFINITION RA-VALID)
+        (:DEFINITION RX-LEGACY)
+        (:DEFINITION RX-VALID)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION LEN)
+        (:TYPE-PRESCRIPTION RX-LEGACY)
+        (:TYPE-PRESCRIPTION RX-LEGACY-EVENT))
+Hint-events: ((:USE RX-STEP-RESTRICTION))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  604
+RX-VALID-RESTRICTION
+:PASSED
+
+Summary
+Form:  ( INCLUDE-BOOK "conservative" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "conservative" ...)
+Rules: NIL
+Time:  0.38 seconds (prove: 0.03, print: 0.00, other: 0.35)
+Prover steps counted:  12709
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.38 seconds realtime, 0.38 seconds runtime
+; (224,795,584 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 50188 Dec 13 04:48 conservative.cert

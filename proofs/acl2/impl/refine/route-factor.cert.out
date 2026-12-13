@@ -1,0 +1,1152 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
+ACL2=/home/peter/receipts/w74b-codex/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "route-dispatch.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "../handlers/atomic.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "route-factor" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/impl/refine/route-factor
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/std/typed-lists/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/w66-codex/vectors-test/books/cowles/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/aes/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/aes/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/data-structures/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/w66-codex/vectors-test/books/centaur/fty/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/sha-2/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/padding/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/ecurve/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/hmac/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/hmac/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/omaps/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/std/omaps/portcullis.lisp"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+The event ( INCLUDE-BOOK "std/typed-lists/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "cowles/portcullis" ...) is redundant.  See
+:DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/aes/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/aes/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "data-structures/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "centaur/fty/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...) is
+redundant.  See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...) is
+redundant.  See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...) is
+redundant.  See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/hmac/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/hmac/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "std/omaps/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "std/omaps/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "route-dispatch" ...)
+Rules: NIL
+Time:  1.06 seconds (prove: 0.00, print: 0.00, other: 1.06)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/route-dispatch.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "../handlers/atomic" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/handlers/atomic.lisp"
+
+Summary
+Form:  ( DEFUN R9-PROVIDER ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND R9-PROVIDER)
+
+Summary
+Form:  ( DEFUN R9-ADMITTED ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND R9-ADMITTED)
+
+Summary
+Form:  ( DEFUN R9-COMPLETION ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND R9-COMPLETION)
+
+Summary
+Form:  ( DEFUN R9-LOGIN-KEY ...)
+Rules: ((:TYPE-PRESCRIPTION CI-D-OPAQUE-EXEC)
+        (:TYPE-PRESCRIPTION H-FIDO-KEY))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND R9-LOGIN-KEY)
+
+Summary
+Form:  ( DEFTHM R9-NO-SESSION ...)
+Rules: ((:EXECUTABLE-COUNTERPART H-GET)
+        (:EXECUTABLE-COUNTERPART NOT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  4
+R9-NO-SESSION
+Subgoal 3
+Subgoal 2
+Subgoal 2.48
+Subgoal 2.47
+Subgoal 2.47'
+Subgoal 2.46
+Subgoal 2.45
+Subgoal 2.44
+Subgoal 2.44'
+Subgoal 2.43
+Subgoal 2.42
+Subgoal 2.42'
+Subgoal 2.41
+Subgoal 2.41'
+Subgoal 2.40
+Subgoal 2.40'
+Subgoal 2.39
+Subgoal 2.38
+Subgoal 2.37
+Subgoal 2.37'
+Subgoal 2.36
+Subgoal 2.35
+Subgoal 2.35'
+Subgoal 2.34
+Subgoal 2.34'
+Subgoal 2.33
+Subgoal 2.32
+Subgoal 2.31
+Subgoal 2.30
+Subgoal 2.30'
+Subgoal 2.29
+Subgoal 2.28
+Subgoal 2.28'
+Subgoal 2.27
+Subgoal 2.27'
+Subgoal 2.26
+Subgoal 2.25
+Subgoal 2.25'
+Subgoal 2.24
+Subgoal 2.24'
+Subgoal 2.23
+Subgoal 2.23'
+Subgoal 2.22
+Subgoal 2.22'
+Subgoal 2.21
+Subgoal 2.21'
+Subgoal 2.20
+Subgoal 2.19
+Subgoal 2.19'
+Subgoal 2.18
+Subgoal 2.18'
+Subgoal 2.17
+Subgoal 2.17'
+Subgoal 2.16
+Subgoal 2.16'
+Subgoal 2.15
+Subgoal 2.15'
+Subgoal 2.14
+Subgoal 2.14'
+Subgoal 2.13
+Subgoal 2.13'
+Subgoal 2.12
+Subgoal 2.12'
+Subgoal 2.11
+Subgoal 2.10
+Subgoal 2.10'
+Subgoal 2.9
+Subgoal 2.9'
+Subgoal 2.8
+Subgoal 2.8'
+Subgoal 2.7
+Subgoal 2.7'
+Subgoal 2.6
+Subgoal 2.6'
+Subgoal 2.5
+Subgoal 2.5'
+Subgoal 2.4
+Subgoal 2.4'
+Subgoal 2.3
+Subgoal 2.3'
+Subgoal 2.2
+Subgoal 2.1
+Subgoal 2.1'
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM R9-PROJECTIONS ...)
+Rules: ((:CONGRUENCE NAT-EQUIV-IMPLIES-EQUAL-NFIX-1)
+        (:DEFINITION ALISTP)
+        (:DEFINITION ASSOC-EQUAL)
+        (:DEFINITION FIX)
+        (:DEFINITION H-CURRENT-ID)
+        (:DEFINITION H-GET)
+        (:DEFINITION H-MAP)
+        (:DEFINITION H-REGISTERED)
+        (:DEFINITION H-SESSION)
+        (:DEFINITION H-SLOT-ID)
+        (:DEFINITION NFIX)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART ALISTP)
+        (:EXECUTABLE-COUNTERPART ASSOC-EQUAL)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART IF)
+        (:EXECUTABLE-COUNTERPART NFIX)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:FORWARD-CHAINING CONSP-ASSOC-EQUAL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE COMMUTATIVITY-OF-+)
+        (:REWRITE UNICITY-OF-0)
+        (:REWRITE-QUOTED-CONSTANT NFIX-UNDER-NAT-EQUIV)
+        (:TYPE-PRESCRIPTION ALISTP)
+        (:TYPE-PRESCRIPTION NFIX))
+Time:  0.48 seconds (prove: 0.47, print: 0.00, other: 0.00)
+Prover steps counted:  293431
+R9-PROJECTIONS
+
+Summary
+Form:  ( DEFTHM R9-32 ...)
+Rules: ((:DEFINITION H-ACTIVE-SLOT)
+        (:DEFINITION H-ADMISSION-P)
+        (:DEFINITION H-CURRENT-ID)
+        (:DEFINITION H-LOGIN)
+        (:DEFINITION H-SLOT-ID)
+        (:DEFINITION POSP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  290
+R9-32
+Goal'
+Goal''
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM R9-ADMISSION ...)
+Rules: ((:CONGRUENCE STR::CHARLISTEQV-IMPLIES-CHARLISTEQV-APPEND-2)
+        (:CONGRUENCE STR::CHARLISTEQV-IMPLIES-CHARLISTEQV-CONS-2)
+        (:DEFINITION CHARACTER-LISTP)
+        (:DEFINITION H-ADMISSION)
+        (:DEFINITION H-STOP)
+        (:DEFINITION NFIX)
+        (:DEFINITION NOT)
+        (:DEFINITION R9-ADMITTED)
+        (:DEFINITION STRING-APPEND)
+        (:DEFINITION STRING-APPEND-LST)
+        (:EXECUTABLE-COUNTERPART CHARACTERP)
+        (:EXECUTABLE-COUNTERPART COERCE)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART H-GET)
+        (:EXECUTABLE-COUNTERPART STR::NAT-TO-DEC-STRING$INLINE)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART STRING-APPEND-LST)
+        (:EXECUTABLE-COUNTERPART TRUE-LISTP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE APPEND-OF-CONS-ARG1)
+        (:REWRITE APPEND-OF-NIL-ARG1)
+        (:REWRITE APPEND-WHEN-NOT-CONSP-ARG1-CHEAP)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE CHARACTER-LISTP-OF-EXPLODE)
+        (:REWRITE STR::COERCE-TO-LIST-REMOVAL)
+        (:REWRITE STR::COERCE-TO-STRING-REMOVAL)
+        (:REWRITE STR::EXPLODE-OF-IMPLODE)
+        (:REWRITE H-ARGS-OF-PLAN)
+        (:REWRITE STR::IMPLODE-OF-EXPLODE)
+        (:REWRITE STR::MAKE-CHARACTER-LIST-IS-IDENTITY-UNDER-CHARLISTEQV)
+        (:REWRITE STR::MAKE-CHARACTER-LIST-WHEN-CHARACTER-LISTP)
+        (:REWRITE R9-PROJECTIONS)
+        (:TYPE-PRESCRIPTION BINARY-APPEND)
+        (:TYPE-PRESCRIPTION H-ADMISSION-P)
+        (:TYPE-PRESCRIPTION STRING-APPEND-LST)
+        (:TYPE-PRESCRIPTION TRUE-LISTP-APPEND)
+        (:TYPE-PRESCRIPTION STR::TRUE-LISTP-OF-EXPLODE))
+Hint-events: ((:USE R9-32))
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Prover steps counted:  18114
+R9-ADMISSION
+Goal'
+
+Summary
+Form:  ( DEFTHM R9-NO-STOP ...)
+Rules: ((:DEFINITION ALISTP)
+        (:DEFINITION ASSOC-EQUAL)
+        (:DEFINITION H-GET)
+        (:DEFINITION H-MAP)
+        (:DEFINITION H-PLAN)
+        (:DEFINITION H-STOP)
+        (:DEFINITION NOT)
+        (:DEFINITION R9-ADMITTED)
+        (:EXECUTABLE-COUNTERPART ALISTP)
+        (:EXECUTABLE-COUNTERPART ASSOC-EQUAL)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART H-REFUSE)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART R9-ADMITTED)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  524
+R9-NO-STOP
+Goal'
+Goal''
+Subgoal 28
+Subgoal 28'
+Subgoal 27
+Subgoal 27'
+Subgoal 27''
+Subgoal 26
+Subgoal 26'
+Subgoal 25
+Subgoal 25'
+Subgoal 24
+Subgoal 24'
+Subgoal 24.2
+Subgoal 24.1
+Subgoal 23
+Subgoal 23'
+Subgoal 23''
+Subgoal 22
+Subgoal 22'
+Subgoal 21
+Subgoal 21'
+Subgoal 20
+Subgoal 20'
+Subgoal 20.2
+Subgoal 20.1
+Subgoal 19
+Subgoal 19'
+Subgoal 18
+Subgoal 18'
+Subgoal 17
+Subgoal 17'
+Subgoal 16
+Subgoal 16'
+Subgoal 15
+Subgoal 15'
+Subgoal 14
+Subgoal 14'
+Subgoal 13
+Subgoal 13'
+Subgoal 12
+Subgoal 12'
+Subgoal 11
+Subgoal 11'
+Subgoal 10
+Subgoal 10'
+Subgoal 10.2
+Subgoal 10.1
+Subgoal 9
+Subgoal 9'
+Subgoal 8
+Subgoal 8'
+Subgoal 7
+Subgoal 7'
+Subgoal 7.2
+Subgoal 7.1
+Subgoal 6
+Subgoal 6'
+Subgoal 5
+Subgoal 5'
+Subgoal 4
+Subgoal 4'
+Subgoal 3
+Subgoal 3'
+Subgoal 2
+Subgoal 2'
+Subgoal 1
+Subgoal 1'
+
+Summary
+Form:  ( DEFTHM R9-KE3 ...)
+Rules: ((:COMPOUND-RECOGNIZER BOOLEANP-COMPOUND-RECOGNIZER)
+        (:DEFINITION H-CURRENT-ID)
+        (:DEFINITION H-EXPLICIT-BOOL)
+        (:DEFINITION H-KE3)
+        (:DEFINITION H-LEDGER)
+        (:DEFINITION H-LOGIN)
+        (:DEFINITION H-OPAQUE)
+        (:DEFINITION H-SLOT-ID)
+        (:DEFINITION NOT)
+        (:DEFINITION R9-LOGIN-KEY)
+        (:DEFINITION R9-PROVIDER)
+        (:EXECUTABLE-COUNTERPART BOOLEANP)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART H-GET)
+        (:EXECUTABLE-COUNTERPART H-REFUSE)
+        (:EXECUTABLE-COUNTERPART LEN)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART R9-ADMITTED)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE R9-NO-STOP))
+Hint-events: ((:USE R9-ADMISSION))
+Time:  0.03 seconds (prove: 0.03, print: 0.00, other: 0.00)
+Prover steps counted:  38410
+R9-KE3
+
+Summary
+Form:  ( DEFTHM R9-LIVE ...)
+Rules: ((:DEFINITION H-EXPLICIT-BOOL)
+        (:DEFINITION H-FUTURE)
+        (:DEFINITION H-LIVE-CEREMONY)
+        (:DEFINITION NATP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  194
+R9-LIVE
+
+Summary
+Form:  ( DEFTHM R9-VALID ...)
+Rules: ((:DEFINITION H-ACTIVE-SLOT)
+        (:DEFINITION H-ASSERTION-OK)
+        (:DEFINITION H-CURRENT-ID)
+        (:DEFINITION H-SLOT-ID))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  75
+R9-VALID
+
+Summary
+Form:  ( DEFTHM R9-CONSUME ...)
+Rules: NIL
+Hint-events: ((:USE H-CHALLENGE-DECISION))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+R9-CONSUME
+Goal'
+Goal''
+Subgoal 20
+Subgoal 20'
+Subgoal 19
+Subgoal 19'
+Subgoal 18
+Subgoal 18'
+Subgoal 17
+Subgoal 17'
+Subgoal 16
+Subgoal 16'
+Subgoal 15
+Subgoal 15'
+Subgoal 14
+Subgoal 14'
+Subgoal 13
+Subgoal 13'
+Subgoal 12
+Subgoal 12'
+Subgoal 11
+Subgoal 11'
+Subgoal 10
+Subgoal 10'
+Subgoal 9
+Subgoal 9'
+Subgoal 8
+Subgoal 8'
+Subgoal 7
+Subgoal 7'
+Subgoal 6
+Subgoal 6'
+Subgoal 5
+Subgoal 5'
+Subgoal 4
+Subgoal 4'
+Subgoal 3
+Subgoal 3'
+Subgoal 2
+Subgoal 2'
+Subgoal 1
+Subgoal 1'
+
+Summary
+Form:  ( DEFTHM R9-ASSERTION ...)
+Rules: ((:CONGRUENCE STR::CHARLISTEQV-IMPLIES-CHARLISTEQV-CONS-2)
+        (:DEFINITION EQ)
+        (:DEFINITION H-ASSERTION)
+        (:DEFINITION H-B64)
+        (:DEFINITION H-LOGIN)
+        (:DEFINITION H-OPAQUE)
+        (:DEFINITION H-QUOTED-B64)
+        (:DEFINITION NOT)
+        (:DEFINITION R2PS-BASE64-ENCODE)
+        (:DEFINITION R9-LOGIN-KEY)
+        (:DEFINITION R9-PROVIDER)
+        (:DEFINITION STRING-APPEND)
+        (:DEFINITION STRING-APPEND-LST)
+        (:EXECUTABLE-COUNTERPART BINARY-APPEND)
+        (:EXECUTABLE-COUNTERPART COERCE)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART EQ)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART EXPLODE$INLINE)
+        (:EXECUTABLE-COUNTERPART H-GET)
+        (:EXECUTABLE-COUNTERPART H-QUOTE)
+        (:EXECUTABLE-COUNTERPART H-REFUSE)
+        (:EXECUTABLE-COUNTERPART H-STOP)
+        (:EXECUTABLE-COUNTERPART IMPLODE$INLINE)
+        (:EXECUTABLE-COUNTERPART LEN)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART R9-ADMITTED)
+        (:EXECUTABLE-COUNTERPART STRING-APPEND-LST)
+        (:EXECUTABLE-COUNTERPART STRINGP)
+        (:EXECUTABLE-COUNTERPART TRUE-LISTP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE APPEND-OF-CONS-ARG1)
+        (:REWRITE APPEND-WHEN-NOT-CONSP-ARG1-CHEAP)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE STR::COERCE-TO-LIST-REMOVAL)
+        (:REWRITE STR::COERCE-TO-STRING-REMOVAL)
+        (:REWRITE STR::EXPLODE-OF-IMPLODE)
+        (:REWRITE STR::MAKE-CHARACTER-LIST-IS-IDENTITY-UNDER-CHARLISTEQV)
+        (:REWRITE R9-CONSUME)
+        (:TYPE-PRESCRIPTION BINARY-APPEND)
+        (:TYPE-PRESCRIPTION CI-TEXT)
+        (:TYPE-PRESCRIPTION H-ASSERTION-OK)
+        (:TYPE-PRESCRIPTION H-LIVE-CEREMONY)
+        (:TYPE-PRESCRIPTION TRUE-LISTP-APPEND))
+Hint-events: ((:USE R9-ADMISSION)
+              (:USE R9-LIVE)
+              (:USE R9-VALID))
+Time:  0.08 seconds (prove: 0.08, print: 0.00, other: 0.00)
+Prover steps counted:  32426
+R9-ASSERTION
+Goal'
+Goal''
+Subgoal 22
+Subgoal 21
+Subgoal 20
+Subgoal 19
+Subgoal 18
+Subgoal 17
+Subgoal 16
+Subgoal 15
+Subgoal 14
+Subgoal 13
+Subgoal 12
+Subgoal 11
+Subgoal 10
+Subgoal 9
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM R9-INSTALL ...)
+Rules: ((:COMPOUND-RECOGNIZER BOOLEANP-COMPOUND-RECOGNIZER)
+        (:DEFINITION EQ)
+        (:DEFINITION H-EXPLICIT-BOOL)
+        (:DEFINITION H-FUTURE)
+        (:DEFINITION H-LIVE-CEREMONY)
+        (:DEFINITION H-LOGIN)
+        (:DEFINITION H-OPAQUE)
+        (:DEFINITION H-RECORD-MATCH)
+        (:DEFINITION H-UPDATE)
+        (:DEFINITION H-VALIDATED)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION R9-PROVIDER)
+        (:DEFINITION WP-P-TEXT)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART WP-P-TEXT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION H-ID-USED)
+        (:TYPE-PRESCRIPTION P384-VALID-POINT-P))
+Hint-events: ((:USE H-INSTALLATION-PRECONDITIONS))
+Time:  0.02 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  11026
+R9-INSTALL
+Goal'
+Goal''
+Subgoal 20
+Subgoal 19
+Subgoal 18
+Subgoal 17
+Subgoal 16
+Subgoal 15
+Subgoal 14
+Subgoal 13
+Subgoal 12
+Subgoal 11
+Subgoal 10
+Subgoal 9
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM R9-CHECKED-FACTOR ...)
+Rules: ((:CONGRUENCE IFF-IMPLIES-EQUAL-NOT)
+        (:DEFINITION EQ)
+        (:DEFINITION H-DECIDE)
+        (:DEFINITION H-DENY)
+        (:DEFINITION H-EXCHANGE)
+        (:DEFINITION H-FINAL)
+        (:DEFINITION H-LOGIN)
+        (:DEFINITION H-OPAQUE)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION R9-COMPLETION)
+        (:DEFINITION R9-GO)
+        (:DEFINITION R9-PROVIDER)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART H-GET)
+        (:EXECUTABLE-COUNTERPART H-REFUSE)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART R9-ADMITTED)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION H-ALLOWED)
+        (:TYPE-PRESCRIPTION H-ASSERTION-OK)
+        (:TYPE-PRESCRIPTION H-AUTHORITY-ERROR))
+Hint-events: ((:USE R-REAL-PROJECTIONS)
+              (:USE R9-ASSERTION)
+              (:USE R9-ENTERED)
+              (:USE R9-INSTALL)
+              (:USE R9-KE3))
+Time:  0.12 seconds (prove: 0.11, print: 0.00, other: 0.00)
+Prover steps counted:  86888
+R9-CHECKED-FACTOR
+
+Summary
+Form:  ( DEFUN R9-PROFILE-EVIDENCE ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND R9-PROFILE-EVIDENCE)
+
+Summary
+Form:  ( DEFUN R9-FACTOR-MAP ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND R9-FACTOR-MAP)
+
+Summary
+Form:  ( DEFUN R9-FACTOR-ITEM ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+R9-FACTOR-ITEM
+
+Summary
+Form:  ( DEFUN R9-OPAQUE-ITEMS ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION H-LOGIN))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND R9-OPAQUE-ITEMS)
+
+Summary
+Form:  ( DEFUN R9-FIDO-ITEMS ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION H-LOGIN))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND R9-FIDO-ITEMS)
+
+Summary
+Form:  ( DEFUN R9-FACTOR-ITEMS ...)
+Rules: ((:TYPE-PRESCRIPTION R9-FIDO-ITEMS)
+        (:TYPE-PRESCRIPTION R9-OPAQUE-ITEMS))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND R9-FACTOR-ITEMS)
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM R9-COMPLETION-CHECKED ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION H-LOGIN)
+        (:DEFINITION H-OPAQUE)
+        (:DEFINITION H-PDATA)
+        (:DEFINITION H-PENDING)
+        (:DEFINITION H-RUN-ID)
+        (:DEFINITION H-RUN-KEY)
+        (:DEFINITION NOT))
+Hint-events: ((:USE R9-CHECKED-FACTOR))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  800
+R9-COMPLETION-CHECKED
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM R9-PROJECTED ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION G9-EXPECTED)
+        (:DEFINITION G9-FACTOR-ROLES)
+        (:DEFINITION G9-OPAQUE-PROFILE)
+        (:DEFINITION G9-OPERATION)
+        (:DEFINITION G9-PREPARE)
+        (:DEFINITION H-FINAL)
+        (:DEFINITION H-LOGIN)
+        (:DEFINITION H-OPAQUE)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION R9-BIND)
+        (:DEFINITION R9-COMPLETION)
+        (:DEFINITION R9-FACTOR-ITEM)
+        (:DEFINITION R9-FACTOR-ITEMS)
+        (:DEFINITION R9-FACTOR-MAP)
+        (:DEFINITION R9-FIDO-ITEMS)
+        (:DEFINITION R9-OPAQUE-ITEMS)
+        (:DEFINITION R9-P)
+        (:DEFINITION R9-PATH)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART G9-PEER)
+        (:EXECUTABLE-COUNTERPART G9-SUITE)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NTH)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE NTH-ADD1)
+        (:TYPE-PRESCRIPTION R9-PROFILE-EVIDENCE))
+Hint-events: ((:USE R9-COMPLETION-CHECKED))
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Prover steps counted:  14847
+R9-PROJECTED
+Goal'
+Goal''
+Subgoal 36
+Subgoal 35
+Subgoal 34
+Subgoal 33
+Subgoal 32
+Subgoal 31
+Subgoal 30
+Subgoal 29
+Subgoal 28
+Subgoal 27
+Subgoal 26
+Subgoal 25
+Subgoal 24
+Subgoal 23
+Subgoal 22
+Subgoal 21
+Subgoal 20
+Subgoal 19
+Subgoal 18
+Subgoal 17
+Subgoal 16
+Subgoal 15
+Subgoal 14
+Subgoal 13
+Subgoal 12
+Subgoal 11
+Subgoal 10
+Subgoal 9
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM R9-COMPLETE-RECEIPT ...)
+Rules: ((:DEFINITION G9-FACTOR-ROLES)
+        (:DEFINITION G9-PREPARE)
+        (:DEFINITION H-FINAL)
+        (:DEFINITION H-LOGIN)
+        (:DEFINITION IFF)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION R9-COMPLETION)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION R9-BIND)
+        (:TYPE-PRESCRIPTION R9-FACTOR-MAP)
+        (:TYPE-PRESCRIPTION R9-GO)
+        (:TYPE-PRESCRIPTION R9-PROFILE-EVIDENCE))
+Hint-events: ((:USE R9-FACTOR-BOUNDARY)
+              (:USE R9-PROJECTED))
+Time:  0.05 seconds (prove: 0.05, print: 0.00, other: 0.00)
+Prover steps counted:  36150
+R9-COMPLETE-RECEIPT
+Goal'
+
+Summary
+Form:  ( DEFTHM R9-CALL-BOUND ...)
+Rules: ((:DEFINITION H-PROVIDER)
+        (:DEFINITION WP-P-TEXT)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION H-T-MAP-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1293
+R9-CALL-BOUND
+Goal'
+Goal''
+Subgoal 24
+Subgoal 23
+Subgoal 22
+Subgoal 21
+Subgoal 20
+Subgoal 19
+Subgoal 18
+Subgoal 17
+Subgoal 16
+Subgoal 15
+Subgoal 14
+Subgoal 13
+Subgoal 12
+Subgoal 11
+Subgoal 10
+Subgoal 9
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM R9-COMPLETION-PROVENANCE ...)
+Rules: ((:DEFINITION H-FINAL)
+        (:DEFINITION H-PDATA)
+        (:DEFINITION H-PENDING)
+        (:DEFINITION H-RUN-ID)
+        (:DEFINITION H-RUN-KEY)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION R9-COMPLETION)
+        (:DEFINITION R9-PROVIDER)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART H-GET)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART STRINGP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION H-LOGIN)
+        (:TYPE-PRESCRIPTION H-OPAQUE)
+        (:TYPE-PRESCRIPTION H-READ)
+        (:TYPE-PRESCRIPTION R9-GO))
+Hint-events: ((:USE H-READ-PROJECTIONS)
+              (:USE R9-CALL-BOUND)
+              (:USE R9-CHECKED-FACTOR)
+              (:USE R9-ENTERED))
+Time:  0.05 seconds (prove: 0.05, print: 0.00, other: 0.00)
+Prover steps counted:  35936
+R9-COMPLETION-PROVENANCE
+Goal'
+Goal''
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM R9-PROFILE-REQUIRED ...)
+Rules: ((:DEFINITION G9-FACTOR-ROLES)
+        (:DEFINITION G9-PREPARE)
+        (:DEFINITION H-FINAL)
+        (:DEFINITION H-LOGIN)
+        (:DEFINITION IFF)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION R9-COMPLETION)
+        (:DEFINITION R9-FACTOR-ITEMS)
+        (:DEFINITION R9-P)
+        (:DEFINITION R9-PATH)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART NTH)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE NTH-ADD1)
+        (:TYPE-PRESCRIPTION R9-BIND)
+        (:TYPE-PRESCRIPTION R9-GO))
+Hint-events: ((:USE R9-FACTOR-BOUNDARY))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  7973
+R9-PROFILE-REQUIRED
+
+Summary
+Form:  ( INCLUDE-BOOK "route-factor" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "route-factor" ...)
+Rules: NIL
+Time:  2.01 seconds (prove: 0.88, print: 0.00, other: 1.13)
+Prover steps counted:  578381
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 2.01 seconds realtime, 2.01 seconds runtime
+; (762,197,200 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 105208 Dec 13 04:49 route-factor.cert
