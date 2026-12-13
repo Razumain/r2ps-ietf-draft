@@ -324,3 +324,9 @@ Search before new proofs on `1e20007` for policy variants, decision logs and sta
 - Searched the Kestrel and Community Books project trees for the same terms. The memoization and PLTPA matches do not bind a session key to a published packet. Use ACL2 list operations and the existing CX, J, WB and EC12 definitions.
 - Checked the [W1.1 survey](report/reuse/W1.1-reuse.md) and [symbolic inventory](report/reuse/W3.1-dsym-reuse.md) for related protocol models and erasure. Their PAKE and FIDO results do not supply this projection or a client disposal event.
 - Reused the typed TransportCases finalReply example, Transport.Receipt and LocalAnte, the trace 1.2 reader and the W5.10b exact-input proof pattern. The new comparison uses positions within a commit.
+
+## 2026-12-13 · W5.10c C1b
+
+- Revisited the local W8.1 VCVio audit, W1.1 and W3.1 reuse notes and their OPAQUE and WebAuthn model references. None provides the project-specific receiver role ledger or the continuous pending-store projection.
+- Inspected DyLean TraceRuntime and Trace, and LeanDY SimpleAuth.TraceOperations. The local Privacy.P4Client projection already preserves receipt ownership and eligibility for exactly these types. Reused it with Flight.certify.
+- Searched Kestrel alists-light and Community Books for table and replay lemmas. Reused the certified CX operations, Package B lookup functions and stage checks instead of importing a second cache. Used cp-history and cp-qualified with a proved single-pass fold of the Phase 4 P schedule.
