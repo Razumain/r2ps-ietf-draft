@@ -1,36 +1,36 @@
 key|goal_branch|status|book_or_theorem|reason
-G1a/opq|G1a|UNSUPPORTED|partial boundary.lisp#w17-v1-order|V1 advances time with every commit, fixes W=100 and S=2, and lacks linked client pending state for PAIR. Reverse service order passes only on the native clock.
-G1a/platform|G1a|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model.
-G1a/managed|G1a|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model.
-G1b/opq|G1b|UNSUPPORTED|partial boundary.lisp#w17-v1-clock|The V1 receipt and A2 clock cannot instantiate the shared constant-time W=20, S=0 fixture.
-G1b/platform|G1b|UNSUPPORTED|partial boundary.lisp#w17-fido-projections|No distinct platform CSK profile in the FIDO2 model.
-G1b/managed|G1b|UNSUPPORTED|partial boundary.lisp#w17-fido-projections|No distinct authenticator-managed CSK profile in the FIDO2 model.
+G1a/opq|G1a|UNSUPPORTED|partial w17/boundary.lisp#w17-v1-order|V1 advances time with every commit, fixes W=100 and S=2, and lacks linked client pending state for PAIR. Reverse service order passes only on the native clock.
+G1a/platform|G1a|UNSUPPORTED|partial w46b/witness.lisp#fp-platform-nonvacuous|Profiled FI agreement and consumption pass on native commit time. W1.7 requires fixed time and W=20, S=0. The two-target PAIR with interleaved sentinel and joint pending history is still absent.
+G1a/managed|G1a|UNSUPPORTED|partial w46b/witness.lisp#fp-managed-nonvacuous|Profiled FI agreement and consumption pass on native commit time. W1.7 requires fixed time and W=20, S=0. The two-target PAIR with interleaved sentinel and joint pending history is still absent.
+G1b/opq|G1b|UNSUPPORTED|partial w17/boundary.lisp#w17-v1-clock|The V1 receipt and A2 clock cannot instantiate the shared constant-time W=20, S=0 fixture.
+G1b/platform|G1b|UNSUPPORTED|partial w46b/witness.lisp#fp-platform-nonvacuous|Profiled FI agreement and consumption pass on native commit time. W1.7 requires fixed time and W=20, S=0.
+G1b/managed|G1b|UNSUPPORTED|partial w46b/witness.lisp#fp-managed-nonvacuous|Profiled FI agreement and consumption pass on native commit time. W1.7 requires fixed time and W=20, S=0.
 G1effect/opq|G1effect|UNSUPPORTED|-|No external effect-commit transition or durable effect identifier in this slice.
-G2one/one|G2one|EXECUTED|route.lisp#w17-g2one|Public typed receipt, independent provider rows and 1FA dispatch under the fixed G9 route.
-G2two/opq|G2two|EXECUTED|session.lisp#w17-g2two-opq|Verified OPAQUE task, live service, linked sign selector and direct-mode dispatch in G9.
-G2two/platform|G2two|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model.
-G2two/managed|G2two|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model.
-G2unknown/one|G2unknown|EXECUTED|route.lisp#w17-g2unknown|Actual unset typed receipt. Route refuses it and the handler record is empty.
-G2forbidden/one|G2forbidden|EXECUTED|route.lisp#w17-g2forbidden|Actual private sign receipt in 1FA. Valid header checks and no dispatch.
-G3key/opq|G3key|UNSUPPORTED|partial boundary.lisp#w17-v1-matched|The matched V1 establishment uses commit time. The scoped session root lacks a corresponding endpoint match event under the common clock.
-G3key/platform|G3key|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model.
-G3key/managed|G3key|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model.
+G2one/one|G2one|EXECUTED|w17/route.lisp#w17-g2one|Public typed receipt, independent provider rows and 1FA dispatch under the fixed G9 route.
+G2two/opq|G2two|EXECUTED|w17/session.lisp#w17-g2two-opq|Verified OPAQUE task, live service, linked sign selector and direct-mode dispatch in G9.
+G2two/platform|G2two|EXECUTED|w46b/cases.lisp#rw-g2two|Profiled FI completion, ordinary live session, signed request input, direct selector, independent 2FA dispatch and accepted response.
+G2two/managed|G2two|EXECUTED|w46b/cases.lisp#rw-g2two|Profiled FI completion, ordinary live session, signed request input, direct selector, independent 2FA dispatch and accepted response.
+G2unknown/one|G2unknown|EXECUTED|w17/route.lisp#w17-g2unknown|Actual unset typed receipt. Route refuses it and the handler record is empty.
+G2forbidden/one|G2forbidden|EXECUTED|w17/route.lisp#w17-g2forbidden|Actual private sign receipt in 1FA. Valid header checks and no dispatch.
+G3key/opq|G3key|UNSUPPORTED|partial w17/boundary.lisp#w17-v1-matched|The matched V1 establishment uses commit time. The scoped session root lacks a corresponding endpoint match event under the common clock.
+G3key/platform|G3key|UNSUPPORTED|partial w46b/ceremony.lisp#fw-both-open|Live profile session, but no matching endpoint key events under the common clock.
+G3key/managed|G3key|UNSUPPORTED|partial w46b/ceremony.lisp#fw-both-open|Live profile session, but no matching endpoint key events under the common clock.
 G3cek/one/request|G3cek|UNSUPPORTED|-|1FA wrapping is an ideal recipient operation without a selectable per-message CEK in the public view.
 G3cek/one/response|G3cek|UNSUPPORTED|-|1FA wrapping is an ideal recipient operation without a selectable per-message CEK in the public view.
-G3cek/opq/request|G3cek|EXECUTED|privacy.lisp#w17-g3cek-request|OPAQUE request selected from the consumed context envelope. Derived CEK unavailable at every passive wire prefix.
-G3cek/opq/response|G3cek|EXECUTED|privacy.lisp#w17-g3cek-response|OPAQUE response selected from the consumed context envelope. Derived CEK unavailable at every passive wire prefix.
-G3cek/platform/request|G3cek|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model.
-G3cek/platform/response|G3cek|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model.
-G3cek/managed/request|G3cek|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model.
-G3cek/managed/response|G3cek|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model.
-G3term/one/request|G3term|UNSUPPORTED|-|The ordinary 1FA private service and its complete public observation frame are absent. V1 exposes ideal setup traffic only.
-G3term/one/response|G3term|UNSUPPORTED|-|The ordinary 1FA private service and its complete public observation frame are absent. V1 exposes ideal setup traffic only.
-G3term/opq/request|G3term|EXECUTED|privacy.lisp#w17-g3term-request|OPAQUE request selected from the consumed context envelope. Private data and protected message unavailable at every passive wire prefix.
-G3term/opq/response|G3term|EXECUTED|privacy.lisp#w17-g3term-response|OPAQUE response selected from the consumed context envelope. Private data and protected message unavailable at every passive wire prefix.
-G3term/platform/request|G3term|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model.
-G3term/platform/response|G3term|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model.
-G3term/managed/request|G3term|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model.
-G3term/managed/response|G3term|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model.
+G3cek/opq/request|G3cek|EXECUTED|w17/privacy.lisp#w17-g3cek-request|OPAQUE request selected from the consumed context envelope. Derived CEK unavailable at every passive wire prefix.
+G3cek/opq/response|G3cek|EXECUTED|w17/privacy.lisp#w17-g3cek-response|OPAQUE response selected from the consumed context envelope. Derived CEK unavailable at every passive wire prefix.
+G3cek/platform/request|G3cek|EXECUTED|w46b/privacy.lisp#fw-g3cek-request|Scoped FIDO2 request in interleaved passive traffic. CEK, private data and message unavailable at each prefix.
+G3cek/platform/response|G3cek|EXECUTED|w46b/privacy.lisp#fw-g3cek-response|Scoped FIDO2 response in interleaved passive traffic. CEK, private data and message unavailable at each prefix.
+G3cek/managed/request|G3cek|EXECUTED|w46b/privacy.lisp#fw-g3cek-request|Scoped FIDO2 request in interleaved passive traffic. CEK, private data and message unavailable at each prefix.
+G3cek/managed/response|G3cek|EXECUTED|w46b/privacy.lisp#fw-g3cek-response|Scoped FIDO2 response in interleaved passive traffic. CEK, private data and message unavailable at each prefix.
+G3term/one/request|G3term|UNSUPPORTED|-|The public control reply has no selected private field and complete 1FA passive deduction frame.
+G3term/one/response|G3term|UNSUPPORTED|-|The public control reply has no selected private field and complete 1FA passive deduction frame.
+G3term/opq/request|G3term|EXECUTED|w17/privacy.lisp#w17-g3term-request|OPAQUE request selected from the consumed context envelope. Private data and protected message unavailable at every passive wire prefix.
+G3term/opq/response|G3term|EXECUTED|w17/privacy.lisp#w17-g3term-response|OPAQUE response selected from the consumed context envelope. Private data and protected message unavailable at every passive wire prefix.
+G3term/platform/request|G3term|EXECUTED|w46b/privacy.lisp#fw-g3term-request|Scoped FIDO2 request in interleaved passive traffic. CEK, private data and message unavailable at each prefix.
+G3term/platform/response|G3term|EXECUTED|w46b/privacy.lisp#fw-g3term-response|Scoped FIDO2 response in interleaved passive traffic. CEK, private data and message unavailable at each prefix.
+G3term/managed/request|G3term|EXECUTED|w46b/privacy.lisp#fw-g3term-request|Scoped FIDO2 request in interleaved passive traffic. CEK, private data and message unavailable at each prefix.
+G3term/managed/response|G3term|EXECUTED|w46b/privacy.lisp#fw-g3term-response|Scoped FIDO2 response in interleaved passive traffic. CEK, private data and message unavailable at each prefix.
 G3p/one/request/left|G3p|UNSUPPORTED|-|W5.10 needs a legal paired TestBound selection, both worlds and the authorized follow-up view.
 G3p/one/request/right|G3p|UNSUPPORTED|-|W5.10 needs a legal paired TestBound selection, both worlds and the authorized follow-up view.
 G3p/one/response/left|G3p|UNSUPPORTED|-|W5.10 needs a legal paired TestBound selection, both worlds and the authorized follow-up view.
@@ -39,141 +39,141 @@ G3p/opq/request/left|G3p|UNSUPPORTED|-|W5.10 needs a legal paired TestBound sele
 G3p/opq/request/right|G3p|UNSUPPORTED|-|W5.10 needs a legal paired TestBound selection, both worlds and the authorized follow-up view.
 G3p/opq/response/left|G3p|UNSUPPORTED|-|W5.10 needs a legal paired TestBound selection, both worlds and the authorized follow-up view.
 G3p/opq/response/right|G3p|UNSUPPORTED|-|W5.10 needs a legal paired TestBound selection, both worlds and the authorized follow-up view.
-G3p/platform/request/left|G3p|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model. W5.10 needs a legal paired TestBound selection, both worlds and the authorized follow-up view.
-G3p/platform/request/right|G3p|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model. W5.10 needs a legal paired TestBound selection, both worlds and the authorized follow-up view.
-G3p/platform/response/left|G3p|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model. W5.10 needs a legal paired TestBound selection, both worlds and the authorized follow-up view.
-G3p/platform/response/right|G3p|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model. W5.10 needs a legal paired TestBound selection, both worlds and the authorized follow-up view.
-G3p/managed/request/left|G3p|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model. W5.10 needs a legal paired TestBound selection, both worlds and the authorized follow-up view.
-G3p/managed/request/right|G3p|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model. W5.10 needs a legal paired TestBound selection, both worlds and the authorized follow-up view.
-G3p/managed/response/left|G3p|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model. W5.10 needs a legal paired TestBound selection, both worlds and the authorized follow-up view.
-G3p/managed/response/right|G3p|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model. W5.10 needs a legal paired TestBound selection, both worlds and the authorized follow-up view.
+G3p/platform/request/left|G3p|UNSUPPORTED|-|W5.10 needs a legal paired TestBound selection, both worlds and the authorized follow-up view.
+G3p/platform/request/right|G3p|UNSUPPORTED|-|W5.10 needs a legal paired TestBound selection, both worlds and the authorized follow-up view.
+G3p/platform/response/left|G3p|UNSUPPORTED|-|W5.10 needs a legal paired TestBound selection, both worlds and the authorized follow-up view.
+G3p/platform/response/right|G3p|UNSUPPORTED|-|W5.10 needs a legal paired TestBound selection, both worlds and the authorized follow-up view.
+G3p/managed/request/left|G3p|UNSUPPORTED|-|W5.10 needs a legal paired TestBound selection, both worlds and the authorized follow-up view.
+G3p/managed/request/right|G3p|UNSUPPORTED|-|W5.10 needs a legal paired TestBound selection, both worlds and the authorized follow-up view.
+G3p/managed/response/left|G3p|UNSUPPORTED|-|W5.10 needs a legal paired TestBound selection, both worlds and the authorized follow-up view.
+G3p/managed/response/right|G3p|UNSUPPORTED|-|W5.10 needs a legal paired TestBound selection, both worlds and the authorized follow-up view.
 G3err/one/left|G3err|UNSUPPORTED|-|No common protected-error schema carrying the private field and paired follow-up disclosure observer.
 G3err/one/right|G3err|UNSUPPORTED|-|No common protected-error schema carrying the private field and paired follow-up disclosure observer.
 G3err/opq/left|G3err|UNSUPPORTED|-|No common protected-error schema carrying the private field and paired follow-up disclosure observer.
 G3err/opq/right|G3err|UNSUPPORTED|-|No common protected-error schema carrying the private field and paired follow-up disclosure observer.
-G3err/platform/left|G3err|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model. No common protected-error schema carrying the private field and paired follow-up disclosure observer.
-G3err/platform/right|G3err|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model. No common protected-error schema carrying the private field and paired follow-up disclosure observer.
-G3err/managed/left|G3err|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model. No common protected-error schema carrying the private field and paired follow-up disclosure observer.
-G3err/managed/right|G3err|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model. No common protected-error schema carrying the private field and paired follow-up disclosure observer.
+G3err/platform/left|G3err|UNSUPPORTED|-|No common protected-error schema carrying the private field and paired follow-up disclosure observer.
+G3err/platform/right|G3err|UNSUPPORTED|-|No common protected-error schema carrying the private field and paired follow-up disclosure observer.
+G3err/managed/left|G3err|UNSUPPORTED|-|No common protected-error schema carrying the private field and paired follow-up disclosure observer.
+G3err/managed/right|G3err|UNSUPPORTED|-|No common protected-error schema carrying the private field and paired follow-up disclosure observer.
 G3later1/one/request|G3later1|UNSUPPORTED|-|No 1FA two-endpoint erasure history with a matching send and the restricted later disclosure.
 G3later1/one/response|G3later1|UNSUPPORTED|-|No 1FA two-endpoint erasure history with a matching send and the restricted later disclosure.
-G3later2/opq/request|G3later2|UNSUPPORTED|partial boundary.lisp#w17-v1-matched|Separate V1 post-erasure projection only. Missing linked END, client notification and original protected service flow on the W1.7 clock.
+G3later2/opq/request|G3later2|UNSUPPORTED|partial w17/boundary.lisp#w17-v1-matched|Separate V1 post-erasure projection only. Missing linked END, client notification and original protected service flow on the W1.7 clock.
 G3later2/opq/response|G3later2|UNSUPPORTED|-|Separate V1 post-erasure projection only. Missing linked END, client notification and original protected service flow on the W1.7 clock.
-G3later2/platform/request|G3later2|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model. No authenticated FIDO2 post-erasure disclosure schedule.
-G3later2/platform/response|G3later2|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model. No authenticated FIDO2 post-erasure disclosure schedule.
-G3later2/managed/request|G3later2|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model. No authenticated FIDO2 post-erasure disclosure schedule.
-G3later2/managed/response|G3later2|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model. No authenticated FIDO2 post-erasure disclosure schedule.
+G3later2/platform/request|G3later2|UNSUPPORTED|-|Missing linked END and both endpoint erasures and exposures on the same profiled history.
+G3later2/platform/response|G3later2|UNSUPPORTED|-|Missing linked END and both endpoint erasures and exposures on the same profiled history.
+G3later2/managed/request|G3later2|UNSUPPORTED|-|Missing linked END and both endpoint erasures and exposures on the same profiled history.
+G3later2/managed/response|G3later2|UNSUPPORTED|-|Missing linked END and both endpoint erasures and exposures on the same profiled history.
 G3policy/opq/left|G3policy|UNSUPPORTED|-|No paired private-field lifecycle histories with an authorized exclusive replacement and endpoint cleanup.
 G3policy/opq/right|G3policy|UNSUPPORTED|-|No paired private-field lifecycle histories with an authorized exclusive replacement and endpoint cleanup.
 G3revoke/opq/left|G3revoke|UNSUPPORTED|-|No paired private-field histories linked to both endpoint cleanup observations after revocation.
 G3revoke/opq/right|G3revoke|UNSUPPORTED|-|No paired private-field histories linked to both endpoint cleanup observations after revocation.
-G4a/one/success|G4a|UNSUPPORTED|partial reply.lisp#w17-first-reply-projection|The only native 1FA response schema is OPAQUE finalize. A generic public-service reply with no session is absent.
-G4a/one/error|G4a|UNSUPPORTED|partial reply.lisp#w17-first-reply-projection|The only native 1FA response schema is OPAQUE finalize. A generic public-service reply with no session is absent.
-G4a/opq/success|G4a|EXECUTED|session.lisp#w17-g4-opq-success|Unique pending entry consumed once.
-G4a/opq/error|G4a|EXECUTED|session.lisp#w17-g4-opq-error|Unique pending entry consumed once. Conditional error schema.
-G4a/platform/success|G4a|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model.
-G4a/platform/error|G4a|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model.
-G4a/managed/success|G4a|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model.
-G4a/managed/error|G4a|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model.
-G4b/one/success|G4b|UNSUPPORTED|partial reply.lisp#w17-first-reply-projection|The modeled 1FA origin check is for OPAQUE finalize. No corresponding public-service server emission and pending entry.
-G4b/one/error|G4b|UNSUPPORTED|partial reply.lisp#w17-first-reply-projection|The modeled 1FA origin check is for OPAQUE finalize. No corresponding public-service server emission and pending entry.
-G4b/opq/success|G4b|EXECUTED|session.lisp#w17-g4-opq-success|Earlier emission and matching contents under C2, authority safety and signed header. Request identity also checked with both history premises.
-G4b/opq/error|G4b|EXECUTED|session.lisp#w17-g4-opq-error|Earlier emission and matching contents under C2, authority safety and signed header. Request identity also checked with both history premises. Conditional error schema.
-G4b/platform/success|G4b|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model.
-G4b/platform/error|G4b|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model.
-G4b/managed/success|G4b|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model.
-G4b/managed/error|G4b|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model.
+G4a/one/success|G4a|EXECUTED|w46b/cases.lisp#rw-envelope-one-success|One eligible entry before receipt and one consumption.
+G4a/one/error|G4a|EXECUTED|w46b/cases.lisp#rw-envelope-one-error|One eligible entry before receipt and one consumption. Conditional error schema.
+G4a/opq/success|G4a|EXECUTED|w46b/cases.lisp#rw-envelope-opq-success|One eligible entry before receipt and one consumption.
+G4a/opq/error|G4a|EXECUTED|w46b/cases.lisp#rw-envelope-opq-error|One eligible entry before receipt and one consumption. Conditional error schema.
+G4a/platform/success|G4a|EXECUTED|w46b/cases.lisp#rw-envelope-platform-success|One eligible entry before receipt and one consumption.
+G4a/platform/error|G4a|EXECUTED|w46b/cases.lisp#rw-envelope-platform-error|One eligible entry before receipt and one consumption. Conditional error schema.
+G4a/managed/success|G4a|EXECUTED|w46b/cases.lisp#rw-envelope-managed-success|One eligible entry before receipt and one consumption.
+G4a/managed/error|G4a|EXECUTED|w46b/cases.lisp#rw-envelope-managed-error|One eligible entry before receipt and one consumption. Conditional error schema.
+G4b/one/success|G4b|EXECUTED|w46b/cases.lisp#rw-envelope-one-success|Earlier matching server response under C2 and intact authority, signed header. Request equality with both history premises.
+G4b/one/error|G4b|EXECUTED|w46b/cases.lisp#rw-envelope-one-error|Earlier matching server response under C2 and intact authority, signed header. Request equality with both history premises. Conditional error schema.
+G4b/opq/success|G4b|EXECUTED|w46b/cases.lisp#rw-envelope-opq-success|Earlier matching server response under C2 and intact authority, signed header. Request equality with both history premises.
+G4b/opq/error|G4b|EXECUTED|w46b/cases.lisp#rw-envelope-opq-error|Earlier matching server response under C2 and intact authority, signed header. Request equality with both history premises. Conditional error schema.
+G4b/platform/success|G4b|EXECUTED|w46b/cases.lisp#rw-envelope-platform-success|Earlier matching server response under C2 and intact authority, signed header. Request equality with both history premises.
+G4b/platform/error|G4b|EXECUTED|w46b/cases.lisp#rw-envelope-platform-error|Earlier matching server response under C2 and intact authority, signed header. Request equality with both history premises. Conditional error schema.
+G4b/managed/success|G4b|EXECUTED|w46b/cases.lisp#rw-envelope-managed-success|Earlier matching server response under C2 and intact authority, signed header. Request equality with both history premises.
+G4b/managed/error|G4b|EXECUTED|w46b/cases.lisp#rw-envelope-managed-error|Earlier matching server response under C2 and intact authority, signed header. Request equality with both history premises. Conditional error schema.
 G4update/opq|G4update|UNSUPPORTED|-|Server output exists, but the client has no update schema with one pending consumption before final erasure.
-G4update/platform|G4update|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model. Server output exists, but the client has no update schema with one pending consumption before final erasure.
-G4update/managed|G4update|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model. Server output exists, but the client has no update schema with one pending consumption before final erasure.
-G4transport/one|G4transport|EXECUTED|reply.lisp#w17-g4transport|Client-local input on a pending 1FA entry closes it without delivery or acceptance.
-G4expired/one|G4expired|EXECUTED|reply.lisp#w17-g4expired-one|1FA pending control. Timeout at 102, actual delivery and successful ideal opening, no client acceptance.
-G4expired/opq|G4expired|EXECUTED|session.lisp#w17-g4expired-opq|After the OPAQUE reply, timeout at 102 precedes service delivery. No service consumption.
-G4expired/platform|G4expired|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model.
-G4expired/managed|G4expired|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model.
-G5o/opq|G5o|EXECUTED|account.lisp#w17-g5o|ACCOUNT reaches four releases and the three specified count projections. Every prefix satisfies the ledger and budget checks.
-G5p/opq|G5p|EXECUTED|account.lisp#w17-g5p|ACCOUNT reaches two intervals. Public uniform input of size 16, cap 8, mass 1/2. Inputs only.
-G5free/opq|G5free|EXECUTED|account.lisp#w17-g5free|One release and cancellation. The charge remains, no lift occurs and capacity returns.
-G5unlock/opq|G5unlock|EXECUTED|account.lisp#w17-g5unlock|Two closures, one administrative lift, new epoch and cleared short count. Generation checked in G7unlock.
-G5auto/opq|G5auto|UNSUPPORTED|partial profiles.lisp#w17-automatic-profile-absent|The separate PI-O1 automatic expiry policy is absent. The administrative instance cannot model the timed lift at 102.
-G5block/opq|G5block|EXECUTED|limits.lisp#w17-g5block|At total four the caller delivers expiry at 110. No further reservation or lift is permitted.
-G5last/opq|G5last|EXECUTED|limits.lisp#w17-g5last|The pending run at the limit succeeds at 100. Exactly one interval reset.
-G5cancel/opq|G5cancel|EXECUTED|limits.lisp#w17-g5cancel|Both proposals enabled. Lift first cancels the pending decision and preserves two charges.
-G5finish/opq|G5finish|EXECUTED|limits.lisp#w17-g5finish|Both proposals enabled. Completion first resets once and the later lift has no effect.
+G4update/platform|G4update|UNSUPPORTED|-|Server output exists, but the client has no update schema with one pending consumption before final erasure.
+G4update/managed|G4update|UNSUPPORTED|-|Server output exists, but the client has no update schema with one pending consumption before final erasure.
+G4transport/one|G4transport|EXECUTED|w46b/cases.lisp#rw-transport|Local failure closes the public pending entry without delivery or acceptance.
+G4expired/one|G4expired|EXECUTED|w46b/cases.lisp#rw-delay-one|Timeout at 102, delivery and successful ideal opening, zero eligible service entries and no acceptance.
+G4expired/opq|G4expired|EXECUTED|w46b/cases.lisp#rw-delay-opq|Timeout at 102, delivery and successful ideal opening, zero eligible service entries and no acceptance.
+G4expired/platform|G4expired|EXECUTED|w46b/cases.lisp#rw-delay-platform|Timeout at 102, delivery and successful ideal opening, zero eligible service entries and no acceptance.
+G4expired/managed|G4expired|EXECUTED|w46b/cases.lisp#rw-delay-managed|Timeout at 102, delivery and successful ideal opening, zero eligible service entries and no acceptance.
+G5o/opq|G5o|EXECUTED|w17/account.lisp#w17-g5o|ACCOUNT reaches four releases and the three specified count projections. Every prefix satisfies the ledger and budget checks.
+G5p/opq|G5p|EXECUTED|w17/account.lisp#w17-g5p|ACCOUNT reaches two intervals. Public uniform input of size 16, cap 8, mass 1/2. Inputs only.
+G5free/opq|G5free|EXECUTED|w17/account.lisp#w17-g5free|One release and cancellation. The charge remains, no lift occurs and capacity returns.
+G5unlock/opq|G5unlock|EXECUTED|w17/account.lisp#w17-g5unlock|Two closures, one administrative lift, new epoch and cleared short count. Generation checked in G7unlock.
+G5auto/opq|G5auto|UNSUPPORTED|partial w17/profiles.lisp#w17-automatic-profile-absent|The separate PI-O1 automatic expiry policy is absent. The administrative instance cannot model the timed lift at 102.
+G5block/opq|G5block|EXECUTED|w17/limits.lisp#w17-g5block|At total four the caller delivers expiry at 110. No further reservation or lift is permitted.
+G5last/opq|G5last|EXECUTED|w17/limits.lisp#w17-g5last|The pending run at the limit succeeds at 100. Exactly one interval reset.
+G5cancel/opq|G5cancel|EXECUTED|w17/limits.lisp#w17-g5cancel|Both proposals enabled. Lift first cancels the pending decision and preserves two charges.
+G5finish/opq|G5finish|EXECUTED|w17/limits.lisp#w17-g5finish|Both proposals enabled. Completion first resets once and the later lift has no effect.
 G5down/opq|G5down|UNSUPPORTED|-|The executable N/K schedule is nondecreasing. No separate declining P1 budget instance.
-G5other/opq/independent|G5other|EXECUTED|account.lisp#w17-g5other-independent|Actual registration output refers to the distinct next-generation namespace before installation.
+G5other/opq/independent|G5other|EXECUTED|w17/account.lisp#w17-g5other-independent|Actual registration output refers to the distinct next-generation namespace before installation.
 G5other/opq/charged|G5other|UNSUPPORTED|-|The model has no charged registration or refusal branch on this occupied slot. A generic unrelated release is insufficient.
 G5other/opq/refused|G5other|UNSUPPORTED|-|The model has no charged registration or refusal branch on this occupied slot. A generic unrelated release is insufficient.
-G5f/platform|G5f|UNSUPPORTED|partial boundary.lisp#w17-fido-projections|No distinct platform CSK profile in the FIDO2 model. No independent A8 device attempt history. PI-F1 server counts cannot witness the local bound.
-G5f/managed|G5f|UNSUPPORTED|partial boundary.lisp#w17-fido-projections|No distinct authenticator-managed CSK profile in the FIDO2 model. No independent A8 device attempt history. PI-F1 server counts cannot witness the local bound.
-G5token/platform|G5token|UNSUPPORTED|partial boundary.lisp#w17-fido-projections|No distinct platform CSK profile in the FIDO2 model. Scoped evidence is a predicate. No local issuance and use history or supporting profile selection.
-G5token/managed|G5token|UNSUPPORTED|partial boundary.lisp#w17-fido-projections|No distinct authenticator-managed CSK profile in the FIDO2 model. Scoped evidence is a predicate. No local issuance and use history or supporting profile selection.
-G5expired/platform|G5expired|UNSUPPORTED|partial boundary.lisp#w17-fido-projections|No distinct platform CSK profile in the FIDO2 model. The FIDO2 clock advances only on commits. No isolated time jump to the ten-unit deadline or distinct profile choice.
-G5expired/managed|G5expired|UNSUPPORTED|partial boundary.lisp#w17-fido-projections|No distinct authenticator-managed CSK profile in the FIDO2 model. The FIDO2 clock advances only on commits. No isolated time jump to the ten-unit deadline or distinct profile choice.
-G6a/opq|G6a|EXECUTED|snapshot.lisp#w17-g6a|Scoped installation and passive snapshot, empty entitlement set and unavailable target term.
-G6b/opq|G6b|EXECUTED|snapshot.lisp#w17-g6b|Two distinct abstract entitlements, one on each side of disclosure. Matching alias scope and no extraction. Inputs only.
-G7first/opq|G7first|EXECUTED|install.lisp#w17-g7first|Two accepted registration rounds from empty state and one observed authorized installation.
-G7first/platform|G7first|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model.
-G7first/managed|G7first|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model.
-G7update/opq|G7update|EXECUTED|install.lisp#w17-g7update|Exclusive task at 100, deadline 105, one update, consumed authority and old generation retired.
-G7update/platform|G7update|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model.
-G7update/managed|G7update|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model.
-G7recover/opq|G7recover|EXECUTED|recover.lisp#w17-g7recover|The blocked state is reached through BLOCK before the fresh authorized recovery and replacement.
-G7recover/platform|G7recover|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model.
-G7recover/managed|G7recover|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model.
-G7fail/opq/first|G7fail|EXECUTED|install.lisp#w17-g7fail-first|Actual cancellation after the first first round. Closed offer, no notice or write, record and budget preserved.
-G7fail/opq/update|G7fail|EXECUTED|install.lisp#w17-g7fail-update|Actual cancellation after the update first round. Closed offer, no notice or write, record and budget preserved.
-G7fail/opq/recovery|G7fail|EXECUTED|recover.lisp#w17-g7fail-recovery|Actual cancellation after the recovery first round. Closed offer, no notice or write, record and budget preserved.
-G7fail/platform/first|G7fail|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model.
-G7fail/platform/update|G7fail|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model.
-G7fail/platform/recovery|G7fail|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model.
-G7fail/managed/first|G7fail|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model.
-G7fail/managed/update|G7fail|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model.
-G7fail/managed/recovery|G7fail|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model.
-G7unlock/opq|G7unlock|EXECUTED|recover.lisp#w17-g7unlock|G7 state agrees with G5 ADMIN before and after the lift, with unchanged record and generation.
-G7revoke/opq|G7revoke|UNSUPPORTED|partial profiles.lisp#w17-terminal-projection|Revoked state is observable, but the corresponding endpoint cleanup and joint registration history are missing.
-G7revoke/platform|G7revoke|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model. Revoked state is observable, but the corresponding endpoint cleanup and joint registration history are missing.
-G7revoke/managed|G7revoke|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model. Revoked state is observable, but the corresponding endpoint cleanup and joint registration history are missing.
+G5f/platform|G5f|EXECUTED|w46b/cases.lisp#rw-g5f|Honest local verification recorded once within the three-attempt window, assertion checked, live challenge consumed once and service dispatched.
+G5f/managed|G5f|EXECUTED|w46b/cases.lisp#rw-g5f|Honest local verification recorded once within the three-attempt window, assertion checked, live challenge consumed once and service dispatched.
+G5token/platform|G5token|EXECUTED|w46b/ceremony.lisp#fw-g5token|Supporting profile, separate local verification, grant and scoped use at 100. One check, scope and lifetime verified, completed assertion and admission.
+G5token/managed|G5token|EXECUTED|w46b/ceremony.lisp#fw-g5token|Supporting profile, separate local verification, grant and scoped use at 100. One check, scope and lifetime verified, completed assertion and admission.
+G5expired/platform|G5expired|EXECUTED|w46b/ceremony.lisp#fw-g5expired|Issued at 100, explicit expiry at 110. PI-F1 terminal state, zero consumptions and G7 pending state closed.
+G5expired/managed|G5expired|EXECUTED|w46b/ceremony.lisp#fw-g5expired|Issued at 100, explicit expiry at 110. PI-F1 terminal state, zero consumptions and G7 pending state closed.
+G6a/opq|G6a|EXECUTED|w17/snapshot.lisp#w17-g6a|Scoped installation and passive snapshot, empty entitlement set and unavailable target term.
+G6b/opq|G6b|EXECUTED|w17/snapshot.lisp#w17-g6b|Two distinct abstract entitlements, one on each side of disclosure. Matching alias scope and no extraction. Inputs only.
+G7first/opq|G7first|EXECUTED|w17/install.lisp#w17-g7first|Two accepted registration rounds from empty state and one observed authorized installation.
+G7first/platform|G7first|EXECUTED|w46b/install.lisp#fw-g7first|Empty slot, first challenge and verified installation with one grant consumed.
+G7first/managed|G7first|EXECUTED|w46b/install.lisp#fw-g7first|Empty slot, first challenge and verified installation with one grant consumed.
+G7update/opq|G7update|EXECUTED|w17/install.lisp#w17-g7update|Exclusive task at 100, deadline 105, one update, consumed authority and old generation retired.
+G7update/platform|G7update|EXECUTED|w46b/install.lisp#fw-g7update|Exclusive task until 105, one authorized replacement and retirement of the old generation.
+G7update/managed|G7update|EXECUTED|w46b/install.lisp#fw-g7update|Exclusive task until 105, one authorized replacement and retirement of the old generation.
+G7recover/opq|G7recover|EXECUTED|w17/recover.lisp#w17-g7recover|The blocked state is reached through BLOCK before the fresh authorized recovery and replacement.
+G7recover/platform|G7recover|EXECUTED|w46b/install.lisp#fw-g7recover|Explicit policy block before a fresh 1FA recovery grant. Replacement and one authority consumed.
+G7recover/managed|G7recover|EXECUTED|w46b/install.lisp#fw-g7recover|Explicit policy block before a fresh 1FA recovery grant. Replacement and one authority consumed.
+G7fail/opq/first|G7fail|EXECUTED|w17/install.lisp#w17-g7fail-first|Actual cancellation after the first first round. Closed offer, no notice or write, record and budget preserved.
+G7fail/opq/update|G7fail|EXECUTED|w17/install.lisp#w17-g7fail-update|Actual cancellation after the update first round. Closed offer, no notice or write, record and budget preserved.
+G7fail/opq/recovery|G7fail|EXECUTED|w17/recover.lisp#w17-g7fail-recovery|Actual cancellation after the recovery first round. Closed offer, no notice or write, record and budget preserved.
+G7fail/platform/first|G7fail|EXECUTED|w46b/install.lisp#fw-g7fail-first|Cancellation after round one, offer closed, no notice or write, stored generation and accounting preserved.
+G7fail/platform/update|G7fail|EXECUTED|w46b/install.lisp#fw-g7fail-update|Cancellation after round one, offer closed, no notice or write, stored generation and accounting preserved.
+G7fail/platform/recovery|G7fail|EXECUTED|w46b/install.lisp#fw-g7fail-recovery|Cancellation after round one, offer closed, no notice or write, stored generation and accounting preserved.
+G7fail/managed/first|G7fail|EXECUTED|w46b/install.lisp#fw-g7fail-first|Cancellation after round one, offer closed, no notice or write, stored generation and accounting preserved.
+G7fail/managed/update|G7fail|EXECUTED|w46b/install.lisp#fw-g7fail-update|Cancellation after round one, offer closed, no notice or write, stored generation and accounting preserved.
+G7fail/managed/recovery|G7fail|EXECUTED|w46b/install.lisp#fw-g7fail-recovery|Cancellation after round one, offer closed, no notice or write, stored generation and accounting preserved.
+G7unlock/opq|G7unlock|EXECUTED|w17/recover.lisp#w17-g7unlock|G7 state agrees with G5 ADMIN before and after the lift, with unchanged record and generation.
+G7revoke/opq|G7revoke|UNSUPPORTED|partial w17/profiles.lisp#w17-terminal-projection|Revoked state is observable, but the corresponding endpoint cleanup and joint registration history are missing.
+G7revoke/platform|G7revoke|UNSUPPORTED|-|Revoked state is observable, but the corresponding endpoint cleanup and joint registration history are missing.
+G7revoke/managed|G7revoke|UNSUPPORTED|-|Revoked state is observable, but the corresponding endpoint cleanup and joint registration history are missing.
 G7displace/opq|G7displace|UNSUPPORTED|-|No explicit PI-O3 authorization, fresh replacement and two-endpoint erasure observation together.
-G7displace/platform|G7displace|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model. No explicit PI-O3 authorization, fresh replacement and two-endpoint erasure observation together.
-G7displace/managed|G7displace|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model. No explicit PI-O3 authorization, fresh replacement and two-endpoint erasure observation together.
-G8a/one/success|G8a|EXECUTED|contexts.lisp#w17-g8a-one-success|Interleaved scoped request and success receipts in two contexts. Separate bindings, replay and pending writes.
-G8a/one/error|G8a|EXECUTED|contexts.lisp#w17-g8a-one-error|Interleaved scoped request and error receipts in two contexts. Separate bindings, replay and pending writes. Conditional error schema.
-G8a/opq/success|G8a|EXECUTED|contexts.lisp#w17-g8a-opq-success|Interleaved scoped request and success receipts in two contexts. Separate bindings, replay and pending writes.
-G8a/opq/error|G8a|EXECUTED|contexts.lisp#w17-g8a-opq-error|Interleaved scoped request and error receipts in two contexts. Separate bindings, replay and pending writes. Conditional error schema.
-G8a/platform/success|G8a|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model.
-G8a/platform/error|G8a|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model.
-G8a/managed/success|G8a|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model.
-G8a/managed/error|G8a|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model.
-G8b/opq|G8b|EXECUTED|change.lisp#w17-g8b|Fresh exclusive task and actual replacement with unchanged complete other-context projection.
-G8b/platform|G8b|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model.
-G8b/managed|G8b|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model.
+G7displace/platform|G7displace|UNSUPPORTED|-|No explicit PI-O3 authorization, fresh replacement and two-endpoint erasure observation together.
+G7displace/managed|G7displace|UNSUPPORTED|-|No explicit PI-O3 authorization, fresh replacement and two-endpoint erasure observation together.
+G8a/one/success|G8a|EXECUTED|w17/contexts.lisp#w17-g8a-one-success|Interleaved scoped request and success receipts in two contexts. Separate bindings, replay and pending writes.
+G8a/one/error|G8a|EXECUTED|w17/contexts.lisp#w17-g8a-one-error|Interleaved scoped request and error receipts in two contexts. Separate bindings, replay and pending writes. Conditional error schema.
+G8a/opq/success|G8a|EXECUTED|w17/contexts.lisp#w17-g8a-opq-success|Interleaved scoped request and success receipts in two contexts. Separate bindings, replay and pending writes.
+G8a/opq/error|G8a|EXECUTED|w17/contexts.lisp#w17-g8a-opq-error|Interleaved scoped request and error receipts in two contexts. Separate bindings, replay and pending writes. Conditional error schema.
+G8a/platform/success|G8a|EXECUTED|w46b/contexts.lisp#fw-g8a-success|Two scoped FIDO2 sessions, interleaved requests and reverse replies. Scoped bindings, consumption and replay writes.
+G8a/platform/error|G8a|EXECUTED|w46b/contexts.lisp#fw-g8a-error|Two scoped FIDO2 sessions, interleaved requests and reverse replies. Scoped bindings, consumption and replay writes. Conditional error schema.
+G8a/managed/success|G8a|EXECUTED|w46b/contexts.lisp#fw-g8a-success|Two scoped FIDO2 sessions, interleaved requests and reverse replies. Scoped bindings, consumption and replay writes.
+G8a/managed/error|G8a|EXECUTED|w46b/contexts.lisp#fw-g8a-error|Two scoped FIDO2 sessions, interleaved requests and reverse replies. Scoped bindings, consumption and replay writes. Conditional error schema.
+G8b/opq|G8b|EXECUTED|w17/change.lisp#w17-g8b|Fresh exclusive task and actual replacement with unchanged complete other-context projection.
+G8b/platform|G8b|EXECUTED|w46b/change.lisp#fw-g8b|Fresh exclusive task after dual service, authorized update and full unrelated projection unchanged.
+G8b/managed|G8b|EXECUTED|w46b/change.lisp#fw-g8b|Fresh exclusive task after dual service, authorized update and full unrelated projection unchanged.
 G8revoke/opq|G8revoke|UNSUPPORTED|-|No certified mapping from the G7 authorization and revocation to all G8 writes and erasures.
-G8revoke/platform|G8revoke|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model. No certified mapping from the G7 authorization and revocation to all G8 writes and erasures.
-G8revoke/managed|G8revoke|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model. No certified mapping from the G7 authorization and revocation to all G8 writes and erasures.
+G8revoke/platform|G8revoke|UNSUPPORTED|-|No certified mapping from the G7 authorization and revocation to all G8 writes and erasures.
+G8revoke/managed|G8revoke|UNSUPPORTED|-|No certified mapping from the G7 authorization and revocation to all G8 writes and erasures.
 G8displace/opq|G8displace|UNSUPPORTED|-|A scoped tombstone alone cannot witness an authorized fresh replacement with erasure.
-G8displace/platform|G8displace|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model. A scoped tombstone alone cannot witness an authorized fresh replacement with erasure.
-G8displace/managed|G8displace|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model. A scoped tombstone alone cannot witness an authorized fresh replacement with erasure.
-G9envelope/one/success/s384|G9envelope|UNSUPPORTED|partial profiles.lisp#w17-role-projection|Prepared rows only. The ES256 response receiver cannot supply an S384 server-signature acceptance on the same receipt.
-G9envelope/one/success/mixed|G9envelope|UNSUPPORTED|partial profiles.lisp#w17-role-projection|Prepared rows only. The ES256 response receiver cannot supply an S384 server-signature acceptance on the same receipt.
-G9envelope/one/error/s384|G9envelope|UNSUPPORTED|partial profiles.lisp#w17-role-projection|Prepared rows only. The ES256 response receiver cannot supply an S384 server-signature acceptance on the same receipt.
-G9envelope/one/error/mixed|G9envelope|UNSUPPORTED|partial profiles.lisp#w17-role-projection|Prepared rows only. The ES256 response receiver cannot supply an S384 server-signature acceptance on the same receipt.
-G9envelope/opq/success/s384|G9envelope|UNSUPPORTED|partial profiles.lisp#w17-role-projection|Prepared rows only. The ES256 response receiver cannot supply an S384 server-signature acceptance on the same receipt.
-G9envelope/opq/success/mixed|G9envelope|UNSUPPORTED|partial profiles.lisp#w17-role-projection|Prepared rows only. The ES256 response receiver cannot supply an S384 server-signature acceptance on the same receipt.
-G9envelope/opq/error/s384|G9envelope|UNSUPPORTED|partial profiles.lisp#w17-role-projection|Prepared rows only. The ES256 response receiver cannot supply an S384 server-signature acceptance on the same receipt.
-G9envelope/opq/error/mixed|G9envelope|UNSUPPORTED|partial profiles.lisp#w17-role-projection|Prepared rows only. The ES256 response receiver cannot supply an S384 server-signature acceptance on the same receipt.
-G9envelope/platform/success/s384|G9envelope|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model. Prepared rows only. The ES256 response receiver cannot supply an S384 server-signature acceptance on the same receipt.
-G9envelope/platform/success/mixed|G9envelope|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model. Prepared rows only. The ES256 response receiver cannot supply an S384 server-signature acceptance on the same receipt.
-G9envelope/platform/error/s384|G9envelope|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model. Prepared rows only. The ES256 response receiver cannot supply an S384 server-signature acceptance on the same receipt.
-G9envelope/platform/error/mixed|G9envelope|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model. Prepared rows only. The ES256 response receiver cannot supply an S384 server-signature acceptance on the same receipt.
-G9envelope/managed/success/s384|G9envelope|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model. Prepared rows only. The ES256 response receiver cannot supply an S384 server-signature acceptance on the same receipt.
-G9envelope/managed/success/mixed|G9envelope|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model. Prepared rows only. The ES256 response receiver cannot supply an S384 server-signature acceptance on the same receipt.
-G9envelope/managed/error/s384|G9envelope|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model. Prepared rows only. The ES256 response receiver cannot supply an S384 server-signature acceptance on the same receipt.
-G9envelope/managed/error/mixed|G9envelope|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model. Prepared rows only. The ES256 response receiver cannot supply an S384 server-signature acceptance on the same receipt.
-G9factor/opq/s384|G9factor|UNSUPPORTED|-|No linked ENROL, OPEN and ONE provider-call history for all configured roles. Stage templates alone are insufficient.
-G9factor/opq/mixed|G9factor|UNSUPPORTED|-|No linked ENROL, OPEN and ONE provider-call history for all configured roles. Stage templates alone are insufficient.
-G9factor/platform/s384|G9factor|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model. No linked ENROL, OPEN and ONE provider-call history for all configured roles. Stage templates alone are insufficient.
-G9factor/platform/mixed|G9factor|UNSUPPORTED|-|No distinct platform CSK profile in the FIDO2 model. No linked ENROL, OPEN and ONE provider-call history for all configured roles. Stage templates alone are insufficient.
-G9factor/managed/s384|G9factor|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model. No linked ENROL, OPEN and ONE provider-call history for all configured roles. Stage templates alone are insufficient.
-G9factor/managed/mixed|G9factor|UNSUPPORTED|-|No distinct authenticator-managed CSK profile in the FIDO2 model. No linked ENROL, OPEN and ONE provider-call history for all configured roles. Stage templates alone are insufficient.
-G9reject/one|G9reject|EXECUTED|route.lisp#w17-g9reject|S384 configured for CSK, ES256 offered. The three outer checks survive and the dispatch record is empty.
+G8displace/platform|G8displace|UNSUPPORTED|-|A scoped tombstone alone cannot witness an authorized fresh replacement with erasure.
+G8displace/managed|G8displace|UNSUPPORTED|-|A scoped tombstone alone cannot witness an authorized fresh replacement with erasure.
+G9envelope/one/success/s384|G9envelope|EXECUTED|w46b/cases.lisp#rw-envelope-one-success|Observed compact checks and independent operation rows under s384 on the accepted service receipt.
+G9envelope/one/success/mixed|G9envelope|EXECUTED|w46b/cases.lisp#rw-envelope-one-success|Observed compact checks and independent operation rows under mixed on the accepted service receipt.
+G9envelope/one/error/s384|G9envelope|EXECUTED|w46b/cases.lisp#rw-envelope-one-error|Observed compact checks and independent operation rows under s384 on the accepted service receipt. Conditional error schema.
+G9envelope/one/error/mixed|G9envelope|EXECUTED|w46b/cases.lisp#rw-envelope-one-error|Observed compact checks and independent operation rows under mixed on the accepted service receipt. Conditional error schema.
+G9envelope/opq/success/s384|G9envelope|EXECUTED|w46b/cases.lisp#rw-envelope-opq-success|Observed compact checks and independent operation rows under s384 on the accepted service receipt. Both OPEN phases checked separately at the role interface.
+G9envelope/opq/success/mixed|G9envelope|EXECUTED|w46b/cases.lisp#rw-envelope-opq-success|Observed compact checks and independent operation rows under mixed on the accepted service receipt. Both OPEN phases checked separately at the role interface.
+G9envelope/opq/error/s384|G9envelope|EXECUTED|w46b/cases.lisp#rw-envelope-opq-error|Observed compact checks and independent operation rows under s384 on the accepted service receipt. Both OPEN phases checked separately at the role interface. Conditional error schema.
+G9envelope/opq/error/mixed|G9envelope|EXECUTED|w46b/cases.lisp#rw-envelope-opq-error|Observed compact checks and independent operation rows under mixed on the accepted service receipt. Both OPEN phases checked separately at the role interface. Conditional error schema.
+G9envelope/platform/success/s384|G9envelope|EXECUTED|w46b/cases.lisp#rw-envelope-platform-success|Observed compact checks and independent operation rows under s384 on the accepted service receipt. Both OPEN phases checked separately at the role interface.
+G9envelope/platform/success/mixed|G9envelope|EXECUTED|w46b/cases.lisp#rw-envelope-platform-success|Observed compact checks and independent operation rows under mixed on the accepted service receipt. Both OPEN phases checked separately at the role interface.
+G9envelope/platform/error/s384|G9envelope|EXECUTED|w46b/cases.lisp#rw-envelope-platform-error|Observed compact checks and independent operation rows under s384 on the accepted service receipt. Both OPEN phases checked separately at the role interface. Conditional error schema.
+G9envelope/platform/error/mixed|G9envelope|EXECUTED|w46b/cases.lisp#rw-envelope-platform-error|Observed compact checks and independent operation rows under mixed on the accepted service receipt. Both OPEN phases checked separately at the role interface. Conditional error schema.
+G9envelope/managed/success/s384|G9envelope|EXECUTED|w46b/cases.lisp#rw-envelope-managed-success|Observed compact checks and independent operation rows under s384 on the accepted service receipt. Both OPEN phases checked separately at the role interface.
+G9envelope/managed/success/mixed|G9envelope|EXECUTED|w46b/cases.lisp#rw-envelope-managed-success|Observed compact checks and independent operation rows under mixed on the accepted service receipt. Both OPEN phases checked separately at the role interface.
+G9envelope/managed/error/s384|G9envelope|EXECUTED|w46b/cases.lisp#rw-envelope-managed-error|Observed compact checks and independent operation rows under s384 on the accepted service receipt. Both OPEN phases checked separately at the role interface. Conditional error schema.
+G9envelope/managed/error/mixed|G9envelope|EXECUTED|w46b/cases.lisp#rw-envelope-managed-error|Observed compact checks and independent operation rows under mixed on the accepted service receipt. Both OPEN phases checked separately at the role interface. Conditional error schema.
+G9factor/opq/s384|G9factor|UNSUPPORTED|-|Missing joint ENROL, OPEN and ONE provider history. Separate role observations cannot establish that link.
+G9factor/opq/mixed|G9factor|UNSUPPORTED|-|Missing joint ENROL, OPEN and ONE provider history. Separate role observations cannot establish that link.
+G9factor/platform/s384|G9factor|UNSUPPORTED|-|Missing joint ENROL, OPEN and ONE provider history. Separate role observations cannot establish that link.
+G9factor/platform/mixed|G9factor|UNSUPPORTED|-|Missing joint ENROL, OPEN and ONE provider history. Separate role observations cannot establish that link.
+G9factor/managed/s384|G9factor|UNSUPPORTED|-|Missing joint ENROL, OPEN and ONE provider history. Separate role observations cannot establish that link.
+G9factor/managed/mixed|G9factor|UNSUPPORTED|-|Missing joint ENROL, OPEN and ONE provider history. Separate role observations cannot establish that link.
+G9reject/one|G9reject|EXECUTED|w17/route.lisp#w17-g9reject|S384 configured for CSK, ES256 offered. The three outer checks survive and the dispatch record is empty.
