@@ -24,6 +24,15 @@ An honest client with the wrong PIN can stop after KE2. The server sees an incom
 
 **Proposal.** Apply this limit separately per slot. This allows one OPAQUE run and one FIDO2 challenge on the same client. Serialize their admission decisions under PI-6. Choose finite lifetimes for reservations and challenges under A5 and PI-F1. The protocol still has to identify the relevant run and enforce challenge single use (gaps 6 and 12).
 
+### Proposed clarifications for the provisional instance
+
+**W1.11 P1–P4 · Draft for Peter’s review.** Read these choices alongside steps 1–5. They do not amend any approved clause. See `codex/policy-check` at `b26f0d5`, report `proofs/report/certification/2026-12-13-policy-check-codex.md`. Its accounting and challenge projections are narrower than the full policy contract.
+
+1. **P1.** Check the resulting charges against the new `B(h)` on every transition, including reopening itself. For example, two existing charges cannot survive a change from `B(0) = 2` to `B(1) = 1`. The recommended bound is nondecreasing. An alternative is to require every policy to have that property.
+2. **P2.** At `K`, freeze new reservations and deny unlocks, even if `N` is also reached. A current, unexpired final reservation retains its right to finish. Valid success resets both tallies once. Unsuccessful closure, including cancellation or expiry, blocks that generation permanently. A failed KE3 adds no second charge. An immediate block at reservation would remove the last chance to finish.
+3. **P3.** At `N` below `K`, freeze further admissions. Recommend allowing administrator unlock during the freeze. If unlock commits first, cancel the pending reservation, preserve the cumulative charge, reset the short-term count, advance the epoch and count one reopening. A later old completion is stale. If success commits first, the old freeze has ended and its unlock has no effect. If unsuccessful closure commits first, an unlock still requires a current, eligible lock. Alternative: wait for closure before permitting unlock. These are instance choices under PI-6.
+4. **P4.** Closing a failed run releases the concurrency slot without increasing the evaluation budget. Keep `h` unchanged. Count each applied unlock exactly once. Automatic unlock counts in policies that support it. Merely retrying an already applied decision is not another unlock.
+
 ## Sessions and services
 
 **Peter, 2026-12-12, W1.2h service scope and wallet presentations.** An ordinary session may cover an agreed set of exchanges for one service. Batch document signing, multiple credential issuance and key provisioning can each form one service. Require a separate 2FA session for each wallet presentation, with a device signature specific to the relying party. Bind the session to one presentation and close it on the final disposition of that presentation.

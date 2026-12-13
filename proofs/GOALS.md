@@ -325,6 +325,15 @@ A WSCA policy MUST satisfy the core, the module for each enabled authentication 
 
   The WSCA MUST enforce B(h) throughout each accounting interval, including during concurrent operations.
 
+**W1.11 · Four proposals for Peter’s review, outside the approved PI-4 text.** The first and fourth clarify the interface. The second and third concern only the recommended instance. Evidence: `codex/policy-check` at `b26f0d5`, `proofs/report/certification/2026-12-13-policy-check-codex.md`, findings 1–5. The checked projections leave joint satisfiability open.
+
+| ID | Recommended reading | Alternative or consequence |
+| --- | --- | --- |
+| P1 · Reopening | Check the post-decision total against `B(h+1)` before committing a reopening. With no simultaneous charges this requires `charged ≤ B(h+1)`. | Require nondecreasing `B` instead. It suffices for unchanged charges but restricts policy choice. Even automatic expiry needs a valid resulting state. |
+| P2 · Last reservation | At `K` stop new reservations and unlocks. Permit the existing last live reservation to finish. Block permanently on unsuccessful closure. A timely valid completion resets the counts once. | Immediate blocking at reservation would discard the final permitted completion and change the recommended instance. |
+| P3 · Unlock at `N` below `K` | Permit an authorized administrator to cancel a live final short-term reservation when lifting the freeze. Serialize with completion under PI-6. Recheck the conditions of the later decision. | Wait until the reservation closes before allowing unlock. This admits fewer histories. |
+| P4 · Reopening unit | Releasing a busy attempt slot after failure restores scheduling availability, with no increase in remaining evaluation budget. It does not increment `h`. Each applied unlock increments `h` once, including automatic expiry under PI-O1. | Counting ordinary closures would change the meaning of `h` and require a different bound on reopenings. Rejected unlocks and repeated delivery of the same committed decision add nothing. |
+
 **FIDO2 module for each enabled FIDO2 slot**
 
 - **PI-F1. Single-use challenges.** The WSCA MUST generate a fresh, cryptographically random challenge with a finite lifetime for each FIDO2 authentication ceremony.
