@@ -114,3 +114,10 @@ Approved by Peter on 2026-12-13 (decisions A2 and A3, `report/decisions/2026-12-
 - **Lean.** `lean/computational` (4.36.0): build and 37 axiom-audited theorems, `audit.py` passed. `lean/spike-dylean` (4.37.0-rc1): build and 98 audited declarations. `lean/statements` (4.36.0): build and 93 audited declarations. All use only subsets of `propext`, `Classical.choice` and `Quot.sound`. No `sorry`.
 - **Receipts.** `report/certification/receipts-2026-12-13-final-path/`. Host logs under `/home/peter/receipts/final-path-2026-12-13/`.
 - **Scope.** This entry certifies the books and Lean projects. It does not settle W1.9, W2.6 or any protocol amendment. The results remain the conditional transfers described in the provisional final report.
+
+### 5.5 Security games merged (2026-12-13)
+
+Peter approved this merge on 2026-12-13. It brings `codex/games` at `4378b87` into `formal-proof` (merge `bb32d5a`).
+- **Contents.** One Lean project, `lean/games`: nonce-respecting AEAD with associated data, Gap-CDH, and an ideal online aPAKE core with per-run registration scopes. Also the report `report/games/2026-12-13-games.md` and a REUSE entry. No ACL2 book and no existing statement changes. The contracts C1–C6 remain in force.
+- **Check at the canonical path.** Lean 4.36.0, VCVio `1527575`, Mathlib `fc4f59e`. `lake build` succeeded, and `audit.py` exited 0 over 30 theorems. The audit output is byte-identical to the committed `lean/games/axioms.txt`. Axioms are limited to subsets of `propext`, `Classical.choice` and `Quot.sound`, with no `sorry`.
+- **Scope.** The games define experiments and prove properties of them. The AEAD bridge is conditional on two A10 premises. The 1FA Gap-CDH result is a target statement only. The aPAKE core is not a UC realization. HANDOVER decision 18 is reflected as a parameter.
