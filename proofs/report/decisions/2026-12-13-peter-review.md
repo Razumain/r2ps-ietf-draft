@@ -99,3 +99,13 @@ Peter chose **A** for all three. These are statement decisions, not spec amendme
 | 16 (K1, A8) | A method-specific authenticator contract for local FIDO2 limits, covering retries, reset, recovery and authorization reuse. Prove server challenge handling and expiry separately. No unconditional local guarantee. |
 
 HANDOVER 13–15 are next and still open.
+
+## A4 · HANDOVER 13, 14 and 15 (relayed by `codex-p-verify-work`, 13 December 2026)
+
+Peter answered "13a 14a 15a". These cover symbolic accounting only. No probability parameter choices were put to Peter.
+
+| # | Decision |
+|---|---|
+| 13 (G5, gap 2) | Count distinct charge and output pairs within their charging interval. A retransmission counts once. Each charge has at most one distinct output. |
+| 14 (P1) | Check the resulting charged total against B(h+1) before committing any reopening, administrative or automatic. Already enforced by `po-admission` and `nk-permits`. |
+| 15 (P4) | Increment h once per applied unlock. Ordinary attempt closure without new budget does not increment it (`oa-step-counts`). |
