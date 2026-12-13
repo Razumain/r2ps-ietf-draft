@@ -1,0 +1,529 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/w71-codex/final/stage/proofs/acl2/impl/crypto
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
+ACL2=/home/peter/receipts/w71-codex/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "jws-device.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "jws" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/impl/crypto/jws
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
+Rules: NIL
+Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/ecurve/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/hmac/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/hmac/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/w66-codex/vectors-test/books/cowles/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/data-structures/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/w66-codex/vectors-test/books/centaur/fty/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/omaps/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/std/omaps/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/sha-2/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/padding/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/std/typed-lists/portcullis.lisp"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "jws-device" ...)
+Rules: NIL
+Time:  0.69 seconds (prove: 0.00, print: 0.00, other: 0.69)
+"/home/peter/receipts/w71-codex/final/stage/proofs/acl2/impl/crypto/jws-device.lisp"
+
+Summary
+Form:  ( DEFUN CI-J-ALLOWED-P ...)
+Rules: ((:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND CI-J-ALLOWED-P)
+
+Summary
+Form:  ( DEFUN CI-J-CURVE ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND CI-J-CURVE)
+
+Summary
+Form:  ( DEFUN CI-J-INPUT-P ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CHARACTER-LISTP-OF-NATS=>CHARS)
+        (:TYPE-PRESCRIPTION LEN)
+        (:TYPE-PRESCRIPTION STRINGP-OF-IMPLODE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  24
+(:DEFUND CI-J-INPUT-P)
+
+Summary
+Form:  ( DEFUN CI-J-RAW-P ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND CI-J-RAW-P)
+
+Summary
+Form:  ( DEFUN CI-J-DEVICE-REPLY-P ...)
+Rules: ((:TYPE-PRESCRIPTION CI-J-RAW-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND CI-J-DEVICE-REPLY-P)
+
+Summary
+Form:  ( DEFUN CI-J-REGULAR-P ...)
+Rules: ((:TYPE-PRESCRIPTION CI-J-DEVICE-REPLY-P)
+        (:TYPE-PRESCRIPTION R2PS-EC-PRIVATE-SCALAR-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND CI-J-REGULAR-P)
+
+Summary
+Form:  ( DEFUN CI-J-PUBLIC-EXEC ...)
+Rules: ((:DEFINITION CI-J-DEVICE-REPLY-P)
+        (:DEFINITION NOT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  164
+(:DEFUND CI-J-PUBLIC-EXEC)
+
+Summary
+Form:  ( DEFUN CI-J-VERIFY-EXEC ...)
+Rules: ((:TYPE-PRESCRIPTION CI-J-DEVICE-VERIFY)
+        (:TYPE-PRESCRIPTION R2PS-ECDSA-VERIFY))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND CI-J-VERIFY-EXEC)
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFUN CI-J-SIGN-EXEC ...)
+Rules: ((:DEFINITION CI-J-DEVICE-REPLY-P)
+        (:DEFINITION CI-J-REGULAR-P)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART CI-J-CURVE)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART R2PS-EC-CURVE-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  515
+(:DEFUND CI-J-SIGN-EXEC)
+Goal'
+
+Summary
+Form:  ( DEFTHM CI-J-EXEC-SIGN-DOMAIN ...)
+Rules: ((:DEFINITION CI-J-SIGN-EXEC)
+        (:DEFINITION CI-J-VERIFY-EXEC)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:TYPE-PRESCRIPTION CI-J-ALLOWED-P)
+        (:TYPE-PRESCRIPTION CI-J-DEVICE-VERIFY)
+        (:TYPE-PRESCRIPTION CI-J-INPUT-P)
+        (:TYPE-PRESCRIPTION CI-J-RAW-P)
+        (:TYPE-PRESCRIPTION CI-J-REGULAR-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  404
+CI-J-EXEC-SIGN-DOMAIN
+
+Summary
+Form:  ( DEFTHM CI-J-EXEC-VERIFY-DOMAIN ...)
+Rules: ((:DEFINITION CI-J-VERIFY-EXEC)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  53
+CI-J-EXEC-VERIFY-DOMAIN
+Subgoal 2
+Subgoal 2'
+Subgoal 2''
+Subgoal 1
+Subgoal 1'
+
+Summary
+Form:  ( DEFTHM CI-J-EXEC-SIGN-VERIFIES ...)
+Rules: ((:COMPOUND-RECOGNIZER POSP-COMPOUND-RECOGNIZER)
+        (:DEFINITION CI-J-PUBLIC-EXEC)
+        (:DEFINITION CI-J-REGULAR-P)
+        (:DEFINITION CI-J-SIGN-EXEC)
+        (:DEFINITION CI-J-VERIFY-EXEC)
+        (:DEFINITION NOT)
+        (:DEFINITION POSP)
+        (:DEFINITION R2PS-EC-CURVE-P)
+        (:DEFINITION R2PS-EC-ORDER)
+        (:DEFINITION R2PS-EC-PRIVATE-SCALAR-P)
+        (:EXECUTABLE-COUNTERPART CI-J-CURVE)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART R2PS-EC-CURVE-P)
+        (:EXECUTABLE-COUNTERPART R2PS-EC-ORDER)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE R2PS-ECDSA-SIGN-DIRECT-VERIFIES)
+        (:TYPE-PRESCRIPTION CI-J-ALLOWED-P)
+        (:TYPE-PRESCRIPTION CI-J-DEVICE-REPLY-P)
+        (:TYPE-PRESCRIPTION CI-J-DEVICE-VERIFY)
+        (:TYPE-PRESCRIPTION CI-J-INPUT-P)
+        (:TYPE-PRESCRIPTION CI-J-RAW-P)
+        (:TYPE-PRESCRIPTION R2PS-ECDSA-SIGN-DIRECT))
+Hint-events: ((:USE R2PS-ECDSA-SIGN-DIRECT-VERIFIES))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1287
+CI-J-EXEC-SIGN-VERIFIES
+Goal'
+
+Summary
+Form:  ( DEFTHM CI-J-DECODED-FORMAT ...)
+Rules: ((:COMPOUND-RECOGNIZER POSP-COMPOUND-RECOGNIZER)
+        (:DEFINITION POSP)
+        (:DEFINITION R2PS-EC-CURVE-P)
+        (:DEFINITION R2PS-EC-PRIVATE-SCALAR-P)
+        (:DEFINITION R2PS-ECDSA-RAW-DECODE)
+        (:DEFINITION R2PS-ECDSA-SIGNATURE-P)
+        (:EXECUTABLE-COUNTERPART BINARY-*)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART R2PS-EC-COORDINATE-BYTES)
+        (:EXECUTABLE-COUNTERPART R2PS-EC-CURVE-P)
+        (:EXECUTABLE-COUNTERPART R2PS-EC-ORDER)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE UNSIGNED-BYTE-LISTP-WHEN-UNSIGNED-BYTE-LISTP-AND-<=)
+        (:TYPE-PRESCRIPTION PACKBV)
+        (:TYPE-PRESCRIPTION UNSIGNED-BYTE-LISTP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  2087
+CI-J-DECODED-FORMAT
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM CI-J-DIRECT-FORMAT ...)
+Rules: ((:DEFINITION NOT)
+        (:DEFINITION R2PS-EC-CURVE-P)
+        (:DEFINITION R2PS-ECDSA-MESSAGE-P)
+        (:DEFINITION R2PS-ECDSA-VERIFY)
+        (:EXECUTABLE-COUNTERPART BINARY-*)
+        (:EXECUTABLE-COUNTERPART R2PS-EC-COORDINATE-BYTES)
+        (:TYPE-PRESCRIPTION R2PS-ECDSA-RAW-DECODE)
+        (:TYPE-PRESCRIPTION R2PS-ECDSA-SIGN-DIRECT))
+Hint-events: ((:USE CI-J-DECODED-FORMAT)
+              (:USE R2PS-ECDSA-SIGN-DIRECT-VERIFIES))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  410
+CI-J-DIRECT-FORMAT
+Goal'
+Goal''
+Subgoal 18
+Subgoal 17
+Subgoal 16
+Subgoal 15
+Subgoal 14
+Subgoal 13
+Subgoal 12
+Subgoal 11
+Subgoal 10
+Subgoal 9
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM CI-J-STANDARD-DIRECT ...)
+Rules: ((:COMPOUND-RECOGNIZER POSP-COMPOUND-RECOGNIZER)
+        (:DEFINITION CI-J-ALLOWED-P)
+        (:DEFINITION CI-J-CURVE)
+        (:DEFINITION CI-J-RAW-P)
+        (:DEFINITION CI-J-REGULAR-P)
+        (:DEFINITION CI-J-SIGN-EXEC)
+        (:DEFINITION NOT)
+        (:DEFINITION POSP)
+        (:DEFINITION R2PS-EC-PRIVATE-SCALAR-P)
+        (:EXECUTABLE-COUNTERPART BINARY-*)
+        (:EXECUTABLE-COUNTERPART CI-J-ALLOWED-P)
+        (:EXECUTABLE-COUNTERPART CI-J-CURVE)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART R2PS-EC-COORDINATE-BYTES)
+        (:EXECUTABLE-COUNTERPART R2PS-EC-CURVE-P)
+        (:EXECUTABLE-COUNTERPART R2PS-EC-ORDER)
+        (:EXECUTABLE-COUNTERPART WP-H-SIGNATURE-WIDTH)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION CI-J-INPUT-P)
+        (:TYPE-PRESCRIPTION R2PS-ECDSA-RAW-DECODE)
+        (:TYPE-PRESCRIPTION R2PS-ECDSA-SIGN-DIRECT))
+Hint-events: ((:USE CI-J-DIRECT-FORMAT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  4311
+CI-J-STANDARD-DIRECT
+
+Summary
+Form:  ( DEFUN CI-J-SIGN ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+CI-J-SIGN
+
+Summary
+Form:  ( DEFUN CI-J-VERIFY ...)
+Rules: ((:TYPE-PRESCRIPTION CI-J-VERIFY-EXEC))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+CI-J-VERIFY
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM CI-J-SIGN-DOMAIN ...)
+Rules: ((:DEFINITION CI-J-SIGN)
+        (:DEFINITION NOT))
+Hint-events: ((:USE CI-J-EXEC-SIGN-DOMAIN))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  204
+CI-J-SIGN-DOMAIN
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM CI-J-VERIFY-DOMAIN ...)
+Rules: ((:DEFINITION CI-J-VERIFY)
+        (:DEFINITION NOT))
+Hint-events: ((:USE CI-J-EXEC-VERIFY-DOMAIN))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  76
+CI-J-VERIFY-DOMAIN
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM CI-J-SIGN-VERIFIES ...)
+Rules: ((:DEFINITION CI-J-SIGN)
+        (:DEFINITION CI-J-VERIFY)
+        (:DEFINITION NOT)
+        (:TYPE-PRESCRIPTION CI-J-REGULAR-P))
+Hint-events: ((:USE CI-J-EXEC-SIGN-VERIFIES))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  266
+CI-J-SIGN-VERIFIES
+
+Summary
+Form:  ( ENCAPSULATE (((CI-J-SIGN * ...) ...) ...) ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  546
+(CI-J-SIGN CI-J-VERIFY)
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM CI-J-HONEST-SUCCESS ...)
+Rules: ((:DEFINITION CI-J-RAW-P)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART WP-H-SIGNATURE-WIDTH)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE UNSIGNED-BYTE-LISTP-WHEN-UNSIGNED-BYTE-LISTP-AND-<=)
+        (:TYPE-PRESCRIPTION CI-J-DEVICE-PAIR)
+        (:TYPE-PRESCRIPTION CI-J-REGULAR-P)
+        (:TYPE-PRESCRIPTION R2PS-ECDSA-RAW-DECODE)
+        (:TYPE-PRESCRIPTION UNSIGNED-BYTE-LISTP))
+Hint-events: ((:USE CI-J-SIGN-DOMAIN)
+              (:USE CI-J-SIGN-VERIFIES))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  751
+CI-J-HONEST-SUCCESS
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM CI-J-INVALID-PROFILE ...)
+Rules: ((:DEFINITION CI-J-REGULAR-P)
+        (:DEFINITION NOT))
+Hint-events: ((:USE CI-J-SIGN-DOMAIN)
+              (:USE CI-J-VERIFY-DOMAIN))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  266
+CI-J-INVALID-PROFILE
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM CI-J-EXEC-HONEST-SUCCESS ...)
+Rules: ((:COMPOUND-RECOGNIZER POSP-COMPOUND-RECOGNIZER)
+        (:DEFINITION CI-J-PUBLIC-EXEC)
+        (:DEFINITION CI-J-REGULAR-P)
+        (:DEFINITION CI-J-SIGN-EXEC)
+        (:DEFINITION CI-J-VERIFY-EXEC)
+        (:DEFINITION POSP)
+        (:DEFINITION R2PS-EC-CURVE-P)
+        (:DEFINITION R2PS-EC-ORDER)
+        (:DEFINITION R2PS-EC-PRIVATE-SCALAR-P)
+        (:EXECUTABLE-COUNTERPART CI-J-CURVE)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART R2PS-EC-CURVE-P)
+        (:EXECUTABLE-COUNTERPART R2PS-EC-ORDER)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:REWRITE R2PS-ECDSA-SIGN-DIRECT-VERIFIES)
+        (:TYPE-PRESCRIPTION CI-J-ALLOWED-P)
+        (:TYPE-PRESCRIPTION CI-J-DEVICE-REPLY-P)
+        (:TYPE-PRESCRIPTION CI-J-DEVICE-VERIFY)
+        (:TYPE-PRESCRIPTION CI-J-INPUT-P)
+        (:TYPE-PRESCRIPTION CI-J-RAW-P)
+        (:TYPE-PRESCRIPTION R2PS-ECDSA-SIGN-DIRECT))
+Hint-events: ((:USE CI-J-HONEST-SUCCESS))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1617
+CI-J-EXEC-HONEST-SUCCESS
+Goal'
+
+Summary
+Form:  ( DEFTHM CI-J-NO-SERVER-ES256 ...)
+Rules: ((:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART CI-J-ALLOWED-P)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM))
+Hint-events: ((:USE CI-J-INVALID-PROFILE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  58
+CI-J-NO-SERVER-ES256
+
+Summary
+Form:  ( INCLUDE-BOOK "jws" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "jws" ...)
+Rules: NIL
+Time:  0.75 seconds (prove: 0.02, print: 0.00, other: 0.72)
+Prover steps counted:  12493
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.75 seconds realtime, 0.75 seconds runtime
+; (439,548,352 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 80677 Dec 13 03:20 jws.cert

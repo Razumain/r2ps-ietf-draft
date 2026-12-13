@@ -1,0 +1,645 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/w71-codex/final/stage/proofs/acl2/impl/crypto
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
+ACL2=/home/peter/receipts/w71-codex/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file derive-curve.acl2:
+(include-book "kestrel/crypto/ecurve/portcullis" :dir :system)
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "../../attachments/pkg5/hash-to-curve.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "../../attachments/pkg5/rfc9380-test-support.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "kestrel/crypto/primes/nist-p-256-base-prime.port" :dir :SYSTEM :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "kestrel/arithmetic-light/mod.port" :dir :SYSTEM :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "kestrel/prime-fields/prime-fields-rules.port" :dir :SYSTEM :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "derive-curve" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/impl/crypto/derive-curve
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
+Rules: NIL
+Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/ecurve/portcullis.lisp"
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...) is
+redundant.  See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/w66-codex/vectors-test/books/cowles/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/data-structures/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/w66-codex/vectors-test/books/centaur/fty/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/omaps/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/std/omaps/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/sha-2/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/padding/portcullis.lisp"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+The event ( INCLUDE-BOOK "../../number-theory/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "../../number-theory/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "../ecurve/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "../ecurve/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "../portcullis" ...) is redundant.  See :DOC
+redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "../portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "cowles/portcullis" ...) is redundant.  See
+:DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "data-structures/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+The event ( INCLUDE-BOOK "std/portcullis" ...) is redundant.  See :DOC
+redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "std/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "cowles/portcullis" ...) is redundant.  See
+:DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "data-structures/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+The event ( INCLUDE-BOOK "portcullis" ...) is redundant.  See :DOC
+redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/number-theory/portcullis" ...) is
+redundant.  See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/number-theory/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "cowles/portcullis" ...) is redundant.  See
+:DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "data-structures/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "../../attachments/pkg5/hash-to-curve" ...)
+Rules: NIL
+Time:  0.58 seconds (prove: 0.00, print: 0.00, other: 0.58)
+"/home/peter/receipts/w71-codex/final/stage/proofs/acl2/attachments/pkg5/hash-to-curve.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "../../attachments/pkg5/rfc9380-test-support"
+...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+"/home/peter/receipts/w71-codex/final/stage/proofs/acl2/attachments/pkg5/rfc9380-test-support.lisp"
+
+Summary
+Form:  ( TABLE IO-PAIRS-LENIENCE-TABLE ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+IO-PAIRS-LENIENCE-TABLE
+
+Summary
+Form:  ( PROGN (TABLE IO-PAIRS-LENIENCE-TABLE ...) ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+IO-PAIRS-LENIENCE-TABLE
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/primes/nist-p-256-base-prime"
+...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+"/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/primes/nist-p-256-base-prime.lisp"
+DM::PRIMEP
+
+Summary
+Form:  ( TABLE IO-PAIRS-LENIENCE-TABLE ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+IO-PAIRS-LENIENCE-TABLE
+
+Summary
+Form:  ( PROGN (TABLE IO-PAIRS-LENIENCE-TABLE ...) ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+IO-PAIRS-LENIENCE-TABLE
+
+Summary
+Form:  ( PROGN (PUSH-IO-PAIRS-LENIENCE DM::PRIMEP) ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  291
+IO-PAIRS-LENIENCE-TABLE
+
+Summary
+Form:  ( DEFCONST *CI-D-P* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*CI-D-P*
+
+Summary
+Form:  ( DEFCONST *CI-D-A* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*CI-D-A*
+
+Summary
+Form:  ( DEFCONST *CI-D-B* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*CI-D-B*
+
+Summary
+Form:  ( DEFCONST *CI-D-Z* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*CI-D-Z*
+
+Summary
+Form:  ( DEFCONST *CI-D-ROOT* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*CI-D-ROOT*
+
+Summary
+Form:  ( DEFUN CI-D-DST ...)
+Rules: ((:EXECUTABLE-COUNTERPART EQLABLEP)
+        (:TYPE-PRESCRIPTION R2PS-KAT-ASCII))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+CI-D-DST
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/arithmetic-light/mod" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+"/home/peter/receipts/w66-codex/vectors-test/books/kestrel/arithmetic-light/mod.lisp"
+Goal'
+
+Summary
+Form:  ( DEFUN CI-D-MAP256 ...)
+Rules: ((:DEFINITION PFIELD::FEP)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART <)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART EQL)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART PFIELD::FEP)
+        (:EXECUTABLE-COUNTERPART INTEGERP)
+        (:EXECUTABLE-COUNTERPART MOD)
+        (:EXECUTABLE-COUNTERPART NATP)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART RATIONALP)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:FAKE-RUNE-FOR-LINEAR NIL)
+        (:LINEAR MOD-BOUND-LINEAR-ARG2-STRONG)
+        (:REWRITE PRIMES::PRIMEP-OF-NIST-P-256-BASE-PRIME-CONSTANT)
+        (:TYPE-PRESCRIPTION INTEGERP-OF-MOD-TYPE)
+        (:TYPE-PRESCRIPTION NATP-OF-R2PS-H2C-OS2IP-ACC)
+        (:TYPE-PRESCRIPTION NONNEG-OF-MOD-TYPE-2)
+        (:TYPE-PRESCRIPTION RATIONALP-OF-MOD)
+        (:TYPE-PRESCRIPTION SWU-MAP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  87
+(:DEFUND CI-D-MAP256)
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/prime-fields/prime-fields-rules" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+"/home/peter/receipts/w66-codex/vectors-test/books/kestrel/prime-fields/prime-fields-rules.lisp"
+
+Summary
+Form:  ( DEFTHM CI-D-AFFINE256 ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:COMPOUND-RECOGNIZER POSP-COMPOUND-RECOGNIZER)
+        (:DEFINITION NIST-CURVE-MEMBER-P)
+        (:DEFINITION ECURVE::POINT-IN-PXP-P)
+        (:DEFINITION ECURVE::POINT-ON-WEIERSTRASS-ELLIPTIC-CURVE-P)
+        (:DEFINITION ECURVE::POINTP)
+        (:DEFINITION SWU-CURVE-RHS)
+        (:DEFINITION SWU-SQUARE)
+        (:DEFINITION SYNP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:FORWARD-CHAINING PFIELD::FEP-FW-TO-BOUND)
+        (:FORWARD-CHAINING PFIELD::FEP-FW-TO-NATP)
+        (:REWRITE PFIELD::ADD-COMMUTATIVE)
+        (:REWRITE PFIELD::ADD-COMMUTATIVE-2-WHEN-CONSTANT)
+        (:REWRITE PFIELD::ADD-COMMUTATIVE-WHEN-CONSTANT)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE PFIELD::MUL-ASSOCIATIVE)
+        (:REWRITE PFIELD::MUL-OF-ADD-ARG1)
+        (:TYPE-PRESCRIPTION PFIELD::FEP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  269
+(:DEFTHMD CI-D-AFFINE256)
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM CI-D-LEGACY-MAP ...)
+Rules: ((:COMPOUND-RECOGNIZER POSP-COMPOUND-RECOGNIZER)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART PFIELD::FEP)
+        (:EXECUTABLE-COUNTERPART PFIELD::NEG)
+        (:EXECUTABLE-COUNTERPART SWU-CURVE-RHS)
+        (:EXECUTABLE-COUNTERPART SWU-FIRST-X)
+        (:EXECUTABLE-COUNTERPART SWU-ROOT-CANDIDATE)
+        (:EXECUTABLE-COUNTERPART SWU-SQUARE)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CONS-CAR-CDR)
+        (:REWRITE FEP-OF-CAR-OF-SWU-MAP)
+        (:REWRITE FEP-OF-CDR-OF-SWU-MAP)
+        (:REWRITE PRIMES::PRIMEP-OF-NIST-P-256-BASE-PRIME-CONSTANT)
+        (:REWRITE SWU-MAP-SATISFIES-CURVE-EQUATION)
+        (:TYPE-PRESCRIPTION NIST-CURVE-MEMBER-P)
+        (:TYPE-PRESCRIPTION SWU-MAP))
+Hint-events: ((:USE CI-D-AFFINE256))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  452
+CI-D-LEGACY-MAP
+
+Summary
+Form:  ( DEFTHM CI-D-MAP256-MEMBER ...)
+Rules: ((:DEFINITION CI-D-MAP256)
+        (:REWRITE CI-D-LEGACY-MAP)
+        (:TYPE-PRESCRIPTION NIST-CURVE-MEMBER-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  20
+CI-D-MAP256-MEMBER
+Goal'
+
+Summary
+Form:  ( DEFUN CI-D-RAW256 ...)
+Rules: ((:DEFINITION NIST-CURVE-MEMBER-P)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART PFIELD::FEP)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:REWRITE PRIMES::PRIMEP-OF-NIST-P-256-BASE-PRIME-CONSTANT)
+        (:TYPE-PRESCRIPTION CI-D-MAP256)
+        (:TYPE-PRESCRIPTION ECURVE::CURVE-GROUP-+))
+Hint-events: ((:USE CI-D-MAP256-MEMBER))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  205
+(:DEFUND CI-D-RAW256)
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM CI-D-RAW256-MEMBER ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION CI-D-RAW256)
+        (:DEFINITION NIST-CURVE-MEMBER-P)
+        (:DEFINITION NOT)
+        (:REWRITE ECURVE::CLOSURE-OF-CURVE-GROUP-+)
+        (:REWRITE PRIMES::PRIMEP-OF-NIST-P-256-BASE-PRIME-CONSTANT)
+        (:TYPE-PRESCRIPTION NIST-CURVE-MEMBER-P)
+        (:TYPE-PRESCRIPTION ECURVE::POINT-IN-PXP-P)
+        (:TYPE-PRESCRIPTION ECURVE::POINT-ON-WEIERSTRASS-ELLIPTIC-CURVE-P)
+        (:TYPE-PRESCRIPTION ECURVE::POINTP)
+        (:TYPE-PRESCRIPTION R2PS-XMD-INPUTP))
+Hint-events: ((:USE CI-D-MAP256-MEMBER))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  592
+CI-D-RAW256-MEMBER
+
+Summary
+Form:  ( DEFUN CI-D-RAW ...)
+Rules: ((:EXECUTABLE-COUNTERPART EQLABLEP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND CI-D-RAW)
+
+Summary
+Form:  ( DEFUN CI-D-DOMAIN ...)
+Rules: ((:EXECUTABLE-COUNTERPART EQLABLEP)
+        (:TYPE-PRESCRIPTION R2PS-H2C-INPUTP)
+        (:TYPE-PRESCRIPTION R2PS-XMD-INPUTP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND CI-D-DOMAIN)
+
+Summary
+Form:  ( DEFUN CI-D-MEMBER ...)
+Rules: ((:DEFINITION EQL)
+        (:EXECUTABLE-COUNTERPART EQLABLEP)
+        (:EXECUTABLE-COUNTERPART PFIELD::FEP)
+        (:EXECUTABLE-COUNTERPART NATP)
+        (:REWRITE PRIMES::PRIMEP-OF-NIST-P-256-BASE-PRIME-CONSTANT)
+        (:TYPE-PRESCRIPTION NIST-CURVE-MEMBER-P)
+        (:TYPE-PRESCRIPTION P384-CURVE-MEMBER-P)
+        (:TYPE-PRESCRIPTION P521-CURVE-MEMBER-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  12
+(:DEFUND CI-D-MEMBER)
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM CI-D-RAW-MEMBER ...)
+Rules: ((:DEFINITION CI-D-DOMAIN)
+        (:DEFINITION CI-D-DST)
+        (:DEFINITION CI-D-MEMBER)
+        (:DEFINITION CI-D-RAW)
+        (:EXECUTABLE-COUNTERPART CI-D-DST)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART R2PS-KAT-ASCII)
+        (:REWRITE CI-D-RAW256-MEMBER)
+        (:REWRITE P384-HASH-TO-CURVE-MEMBER)
+        (:REWRITE P521-HASH-TO-CURVE-MEMBER)
+        (:TYPE-PRESCRIPTION CI-D-MEMBER)
+        (:TYPE-PRESCRIPTION R2PS-H2C-INPUTP)
+        (:TYPE-PRESCRIPTION R2PS-XMD-INPUTP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  569
+CI-D-RAW-MEMBER
+
+Summary
+Form:  ( DEFUN CI-D-H2C-EXEC ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND CI-D-H2C-EXEC)
+
+Summary
+Form:  ( DEFUN CI-D-H2C ...)
+Rules: ((:TYPE-PRESCRIPTION CI-D-H2C-EXEC))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+CI-D-H2C
+Goal'
+
+Summary
+Form:  ( DEFTHM CI-D-H2C-CONTRACT ...)
+Rules: ((:DEFINITION CI-D-H2C)
+        (:DEFINITION CI-D-H2C-EXEC))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  79
+(:DEFTHMD CI-D-H2C-CONTRACT)
+
+Summary
+Form:  ( ENCAPSULATE (((CI-D-H2C * ...) ...) ...) ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  79
+CI-D-H2C
+Goal'
+
+Summary
+Form:  ( DEFTHM CI-D-H2C-RESULT ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CI-D-H2C-CONTRACT)
+        (:REWRITE CI-D-RAW-MEMBER)
+        (:TYPE-PRESCRIPTION CI-D-DOMAIN))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  193
+CI-D-H2C-RESULT
+Goal'
+
+Summary
+Form:  ( DEFTHM CI-D-H2C-INSTANCE ...)
+Rules: ((:DEFINITION CI-D-H2C-EXEC))
+Hint-events: ((:USE CI-D-H2C-RESULT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  76
+CI-D-H2C-INSTANCE
+
+Summary
+Form:  ( INCLUDE-BOOK "derive-curve" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "derive-curve" ...)
+Rules: NIL
+Time:  0.63 seconds (prove: 0.01, print: 0.00, other: 0.62)
+Prover steps counted:  2845
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.63 seconds realtime, 0.63 seconds runtime
+; (348,849,904 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 63289 Dec 13 03:20 derive-curve.cert

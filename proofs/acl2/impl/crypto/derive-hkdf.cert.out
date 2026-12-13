@@ -1,0 +1,703 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/w71-codex/final/stage/proofs/acl2/impl/crypto
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
+ACL2=/home/peter/receipts/w71-codex/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "../../attachments/pkg1/kdf/hkdf.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "../../attachments/pkg5/expand-message-xmd.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "../../attachments/pkg5/rfc9380-test-support.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "../../wire/pkg2/lp-fields.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "derive-hkdf" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/impl/crypto/derive-hkdf
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/hmac/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/hmac/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/sha-2/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/std/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/w66-codex/vectors-test/books/cowles/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/data-structures/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/padding/portcullis.lisp"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...) is
+redundant.  See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "std/portcullis" ...) is redundant.  See :DOC
+redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "std/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "cowles/portcullis" ...) is redundant.  See
+:DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "data-structures/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...) is
+redundant.  See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+The event ( INCLUDE-BOOK "std/portcullis" ...) is redundant.  See :DOC
+redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "std/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "cowles/portcullis" ...) is redundant.  See
+:DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>
+The event ( INCLUDE-BOOK "data-structures/portcullis" ...) is redundant.
+See :DOC redundant-events.
+
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ :REDUNDANT
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "../../attachments/pkg1/kdf/hkdf" ...)
+Rules: NIL
+Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
+"/home/peter/receipts/w71-codex/final/stage/proofs/acl2/attachments/pkg1/kdf/hkdf.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "../../attachments/pkg5/expand-message-xmd" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+"/home/peter/receipts/w71-codex/final/stage/proofs/acl2/attachments/pkg5/expand-message-xmd.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "../../attachments/pkg5/rfc9380-test-support"
+...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+"/home/peter/receipts/w71-codex/final/stage/proofs/acl2/attachments/pkg5/rfc9380-test-support.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "../../wire/pkg2/lp-fields" ...)
+Rules: NIL
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+"/home/peter/receipts/w71-codex/final/stage/proofs/acl2/wire/pkg2/lp-fields.lisp"
+
+Summary
+Form:  ( DEFUN CI-D-HASH ...)
+Rules: ((:EXECUTABLE-COUNTERPART EQLABLEP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+CI-D-HASH
+
+Summary
+Form:  ( DEFUN CI-D-WIDTH ...)
+Rules: ((:EXECUTABLE-COUNTERPART EQLABLEP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+CI-D-WIDTH
+
+Summary
+Form:  ( DEFUN CI-D-LP ...)
+Rules: ((:TYPE-PRESCRIPTION R2PS-LP-CONCAT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND CI-D-LP)
+Goal'
+
+Summary
+Form:  ( DEFTHM CI-D-LP-LAYOUT ...)
+Rules: ((:DEFINITION CI-D-LP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE R2PS-LP-PARSE-FIELDS-OF-CONCAT)
+        (:TYPE-PRESCRIPTION R2PS-LP-FIELD-LISTP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  136
+CI-D-LP-LAYOUT
+
+Summary
+Form:  ( DEFUN CI-D-CONTEXT ...)
+Rules: ((:EXECUTABLE-COUNTERPART IF)
+        (:EXECUTABLE-COUNTERPART SYMBOL-LISTP)
+        (:EXECUTABLE-COUNTERPART TRUE-LISTP)
+        (:REWRITE MEMBER-EQ-EXEC-IS-MEMBER-EQUAL)
+        (:TYPE-PRESCRIPTION CI-D-LP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  45
+(:DEFUND CI-D-CONTEXT)
+
+Summary
+Form:  ( DEFUN CI-D-OPAQUE-INFO ...)
+Rules: ((:TYPE-PRESCRIPTION CI-D-LP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND CI-D-OPAQUE-INFO)
+
+Summary
+Form:  ( DEFUN CI-D-EPUB ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION CI-D-WIDTH))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+CI-D-EPUB
+
+Summary
+Form:  ( DEFUN CI-D-FIDO-TRANSCRIPT ...)
+Rules: ((:TYPE-PRESCRIPTION CI-D-LP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND CI-D-FIDO-TRANSCRIPT)
+
+Summary
+Form:  ( DEFUN CI-D-FIDO-INFO ...)
+Rules: ((:EXECUTABLE-COUNTERPART R2PS-KAT-ASCII)
+        (:EXECUTABLE-COUNTERPART TRUE-LISTP)
+        (:TYPE-PRESCRIPTION R2PS-XMD-HASH)
+        (:TYPE-PRESCRIPTION TRUE-LISTP-APPEND))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND CI-D-FIDO-INFO)
+
+Summary
+Form:  ( DEFUN CI-D-INPUT-P ...)
+Rules: ((:EXECUTABLE-COUNTERPART EXPT)
+        (:EXECUTABLE-COUNTERPART RATIONALP)
+        (:TYPE-PRESCRIPTION LEN)
+        (:TYPE-PRESCRIPTION R2PS-HKDF-BYTES-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND CI-D-INPUT-P)
+
+Summary
+Form:  ( DEFUN CI-D-RUN ...)
+Rules: ((:DEFINITION CI-D-INPUT-P)
+        (:DEFINITION NOT)
+        (:DEFINITION R2PS-HKDF-HASH-P)
+        (:EXECUTABLE-COUNTERPART EXPT)
+        (:TYPE-PRESCRIPTION R2PS-HKDF-EXPAND))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  190
+(:DEFUND CI-D-RUN)
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM CI-D-BYTE-BRIDGE ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION ALL-UNSIGNED-BYTE-P)
+        (:DEFINITION NOT)
+        (:DEFINITION R2PS-HKDF-BYTES-P)
+        (:DEFINITION RETURN-LAST)
+        (:DEFINITION TRUE-LISTP)
+        (:EXECUTABLE-COUNTERPART ALL-UNSIGNED-BYTE-P)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART R2PS-HKDF-BYTES-P)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION LEN)
+        (:REWRITE ALL-UNSIGNED-BYTE-P-FROM-ALL-UNSIGNED-BYTE-P-NARROWER)
+        (:REWRITE ALL-UNSIGNED-BYTE-P-OF-CDR)
+        (:REWRITE UNSIGNED-BYTE-P-OF-CAR-WHEN-ALL-UNSIGNED-BYTE-P)
+        (:TYPE-PRESCRIPTION ALL-UNSIGNED-BYTE-P)
+        (:TYPE-PRESCRIPTION R2PS-HKDF-BYTES-P)
+        (:TYPE-PRESCRIPTION UNSIGNED-BYTE-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  410
+CI-D-BYTE-BRIDGE
+Goal'
+
+Summary
+Form:  ( DEFTHM CI-D-MAC-BYTES ...)
+Rules: ((:DEFINITION R2PS-HKDF-MAC)
+        (:REWRITE HMAC::ALL-UNSIGNED-BYTE-P-OF-HMAC-SHA-256)
+        (:REWRITE HMAC::ALL-UNSIGNED-BYTE-P-OF-HMAC-SHA-384)
+        (:REWRITE HMAC::ALL-UNSIGNED-BYTE-P-OF-HMAC-SHA-512)
+        (:REWRITE ALL-UNSIGNED-BYTE-P-OF-IF)
+        (:REWRITE CI-D-BYTE-BRIDGE)
+        (:TYPE-PRESCRIPTION R2PS-HKDF-BYTES-P)
+        (:TYPE-PRESCRIPTION HMAC::TRUE-LISTP-OF-HMAC-SHA-256)
+        (:TYPE-PRESCRIPTION HMAC::TRUE-LISTP-OF-HMAC-SHA-384)
+        (:TYPE-PRESCRIPTION HMAC::TRUE-LISTP-OF-HMAC-SHA-512))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  96
+CI-D-MAC-BYTES
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2''
+Subgoal *1/1
+Subgoal *1/1'
+Subgoal *1/1''
+
+Summary
+Form:  ( DEFTHM CI-D-TAKE-BYTES ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:COMPOUND-RECOGNIZER ZP-COMPOUND-RECOGNIZER)
+        (:DEFINITION LEN)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION R2PS-HKDF-BYTES-P)
+        (:DEFINITION TAKE)
+        (:EXECUTABLE-COUNTERPART <)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART INTEGERP)
+        (:EXECUTABLE-COUNTERPART LEN)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART R2PS-HKDF-BYTES-P)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-LINEAR-EQUALITIES NIL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION TAKE)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE TAKE-OF-ZERO)
+        (:TYPE-PRESCRIPTION R2PS-HKDF-BYTES-P)
+        (:TYPE-PRESCRIPTION TAKE)
+        (:TYPE-PRESCRIPTION UNSIGNED-BYTE-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1339
+CI-D-TAKE-BYTES
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM CI-D-CAT-BYTES ...)
+Rules: ((:DEFINITION NOT)
+        (:DEFINITION R2PS-HKDF-BYTES-P)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION LEN)
+        (:REWRITE APPEND-WHEN-NOT-CONSP-ARG1-CHEAP)
+        (:REWRITE CAR-OF-APPEND)
+        (:REWRITE CDR-OF-APPEND)
+        (:REWRITE CONSP-OF-APPEND)
+        (:TYPE-PRESCRIPTION R2PS-HKDF-BYTES-P)
+        (:TYPE-PRESCRIPTION UNSIGNED-BYTE-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  533
+CI-D-CAT-BYTES
+Subgoal *1/2
+Subgoal *1/1
+
+Summary
+Form:  ( DEFTHM CI-D-BLOCKS-BYTES ...)
+Rules: ((:COMPOUND-RECOGNIZER ZP-COMPOUND-RECOGNIZER)
+        (:DEFINITION R2PS-HKDF-BLOCKS)
+        (:EXECUTABLE-COUNTERPART R2PS-HKDF-BYTES-P)
+        (:INDUCTION R2PS-HKDF-BLOCKS)
+        (:REWRITE CI-D-CAT-BYTES)
+        (:REWRITE CI-D-MAC-BYTES)
+        (:TYPE-PRESCRIPTION R2PS-HKDF-BYTES-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  154
+CI-D-BLOCKS-BYTES
+Goal'
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM CI-D-RUN-32 ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:CONGRUENCE LIST-EQUIV-IMPLIES-EQUAL-LEN-1)
+        (:DEFINITION CI-D-INPUT-P)
+        (:DEFINITION CI-D-RUN)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION R2PS-HKDF-EXPAND)
+        (:DEFINITION R2PS-HKDF-EXTRACT)
+        (:DEFINITION R2PS-HKDF-HASH-P)
+        (:EXECUTABLE-COUNTERPART <)
+        (:EXECUTABLE-COUNTERPART BINARY-*)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CEILING)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART EXPT)
+        (:EXECUTABLE-COUNTERPART LEN)
+        (:EXECUTABLE-COUNTERPART NFIX)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART R2PS-HKDF-BYTES-P)
+        (:EXECUTABLE-COUNTERPART R2PS-HKDF-HASH-P)
+        (:EXECUTABLE-COUNTERPART R2PS-HKDF-LENGTH-P)
+        (:EXECUTABLE-COUNTERPART R2PS-HKDF-SIZE)
+        (:EXECUTABLE-COUNTERPART REPEAT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CI-D-BLOCKS-BYTES)
+        (:REWRITE CI-D-MAC-BYTES)
+        (:REWRITE CI-D-TAKE-BYTES)
+        (:REWRITE LEN-OF-R2PS-HKDF-BLOCKS)
+        (:REWRITE LEN-OF-R2PS-HKDF-MAC)
+        (:REWRITE LEN-OF-TAKE)
+        (:REWRITE LIST-FIX-UNDER-LIST-EQUIV)
+        (:REWRITE LIST-FIX-WHEN-TRUE-LISTP)
+        (:REWRITE TAKE-OF-LEN-FREE)
+        (:TYPE-PRESCRIPTION R2PS-HKDF-BLOCKS)
+        (:TYPE-PRESCRIPTION R2PS-HKDF-BYTES-P))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  5060
+CI-D-RUN-32
+
+Summary
+Form:  ( DEFTHM CI-D-RUN-INVALID ...)
+Rules: ((:DEFINITION CI-D-RUN)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART EQUAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  67
+CI-D-RUN-INVALID
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 6669)
+
+Summary
+Form:  ( DEFUN CI-D-DE-EXEC ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:TYPE-PRESCRIPTION CI-D-RUN)
+        (:TYPE-PRESCRIPTION R2PS-HKDF-SIZE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND CI-D-DE-EXEC)
+
+Summary
+Form:  ( DEFUN CI-D-DE ...)
+Rules: ((:TYPE-PRESCRIPTION CI-D-DE-EXEC))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+CI-D-DE
+Goal'
+
+Summary
+Form:  ( DEFTHM CI-D-DE-CONTRACT ...)
+Rules: ((:DEFINITION CI-D-DE)
+        (:DEFINITION CI-D-DE-EXEC)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  103
+(:DEFTHMD CI-D-DE-CONTRACT)
+
+Summary
+Form:  ( ENCAPSULATE (((CI-D-DE * ...) ...) ...) ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  103
+CI-D-DE
+Goal'
+
+Summary
+Form:  ( DEFTHM CI-D-DE-RESULT ...)
+Rules: ((:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:REWRITE CI-D-DE-CONTRACT)
+        (:REWRITE CI-D-RUN-32)
+        (:TYPE-PRESCRIPTION CI-D-INPUT-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  140
+CI-D-DE-RESULT
+Goal'
+
+Summary
+Form:  ( DEFTHM CI-D-DE-INSTANCE ...)
+Rules: ((:DEFINITION CI-D-DE-EXEC)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Hint-events: ((:USE CI-D-DE-RESULT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  98
+CI-D-DE-INSTANCE
+
+Summary
+Form:  ( DEFUN CI-D-OPAQUE-EXEC ...)
+Rules: ((:TYPE-PRESCRIPTION CI-D-RUN))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND CI-D-OPAQUE-EXEC)
+
+Summary
+Form:  ( DEFUN CI-D-OPAQUE ...)
+Rules: ((:TYPE-PRESCRIPTION CI-D-OPAQUE-EXEC))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+CI-D-OPAQUE
+Goal'
+
+Summary
+Form:  ( DEFTHM CI-D-OPAQUE-CONTRACT ...)
+Rules: ((:DEFINITION CI-D-OPAQUE)
+        (:DEFINITION CI-D-OPAQUE-EXEC)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  95
+(:DEFTHMD CI-D-OPAQUE-CONTRACT)
+
+Summary
+Form:  ( ENCAPSULATE (((CI-D-OPAQUE * ...) ...) ...) ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  95
+CI-D-OPAQUE
+Goal'
+
+Summary
+Form:  ( DEFTHM CI-D-OPAQUE-RESULT ...)
+Rules: ((:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:REWRITE CI-D-OPAQUE-CONTRACT)
+        (:REWRITE CI-D-RUN-32)
+        (:TYPE-PRESCRIPTION CI-D-INPUT-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  128
+CI-D-OPAQUE-RESULT
+Goal'
+
+Summary
+Form:  ( DEFTHM CI-D-OPAQUE-INSTANCE ...)
+Rules: ((:DEFINITION CI-D-OPAQUE-EXEC)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Hint-events: ((:USE CI-D-OPAQUE-RESULT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  88
+CI-D-OPAQUE-INSTANCE
+
+Summary
+Form:  ( DEFUN CI-D-FIDO-EXEC ...)
+Rules: ((:TYPE-PRESCRIPTION CI-D-RUN))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND CI-D-FIDO-EXEC)
+
+Summary
+Form:  ( DEFUN CI-D-FIDO ...)
+Rules: ((:TYPE-PRESCRIPTION CI-D-FIDO-EXEC))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+CI-D-FIDO
+Goal'
+
+Summary
+Form:  ( DEFTHM CI-D-FIDO-CONTRACT ...)
+Rules: ((:DEFINITION CI-D-FIDO)
+        (:DEFINITION CI-D-FIDO-EXEC)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  123
+(:DEFTHMD CI-D-FIDO-CONTRACT)
+
+Summary
+Form:  ( ENCAPSULATE (((CI-D-FIDO * ...) ...) ...) ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  123
+CI-D-FIDO
+Goal'
+
+Summary
+Form:  ( DEFTHM CI-D-FIDO-RESULT ...)
+Rules: ((:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:REWRITE CI-D-FIDO-CONTRACT)
+        (:REWRITE CI-D-RUN-32)
+        (:TYPE-PRESCRIPTION CI-D-INPUT-P))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  159
+CI-D-FIDO-RESULT
+Goal'
+
+Summary
+Form:  ( DEFTHM CI-D-FIDO-INSTANCE ...)
+Rules: ((:DEFINITION CI-D-FIDO-EXEC)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Hint-events: ((:USE CI-D-FIDO-RESULT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  112
+CI-D-FIDO-INSTANCE
+
+Summary
+Form:  ( INCLUDE-BOOK "derive-hkdf" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "derive-hkdf" ...)
+Rules: NIL
+Time:  0.15 seconds (prove: 0.02, print: 0.00, other: 0.12)
+Prover steps counted:  9076
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.15 seconds realtime, 0.15 seconds runtime
+; (92,283,456 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 36722 Dec 13 03:19 derive-hkdf.cert

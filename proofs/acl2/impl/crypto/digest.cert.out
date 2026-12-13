@@ -1,0 +1,272 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/w71-codex/final/stage/proofs/acl2/impl/crypto
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
+ACL2=/home/peter/receipts/w71-codex/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "../../wire/pkg7/jwe-hash.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "digest" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/impl/crypto/digest
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/std/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/w66-codex/vectors-test/books/cowles/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/data-structures/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/w66-codex/vectors-test/books/centaur/fty/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/sha-2/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/padding/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/std/typed-lists/portcullis.lisp"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "../../wire/pkg7/jwe-hash" ...)
+Rules: NIL
+Time:  0.23 seconds (prove: 0.00, print: 0.00, other: 0.23)
+"/home/peter/receipts/w71-codex/final/stage/proofs/acl2/wire/pkg7/jwe-hash.lisp"
+
+Summary
+Form:  ( DEFUN CI-HASH-EXEC ...)
+Rules: ((:TYPE-PRESCRIPTION R2PS-JWE-DIGEST))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND CI-HASH-EXEC)
+Goal'
+
+Summary
+Form:  ( DEFTHM CI-HASH-EXACT-EXEC ...)
+Rules: ((:DEFINITION CI-HASH-EXEC)
+        (:DEFINITION NOT)
+        (:DEFINITION R2PS-JWE-AAD)
+        (:DEFINITION R2PS-JWE-DIGEST)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE LEN-OF-CHARS=>NATS))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  115
+CI-HASH-EXACT-EXEC
+
+Summary
+Form:  ( DEFUN CI-HASH ...)
+Rules: ((:TYPE-PRESCRIPTION CI-HASH-EXEC))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+CI-HASH
+Goal'
+
+Summary
+Form:  ( DEFTHM CI-HASH-EXACT ...)
+Rules: ((:DEFINITION CI-HASH)
+        (:DEFINITION NOT)
+        (:DEFINITION R2PS-JWE-AAD)
+        (:REWRITE LEN-OF-CHARS=>NATS))
+Hint-events: ((:USE CI-HASH-EXACT-EXEC))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  85
+CI-HASH-EXACT
+
+Summary
+Form:  ( ENCAPSULATE (((CI-HASH * ...) ...) ...) ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  85
+CI-HASH
+Goal'
+Goal''
+Goal'''
+
+Summary
+Form:  ( DEFTHM CI-HASH-WIRE ...)
+Rules: ((:DEFINITION NOT)
+        (:DEFINITION R2PS-JWE-AAD)
+        (:DEFINITION R2PS-JWE-DIGEST)
+        (:DEFINITION R2PS-JWE-HASH)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART LEN)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE LEN-OF-CHARS=>NATS)
+        (:TYPE-PRESCRIPTION UNSIGNED-BYTE-LISTP))
+Hint-events: ((:USE CI-HASH-EXACT)
+              (:USE R2PS-JWE-DIGEST-SIZE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  692
+CI-HASH-WIRE
+Goal'
+
+Summary
+Form:  ( DEFTHM CI-HASH-ATTACHED ...)
+Rules: ((:DEFINITION CI-HASH-EXEC)
+        (:DEFINITION NOT)
+        (:DEFINITION R2PS-JWE-AAD)
+        (:DEFINITION R2PS-JWE-DIGEST)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE LEN-OF-CHARS=>NATS))
+Hint-events: ((:USE CI-HASH-EXACT-EXEC)
+              (:USE CI-HASH-WIRE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  115
+CI-HASH-ATTACHED
+
+Summary
+Form:  ( DEFUN CI-BIND-EXEC ...)
+Rules: ((:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:REWRITE CHARACTER-LISTP-OF-NATS=>CHARS)
+        (:TYPE-PRESCRIPTION R2PS-BASE64-ENCODE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  74
+(:DEFUND CI-BIND-EXEC)
+Goal'
+Goal''
+Goal'''
+
+Summary
+Form:  ( DEFTHM CI-BIND-RECEIVED ...)
+Rules: ((:DEFINITION CI-BIND-EXEC)
+        (:DEFINITION IFF)
+        (:DEFINITION NOT)
+        (:DEFINITION R2PS-CHECK-JWE-HASH)
+        (:DEFINITION R2PS-JWE-AAD)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE LEN-OF-CHARS=>NATS)
+        (:TYPE-PRESCRIPTION R2PS-BASE64-ENCODE)
+        (:TYPE-PRESCRIPTION R2PS-DIRECT-JWE-P)
+        (:TYPE-PRESCRIPTION R2PS-JWE-HASH)
+        (:TYPE-PRESCRIPTION UNSIGNED-BYTE-LISTP))
+Hint-events: ((:USE CI-HASH-ATTACHED)
+              (:USE R2PS-JWE-HASH-STANDARD-BASE64))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  710
+CI-BIND-RECEIVED
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "digest" ...)
+Rules: NIL
+Time:  0.25 seconds (prove: 0.01, print: 0.00, other: 0.24)
+Prover steps counted:  1791
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.25 seconds realtime, 0.25 seconds runtime
+; (148,858,608 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 36994 Dec 13 03:20 digest.cert
