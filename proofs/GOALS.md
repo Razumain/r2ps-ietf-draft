@@ -812,6 +812,357 @@ For a fixed initial view `v`, let `Mass(v,q)` be the sum of the largest at most 
 
 **Conditions and observations.** The observer for this check is the receiver’s trace projection of actual validated fields, key roles, configured expectations and acceptance. Require A3a and honest checking through acceptance. Permit controlled senders, key disclosure and arbitrary offered inputs. PI-1 prevents waivers. A10 applies only for transfer. This is a check of the configured profile, with no assertion about suitability of a suite, regulatory eligibility, negotiation, secrecy or peer honesty. Draft L176–182, L200–278, L319–329, L469–489, L516–520, L565–598, L641–651 and L685–710. PLAN §§7.2–7.3. Gaps 7, 9–11 and profile-specific key-role choices remain open.
 
+## Traceability — W1.5 draft for Peter’s review
+
+**Scope.** [Protocol source](../draft-santesson-r2ps.md) pinned at `fc13cd4`, blob `01376fb45ab3f97b4631d7e4fdb967ea1a1465d5`. Line numbers refer to the unrendered source, including front matter. The matrix follows the base exchanges, both specified mechanisms, the DE-PWD profile, optional compliance interface and administrative tables. Refer to [the draft ledger](GAPS-LEDGER.md) for existing numbered issues. No draft or profile choice here constitutes approval.
+
+**Reading the IDs.** `Rline.ordinal` identifies one uppercase BCP 14 occurrence in source order on that line. Compound negations count once. Its line range includes any directly governed list. `Dline` captures definitions, profile choices and non-keyword obligations. `Tline` preserves one table row, including success-dependent presence and null values. Imported contracts have their own section identifiers below. The source boilerplate directive L129 and emphatic standalone NOT at L412 add no new BCP 14 occurrence. The source figure at L150–168 is a diagram.
+
+The inventory contains **104 keyword occurrences on 81 lines** (66 MUST, 6 MUST NOT, 11 SHOULD, 1 SHALL, 15 MAY and 5 RECOMMENDED), **75 additional source entries**, **52 table entries** and **54 imported contract entries**. Table presence, protocol-state and conditional rules compose. A value of JSON null and an absent member are different.
+
+**Roles.** B = both endpoints, with the sender constructing and the recipient checking. C = client including its local cryptographic provider. S = WSCA. A = authenticator and its client integration. D = deployment or configuration authority. I = registry or designated expert. For the WebAuthn path, the WSCA is the relying party. Authentication of device assertions and validation of attestation are separate obligations.
+
+**Disposition.** `goal` assigns a protocol, handler or wire obligation. `trust` names an external or operational premise. `policy` invokes the policy interface. `rec` is guidance. `out` has an explicit non-goal or external owner. `open` flags a candidate with no agreed interpretation or evidence owner. The force column remains controlling for the source, including normative requirements outside our proof scope. G, A, C and PI identifiers refer to the goal, assumption, cryptographic premise and policy registers above. W identifiers are [workplan](WORKPLAN.md) owners, including W6.6 schema parsing, W6.7 WebAuthn boundary and W7.1–W7.3 cryptographic contracts and handlers. HTTP denotes the transport adapter outside G4. Registry denotes IANA and expert administration. An assigned owner is a proof obligation, not a result.
+
+### Certified projections and limits
+
+Use `git show <pin>:proofs/report/certification/<file>` for the following reports. They can be on different branches. Their ACL2 results apply to the pinned definitions only. Final-path recertification and the implementation correspondence remain separate.
+
+- **W0** · `e0e5861:proofs/report/certification/2026-12-11-night-1-codex.md`, package 2, source `6458b7d`. Canonical encoding, inversion and injectivity of padded base64 and unpadded base64url. This does not select the right field encoding.
+- **J0, J1, J2, K1, K2, K3** · `codex/night-2` at `e0e5861`, report `2026-12-13-night-2-codex.md`, source `9317041`. Paths below are relative to `proofs/acl2/wire/` at that pin.
+- **P9, P10** · `codex/policy-check` at `b26f0d5`, report `2026-12-13-policy-check-codex.md`, source `5d63b93`. Paths are relative to `proofs/acl2/policy/` there. The projections assume atomic transitions and do not establish joint conformance.
+
+| Tag | Book and checked property | Remaining obligation |
+| --- | --- | --- |
+| J0 | pkg6/utf8, decimal, domain, receive and semantics. `r2ps-read-json-nested-names-unique` and `r2ps-json-object-order-independent` cover recursive names and semantic equality. | The generic p_data shape permits string, object or null. Phase schemas, field presence and parsing-to-acceptance still need W6.6. Semantic equality never substitutes for signed bytes. |
+| J1 | pkg7/compact and header. Compact segment counts, canonical segments, split/join and preservation of original header bytes. | Validate selected role, algorithms and key references in the handler. |
+| J2 | pkg7/jwe-hash. `r2ps-jwe-hash-only-first-segment`, `r2ps-direct-jwe-hash-check-iff`, original signing input, AAD and digest formatting under book bounds. | Signature and tag verification, role binding and contextual agreement remain separate. |
+| K1 | pkg8/transcripts. `r2ps-jose-hash-input-round-trip` for the chosen input grammar with known shared-secret width and expected output length. | The caller supplies decoded party octets. No wire-to-identifier interpretation follows. |
+| K2 | pkg8/fido-framing and transcript-tests. `r2ps-fido-info-unique`, `r2ps-fido-raw-fixed-width-unique`, `r2ps-fido-lp-task-unique` and `r2ps-fido-lp-all-round-trip` apply under their respective width or length constraints. | No R2PS grammar selected. The reported boundary example concerns byte layout only. No session or signature theorem follows. |
+| K3 | pkg8/transcripts. `r2ps-de-pwd-info-round-trip` for bounded pairs of length-prefixed identifiers. | No proof of key isolation, group processing or KDF security. |
+| P9 | pkg9/opaque. `po-accounting`, `po-every-interval`, `po-fixed-experiment` and `nk-every-interval` cover budget projections and the candidate N/K instance. | A1/PI-2–PI-4 and applicable PI-O1 also need actual interface coverage, binding and ownership of each charge. No probability result. |
+| P10 | pkg10/challenge. `pf-once`, `pf-after-terminal` and `pf-bound-failure-independent` cover single use and matched terminal states. | PI-F1 depends separately on valid matching, generation, clocks, cryptographic protection and actual serialization. A8 stays external. |
+
+### Source clauses
+
+| ID | Lines | Force | Role | Evidence | Disposition | Obligation or scope |
+| --- | --- | --- | --- | --- | --- | --- |
+| D104 | 104-115 | text | D | G1 G3 W1.6 | scope | Application framing and factor claims. No inference of human approval from a signature. |
+| R117.1 | 117 | RECOMMENDED | D | G5 C5 | rec | Prefer OPAQUE for the knowledge-factor profile. |
+| D119 | 119-125 | text | D | W1.6 | out | Assurance context and remote-wallet applicability go to the assurance mapping. |
+| D129 | 129 | text | D | BCP14 | out | Keyword convention. Count explicit draft occurrences separately from generated boilerplate. |
+| D135 | 135-137 | text | B | G1 G8 G9 A3a | goal | Separate context key sets, paired agreement and signing roles, one- and two-factor modes. |
+| R138.1 | 138 | MAY | B | G1 | goal | A session may have a task. Maintain the selected binding. |
+| D139 | 139 | text | B | G2 A3a | goal | Service identifier selects a defined data structure. |
+| R140.1 | 140 | MAY | B | G1 PI-7 | policy | Optional task agreement and termination on completion or failure. |
+| D141 | 141-142 | text | D | A4 A9 | trust | Distinguish possession from knowledge or biometric verification. |
+| D146 | 146-168 | text | B | G1 G2 G4 G9 J1 J2 | goal | Compact JWE encloses sender-signed compact JWS. Verify inner type independently from outer mode. ES256 in the diagram is the draft example. |
+| D170 | 170-172 | text | B | G2 A7a | goal | Agree identifiers and service schemas. Stateful service handling remains explicit. |
+| R174.1 | 174 | MAY | D | A3a G2 | goal | Additional service definitions need their own contract and mode map. |
+| D178 | 178-182 | text | B | A3a G8 | trust | Bootstrapping supplies separated authentic peer keys per context. |
+| R184.1 | 184 | MAY | D | A3b G7 | trust | OTP or other external grant. Bindings depend on the provider contract. |
+| D188 | 188 | text | S | G1 G2 | goal | Complete the second factor before protected 2FA service use. |
+| R190.1 | 190-193 | MAY | B | G2 | goal | 1FA permits registration, factor verification and expressly lower-protection services. |
+| R195.1 | 195 | MAY | B | G1 PI-7 | goal | Optionally bind a task. |
+| R195.2 | 195 | MAY | B | G1 PI-7 | goal | A task may permit a sequence. Check scope, completion and expiry. |
+| D202 | 202-205 | text | B | G3 C3 C4 | goal | Static recipient plus ephemeral sender for 1FA. Direct session key for 2FA. Forward secrecy conditional on the G3f branch. |
+| D207 | 207-212 | text | B | G2 G9 J1 | goal | Only the protected header selects mode. Map both R2PS typ values. |
+| R214.1 | 214 | MAY | D | A3a G9 | out | A new agreed typ needs a separate profile. No coverage beyond the two modelled modes. |
+| R218.1 | 218 | MUST | B | G3 G9 K1 | goal | 1FA ECDH-ES and complete required protected header. |
+| R220.1 | 220 | MUST | B | G2 G9 | goal | 1FA typ r2ps-1fa. |
+| R221.1 | 221 | MUST | B | G3 G9 K1 | goal | 1FA alg ECDH-ES, direct agreement. |
+| R222.1 | 222 | MUST | B | G3 G9 C3 | goal | 1FA enc A256GCM. |
+| D223 | 223 | text | B | G3 G9 C4 | goal | epk is the sender’s fresh public agreement key. Validate the selected group. |
+| D224 | 224 | text | B | G8 G9 A3a | goal | kid selects the server agreement key on request and the CAK on response. |
+| R225.1 | 225 | MUST | B | G3 G8 K1 | goal | apu identifies client on request and context on response. Gap 16. |
+| R226.1 | 226 | MUST | B | G3 G8 K1 | goal | apv identifies context on request and client on response. Gap 16. |
+| R227.1 | 227 | MUST | B | G9 | goal | 1FA cty jose. |
+| D229 | 229 | text | B | G8 | goal | Scope client identifier to the security context. |
+| R231.1 | 231 | MUST | B | G3 A6a A6b J1 | trust | Erase sender ephemeral private key and CEK after construction. Direct compact form has empty encrypted-key field. |
+| R235.1 | 235 | MUST | B | G3 G9 J1 | goal | 2FA direct CEK use and protected header presence. |
+| R237.1 | 237 | MUST | B | G2 G9 | goal | 2FA typ r2ps-2fa. |
+| R238.1 | 238 | MUST | B | G9 | goal | 2FA alg dir. |
+| R239.1 | 239 | MUST | B | G3 G9 C3 | goal | 2FA enc A256GCM. |
+| D240 | 240 | text | B | G1 G8 | goal | kid is a scoped session identifier. Gaps 1 and 15. |
+| R241.1 | 241 | MUST | B | G9 | goal | 2FA cty jose. |
+| R243.1 | 243 | MUST | B | G3 C1 C3 J1 | goal | Per-message random 96-bit IV. Empty encrypted-key segment in direct mode. |
+| R245.1 | 245 | MUST | B | G3 A6a A6b PI-7 | trust | End use of ephemeral session key and erase at each endpoint. |
+| D250 | 250 | text | B | G1 G4 J2 | goal | Context signing key by direction. Service content within signed payload. |
+| R252.1 | 252 | MUST | B | G9 J1 | goal | JWS protected header has at least the following members. |
+| R254.1 | 254 | SHOULD | B | G9 | rec | ES256 preference in this draft. Gap 10 tracks role-specific variants. |
+| R255.1 | 255 | MUST | B | G1 G8 | goal | Request kid identifies the registered CSK in context. |
+| R255.2 | 255 | SHOULD | C | G9 A3a | rec | Use CSK public JWK thumbprint where selected. |
+| R255.3 | 255 | MUST | B | G4 G8 | goal | Response kid identifies SSK. |
+| R256.1 | 256 | MUST | B | G1 G4 G9 | goal | Directional typ r2ps-request+jws or r2ps-response+jws. |
+| R258.1 | 258 | MUST | B | G1 G4 J0 W0 | goal | JSON object with all four common fields. Binary members use padded standard base64. |
+| D260 | 260 | text | B | G9 W6.6 | goal | String version 1.0. |
+| D261 | 261 | text | B | G1 G4 C1 W0 | goal | New request nonce with at least 16 bytes of entropy, standard base64 and exact response echo. |
+| R262.1 | 262 | MUST | S | A2 A5 G1 | goal | Integer Unix iat and maximum age. Future skew rule is a separate proposal. |
+| R262.2 | 262 | MUST | S | A2 G1 | goal | Reject duplicate nonce within the window. Deployment sets freshness and retention. |
+| D263 | 263 | text | B | G1 G2 G4 J0 | goal | data is a service-specific object. Gap 9 includes nested objects. |
+| R267.1 | 267 | MUST | B | G1 G2 J2 | goal | Require type and jwe_hash on requests. |
+| R267.2 | 267 | MUST NOT | B | G4 W6.6 | goal | Exclude both request-only fields from responses. Gap 8a. |
+| D269 | 269-275 | text | B | G1 G2 G8 J2 | goal | String type selects handler and mode. SHA-256 covers only the encoded protected header. Gap 15. |
+| R278.1 | 278 | MUST | S | G1 J2 | goal | Recompute from the exact received first segment. |
+| R278.2 | 278 | MUST | S | G1 J2 | goal | Reject unequal digest. |
+| R280.1 | 280 | MAY | B | A3d PI-1 | trust | Compliance members optional on requests only. |
+| D282 | 282 | text | B | A3d W6.6 | trust | String token represents an external assessment. |
+| D283 | 283 | text | B | A3d W6.6 | trust | String proof only with a token. Interpret per agreed profile. |
+| D284 | 284 | text | B | A3d W6.6 | trust | String token type only with token. Apply configured default if omitted. |
+| R286.1 | 286 | SHOULD | B | A3d PI-1 | rec | Bind token to key possession on presentation or proven identity. |
+| R294.1 | 294 | SHOULD | S | G4 | rec | Normal protected response for success or service-defined errors. |
+| R296.1 | 296 | MUST | B | G4 W6.6 | goal | Only common response fields with service data. Echo request nonce unchanged. |
+| R300.1 | 300 | SHOULD | S | G4 | rec | Return suitable error when normal processing fails. Distinguish transport errors. |
+| R302.1 | 302 | SHALL | S | HTTP | out | HTTP API uses RFC 9457 problem details. Transport adapter obligation. |
+| R304.1 | 304 | RECOMMENDED | S | HTTP | rec | Recommended HTTP code map in the row inventory. |
+| D319 | 319-321 | text | S | G1 G3 | goal | Return the session-creation properties on successful establishment. |
+| R323.1 | 323 | MUST | B | G3 C1 C4 | goal | CEK-compatible length and parameters, uniform key distribution. |
+| R323.2 | 323 | MUST | B | G3 C1 | goal | Unique key per session. |
+| R323.3 | 323 | MUST | B | G3 C5 C6 | goal | Mechanism-specific forward secrecy with the stated exposure schedule. |
+| D324 | 324-327 | text | B | G1 G8 A5 | goal | Bind identifier, context, optional task and absolute expiry independent of task progress. |
+| R329.1 | 329 | MAY | B | G3 G9 | goal | Use the output directly only when suitable. |
+| R329.2 | 329 | MUST | B | G3 G9 C4 | goal | Derive a suitable key otherwise. HKDF is an example. Gap 10. |
+| D333 | 333-340 | text | B | W6.6 G1 G7 | goal | Request strings protocol, state, authorization_type and task. Authorization is binary. Requested maximum duration is an integer in seconds. |
+| R341.1 | 341 | MAY | B | J0 W6.6 | goal | Request p_data allows string, object or null subject to phase schema. |
+| R347.1 | 347 | MUST | B | G1 G4 W6.6 | goal | Boolean success present on every service response. |
+| R348.1 | 348 | MAY | B | J0 W6.6 | goal | Corresponding response p_data domain, further constrained by phase. |
+| D349 | 349-351 | text | B | G1 G4 A5 | goal | Session ID and task confirmation strings. Expiration integer in seconds since epoch. |
+| D355 | 355-364 | text | B | W6.6 G1 G7 | goal | Interpret first, last, all or protocol-specific positions. A single exchange is both first and last. |
+| R368.1 | 368 | MUST | B | W6.6 | goal | Required means present. |
+| R369.1 | 369 | MAY | B | W6.6 | goal | Optional permits presence in the indicated position. |
+| R370.1 | 370 | MUST | B | W6.6 | goal | On-success field present when true. |
+| R370.2 | 370 | MUST | B | W6.6 | goal | On-success field absent otherwise. |
+| R371.1 | 371 | MUST | B | W6.6 G4 | goal | Require if requested in corresponding request, within the success path. |
+| D373 | 373 | text | B | W6.6 G4 | goal | Failure data carries only success=false. Gap 14 for session_id. |
+| D377 | 377-383 | text | B | G2 A3a | goal | Three defined services. Other mechanisms need a defined exchange schema. |
+| R388.1 | 388 | MUST | B | G2 | goal | create_session always uses 1FA. |
+| R400.1 | 400 | MUST | S | G1 A5 | goal | Default the requested duration when omitted. |
+| R412.1 | 412 | MUST | S | G1 G8 | goal | Identifier unique in context. Return rule subject to gap 14. Establish only on concluding protocol success. Gaps 12 and 15. |
+| R416.1 | 416 | MUST | B | G2 G7 | goal | 2fa_registration uses 1FA. |
+| D428 | 428-434 | text | B | A3b G7 | trust | Authorization content by type, otp via out-of-band delivery. Final placement subject to mechanism-specific rules. |
+| R445.1 | 445 | MUST | B | G2 G7 | goal | 2fa_update uses existing 2FA. |
+| R445.2 | 445 | MUST | B | G1 G7 | goal | Require the update task and its exchange scope. Gap 3. |
+| R445.3 | 445 | MUST | S | G7 | goal | Require the existing second factor for change. |
+| R466.1 | 466 | SHOULD | D | G5 C5 | rec | opaque for server-side password verification. |
+| R467.1 | 467 | SHOULD | D | G5 C6 | rec | fido2 for device-attested deployments. |
+| D471 | 471-476 | text | B | G1 G7 C5 | goal | opaque two-round evaluate and finalize phases. |
+| R480.1 | 480 | MUST | B | G2 | goal | OPAQUE session creation in 1FA. |
+| R493.1 | 493 | MUST | B | G2 G7 | goal | OPAQUE registration in 1FA. |
+| R495.1 | 495 | MUST | B | G7 A3b | goal | Authorization required at finalize. |
+| R495.2 | 495 | MUST NOT | B | G7 A3b | goal | Authorization absent at evaluate. |
+| R508.1 | 508 | MUST | B | G2 G7 | goal | OPAQUE update in 2FA. |
+| D510 | 510 | text | B | G7 PI-5 | goal | Registration payload sequence, previous second-factor session key, no external grant needed. |
+| D514 | 514-518 | text | B | G1 G5 G7 C6 | goal | fido2, local UV and distinct logical signing roles. Validate attestation at enrolment. |
+| D520 | 520 | text | C | G1 G9 A9 | goal | Draft ES256 JWS using platform CSK or authenticator signing extension on the exact input. Gaps 4 and 10. |
+| D522 | 522 | text | A | G1 G5 A8 | trust | Request and perform local UV. Carry assertion and UV result inside p_data. |
+| R524.1 | 524-527 | MUST | S | G1 G5 C6 | goal | Verify assertion signature and UV. L526 names CSK, while L651 enrols credential key. Preserve discrepancy variant for gaps 4–5. |
+| D529 | 529-534 | text | B | G1 G7 | goal | Register a credential. Use challenge then finalize. |
+| D536 | 536 | text | D | G3 C6 | trust | Separately defined agreement conflicts with L595–598 scope. Gap 11. |
+| R540.1 | 540 | MUST | B | G2 | goal | FIDO2 create_session in 1FA. |
+| D542 | 542-544 | text | B | G1 C6 | goal | Two exchanges for challenge, assertion and session-key establishment. |
+| D553 | 553 | text | B | unassigned | open | Challenge request is null here, object in L548. Review T1. |
+| D555 | 555-566 | text | B | G1 PI-F1 W0 | goal | Response includes base64 challenge at least 16 bytes, opaque token and user_verification. Echo the token. |
+| R567.1 | 567 | MUST | S | G1 G5 PI-F1 | goal | Require UV. |
+| R569.1 | 569 | MUST | S | G1 C3 PI-F1 | goal | Protect challenge, iat, client_id and context with server-only authenticated encryption. Validate issuance and binding. |
+| R569.2 | 569 | RECOMMENDED | S | G9 C3 | rec | Server chooses token protection algorithm. A256GCM preferred. |
+| R569.3 | 569 | MUST | S | G1 G5 PI-F1 P10 | policy | Enforce single authentication use. Terminal-state projection only, gap 6. |
+| D571 | 571-581 | text | B | G1 G9 W0 W6.7 | goal | Finalize echoes token and carries assertion with client_epub, credential_id, authenticator_data, client_data and signature. Decode each binary value. |
+| D586 | 586-590 | text | B | G3 G9 W0 | goal | Finalize response contains server_epub, base64. |
+| D595 | 595-597 | text | B | G3 C4 C6 | goal | Ephemeral agreement input under selected profile. Gap 11. |
+| R598.1 | 598 | MUST | B | G3 C4 K2 | goal | HKDF with finalize nonce salt, 32-byte result, fixed r2ps-2fa_authentication-fido2 label plus transcript digest. |
+| R598.2 | 598 | MUST | B | G1 G3 G8 K2 | goal | SHA-256 of mode, ordered ephemeral public keys, task and assertion signature. Byte profile conditional on gaps 7 and 11. |
+| R602.1 | 602 | MUST | B | G2 G7 | goal | FIDO2 registration in 1FA. |
+| R604.1 | 604 | MUST | B | G7 A3b | goal | Require authorization at finalize. |
+| R604.2 | 604 | MAY | B | G7 A3b | goal | Also allow authorization at challenge. |
+| D606 | 606-610 | text | B | G7 C6 | goal | Run two-round credential creation. Bind the registered credential to the client within context. |
+| R619.1 | 619 | MAY | B | unassigned | open | Capabilities or preferences permitted, otherwise null. L614 requires an object. Review T2. |
+| D621 | 621 | text | D | unassigned | open | Capability schema decision belongs to T2. |
+| D623 | 623-627 | text | S | G7 C1 W0 | goal | Registration challenge response with base64 challenge of at least 16 bytes. |
+| D631 | 631-637 | text | B | G7 W0 W6.7 | goal | Finalize credential_id, attestation_object and client_data as base64 values. |
+| R641.1 | 641 | MUST | S | G7 W6.7 C6 | goal | Perform WebAuthn attestation validation at finalize. |
+| R641.2 | 641 | MUST | S | G7 W6.7 | goal | Apply each enumerated check below. |
+| D643 | 643 | text | S | G7 W6.7 | goal | Check webauthn.create type after client-data parsing. |
+| D644 | 644 | text | S | G7 W6.7 | goal | Match issued registration challenge. |
+| D645 | 645 | text | S | G7 W6.7 | goal | Validate origin against relying party configuration. |
+| D646 | 646 | text | S | G7 W6.7 | goal | Decode attestation and verify RP ID hash. |
+| D647 | 647 | text | S | G7 W6.7 | goal | Require UP. |
+| D648 | 648 | text | S | G7 W6.7 | goal | Require UV. |
+| D649 | 649 | text | S | G7 W6.7 | goal | Verify attestation statement under its format. |
+| D651 | 651 | text | S | G7 G8 C6 | goal | On success bind identifier and public key to client in context. Use this credential for later assertions. |
+| D653 | 653 | text | B | G7 W6.6 | goal | Successful finalize response has null p_data. |
+| D658 | 658 | text | B | G2 G7 | goal | Reuse FIDO2 registration data under previous 2FA session key. No external grant needed. Gap 3. |
+| D664 | 664-671 | text | D | G5 G6 C5 | trust | Separate KSF and device hardening assumptions in OPAQUE. Neither supplies entropy to the human factor. |
+| R675.1 | 675 | SHOULD | D | G5 C5 | rec | Configure an appropriate memory-hard KSF. |
+| R675.2 | 675 | MUST | B | G5 G7 C5 | goal | Same KSF and parameters at registration and authentication. |
+| R677.1 | 677 | SHOULD | D | G6 | rec | Use device enhancement for short PINs. |
+| R681.1 | 681 | MUST | C | G6 G7 | goal | Use the same effective-input derivation across registration, authentication and re-registration. |
+| R683.1 | 683 | RECOMMENDED | D | G6 | rec | Use DE-PWD for the post-disclosure profile. |
+| R683.2 | 683 | MUST NOT | C | G3 G6 A9 | goal | Keep DE-PWD and secret intermediates local. Only OPAQUE protocol messages cross this boundary. |
+| R685.1 | 685 | SHOULD | D | G6 A9 | rec | Use protected device hardware. |
+| R685.2 | 685 | MUST | C | G3 G6 C4 | goal | Separate dual CAK roles. Gap 8b. |
+| R685.3 | 685 | MUST NOT | C | G3 G6 A9 | goal | Keep raw shared secrets inside the protected operation. |
+| D689 | 689-695 | text | C | G6 G9 C4 | goal | P-256 profile, exact unnormalized UTF-8 factor, registered CAK and UTF-8 context and client identifiers. Gap 10. |
+| R698.1 | 697-698 | MUST | C | G6 K3 | goal | Four-octet big-endian byte lengths. Reject unrepresentable fields. |
+| D702 | 702 | text | C | G6 C4 | goal | Profile hash-to-curve suite, fixed default or application ASCII domain without trailing zero. |
+| R703.1 | 703 | MUST | C | G6 C4 | goal | Enforce valid scalar operation and required identity-point rejection. |
+| D704 | 704-706 | text | C | G6 C4 K3 | goal | Fixed-width coordinate, configured extract and expand profile, ordered framed identifiers. K3 covers framing only. |
+| R708.1 | 708 | MUST | C | G6 C5 | goal | 32-byte effective password is the OPAQUE input. Preserve OPAQUE stretching stage. |
+| R710.1 | 710 | MUST | D | G6 G9 A3a | trust | Fix derivation and input conventions for the registered credential. |
+| D714 | 714-716 | text | B | A3d PI-1 | trust | External compliance profile, validity and presenter binding. |
+| D718 | 718 | text | B | A3d | trust | Key-bound presentation with applicable per-request proof. |
+| D719 | 719 | text | B | A3d | trust | Identity binding checked through authenticated request when chosen. |
+| D721 | 721 | text | D | A3d | trust | Agree token type, binding and proof outside the base protocol. |
+| D725 | 725-731 | text | D | G2 A3a | goal | Each service specifies its data and mode. Identifiers must be unambiguous in the agreement. |
+| R735.1 | 735 | MUST | D | A3a A9 | trust | Secure trusted key exchange and ongoing custody. |
+| R737.1 | 737 | SHOULD | D | G5 G6 | rec | Evaluate hardening for short or low-entropy factors. |
+| D739 | 739 | text | D | A4 G5 | rec | Consider shared-factor scope across contexts. No aggregate bound claimed. |
+| R741.1 | 741 | MUST NOT | C | A4 A6a | trust | No persisted knowledge factor. |
+| R741.2 | 741 | MUST NOT | C | A4 A6a | trust | Never substitute a stored factor during a run. |
+| R743.1 | 743 | RECOMMENDED | S | A3d PI-1 | rec | Request compliance evidence where deployment policy requires it. External verification only. |
+| D745 | 745 | text | S | Availability | out | Pre-authentication resource use is an availability matter. |
+| D747 | 747 | text | S | G2 PI-1 | goal | Check actual mode against independent service requirement. |
+| R749.1 | 749 | MUST | B | G3 C1 C3 | goal | New random 96-bit IV per encrypted message. Count both directions under a shared key. |
+| D751 | 751 | text | B | G1 G3 G4 G5 G6 G7 G9 A3d | trust | Apply relevant imported security considerations under the selected mechanism. |
+| D757 | 757-765 | text | I | Registry | out | Specification Required. Record service type, description and reference. |
+| D773 | 773 | text | I | Registry | out | Review public permanent specification, unique identifier, data schema and required mode. |
+| D777 | 777-796 | text | I | Registry | out | Four application subtypes, no parameters, binary compact JOSE, common template and IETF change control. |
+
+### Table rules
+
+Use the presence definitions R368.1–R371.1 with the failure override D373. A required success value of null still requires a present member. Apply the corresponding registration payload rows to updates via D510 and D658, changing the mode and authorization context there. The HTTP rows implement the recommendation at R304.1. Registry entries are administrative.
+
+| ID | Service and direction | Member or state · condition · value | Role | Evidence | Disposition |
+| --- | --- | --- | --- | --- | --- |
+| T308 | HTTP | ILLEGAL_REQUEST_DATA → 400 | S | HTTP | rec |
+| T309 | HTTP | UNAUTHORIZED → 401 | S | HTTP | rec |
+| T310 | HTTP | ACCESS_DENIED → 403 | S | HTTP | rec |
+| T311 | HTTP | ILLEGAL_STATE → 409 | S | HTTP | rec |
+| T312 | HTTP | UNSUPPORTED_REQUEST_TYPE → 415 | S | HTTP | rec |
+| T313 | HTTP | SERVER_ERROR → 500 | S | HTTP | rec |
+| T314 | HTTP | TRY_LATER → 503 | S | HTTP | rec |
+| T394 | session request | protocol · all · required | B | W6.6 G1 | goal |
+| T395 | session request | p_data · all · required | B | W6.6 G1 J0 | goal |
+| T396 | session request | state · all · required | B | W6.6 G1 | goal |
+| T397 | session request | session_duration · first · optional | B | W6.6 G1 | goal |
+| T398 | session request | task · first · optional | B | W6.6 G1 | goal |
+| T406 | session response | success · all · required | B | W6.6 G1 | goal |
+| T407 | session response | session_id · all · required on success · gap 14 | B | W6.6 G1 | goal |
+| T408 | session response | p_data · all · required on success | B | W6.6 G1 J0 | goal |
+| T409 | session response | task · last · required if requested | B | W6.6 G1 | goal |
+| T410 | session response | session_expiration_time · last · required on success | B | W6.6 G1 | goal |
+| T422 | registration request | protocol · all · required | B | W6.6 G7 | goal |
+| T423 | registration request | p_data · all · required | B | W6.6 G7 J0 | goal |
+| T424 | registration request | state · all · required | B | W6.6 G7 | goal |
+| T425 | registration request | authorization · protocol · required | B | W6.6 G7 A3b | goal |
+| T426 | registration request | authorization_type · protocol · optional | B | W6.6 G7 A3b | goal |
+| T440 | registration response | success · all · required | B | W6.6 G7 | goal |
+| T441 | registration response | p_data · all · required on success | B | W6.6 G7 J0 | goal |
+| T451 | update request | protocol · all · required | B | W6.6 G7 | goal |
+| T452 | update request | p_data · all · required | B | W6.6 G7 J0 | goal |
+| T453 | update request | state · all · required | B | W6.6 G7 | goal |
+| T459 | update response | success · all · required | B | W6.6 G7 | goal |
+| T460 | update response | p_data · all · required on success | B | W6.6 G7 J0 | goal |
+| T486 | OPAQUE session | evaluate · Request · AKE message 1 as Base64 encoded string | B | W6.6 G1 C5 J0 | goal |
+| T487 | OPAQUE session | evaluate · Response · AKE message 2 as Base64 encoded string | B | W6.6 G1 C5 J0 | goal |
+| T488 | OPAQUE session | finalize · Request · AKE message 3 as Base64 encoded string | B | W6.6 G1 C5 J0 | goal |
+| T489 | OPAQUE session | finalize · Response · null | B | W6.6 G1 C5 J0 | goal |
+| T501 | OPAQUE registration | evaluate · Request · Registration request as Base64 encoded string | B | W6.6 G7 C5 J0 | goal |
+| T502 | OPAQUE registration | evaluate · Response · Registration response as Base64 encoded string | B | W6.6 G7 C5 J0 | goal |
+| T503 | OPAQUE registration | finalize · Request · Registration record as Base64 encoded string | B | W6.6 G7 C5 J0 | goal |
+| T504 | OPAQUE registration | finalize · Response · null | B | W6.6 G7 C5 J0 | goal |
+| T548 | FIDO2 session | challenge · Request · Authentication challenge request as JSON object · T1 | B | unassigned | open |
+| T549 | FIDO2 session | challenge · Response · Authentication challenge response as JSON object | B | W6.6 G1 C6 J0 | goal |
+| T550 | FIDO2 session | finalize · Request · Authentication finalize request as JSON object | B | W6.6 G1 C6 J0 | goal |
+| T551 | FIDO2 session | finalize · Response · Authentication finalize response as JSON object | B | W6.6 G1 C6 J0 | goal |
+| T614 | FIDO2 registration | challenge · Request · Registration challenge request as JSON object · T2 | B | unassigned | open |
+| T615 | FIDO2 registration | challenge · Response · Registration challenge response as JSON object | B | W6.6 G7 C6 J0 | goal |
+| T616 | FIDO2 registration | finalize · Request · Registration finalize request as JSON object | B | W6.6 G7 C6 J0 | goal |
+| T617 | FIDO2 registration | finalize · Response · null | B | W6.6 G7 C6 J0 | goal |
+| T769 | service registry | create_session — Authenticate the user's two factors and create a session | I | Registry | out |
+| T770 | service registry | 2fa_registration — Register the user's second factor | I | Registry | out |
+| T771 | service registry | 2fa_update — Update the user's second factor | I | Registry | out |
+| T800 | media registry | r2ps-request+jws — An R2PS inner JWS carrying a service request. | I | Registry | out |
+| T801 | media registry | r2ps-response+jws — An R2PS inner JWS carrying a service response. | I | Registry | out |
+| T802 | media registry | r2ps-1fa — An R2PS outer JWE in 1FA protection mode. | I | Registry | out |
+| T803 | media registry | r2ps-2fa — An R2PS outer JWE in 2FA protection mode. | I | Registry | out |
+
+### Imported obligations
+
+These are section-level contracts for the paths R2PS invokes. They include conditional steps when the corresponding feature is used. Unselected JOSE algorithms, general JSON serializations and unrelated WebAuthn extensions are outside this mapping. The complete referenced procedures govern each selected path. Verifier internals remain with the named provider until W6.7 and W7.2 settle the evidence boundary. The import IDs are local row IDs. In the evidence column A1–A10 and C1–C6 always refer to the assumption register.
+
+- **J01–J17.** [JWS](https://www.rfc-editor.org/rfc/rfc7515.html#section-5), [JWE](https://www.rfc-editor.org/rfc/rfc7516.html#section-5), [JOSE algorithms](https://www.rfc-editor.org/rfc/rfc7518.html#section-4.6), [thumbprints](https://www.rfc-editor.org/rfc/rfc7638.html#section-3) and [base encodings](https://www.rfc-editor.org/rfc/rfc4648.html#section-4).
+- **A01–A17.** [WebAuthn Level 3 registration](https://www.w3.org/TR/webauthn-3/#sctn-registering-a-new-credential), [assertion verification](https://www.w3.org/TR/webauthn-3/#sctn-verifying-assertion) and the [draft signing extension v4](https://yubicolabs.github.io/webauthn-sign-extension/4/). Step numbers refer to the Level 3 procedures consulted for this review. Pin the exact profile at W2.6. A stricter R2PS flag requirement still applies when a general ceremony offers alternatives.
+- **O01–O18.** [RFC 9807](https://www.rfc-editor.org/rfc/rfc9807.html#section-5), including [configuration](https://www.rfc-editor.org/rfc/rfc9807.html#section-7) and [security considerations](https://www.rfc-editor.org/rfc/rfc9807.html#section-10). R2PS wire framing surrounds complete messages. The scope of the ideal interface still needs LN-O.
+- **K01–K02.** [HKDF](https://www.rfc-editor.org/rfc/rfc5869.html#section-2) and [hash-to-curve](https://www.rfc-editor.org/rfc/rfc9380.html#section-8.2). The explicit HTTP obligation in R302.1 refers to [problem details](https://www.rfc-editor.org/rfc/rfc9457.html).
+
+| ID | Source | Draft lines | Role | Evidence | Disposition | Applicable contract |
+| --- | --- | --- | --- | --- | --- | --- |
+| J01 | 7515 §§2–3,7.1 | 146,250 | B | G1 G4 J1 J2 | goal | Use three compact segments, UTF-8 protected object and original encoded header and payload for signing. |
+| J02 | 7515 §§4,5.2 | 252–258 | B | G1 G4 J0 | goal | Validate JOSE syntax, unique understood header names and supported critical parameters. Apply R2PS stricter duplicate rejection to payloads separately. |
+| J03 | 7515 §§4.1,5,10 | 250–256 | B | G1 G4 G9 C2 | goal | Explicit algorithm allowlist, trusted role-key lookup, key usage and algorithm compatibility. No unsecured or MAC substitution. |
+| J04 | 7515 §§5.1–5.3,10 | 250–278 | B | C2 W7.1 | trust | Generate and verify signature over exact input, reject errors, compare names and strings under JOSE rules. No alternate serialization for verification. |
+| J05 | 7515 §§6,8–10 | 255 | B | A3a A9 | trust | Select trustworthy keys by local scope, check certificate and key provenance where accepted. No implicit trust in an embedded or remotely referenced key. |
+| J06 | 7516 §§3,7.1 | 146,200–243 | B | G3 J1 | goal | Five compact fields, no unprotected or per-recipient header, UTF-8 JSON, unpadded base64url and an empty encrypted-key field for both direct profiles. |
+| J07 | 7516 §§4,5.2 | 207–243 | B | G2 G9 J0 | goal | Enforce alg and enc independently, required fields and critical parameter processing. Reject unsupported mandatory processing and invalid encodings. |
+| J08 | 7516 §§4.1.3,5 | 146,200–243 | B | G3 PI-8 W6.6 | goal | Only process supported compression as profiled. Header integrity and authentication precede use of recovered plaintext. Account for observable length in the claimed profile. |
+| J09 | 7516 §§5.1–5.3 | 200–243 | B | G3 C3 J2 | goal | Derive or select CEK by mode, validate sizes, use original encoded protected segment as associated data, require tag verification and reject failures. |
+| J10 | 7516 §§5,11 | 146,200–245,300 | B | G3 C1 A6a A6b | trust | Enforce key lifetimes, randomness, key protection and error-handling contract. Validate inner JWS after outer processing. |
+| J11 | 7518 §§3.4,6.2 | 254–256,520 | B | G1 G4 G9 C2 | goal | Match ECDSA curve, hash, point representation and fixed-width signature components to the selected JOSE algorithm. Convert external formats only under a defined adapter. |
+| J12 | 7518 §§4.5,5.3 | 235–245 | B | G3 C3 G9 | goal | Direct mode requires the configured CEK, empty encrypted key, 256-bit key for A256GCM, 96-bit IV and 128-bit tag. Bound use per key in both directions. |
+| J13 | 7518 §§4.6,6.2,8.8 | 218–231 | B | G3 G9 C4 | goal | Fresh sender ephemeral key, public-only epk, matching group and validated public coordinates, trusted static recipient. Direct mode selects the content algorithm and key size. |
+| J14 | 7518 §§4.6.1–2 | 225–229 | B | G3 G8 K1 | goal | Party headers use base64url. Concat KDF takes decoded U and V octets, length-prefixed algorithm and party fields, SHA-256 and output length in bits. Gap 16 addresses identifier encoding. |
+| J15 | 7518 §§5.3,8 | 218–245,749 | B | C1 C3 W7.1 | trust | Account for GCM uniqueness and invocation bounds, algorithm-specific key requirements and integrity. Fresh random draws still need collision accounting. |
+| J16 | 7638 §§3–4 | 255 | C | G9 A3a | rec | When used, compute the thumbprint from the required public members in the prescribed ordering and UTF-8 representation, with a specified hash and encoding. |
+| J17 | 4648 §§3–5 | 146,258,261 | B | W0 W6.6 | goal | Keep standard padded binary strings distinct from unpadded JOSE segments. Check alphabets, padding and canonical encoding per field. |
+| A01 | WebAuthn §§5–7,13 | 514–529,606–651 | B | C6 W6.7 | trust | Profile RP ID, origins, challenge generation, timeouts, supported algorithms, extensions and allowed credential classes. Abort on failed required checks. |
+| A02 | WebAuthn §7.1 steps 1–4 | 606–641 | B | G7 W6.7 | goal | Configure creation options and challenge, require successful creation and expected response type, retain extension outputs for processing. |
+| A03 | WebAuthn §7.1 steps 5–11 | 635–645 | S | G7 W6.7 | goal | Decode original client data as required. Check creation type, decoded challenge binding and allowed origin, plus framing and top-origin conditions if present. |
+| A04 | WebAuthn §7.1 steps 12–16 | 641–648 | S | G7 W6.7 | goal | Hash original client data, decode attestation CBOR, check RP ID hash and flags. R2PS requires both UP and UV for this ceremony. |
+| A05 | WebAuthn §7.1 steps 17–20 | 641–651 | S | G7 G9 W6.7 | goal | Check backup-flag consistency, any applicable backup policy and membership of the credential algorithm in the offered set. |
+| A06 | WebAuthn §7.1 steps 21–24, §8 | 641–649 | S | C6 W6.7 | trust | Select the attestation format, apply its verification procedure and validate trust anchors and attestation outcome under the declared policy. |
+| A07 | WebAuthn §7.1 steps 25–27 | 651 | S | G7 G8 W6.7 | goal | Validate credential ID size and existing registrations. Match attested ID to the supplied ID. Construct the credential record including public key and authenticator state. |
+| A08 | WebAuthn §7.1 steps 28–29 | 651–658 | S | G7 W6.7 | goal | Process extension results, store the accepted record for the correct account and apply G7 change authority at commit. |
+| A09 | WebAuthn §7.2 steps 1–6 | 522–527,565–581 | B | G1 G8 W6.7 | goal | Prepare assertion options. Check returned response class, extension results, allowed credential list when present, account and user-handle bindings for the selected flow. |
+| A10 | WebAuthn §7.2 steps 7–14 | 565–581 | S | G1 PI-F1 W6.7 | goal | Preserve authenticator bytes and client JSON. Check get type, issued challenge, origin and applicable cross-origin and top-origin conditions. |
+| A11 | WebAuthn §7.2 steps 15–19 | 522–527,567 | S | G1 G5 W6.7 | goal | Check RP ID, UP, required UV and backup flags. Apply applicable stored backup eligibility and state policy. |
+| A12 | WebAuthn §7.2 steps 20–21 | 526,579–581 | S | G1 C6 W6.7 | goal | Verify assertion under registered credential public key using authenticator data and hash of original client bytes. Preserve discrepancy at L526. |
+| A13 | WebAuthn §7.2 steps 22–25 | 524–529,651 | S | G1 G5 W6.7 | goal | Process counter signal and extensions, update counter, backup and UV state as applicable, and finish only on success. A counter signal alone is not a retry bound. |
+| A14 | WebAuthn §§6.1,6.5.5,13.4.3 | 559–581,627–651 | A | G1 G7 C6 | trust | Authenticator-data layout, flag meanings, applicable signature encoding and fresh trusted challenges. R2PS outer base64 differs from challenge encoding inside client data. |
+| A15 | sign v4 §10.2.1 | 520 | B | G1 G9 A9 W6.7 | trust | If selected, use a distinct signing pair, authorized algorithm and UP/UV policy. Bind the signing public key and handle at creation, verifying signing-key attestation where used. |
+| A16 | sign v4 §10.2.1 | 520 | B | G1 C2 W6.7 | goal | Use the proper ceremony input, exactly the allowed credential-ID map, correct key handle and signing argument format. Validate output against the exact JWS signing input and the CSK. This extension is a versioned draft. |
+| A17 | WebAuthn §§5,6,9,13 | 516–529,641 | A | A8 A9 C6 | trust | Enforce local key and UV access rules, permitted extension processing, algorithm support, RP scoping and authentic flag semantics. A8 retry policy is a separately proposed assumption. |
+| O01 | 9807 §§2–4 | 469–510 | B | G1 G3 C5 | trust | Use the configured serialization, lengths, group encodings, OPRF interface, key derivation and credential construction. Default absent identities to public keys. |
+| O02 | 9807 §§4,10.6 | 491–510 | B | G3 G7 C5 | trust | Use authenticated envelope storage and recovery, bind identities and server key, enforce the envelope MAC property and discard intermediates on failed recovery. |
+| O03 | 9807 §§5.1–5.2.1 | 493–502 | C | G7 C5 W7.2 | goal | Construct a valid registration request under the configured input profile and retain required client state only for the run. |
+| O04 | 9807 §5.2.2 | 495–502 | S | G5 G6 G7 C5 | goal | Use the credential identifier and seed scoped to the registration and return the configured server public key. Gap 13 governs evaluation accounting. |
+| O05 | 9807 §5.2.3 | 503–510 | B | G7 C5 | goal | Complete registration with matching identities and configuration, validate peer keys and store the accepted record only under change authority. |
+| O06 | 9807 §§6.1,6.2.1 | 486 | C | G1 C5 | goal | Generate the first message with fresh client state and preserve the matching state through completion. |
+| O07 | 9807 §§6.2.2,6.3 | 487 | S | G1 G5 C5 P9 | goal | Select the scoped record, key and credential response. Bind the server message and state to the exact incoming run. P9 covers accounting only. |
+| O08 | 9807 §6.2.3 | 488 | C | G1 G3 C5 | goal | Recover credentials and verify the server before client completion or export-key use. Handle failure without establishing a session. |
+| O09 | 9807 §6.2.4 | 488–489 | S | G1 PI-6 C5 | goal | Finish against the correct pending state. No session key on invalid client authentication. R2PS admission is separate. |
+| O10 | 9807 §§6.3,8,10.9 | 486–489 | S | C5 W7.2 | trust | Specify unknown-record handling and the conditional simulated-response path for the enumeration-protection profile. |
+| O11 | 9807 §6.4 | 469–489 | B | C5 G1 G3 | trust | For 3DH, follow key exchange, preamble, identities, context, transcript, distinct derived keys and confirmation checks on both endpoints. |
+| O12 | 9807 §7 | 329,469,675 | D | G9 C5 | trust | Pin OPRF mode, groups, KSF, digest, KDF, MAC, context, security parameters and length compatibility. Respect group recommendation and any selected XOF output requirement. |
+| O13 | 9807 §§8,9.1,10.3 | 469,681–710 | D | G8 C5 | rec | Fix credential identifiers, configured context and alternate identities. Specify whether the recommended identity binding of OPRF inputs applies to this profile. |
+| O14 | 9807 §§9.2–3 | 478–489 | S | A1 PI-2 PI-3 PI-4 P9 | policy | Account for incomplete completion and process errors. The numbered budget rules are R2PS policy. P9 covers the stated accounting abstraction. |
+| O15 | 9807 §§10.1–5 | 329,469–510 | B | G3 C5 | trust | Declare analysis scope, identities, export-key separation and permitted static-key usage. Multi-key and registration composition remain proof obligations. |
+| O16 | 9807 §10.7 | 469–510 | B | G9 C5 W7.2 | goal | Validate peer public keys at registration and authentication, including ephemeral inputs. Enforce group-specific element and input validation. |
+| O17 | 9807 §§10.8–13 | 675–710 | D | G5 G6 C5 A9 | trust | Declare stretching and salt profile, protect masked credential and long-term AKE state, preserve credential secrecy and separate any later credential authentication uses. |
+| O18 | 9807 Apps A–B | 329,469 | D | C5 | out | Alternate key recovery and AKEs require separate profiles. An encrypting recovery variant needs authenticated encryption with key commitment. No substitution is assumed. |
+| K01 | 5869 §§2–3 | 329,598,705–706 | B | G3 G6 C4 | goal | Specify digest, salt, IKM, extract/expand stages, domain label, info bytes, output size and separation for each selected use. |
+| K02 | 9380 §§3,5,8.2 | 689–704 | C | G6 C4 | goal | Use the stated P-256 random-oracle suite with the profile’s exact input and domain, encodings and point validation. |
+
+### Unassigned interpretations for review
+
+These labels are local to the matrix. No number has been assigned in the live gaps table.
+
+| Candidate | Rows | Draft decision needed | Proposed route after clarification |
+| --- | --- | --- | --- |
+| T1 | T548, D553 | For FIDO2 session creation the challenge request row says JSON object, while the dedicated text specifies null. Recommend a present member with null and a matching table entry. Alternative: specify a request object and its fields. | Editors choose the schema, then W6.6 and W7.5 check the selected frame under G1/G2. |
+| T2 | T614, R619.1, D621 | For FIDO2 registration the challenge request row says JSON object. The prose permits preferences and otherwise requires null. Recommend specifying object-or-null and the profile governing object contents. Alternative: defer the preferences option and specify null only. | Editors select the form, then W6.6 and W7.5 check the branches under G7. |
+
+The W6.6 owner can enforce a selected schema once defined. J0 alone cannot decide either interpretation. Existing numbered issues, especially response presence under gap 14, remain tracked separately. The handling of an empty encrypted-key field, key-identifier hints and thumbprint alternatives remains under J1 and the corresponding profile checks.
+
 ## Sanity — W1.7 witness specifications, draft for Peter’s review
 
 **Non-vacuity.** For each claimed branch and enabled variant require a concrete finite trace from an admissible initial state under a named conforming policy, with the branch’s actual antecedent true at an identified position. Show that its conclusion holds there. For universal prefix invariants check every prefix and exhibit a nonempty relevant event set. For rejections record an actual receipt and completed handler decision. For games exhibit a legal test selection and both reachable worlds. Never discharge a missing premise by implication alone. Existential reachability for a supporting instance does not assert progress for every policy. A policy that declines every request cannot serve as the positive witness.
