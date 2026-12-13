@@ -1,0 +1,293 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/w32-dev/final.ktfetA79/stage/proofs/acl2/spike
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/night2-dev/books
+ACL2=/home/peter/receipts/w32-dev/final.ktfetA79/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "server.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "wire.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "witness" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/spike/witness
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/night2-dev/books/std/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/night2-dev/books/cowles/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/night2-dev/books/data-structures/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/night2-dev/books/centaur/fty/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/night2-dev/books/kestrel/crypto/sha-2/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/night2-dev/books/kestrel/crypto/padding/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/night2-dev/books/std/typed-lists/portcullis.lisp"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "server" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+"/home/peter/receipts/w32-dev/final.ktfetA79/stage/proofs/acl2/spike/server.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "wire" ...)
+Rules: NIL
+Time:  0.27 seconds (prove: 0.00, print: 0.00, other: 0.27)
+"/home/peter/receipts/w32-dev/final.ktfetA79/stage/proofs/acl2/spike/wire.lisp"
+
+Summary
+Form:  ( DEFCONST *SP-PARAMS* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*SP-PARAMS*
+
+Summary
+Form:  ( DEFCONST *SP-STARTS* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*SP-STARTS*
+
+Summary
+Form:  ( DEFCONST *SP-PACKET* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*SP-PACKET*
+
+Summary
+Form:  ( DEFCONST *SP-SENT* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*SP-SENT*
+
+Summary
+Form:  ( DEFCONST *SP-OPENED* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*SP-OPENED*
+
+Summary
+Form:  ( DEFCONST *SP-FIRST-ACCEPT* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*SP-FIRST-ACCEPT*
+
+Summary
+Form:  ( DEFCONST *SP-ONCE* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*SP-ONCE*
+
+Summary
+Form:  ( DEFCONST *SP-SECOND* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*SP-SECOND*
+
+Summary
+Form:  ( DEFCONST *SP-TWICE* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*SP-TWICE*
+
+Summary
+Form:  ( DEFCONST *SP-INSIDER-START* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*SP-INSIDER-START*
+
+Summary
+Form:  ( DEFCONST *SP-M-PACKET* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*SP-M-PACKET*
+
+Summary
+Form:  ( DEFCONST *SP-INSIDER* ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+*SP-INSIDER*
+
+Summary
+Form:  ( DEFTHM SP-HONEST-NONVACUITY-SLICE ...)
+Rules: ((:EXECUTABLE-COUNTERPART DS-CHECK)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART IF)
+        (:EXECUTABLE-COUNTERPART LEN)
+        (:EXECUTABLE-COUNTERPART NO-DUPLICATESP-EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART SP-CHAIN)
+        (:EXECUTABLE-COUNTERPART SP-DATA)
+        (:EXECUTABLE-COUNTERPART SP-FRAME)
+        (:EXECUTABLE-COUNTERPART SP-KEY)
+        (:EXECUTABLE-COUNTERPART SP-LOST)
+        (:EXECUTABLE-COUNTERPART SP-MAP)
+        (:EXECUTABLE-COUNTERPART SP-NK-VALID)
+        (:EXECUTABLE-COUNTERPART SP-OWNER)
+        (:EXECUTABLE-COUNTERPART SP-STEP-P)
+        (:EXECUTABLE-COUNTERPART SP-TARGET))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  81
+SP-HONEST-NONVACUITY-SLICE
+
+Summary
+Form:  ( DEFTHM SP-INSIDER-NONVACUITY-SLICE ...)
+Rules: ((:EXECUTABLE-COUNTERPART IF)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART NTH)
+        (:EXECUTABLE-COUNTERPART NTHCDR)
+        (:EXECUTABLE-COUNTERPART SP-CHAIN)
+        (:EXECUTABLE-COUNTERPART SP-NK-PERMITS)
+        (:EXECUTABLE-COUNTERPART SP-NK-VALID)
+        (:EXECUTABLE-COUNTERPART SP-RELEASE-MATCH)
+        (:EXECUTABLE-COUNTERPART SP-TARGET))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  31
+SP-INSIDER-NONVACUITY-SLICE
+
+Summary
+Form:  ( DEFTHM SP-IDEMPOTENT-WITNESS-SLICE ...)
+Rules: ((:EXECUTABLE-COUNTERPART IF)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART SP-STEP-P)
+        (:EXECUTABLE-COUNTERPART SP-WIRE-EVENT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  25
+SP-IDEMPOTENT-WITNESS-SLICE
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "witness" ...)
+Rules: NIL
+Time:  0.30 seconds (prove: 0.00, print: 0.00, other: 0.30)
+Prover steps counted:  137
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.29 seconds realtime, 0.29 seconds runtime
+; (174,433,680 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 44516 Dec 13 01:41 witness.cert

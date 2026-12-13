@@ -1,0 +1,905 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/w32-dev/final.ktfetA79/stage/proofs/acl2/spike
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/night2-dev/books
+ACL2=/home/peter/receipts/w32-dev/final.ktfetA79/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "deduction.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "observations" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/spike/observations
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "deduction" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+"/home/peter/receipts/w32-dev/final.ktfetA79/stage/proofs/acl2/spike/deduction.lisp"
+
+Summary
+Form:  ( DEFUN SP-HONEST ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-HONEST
+
+Summary
+Form:  ( DEFUN SP-CLIENT ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION SP-HONEST))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-CLIENT
+
+Summary
+Form:  ( DEFUN SP-PUB ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-PUB
+
+Summary
+Form:  ( DEFUN SP-KEY ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-KEY
+
+Summary
+Form:  ( DEFUN SP-CAP ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-CAP
+
+Summary
+Form:  ( DEFUN SP-DATA ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-DATA
+
+Summary
+Form:  ( DEFUN SP-HASH ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-HASH
+
+Summary
+Form:  ( DEFUN SP-H1 ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-H1
+
+Summary
+Form:  ( DEFUN SP-H2 ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-H2
+
+Summary
+Form:  ( DEFUN SP-SIG1 ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-SIG1
+
+Summary
+Form:  ( DEFUN SP-FIRST ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-FIRST
+
+Summary
+Form:  ( DEFUN SP-CAK ...)
+Rules: ((:TYPE-PRESCRIPTION SP-PUB))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-CAK
+
+Summary
+Form:  ( DEFUN SP-RSIG ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-RSIG
+
+Summary
+Form:  ( DEFUN SP-RESPONSE ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-RESPONSE
+
+Summary
+Form:  ( DEFUN SP-INPUT ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-INPUT
+
+Summary
+Form:  ( DEFUN SP-SIG ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-SIG
+
+Summary
+Form:  ( DEFUN SP-BOX ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-BOX
+
+Summary
+Form:  ( DEFUN SP-RELEASE-MATCH ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-RELEASE-MATCH
+
+Summary
+Form:  ( DEFUN SP-PRIOR-MATCH ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION SP-RELEASE-MATCH))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-PRIOR-MATCH
+
+Summary
+Form:  ( DEFUN SP-OWNER ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-OWNER
+
+Summary
+Form:  ( DEFUN SP-BEFORE ...)
+Rules: ((:TYPE-PRESCRIPTION SP-PRIOR-MATCH))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-BEFORE
+
+Summary
+Form:  ( DEFUN SP-LOST ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL)
+        (:TYPE-PRESCRIPTION SP-BEFORE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-LOST
+
+Summary
+Form:  ( DEFUN SP-VIEW ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-VIEW
+
+Summary
+Form:  ( DEFUN SP-VIEWS ...)
+Rules: ((:TYPE-PRESCRIPTION BINARY-APPEND)
+        (:TYPE-PRESCRIPTION TRUE-LISTP-APPEND))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-VIEWS
+
+Summary
+Form:  ( DEFUN SP-FRAME ...)
+Rules: ((:TYPE-PRESCRIPTION SP-VIEWS))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-FRAME
+Goal'
+Subgoal 3
+Subgoal 2
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM SP-MEMBER-APPEND ...)
+Rules: ((:DEFINITION BINARY-APPEND)
+        (:DEFINITION ENDP)
+        (:DEFINITION IFF)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION BINARY-APPEND)
+        (:INDUCTION MEMBER-EQUAL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1217
+SP-MEMBER-APPEND
+Subgoal 2
+Subgoal 1
+Subgoal 1'
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/3.2
+Subgoal *1/3.1
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM SP-READY-APPEND ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION BINARY-APPEND)
+        (:DEFINITION DS-ALL-READY)
+        (:DEFINITION DS-CHECK)
+        (:DEFINITION DS-KEY)
+        (:DEFINITION DS-OP)
+        (:DEFINITION DS-READY)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION BINARY-APPEND)
+        (:INDUCTION DS-ALL-READY)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION DS-ALL-READY)
+        (:TYPE-PRESCRIPTION DS-CHECK))
+Time:  0.09 seconds (prove: 0.09, print: 0.00, other: 0.00)
+Prover steps counted:  113405
+SP-READY-APPEND
+Goal'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2.17
+Subgoal *1/2.16
+Subgoal *1/2.15
+Subgoal *1/2.14
+Subgoal *1/2.13
+Subgoal *1/2.12
+Subgoal *1/2.11
+Subgoal *1/2.11'
+Subgoal *1/2.10
+Subgoal *1/2.9
+Subgoal *1/2.8
+Subgoal *1/2.7
+Subgoal *1/2.6
+Subgoal *1/2.5
+Subgoal *1/2.4
+Subgoal *1/2.3
+Subgoal *1/2.2
+Subgoal *1/2.1
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM SP-KEY-SOURCE ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:DEFINITION SP-BOX)
+        (:DEFINITION SP-CAK)
+        (:DEFINITION SP-CAP)
+        (:DEFINITION SP-DATA)
+        (:DEFINITION SP-FIRST)
+        (:DEFINITION SP-H1)
+        (:DEFINITION SP-H2)
+        (:DEFINITION SP-HASH)
+        (:DEFINITION SP-INPUT)
+        (:DEFINITION SP-KEY)
+        (:DEFINITION SP-PUB)
+        (:DEFINITION SP-RESPONSE)
+        (:DEFINITION SP-RSIG)
+        (:DEFINITION SP-SIG)
+        (:DEFINITION SP-SIG1)
+        (:DEFINITION SP-VIEW)
+        (:DEFINITION SP-VIEWS)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART SP-CAK)
+        (:EXECUTABLE-COUNTERPART SP-PUB)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION SP-VIEWS)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE CONS-EQUAL)
+        (:REWRITE SP-MEMBER-APPEND))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  30729
+SP-KEY-SOURCE
+Goal'
+Goal''
+Subgoal 2
+Subgoal 2'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2.17
+Subgoal *1/2.16
+Subgoal *1/2.15
+Subgoal *1/2.14
+Subgoal *1/2.13
+Subgoal *1/2.12
+Subgoal *1/2.11
+Subgoal *1/2.10
+Subgoal *1/2.9
+Subgoal *1/2.8
+Subgoal *1/2.7
+Subgoal *1/2.6
+Subgoal *1/2.6'
+Subgoal *1/2.5
+Subgoal *1/2.4
+Subgoal *1/2.3
+Subgoal *1/2.2
+Subgoal *1/2.1
+Subgoal *1/2.1'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM SP-DATA-SOURCE ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION EQ)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:DEFINITION SP-BOX)
+        (:DEFINITION SP-CAK)
+        (:DEFINITION SP-CAP)
+        (:DEFINITION SP-DATA)
+        (:DEFINITION SP-FIRST)
+        (:DEFINITION SP-H1)
+        (:DEFINITION SP-H2)
+        (:DEFINITION SP-HASH)
+        (:DEFINITION SP-INPUT)
+        (:DEFINITION SP-KEY)
+        (:DEFINITION SP-PUB)
+        (:DEFINITION SP-RESPONSE)
+        (:DEFINITION SP-RSIG)
+        (:DEFINITION SP-SIG)
+        (:DEFINITION SP-SIG1)
+        (:DEFINITION SP-VIEW)
+        (:DEFINITION SP-VIEWS)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART SP-CAK)
+        (:EXECUTABLE-COUNTERPART SP-PUB)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION SP-VIEWS)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE CONS-EQUAL)
+        (:REWRITE SP-MEMBER-APPEND))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  35330
+SP-DATA-SOURCE
+
+Summary
+Form:  ( DEFUN SP-SHAPE ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-SHAPE
+
+Summary
+Form:  ( DEFUN SP-SHAPES ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-SHAPES
+Subgoal *1/4
+Subgoal *1/4'
+Subgoal *1/4.13
+Subgoal *1/4.12
+Subgoal *1/4.11
+Subgoal *1/4.10
+Subgoal *1/4.9
+Subgoal *1/4.8
+Subgoal *1/4.7
+Subgoal *1/4.6
+Subgoal *1/4.5
+Subgoal *1/4.4
+Subgoal *1/4.3
+Subgoal *1/4.2
+Subgoal *1/4.1
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM SP-PRIVATE-SOURCE ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION BINARY-APPEND)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:DEFINITION SP-BOX)
+        (:DEFINITION SP-CAK)
+        (:DEFINITION SP-CAP)
+        (:DEFINITION SP-DATA)
+        (:DEFINITION SP-FIRST)
+        (:DEFINITION SP-H1)
+        (:DEFINITION SP-H2)
+        (:DEFINITION SP-HASH)
+        (:DEFINITION SP-INPUT)
+        (:DEFINITION SP-KEY)
+        (:DEFINITION SP-PUB)
+        (:DEFINITION SP-RESPONSE)
+        (:DEFINITION SP-RSIG)
+        (:DEFINITION SP-SHAPE)
+        (:DEFINITION SP-SHAPES)
+        (:DEFINITION SP-SIG)
+        (:DEFINITION SP-SIG1)
+        (:DEFINITION SP-VIEW)
+        (:DEFINITION SP-VIEWS)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART SP-CAK)
+        (:EXECUTABLE-COUNTERPART SP-PUB)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION MEMBER-EQUAL)
+        (:INDUCTION SP-SHAPES)
+        (:INDUCTION SP-VIEWS)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE SP-MEMBER-APPEND)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL)
+        (:TYPE-PRESCRIPTION SP-VIEWS))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  27362
+SP-PRIVATE-SOURCE
+Goal'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2.17
+Subgoal *1/2.16
+Subgoal *1/2.15
+Subgoal *1/2.14
+Subgoal *1/2.13
+Subgoal *1/2.12
+Subgoal *1/2.11
+Subgoal *1/2.10
+Subgoal *1/2.9
+Subgoal *1/2.8
+Subgoal *1/2.7
+Subgoal *1/2.6
+Subgoal *1/2.5
+Subgoal *1/2.4
+Subgoal *1/2.3
+Subgoal *1/2.2
+Subgoal *1/2.1
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM SP-CAK-SOURCE ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION EQ)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:DEFINITION SP-BOX)
+        (:DEFINITION SP-CAK)
+        (:DEFINITION SP-CAP)
+        (:DEFINITION SP-DATA)
+        (:DEFINITION SP-FIRST)
+        (:DEFINITION SP-H1)
+        (:DEFINITION SP-H2)
+        (:DEFINITION SP-HASH)
+        (:DEFINITION SP-INPUT)
+        (:DEFINITION SP-KEY)
+        (:DEFINITION SP-PUB)
+        (:DEFINITION SP-RESPONSE)
+        (:DEFINITION SP-RSIG)
+        (:DEFINITION SP-SIG)
+        (:DEFINITION SP-SIG1)
+        (:DEFINITION SP-VIEW)
+        (:DEFINITION SP-VIEWS)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART SP-CAK)
+        (:EXECUTABLE-COUNTERPART SP-PUB)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION SP-VIEWS)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE SP-MEMBER-APPEND))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  31707
+SP-CAK-SOURCE
+
+Summary
+Form:  ( DEFUN SP-KEYS-OK ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-KEYS-OK
+Goal'
+Subgoal 28
+Subgoal 27
+Subgoal 26
+Subgoal 25
+Subgoal 24
+Subgoal 23
+Subgoal 22
+Subgoal 21
+Subgoal 20
+Subgoal 19
+Subgoal 18
+Subgoal 17
+Subgoal 16
+Subgoal 15
+Subgoal 14
+Subgoal 13
+Subgoal 12
+Subgoal 11
+Subgoal 10
+Subgoal 9
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM SP-READY-ONE ...)
+Rules: ((:CONGRUENCE IFF-IMPLIES-EQUAL-NOT)
+        (:DEFINITION DS-ALL-READY)
+        (:DEFINITION DS-CHECK)
+        (:DEFINITION DS-KEY)
+        (:DEFINITION DS-OP)
+        (:DEFINITION DS-READY)
+        (:DEFINITION EQ)
+        (:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:DEFINITION SP-BOX)
+        (:DEFINITION SP-CAK)
+        (:DEFINITION SP-CAP)
+        (:DEFINITION SP-DATA)
+        (:DEFINITION SP-FIRST)
+        (:DEFINITION SP-H1)
+        (:DEFINITION SP-H2)
+        (:DEFINITION SP-HASH)
+        (:DEFINITION SP-INPUT)
+        (:DEFINITION SP-KEY)
+        (:DEFINITION SP-KEYS-OK)
+        (:DEFINITION SP-PUB)
+        (:DEFINITION SP-RESPONSE)
+        (:DEFINITION SP-RSIG)
+        (:DEFINITION SP-SIG)
+        (:DEFINITION SP-SIG1)
+        (:DEFINITION SP-VIEW)
+        (:DEFINITION SUBSETP-EQUAL)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART DS-OP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART SP-CAK)
+        (:EXECUTABLE-COUNTERPART SP-CAP)
+        (:EXECUTABLE-COUNTERPART SP-PUB)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL)
+        (:TYPE-PRESCRIPTION SP-LOST))
+Time:  0.04 seconds (prove: 0.04, print: 0.00, other: 0.00)
+Prover steps counted:  96771
+SP-READY-ONE
+Subgoal *1/4
+Subgoal *1/4'
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM SP-SUBSET-EXTEND ...)
+Rules: ((:DEFINITION ENDP)
+        (:DEFINITION NOT)
+        (:DEFINITION SUBSETP-EQUAL)
+        (:INDUCTION SUBSETP-EQUAL)
+        (:REWRITE SP-MEMBER-APPEND)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL)
+        (:TYPE-PRESCRIPTION SUBSETP-EQUAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1017
+SP-SUBSET-EXTEND
+Subgoal *1/4
+Subgoal *1/4'
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM SP-SUBSET-FIRST ...)
+Rules: ((:DEFINITION ENDP)
+        (:DEFINITION NOT)
+        (:DEFINITION SUBSETP-EQUAL)
+        (:INDUCTION SUBSETP-EQUAL)
+        (:REWRITE SP-MEMBER-APPEND)
+        (:REWRITE SP-SUBSET-EXTEND)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL)
+        (:TYPE-PRESCRIPTION SUBSETP-EQUAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1215
+SP-SUBSET-FIRST
+Subgoal *1/4
+Subgoal *1/4'
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM SP-SUBSET-MEMBER ...)
+Rules: ((:DEFINITION ENDP)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION SUBSETP-EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION MEMBER-EQUAL)
+        (:INDUCTION SUBSETP-EQUAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  692
+SP-SUBSET-MEMBER
+Subgoal *1/2
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM SP-SUBSET-SELF ...)
+Rules: ((:DEFINITION BINARY-APPEND)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION SUBSETP-EQUAL)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION LEN)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE CONS-CAR-CDR)
+        (:TYPE-PRESCRIPTION SUBSETP-EQUAL))
+Hint-events: ((:USE SP-SUBSET-EXTEND))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  252
+SP-SUBSET-SELF
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM SP-SHARED-VIEW ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION SP-VIEWS)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION SP-VIEWS)
+        (:REWRITE SP-SUBSET-EXTEND)
+        (:REWRITE SP-SUBSET-FIRST)
+        (:REWRITE SP-SUBSET-SELF)
+        (:TYPE-PRESCRIPTION SUBSETP-EQUAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  411
+SP-SHARED-VIEW
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2''
+Subgoal *1/2.2
+Subgoal *1/2.1
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM SP-ALL-READY ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION DS-ALL-READY)
+        (:DEFINITION DS-READY)
+        (:DEFINITION EQ)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION SP-FRAME)
+        (:DEFINITION SP-KEYS-OK)
+        (:DEFINITION SP-VIEWS)
+        (:DEFINITION SUBSETP-EQUAL)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION SP-VIEWS)
+        (:REWRITE SP-CAK-SOURCE)
+        (:REWRITE SP-KEY-SOURCE)
+        (:REWRITE SP-PRIVATE-SOURCE)
+        (:REWRITE SP-READY-APPEND)
+        (:REWRITE SP-SHARED-VIEW)
+        (:REWRITE SP-SUBSET-MEMBER)
+        (:TYPE-PRESCRIPTION DS-ALL-READY)
+        (:TYPE-PRESCRIPTION SP-SHAPES)
+        (:TYPE-PRESCRIPTION SUBSETP-EQUAL))
+Hint-events: ((:USE SP-READY-ONE))
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Prover steps counted:  18957
+SP-ALL-READY
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM SP-FRAME-READY ...)
+Rules: ((:DEFINITION NOT)
+        (:DEFINITION SP-FRAME)
+        (:REWRITE SP-SUBSET-SELF)
+        (:TYPE-PRESCRIPTION DS-ALL-READY)
+        (:TYPE-PRESCRIPTION SP-SHAPES))
+Hint-events: ((:USE SP-ALL-READY))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  2217
+SP-FRAME-READY
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM SP-DECISION ...)
+Rules: ((:DEFINITION IFF)
+        (:DEFINITION NOT)
+        (:REWRITE SP-FRAME-READY)
+        (:TYPE-PRESCRIPTION DS-DERIVES)
+        (:TYPE-PRESCRIPTION SP-SHAPES))
+Hint-events: ((:USE DS-IFF))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  190
+SP-DECISION
+Goal'
+Goal''
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM SP-NONDISCLOSURE ...)
+Rules: ((:DEFINITION DS-CHECK)
+        (:DEFINITION DS-OP)
+        (:DEFINITION EQ)
+        (:DEFINITION IFF)
+        (:DEFINITION NOT)
+        (:DEFINITION SP-DATA)
+        (:DEFINITION SP-FRAME)
+        (:DEFINITION SP-KEY)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:REWRITE CAR-CONS)
+        (:REWRITE DEFAULT-CAR)
+        (:TYPE-PRESCRIPTION DS-DERIVES)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL)
+        (:TYPE-PRESCRIPTION SP-LOST)
+        (:TYPE-PRESCRIPTION SP-SHAPES))
+Hint-events: ((:USE SP-DATA-SOURCE)
+              (:USE SP-DECISION)
+              (:USE SP-KEY-SOURCE))
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Prover steps counted:  38661
+SP-NONDISCLOSURE
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "observations" ...)
+Rules: NIL
+Time:  0.28 seconds (prove: 0.23, print: 0.00, other: 0.05)
+Prover steps counted:  400133
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.28 seconds realtime, 0.28 seconds runtime
+; (101,991,664 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 11713 Dec 13 01:41 observations.cert

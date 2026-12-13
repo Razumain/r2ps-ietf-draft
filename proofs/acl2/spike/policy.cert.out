@@ -1,0 +1,376 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/w32-dev/final.ktfetA79/stage/proofs/acl2/spike
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/night2-dev/books
+ACL2=/home/peter/receipts/w32-dev/final.ktfetA79/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "../policy/pkg9/opaque.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "observations.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "policy" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/spike/policy
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "../policy/pkg9/opaque" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+"/home/peter/receipts/w32-dev/final.ktfetA79/stage/proofs/acl2/policy/pkg9/opaque.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "observations" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+"/home/peter/receipts/w32-dev/final.ktfetA79/stage/proofs/acl2/spike/observations.lisp"
+
+Summary
+Form:  ( DEFUN SP-ACTION ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-ACTION
+
+Summary
+Form:  ( DEFUN SP-LOG ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION BINARY-APPEND)
+        (:TYPE-PRESCRIPTION TRUE-LISTP-APPEND))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-LOG
+
+Summary
+Form:  ( DEFUN SP-FILTER ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-FILTER
+
+Summary
+Form:  ( DEFTHM SP-FILTER-BOOL ...)
+Rules: ((:COMPOUND-RECOGNIZER BOOLEANP-COMPOUND-RECOGNIZER)
+        (:TYPE-PRESCRIPTION SP-FILTER))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-FILTER-BOOL
+
+Summary
+Form:  ( ENCAPSULATE (((SP-FILTER * ...) ...) ...) ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-FILTER
+
+Summary
+Form:  ( DEFMACRO SP-POLICY-DEF ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-POLICY-DEF
+
+Summary
+Form:  ( DEFUN SP-STATE ...)
+Rules: ((:TYPE-PRESCRIPTION PO-INIT)
+        (:TYPE-PRESCRIPTION PO-STEP))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-STATE
+
+Summary
+Form:  ( DEFUN SP-PERMITS ...)
+Rules: ((:TYPE-PRESCRIPTION PO-ADMIT-BOOL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-PERMITS
+
+Summary
+Form:  ( DEFUN SP-CONFORM ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-CONFORM
+
+Summary
+Form:  ( PROGN (DEFUN SP-STATE ...) ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-CONFORM
+
+Summary
+Form:  ( DEFUN SP-ALLOW ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-ALLOW
+
+Summary
+Form:  ( DEFUN SP-NK-STATE ...)
+Rules: ((:TYPE-PRESCRIPTION NK-STEP)
+        (:TYPE-PRESCRIPTION PO-INIT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-NK-STATE
+
+Summary
+Form:  ( DEFUN SP-NK-PERMITS ...)
+Rules: ((:TYPE-PRESCRIPTION NK-ADMIT)
+        (:TYPE-PRESCRIPTION SP-ALLOW))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-NK-PERMITS
+
+Summary
+Form:  ( DEFUN SP-NK-CONFORM ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-NK-CONFORM
+
+Summary
+Form:  ( PROGN (DEFUN SP-NK-STATE ...) ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-NK-CONFORM
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+Subgoal *1/1''
+
+Summary
+Form:  ( DEFTHM SP-STATE-INVARIANT ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION NOT)
+        (:DEFINITION SP-STATE)
+        (:EXECUTABLE-COUNTERPART PO-INIT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION SP-STATE)
+        (:REWRITE PO-STEP-OK)
+        (:TYPE-PRESCRIPTION PO-OK))
+Hint-events: ((:USE PO-START))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  569
+SP-STATE-INVARIANT
+
+Summary
+Form:  ( DEFTHM SP-INTERVAL-BOUND ...)
+Rules: NIL
+Hint-events: ((:USE PO-ENDPOINTS))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-INTERVAL-BOUND
+
+Summary
+Form:  ( DEFTHM SP-NK-INTERVAL-BOUND ...)
+Rules: NIL
+Hint-events: ((:USE NK-EVERY-INTERVAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+SP-NK-INTERVAL-BOUND
+Goal'
+Goal''
+Goal'''
+
+Summary
+Form:  ( DEFTHM SP-PAID-RELEASE ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION EQ)
+        (:DEFINITION FIX)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION PO-C)
+        (:DEFINITION PO-H)
+        (:DEFINITION PO-I)
+        (:DEFINITION PO-OK)
+        (:DEFINITION PO-REOPEN)
+        (:DEFINITION PO-SHAPE)
+        (:DEFINITION PO-U)
+        (:DEFINITION SP-ACTION)
+        (:DEFINITION SP-PERMITS)
+        (:DEFINITION SP-RELEASE-MATCH)
+        (:DEFINITION SP-STATE)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE COMMUTATIVITY-OF-+)
+        (:REWRITE UNICITY-OF-0)
+        (:TYPE-PRESCRIPTION PO-ADMIT-BOOL))
+Hint-events: ((:USE PO-ACCOUNTING)
+              (:USE SP-STATE-INVARIANT))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  5946
+SP-PAID-RELEASE
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 4.3
+Subgoal 4.2
+Subgoal 4.1
+Subgoal 3
+Subgoal 3.3
+Subgoal 3.2
+Subgoal 3.1
+Subgoal 2
+Subgoal 2'
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM SP-NK-PAID-RELEASE ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:CONGRUENCE IFF-IMPLIES-EQUAL-NOT)
+        (:DEFINITION ATOM)
+        (:DEFINITION EQ)
+        (:DEFINITION FIX)
+        (:DEFINITION MEMBER-EQ-EXEC$GUARD-CHECK)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION MIN)
+        (:DEFINITION NATP)
+        (:DEFINITION NFIX)
+        (:DEFINITION NK-ADMIT)
+        (:DEFINITION NK-AUX-OK)
+        (:DEFINITION NK-B)
+        (:DEFINITION NK-EPOCH)
+        (:DEFINITION NK-PHASE)
+        (:DEFINITION NK-SERIAL)
+        (:DEFINITION NK-SHORT)
+        (:DEFINITION NK-STEP)
+        (:DEFINITION NK-UPDATE)
+        (:DEFINITION NOT)
+        (:DEFINITION PO-C)
+        (:DEFINITION PO-DATA)
+        (:DEFINITION PO-H)
+        (:DEFINITION PO-I)
+        (:DEFINITION PO-MOVE)
+        (:DEFINITION PO-REOPEN)
+        (:DEFINITION PO-SHAPE)
+        (:DEFINITION PO-U)
+        (:DEFINITION RETURN-LAST)
+        (:DEFINITION SP-ACTION)
+        (:DEFINITION SP-ALLOW)
+        (:DEFINITION SP-NK-PERMITS)
+        (:DEFINITION SP-NK-STATE)
+        (:DEFINITION SYNP)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART BOOLEANP)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NATP)
+        (:EXECUTABLE-COUNTERPART NK-SHORT)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART PO-C)
+        (:EXECUTABLE-COUNTERPART PO-H)
+        (:EXECUTABLE-COUNTERPART PO-INIT)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE ASSOCIATIVITY-OF-+)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE COMMUTATIVITY-OF-*)
+        (:REWRITE DISTRIBUTIVITY)
+        (:REWRITE FOLD-CONSTS-IN-+)
+        (:REWRITE UNICITY-OF-0)
+        (:REWRITE UNICITY-OF-1)
+        (:TYPE-PRESCRIPTION NK-N-TYPE))
+Hint-events: ((:USE SP-PAID-RELEASE))
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Prover steps counted:  14451
+SP-NK-PAID-RELEASE
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "policy" ...)
+Rules: NIL
+Time:  0.06 seconds (prove: 0.03, print: 0.00, other: 0.03)
+Prover steps counted:  20966
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.06 seconds realtime, 0.06 seconds runtime
+; (30,678,432 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 5623 Dec 13 01:41 policy.cert
