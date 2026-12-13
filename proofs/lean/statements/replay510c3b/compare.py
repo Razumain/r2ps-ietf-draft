@@ -1,4 +1,4 @@
-"""Verify both C3b exports against C3. Emit the classification ledger on stdout."""
+"""Verify the current C3b export, optionally with its historical predecessor."""
 import csv
 import hashlib
 import json
@@ -6,12 +6,19 @@ from pathlib import Path
 import re
 import sys
 
-if not __debug__ or len(sys.argv) != 5:
-    raise SystemExit("python3 compare.py BASE_EXPORT BASE_WB_DIR COMPAT_EXPORT COMPAT_WB_DIR")
+if not __debug__:
+    raise SystemExit("C3b validation requires Python assertions")
+if len(sys.argv) == 3 and sys.argv[1] != "--historical":
+    sources = []
+elif len(sys.argv) == 6 and sys.argv[1] == "--historical":
+    sources = [(Path(sys.argv[2]), Path(sys.argv[3]), "base")]
+else:
+    raise SystemExit("compare.py [--historical BASE_EXPORT BASE_WB] FIXED_EXPORT FIXED_WB")
+sources.append((Path(sys.argv[-2]), Path(sys.argv[-1]), "fixed"))
 
 root = Path(__file__).resolve().parents[3]
 manifest = root / "report/symbolic/2026-12-13-w510c-3.psv"
-base, wb, compat, wb2 = map(Path, sys.argv[1:])
+reference = manifest.with_name("2026-12-13-w510c-3b.psv")
 
 
 def sha(data):
@@ -25,7 +32,7 @@ src = (root / "lean/statements/Statements/W510c3.lean").read_text()
 literal = src.split("def pairedRows : List (List Nat) :=", 1)[1]
 paired = json.JSONDecoder().raw_decode(literal.lstrip())[0]
 assert len(old) == len(paired) == 28 and len({r["key"] for r in old}) == 28
-for directory in (base, compat):
+for directory, _, _ in sources:
     for suffix in ("txt", "sexp"):
         assert {p.stem for p in directory.glob("*." + suffix)} == {f"pair{i}" for i in range(1, 15)}
 
@@ -168,7 +175,8 @@ def verify(i):
     keys = [r["key"] for r in entries]
     assert keys[0].endswith("/left") and keys[1] == keys[0][:-4] + "right"
     digests = []
-    for folder, traces, version in ((base, wb, "base"), (compat, wb2, "fixed")):
+    previous = None
+    for folder, traces, version in sources:
         (table, l, r), hashes, rawhash = read(folder / (serial + ".sexp"))
         digests.append(rawhash)
         streams = [reconcile(raw, entries[b], traces, version, hashes[b]) for b, raw in enumerate((l, r))]
@@ -189,10 +197,9 @@ def verify(i):
             data.extend(",".join(map(str, row)) for row in (d, outcome, ids, [4, 12]))
         encoded = ("\n".join(data) + "\n").encode()
         assert encoded == (folder / (serial + ".txt")).read_bytes(), serial
-        if version == "base":
-            lines = data
-        else:
-            assert lines == data
+        if previous is not None:
+            assert previous == encoded, serial
+        previous = encoded
     for entry in entries:
         key = entry["key"]
         assert entry["status"] == "open"
@@ -200,15 +207,23 @@ def verify(i):
         status, reason, premises = classify(key)
         predicate = key.split("/")[0] + " W1.7 sanity (symbolic)"
         yield [key, i, "open", status, predicate, "deferred", reason, premises, entry["wb_steps"], terms, 12, 4, terms+13,
-               entry["execution_sha256"], entry["base_raw_sha256"], entry["base_trace_sha256"],
-               entry["fixed_raw_sha256"], entry["fixed_trace_sha256"], *digests, sha(encoded)]
+               entry["execution_sha256"],
+               *(entry[v + suffix] for _, _, v in sources for suffix in ("_raw_sha256", "_trace_sha256")),
+               *digests, sha(encoded)]
 
 
 ledger = [record for i in range(1, 15) for record in verify(i)]
 assert len(ledger) == 28 and sum(r[3] == "conditional" for r in ledger) == 12
 assert sum(r[12] for r in ledger) == 1270
-print("key|pair|old_status|symbolic_status|predicate|computational_G3p_bound|reason|premises|wb_steps|g3_terms|setup_terms|initial_terms|"
-      "cuts_including_setup|execution_sha256|base_raw_sha256|base_trace_sha256|fixed_raw_sha256|"
-      "fixed_trace_sha256|base_pair_sexp_sha256|fixed_pair_sexp_sha256|pair_txt_sha256")
-for row in ledger:
-    print(*row, sep="|")
+
+# Only emit claims for renderings verified in this run. Pin the full original
+# ledger even when comparing just its current-renderer columns.
+frozen = reference.read_bytes()
+assert sha(frozen) == "16a568ec22c8d68dc0ef71bc211956b88ef5708762ab20c2d0b75b638f6b4109"
+rows = [line.split("|") for line in frozen.decode().splitlines()]
+columns = [i for i, name in enumerate(rows[0]) if len(sources) == 2 or not name.startswith("base_")]
+expected = "\n".join("|".join(row[i] for i in columns) for row in rows) + "\n"
+header = "|".join(rows[0][i] for i in columns)
+actual = header + "\n" + "".join("|".join(map(str, row)) + "\n" for row in ledger)
+assert actual == expected, "C3b ledger mismatch"
+sys.stdout.buffer.write(actual.encode())
