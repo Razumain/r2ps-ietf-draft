@@ -392,13 +392,13 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "route-factor" ...)
 Rules: NIL
-Time:  1.05 seconds (prove: 0.00, print: 0.00, other: 1.05)
+Time:  1.00 seconds (prove: 0.00, print: 0.00, other: 1.00)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/route-factor.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "route-tests" ...)
 Rules: NIL
-Time:  0.44 seconds (prove: 0.00, print: 0.00, other: 0.44)
+Time:  0.43 seconds (prove: 0.00, print: 0.00, other: 0.43)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/route-tests.lisp"
 
 Summary
@@ -436,9 +436,9 @@ R9-FACTORS-RUN
 Summary
 Form:  (CERTIFY-BOOK "route-factor-tests" ...)
 Rules: NIL
-Time:  13.19 seconds (prove: 0.00, print: 0.00, other: 13.19)
+Time:  13.13 seconds (prove: 0.00, print: 0.00, other: 13.13)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 13.19 seconds realtime, 13.18 seconds runtime
-; (26,893,858,672 bytes allocated).
+; 13.13 seconds realtime, 13.12 seconds runtime
+; (26,893,840,752 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 100892 Dec 13 10:07 route-factor-tests.cert
+-rw-rw-r-- 1 peter peter 100892 Dec 13 13:24 route-factor-tests.cert

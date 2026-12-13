@@ -203,7 +203,7 @@ Rules: ((:DEFINITION LEN)
         (:REWRITE NTH-0-CONS)
         (:REWRITE NTH-ADD1)
         (:TYPE-PRESCRIPTION RB-REQUEST-P))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  5302
 RB-CREATE-REQUEST-VALID
 Goal'
@@ -232,7 +232,7 @@ Rules: ((:DEFINITION LEN)
         (:REWRITE NTH-0-CONS)
         (:REWRITE NTH-ADD1)
         (:TYPE-PRESCRIPTION RB-REQUEST-P))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  5034
 RB-SIGN-REQUEST-VALID
 Goal'
@@ -401,10 +401,10 @@ RB-SCHEMA-EXAMPLES
 Summary
 Form:  (CERTIFY-BOOK "schema" ...)
 Rules: NIL
-Time:  0.05 seconds (prove: 0.02, print: 0.00, other: 0.03)
+Time:  0.04 seconds (prove: 0.02, print: 0.00, other: 0.02)
 Prover steps counted:  15620
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.05 seconds realtime, 0.05 seconds runtime
-; (23,462,400 bytes allocated).
+; 0.04 seconds realtime, 0.04 seconds runtime
+; (23,459,296 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 8496 Dec 13 10:06 schema.cert
+-rw-rw-r-- 1 peter peter 8496 Dec 13 13:22 schema.cert

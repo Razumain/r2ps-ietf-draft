@@ -305,7 +305,7 @@ Rules: ((:DEFINITION NOT)
         (:REWRITE TAKE-OF-1)
         (:TYPE-PRESCRIPTION R2PS-COMPACT-PARTS-P)
         (:TYPE-PRESCRIPTION R2PS-COMPACT-SPLIT))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1875
 UM-SEGMENTS
 Goal'
@@ -418,6 +418,6 @@ Time:  2.07 seconds (prove: 0.19, print: 0.00, other: 1.87)
 Prover steps counted:  26210
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 2.07 seconds realtime, 2.07 seconds runtime
-; (2,160,698,448 bytes allocated).
+; (2,160,778,208 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 109610 Dec 13 10:08 binding.cert
+-rw-rw-r-- 1 peter peter 109616 Dec 13 13:24 binding.cert

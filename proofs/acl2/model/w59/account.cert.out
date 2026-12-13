@@ -141,7 +141,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "flow" ...)
 Rules: NIL
-Time:  0.41 seconds (prove: 0.00, print: 0.00, other: 0.41)
+Time:  0.42 seconds (prove: 0.00, print: 0.00, other: 0.42)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/w59/flow.lisp"
 
 Summary
@@ -202,9 +202,9 @@ TX-SNAPSHOT
 Summary
 Form:  (CERTIFY-BOOK "account" ...)
 Rules: NIL
-Time:  0.44 seconds (prove: 0.00, print: 0.00, other: 0.44)
+Time:  0.46 seconds (prove: 0.00, print: 0.00, other: 0.46)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.44 seconds realtime, 0.44 seconds runtime
-; (259,131,760 bytes allocated).
+; 0.46 seconds realtime, 0.45 seconds runtime
+; (259,187,040 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 64687 Dec 13 10:07 account.cert
+-rw-rw-r-- 1 peter peter 64703 Dec 13 13:23 account.cert

@@ -108,13 +108,13 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
 Rules: NIL
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/centaur/fty/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -141,7 +141,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../../wire/pkg7/jwe-hash" ...)
 Rules: NIL
-Time:  0.24 seconds (prove: 0.00, print: 0.00, other: 0.24)
+Time:  0.25 seconds (prove: 0.00, print: 0.00, other: 0.25)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg7/jwe-hash.lisp"
 
 Summary
@@ -263,10 +263,10 @@ CI-BIND-RECEIVED
 Summary
 Form:  (CERTIFY-BOOK "digest" ...)
 Rules: NIL
-Time:  0.27 seconds (prove: 0.01, print: 0.00, other: 0.26)
+Time:  0.28 seconds (prove: 0.01, print: 0.00, other: 0.26)
 Prover steps counted:  1791
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.27 seconds realtime, 0.27 seconds runtime
-; (144,051,216 bytes allocated).
+; 0.28 seconds realtime, 0.27 seconds runtime
+; (144,076,128 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 36920 Dec 13 10:06 digest.cert
+-rw-rw-r-- 1 peter peter 36920 Dec 13 13:22 digest.cert

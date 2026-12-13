@@ -313,6 +313,7 @@ Rules: ((:DEFINITION LEN)
         (:DEFINITION OA-GEN)
         (:DEFINITION OA-ID)
         (:DEFINITION OA-KEY)
+        (:DEFINITION OA-RUN)
         (:DEFINITION OA-SOURCE)
         (:DEFINITION OA-SUBJECT)
         (:DEFINITION OA-TICKET)
@@ -333,7 +334,7 @@ Rules: ((:DEFINITION LEN)
         (:REWRITE NTH-ADD1)
         (:TYPE-PRESCRIPTION OA-UNUSED))
 Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
-Prover steps counted:  26426
+Prover steps counted:  27575
 R5-FRESH
 Goal'
 Goal''
@@ -353,6 +354,7 @@ Rules: ((:DEFINITION NFIX)
         (:DEFINITION OA-GEN)
         (:DEFINITION OA-ID)
         (:DEFINITION OA-KEY)
+        (:DEFINITION OA-RUN)
         (:DEFINITION OA-SOURCE)
         (:DEFINITION OA-SUBJECT)
         (:DEFINITION OA-TICKET)
@@ -375,7 +377,7 @@ Rules: ((:DEFINITION NFIX)
         (:TYPE-PRESCRIPTION R5-NUMBERED))
 Hint-events: ((:USE R5-FRESH))
 Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
-Prover steps counted:  9836
+Prover steps counted:  10317
 R5-RESERVATION-FRESH
 Goal'
 Goal''
@@ -471,7 +473,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION OA-PROTOCOL-P)
         (:TYPE-PRESCRIPTION R5-H-NATURAL))
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-Prover steps counted:  4196
+Prover steps counted:  4210
 R5-PROTOCOL-STEP
 Goal'
 
@@ -553,7 +555,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 6071)
+(:NUMBER-OF-ENABLED-RUNES 6075)
 Goal'
 Goal''
 Subgoal 36
@@ -656,9 +658,9 @@ Summary
 Form:  (CERTIFY-BOOK "ledger" ...)
 Rules: NIL
 Time:  0.31 seconds (prove: 0.26, print: 0.00, other: 0.05)
-Prover steps counted:  232297
+Prover steps counted:  233941
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.31 seconds realtime, 0.31 seconds runtime
-; (114,127,776 bytes allocated).
+; (114,397,440 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 9226 Dec 13 10:06 ledger.cert
+-rw-rw-r-- 1 peter peter 9233 Dec 13 13:22 ledger.cert

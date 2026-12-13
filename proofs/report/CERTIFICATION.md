@@ -121,3 +121,28 @@ Peter approved this merge on 2026-12-13. It brings `codex/games` at `4378b87` in
 - **Contents.** One Lean project, `lean/games`: nonce-respecting AEAD with associated data, Gap-CDH, and an ideal online aPAKE core with per-run registration scopes. Also the report `report/games/2026-12-13-games.md` and a REUSE entry. No ACL2 book and no existing statement changes. The contracts C1–C6 remain in force.
 - **Check at the canonical path.** Lean 4.36.0, VCVio `1527575`, Mathlib `fc4f59e`. `lake build` succeeded, and `audit.py` exited 0 over 30 theorems. The audit output is byte-identical to the committed `lean/games/axioms.txt`. Axioms are limited to subsets of `propext`, `Classical.choice` and `Quot.sound`, with no `sorry`.
 - **Scope.** The games define experiments and prove properties of them. The AEAD bridge is conditional on two A10 premises. The 1FA Gap-CDH result is a target statement only. The aPAKE core is not a UC realization. HANDOVER decision 18 is reflected as a parameter.
+
+### 5.6 W1.9 integration certified at the canonical path (2026-12-13)
+
+Peter approved this merge directly in Claude's session on 2026-12-13 ("Yes, merge"; decision 2A in `report/decisions/2026-12-13-peter-review.md`). W1.9 was approved for symbolic proof work under decision 1A. `formal-proof` was fast-forwarded from `c51a7cf` to `931d755`, which adds three `--no-ff` merges with no conflicts:
+- `codex/w1.2` at `246c21e`: the W1.9 goals and threat model, GOALS blob `f4ac9c2`;
+- `codex/w1.8b` at `ea53199`: the Lean statements, aligned with W1.9 and G5p rule A;
+- `claude/per-run-ids` at `d080e6f`: per-run OPRF identifiers in the ACL2 model, decision 18a.
+
+The same tree was certified first on the trial branch `integrate/w19`, with the same result.
+
+- **ACL2.** All generated artifacts were deleted first.
+  - 517 of 517 books, exit 0, no certificate missing.
+  - 122 s wall with `cert.pl -j 16`. The slowest book took 28.66 s (`acl2/impl/refine/l1ext/tests`), and none went over 60 s.
+  - No `skip-proofs`, `defaxiom` or `defttag`.
+  - `acl2/MANIFEST.sha256` has 1,034 lines. Compared with entry 5.4, 7 source digests changed (the per-run identifier books `opa-domain`, `opa-interface`, `opa-witness`, `g7-domain`, `w17/account`, `w59/account` and `w59/witnesses`), along with 183 certificate digests.
+- **Trace export.** A fresh `model/ec/export.sh` run produced 103 traces. They are byte-identical to `report/event-coverage/traces` and `lean/statements/replay11/data/traces`.
+- **Lean.** All projects use only subsets of `propext`, `Classical.choice` and `Quot.sound`, with no `sorry`.
+  - `lean/computational`: 37 theorems audited, and `audit.py` passed.
+  - `lean/spike-dylean`: 98 declarations audited.
+  - `lean/statements`: 125 declarations audited, 79 theorems and 46 definitions.
+  - `check_w19.py` passed. The index (`0b535fa9…67429`), the listing (`1ccec355…6d108`) and the 178 case keys are unchanged, and the audit digest is `4b88f646…cd64`.
+  - The replay outputs and audit logs are byte-identical to the certification files: v1.1 103/0/0 (branch checks 7/84/12) and v1 62/40/1.
+  - `lean/games`: `lake build` succeeded and `audit.py` passed over 30 theorems.
+- **Receipts.** In `report/certification/receipts-2026-12-13-w19/`. Host logs are under `/home/peter/receipts/w19-final-2026-12-13/`.
+- **Scope.** This entry certifies the books and Lean projects, and it records W1.9 as the approved statement baseline for symbolic proofs. The W2.6 protocol freeze is not settled. Decisions 18, 22 and 23 remain pending with Stefan. Nothing was pushed.

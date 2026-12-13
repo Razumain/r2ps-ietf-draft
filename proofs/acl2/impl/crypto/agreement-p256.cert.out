@@ -91,7 +91,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
-Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
+Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
  "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !> T
 ACL2 !>
@@ -207,7 +207,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "agreement-equality" ...)
 Rules: NIL
-Time:  0.76 seconds (prove: 0.00, print: 0.00, other: 0.76)
+Time:  0.78 seconds (prove: 0.00, print: 0.00, other: 0.78)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/crypto/agreement-equality.lisp"
 
 Summary
@@ -657,10 +657,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "agreement-p256" ...)
 Rules: NIL
-Time:  0.83 seconds (prove: 0.04, print: 0.00, other: 0.79)
+Time:  0.84 seconds (prove: 0.04, print: 0.00, other: 0.81)
 Prover steps counted:  9212
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.83 seconds realtime, 0.83 seconds runtime
-; (385,939,280 bytes allocated).
+; 0.84 seconds realtime, 0.84 seconds runtime
+; (385,903,200 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 67913 Dec 13 10:07 agreement-p256.cert
+-rw-rw-r-- 1 peter peter 67913 Dec 13 13:23 agreement-p256.cert

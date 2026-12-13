@@ -330,6 +330,6 @@ Rules: NIL
 Time:  0.85 seconds (prove: 0.00, print: 0.00, other: 0.85)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.85 seconds realtime, 0.85 seconds runtime
-; (490,869,600 bytes allocated).
+; (490,877,200 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 97821 Dec 13 10:07 handlers.cert
+-rw-rw-r-- 1 peter peter 97821 Dec 13 13:23 handlers.cert

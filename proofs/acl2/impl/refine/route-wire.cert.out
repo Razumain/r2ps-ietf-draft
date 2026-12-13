@@ -116,7 +116,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -266,13 +266,13 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../handlers/dispatch" ...)
 Rules: NIL
-Time:  0.91 seconds (prove: 0.00, print: 0.00, other: 0.91)
+Time:  0.90 seconds (prove: 0.00, print: 0.00, other: 0.90)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/handlers/dispatch.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "../../model/g9-enforce" ...)
 Rules: NIL
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/g9-enforce.lisp"
 
 Summary
@@ -394,7 +394,7 @@ Rules: ((:DEFINITION G9-EXACT)
         (:TYPE-PRESCRIPTION NO-DUPLICATESP-EQUAL)
         (:TYPE-PRESCRIPTION SUBSETP-EQUAL))
 Hint-events: ((:USE SET-EQUIV-IMPLIES-EQUAL-LEN-1-WHEN-NO-DUPLICATESP))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  975
 R9-CARDINALITY
 Goal'
@@ -590,10 +590,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "route-wire" ...)
 Rules: NIL
-Time:  0.98 seconds (prove: 0.03, print: 0.00, other: 0.95)
+Time:  0.98 seconds (prove: 0.03, print: 0.00, other: 0.94)
 Prover steps counted:  16090
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.98 seconds realtime, 0.99 seconds runtime
-; (509,301,536 bytes allocated).
+; 0.98 seconds realtime, 0.98 seconds runtime
+; (509,369,792 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 92947 Dec 13 10:07 route-wire.cert
+-rw-rw-r-- 1 peter peter 92947 Dec 13 13:23 route-wire.cert

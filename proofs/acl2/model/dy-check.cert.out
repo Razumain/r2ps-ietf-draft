@@ -99,7 +99,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "dy-bound" ...)
 Rules: NIL
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/dy-bound.lisp"
 
 Summary
@@ -383,10 +383,10 @@ DY-RETAINS-CHECKED
 Summary
 Form:  (CERTIFY-BOOK "dy-check" ...)
 Rules: NIL
-Time:  0.05 seconds (prove: 0.04, print: 0.00, other: 0.01)
+Time:  0.06 seconds (prove: 0.04, print: 0.00, other: 0.01)
 Prover steps counted:  44000
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.05 seconds realtime, 0.05 seconds runtime
-; (24,913,472 bytes allocated).
+; (24,913,264 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 3599 Dec 13 10:06 dy-check.cert
+-rw-rw-r-- 1 peter peter 3599 Dec 13 13:22 dy-check.cert

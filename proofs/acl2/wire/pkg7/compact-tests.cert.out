@@ -141,7 +141,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "header" ...)
 Rules: NIL
-Time:  0.27 seconds (prove: 0.00, print: 0.00, other: 0.27)
+Time:  0.27 seconds (prove: 0.00, print: 0.00, other: 0.26)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg7/header.lisp"
 
 Summary
@@ -200,6 +200,6 @@ Rules: NIL
 Time:  0.28 seconds (prove: 0.00, print: 0.00, other: 0.28)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.28 seconds realtime, 0.28 seconds runtime
-; (159,909,088 bytes allocated).
+; (159,938,320 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 38934 Dec 13 10:06 compact-tests.cert
+-rw-rw-r-- 1 peter peter 38934 Dec 13 13:22 compact-tests.cert

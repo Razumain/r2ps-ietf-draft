@@ -141,7 +141,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../w59/export" ...)
 Rules: NIL
-Time:  0.42 seconds (prove: 0.00, print: 0.00, other: 0.42)
+Time:  0.42 seconds (prove: 0.00, print: 0.00, other: 0.41)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/w59/export.lisp"
 
 Summary
@@ -171,7 +171,7 @@ Rules: ((:DEFINITION EC-ISSUED)
         (:EXECUTABLE-COUNTERPART EQUAL)
         (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
         (:FAKE-RUNE-FOR-TYPE-SET NIL))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1194
 EC-SEND-EXACT
 
@@ -213,7 +213,7 @@ Rules: ((:DEFINITION EC-CHECKED)
         (:TYPE-PRESCRIPTION G9-DISPATCH)
         (:TYPE-PRESCRIPTION G9-OUTER-OK))
 Hint-events: ((:USE G9-NO-DOWNGRADE))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1623
 EC-DISPATCH-EXACT
 
@@ -329,10 +329,10 @@ EC-PRIVATE-CHECK
 Summary
 Form:  (CERTIFY-BOOK "events" ...)
 Rules: NIL
-Time:  0.45 seconds (prove: 0.01, print: 0.00, other: 0.43)
+Time:  0.45 seconds (prove: 0.02, print: 0.00, other: 0.43)
 Prover steps counted:  5978
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.45 seconds realtime, 0.45 seconds runtime
-; (254,977,808 bytes allocated).
+; (255,000,560 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 61196 Dec 13 10:07 events.cert
+-rw-rw-r-- 1 peter peter 61201 Dec 13 13:23 events.cert

@@ -141,7 +141,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../g9-history" ...)
 Rules: NIL
-Time:  0.38 seconds (prove: 0.00, print: 0.00, other: 0.38)
+Time:  0.32 seconds (prove: 0.00, print: 0.00, other: 0.32)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/g9-history.lisp"
 
 Summary
@@ -230,10 +230,10 @@ W17-G9REJECT
 Summary
 Form:  (CERTIFY-BOOK "route" ...)
 Rules: NIL
-Time:  0.40 seconds (prove: 0.00, print: 0.00, other: 0.40)
+Time:  0.34 seconds (prove: 0.00, print: 0.00, other: 0.34)
 Prover steps counted:  131
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.40 seconds realtime, 0.40 seconds runtime
-; (168,170,016 bytes allocated).
+; 0.34 seconds realtime, 0.34 seconds runtime
+; (168,178,784 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 45103 Dec 13 10:06 route.cert
+-rw-rw-r-- 1 peter peter 45103 Dec 13 13:23 route.cert

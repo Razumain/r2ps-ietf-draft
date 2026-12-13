@@ -309,6 +309,6 @@ Rules: NIL
 Time:  1.39 seconds (prove: 0.00, print: 0.00, other: 1.39)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 1.39 seconds realtime, 1.39 seconds runtime
-; (1,152,918,560 bytes allocated).
+; (1,152,980,432 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 92272 Dec 13 10:07 boundary-tests.cert
+-rw-rw-r-- 1 peter peter 92272 Dec 13 13:23 boundary-tests.cert

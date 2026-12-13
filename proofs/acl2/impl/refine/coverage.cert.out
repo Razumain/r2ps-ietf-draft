@@ -139,7 +139,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -274,13 +274,13 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "ledger-slice" ...)
 Rules: NIL
-Time:  1.04 seconds (prove: 0.00, print: 0.00, other: 1.04)
+Time:  0.94 seconds (prove: 0.00, print: 0.00, other: 0.94)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/ledger-slice.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "simulation" ...)
 Rules: NIL
-Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
+Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/simulation.lisp"
 
 Summary
@@ -299,7 +299,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 13212)
+(:NUMBER-OF-ENABLED-RUNES 13216)
 Goal'
 Goal''
 
@@ -370,7 +370,7 @@ Rules: ((:DEFINITION ATOM)
         (:TYPE-PRESCRIPTION RC-PAYMENT)
         (:TYPE-PRESCRIPTION RC-RELEASE))
 Hint-events: ((:USE RC-ACCOUNTED))
-Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  7282
 RC-ALL-RELEASES-PAID
 
@@ -394,7 +394,7 @@ Rules: ((:DEFINITION RC-PROJECT)
         (:FAKE-RUNE-FOR-TYPE-SET NIL)
         (:REWRITE R5-SLICE-COUNT)
         (:REWRITE R5-SLICE-LENGTH))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  637
 RC-OCCURRENCES
 Goal'
@@ -411,7 +411,7 @@ Rules: ((:DEFINITION NOT)
         (:TYPE-PRESCRIPTION NO-DUPLICATESP-EQUAL)
         (:TYPE-PRESCRIPTION R5-ALL))
 Hint-events: ((:USE R5-SLICE-BOUND))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1589
 RC-LINKED-INTERVAL
 
@@ -425,10 +425,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "coverage" ...)
 Rules: NIL
-Time:  1.17 seconds (prove: 0.04, print: 0.00, other: 1.13)
+Time:  1.03 seconds (prove: 0.03, print: 0.00, other: 1.00)
 Prover steps counted:  13673
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.17 seconds realtime, 1.17 seconds runtime
-; (538,207,552 bytes allocated).
+; 1.03 seconds realtime, 1.03 seconds runtime
+; (538,300,416 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 102411 Dec 13 10:07 coverage.cert
+-rw-rw-r-- 1 peter peter 102417 Dec 13 13:23 coverage.cert

@@ -187,7 +187,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "outer-vertical" ...)
 Rules: NIL
-Time:  0.60 seconds (prove: 0.00, print: 0.00, other: 0.60)
+Time:  0.55 seconds (prove: 0.00, print: 0.00, other: 0.55)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/outer-vertical.lisp"
 
 Summary
@@ -270,7 +270,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION ECURVE::POINT-ON-WEIERSTRASS-ELLIPTIC-CURVE-P)
         (:TYPE-PRESCRIPTION DM::PRIMEP))
 Hint-events: ((:USE R2PS-SW-EQUAL-X-CASES))
-Time:  0.02 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  5154
 (:DEFTHMD R2PS-SW-EQUAL-X-IDENTICAL-OR-OPPOSITE)
 Goal'
@@ -304,10 +304,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "assoc-exceptional" ...)
 Rules: NIL
-Time:  0.75 seconds (prove: 0.02, print: 0.00, other: 0.72)
+Time:  0.66 seconds (prove: 0.02, print: 0.00, other: 0.65)
 Prover steps counted:  8773
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.75 seconds realtime, 0.75 seconds runtime
-; (296,346,256 bytes allocated).
+; 0.66 seconds realtime, 0.67 seconds runtime
+; (296,335,712 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 52104 Dec 13 10:06 assoc-exceptional.cert
+-rw-rw-r-- 1 peter peter 52104 Dec 13 13:23 assoc-exceptional.cert

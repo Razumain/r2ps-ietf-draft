@@ -166,7 +166,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../pkg2/lp-fields" ...)
 Rules: NIL
-Time:  0.06 seconds (prove: 0.00, print: 0.00, other: 0.06)
+Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg2/lp-fields.lisp"
 
 Summary
@@ -403,10 +403,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "transcripts" ...)
 Rules: NIL
-Time:  0.12 seconds (prove: 0.03, print: 0.00, other: 0.09)
+Time:  0.11 seconds (prove: 0.02, print: 0.00, other: 0.09)
 Prover steps counted:  10535
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.12 seconds realtime, 0.12 seconds runtime
-; (64,031,120 bytes allocated).
+; 0.11 seconds realtime, 0.11 seconds runtime
+; (64,031,744 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 29614 Dec 13 10:06 transcripts.cert
+-rw-rw-r-- 1 peter peter 29614 Dec 13 13:22 transcripts.cert

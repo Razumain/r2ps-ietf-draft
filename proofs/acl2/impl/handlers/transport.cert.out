@@ -233,7 +233,7 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  ( INCLUDE-BOOK "../crypto/route" ...)
 Rules: NIL
-Time:  0.83 seconds (prove: 0.00, print: 0.00, other: 0.83)
+Time:  0.84 seconds (prove: 0.00, print: 0.00, other: 0.84)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/crypto/route.lisp"
 
 The event ( INCLUDE-BOOK "std/strings/decimal" ...) is redundant. 
@@ -349,7 +349,7 @@ Rules: ((:DEFINITION NOT)
         (:REWRITE CDR-CONS)
         (:TYPE-PRESCRIPTION H-QUOTE-STRING)
         (:TYPE-PRESCRIPTION STRING-APPEND-LST))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  97
 (:DEFUND H-T-DIRECT-HEADER)
 
@@ -380,7 +380,7 @@ Rules: ((:DEFINITION NOT)
         (:TYPE-PRESCRIPTION H-QUOTE-STRING)
         (:TYPE-PRESCRIPTION STRING-APPEND-LST)
         (:TYPE-PRESCRIPTION STR::STRINGP-OF-INT-TO-DEC-STRING))
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
 Prover steps counted:  451
 (:DEFUND H-T-RESPONSE-PAYLOAD)
 Goal'
@@ -1276,10 +1276,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "transport" ...)
 Rules: NIL
-Time:  1.21 seconds (prove: 0.13, print: 0.00, other: 1.08)
+Time:  1.22 seconds (prove: 0.13, print: 0.00, other: 1.09)
 Prover steps counted:  137107
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.21 seconds realtime, 1.21 seconds runtime
-; (678,109,760 bytes allocated).
+; 1.22 seconds realtime, 1.22 seconds runtime
+; (678,062,832 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 105024 Dec 13 10:07 transport.cert
+-rw-rw-r-- 1 peter peter 105024 Dec 13 13:23 transport.cert

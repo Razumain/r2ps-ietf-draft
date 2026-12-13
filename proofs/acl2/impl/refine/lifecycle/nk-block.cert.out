@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "nk-state" ...)
 Rules: NIL
-Time:  1.04 seconds (prove: 0.00, print: 0.00, other: 1.04)
+Time:  0.94 seconds (prove: 0.00, print: 0.00, other: 0.94)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/lifecycle/nk-state.lisp"
 Goal'
 Subgoal 5
@@ -214,7 +214,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:REWRITE UNICITY-OF-0)
         (:TYPE-PRESCRIPTION NK-K-TYPE)
         (:TYPE-PRESCRIPTION NK-N-TYPE))
-Time:  0.22 seconds (prove: 0.22, print: 0.00, other: 0.00)
+Time:  0.21 seconds (prove: 0.21, print: 0.00, other: 0.00)
 Prover steps counted:  132996
 UL-NK-CHARGE
 Goal'
@@ -250,7 +250,7 @@ Summary
 Form:  ( IN-THEORY (E/D ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 13278)
+(:NUMBER-OF-ENABLED-RUNES 13282)
 Goal'
 Goal''
 Subgoal 12
@@ -304,7 +304,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION NK-ADMIT)
         (:TYPE-PRESCRIPTION SP-NK-CONFORM))
 Hint-events: ((:USE UL-NK-CHARGE))
-Time:  0.03 seconds (prove: 0.03, print: 0.00, other: 0.00)
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
 Prover steps counted:  16460
 UL-NK-START
 Goal'
@@ -351,7 +351,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION NK-ADMIT)
         (:TYPE-PRESCRIPTION SP-NK-CONFORM))
 Hint-events: ((:USE UL-NK-SUCCESS))
-Time:  0.03 seconds (prove: 0.03, print: 0.00, other: 0.00)
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
 Prover steps counted:  11153
 UL-NK-FINISH
 Goal'
@@ -464,10 +464,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "nk-block" ...)
 Rules: NIL
-Time:  1.38 seconds (prove: 0.32, print: 0.00, other: 1.06)
+Time:  1.24 seconds (prove: 0.29, print: 0.00, other: 0.95)
 Prover steps counted:  170847
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.38 seconds realtime, 1.38 seconds runtime
-; (588,518,976 bytes allocated).
+; 1.24 seconds realtime, 1.24 seconds runtime
+; (588,544,688 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 101082 Dec 13 10:07 nk-block.cert
+-rw-rw-r-- 1 peter peter 101087 Dec 13 13:23 nk-block.cert

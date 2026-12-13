@@ -302,9 +302,9 @@ GG-OBSERVED-WRITE
 Summary
 Form:  (CERTIFY-BOOK "steps" ...)
 Rules: NIL
-Time:  0.07 seconds (prove: 0.00, print: 0.00, other: 0.07)
+Time:  0.06 seconds (prove: 0.00, print: 0.00, other: 0.06)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.07 seconds realtime, 0.07 seconds runtime
-; (46,951,168 bytes allocated).
+; 0.06 seconds realtime, 0.06 seconds runtime
+; (46,950,272 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 12587 Dec 13 10:06 steps.cert
+-rw-rw-r-- 1 peter peter 12593 Dec 13 13:22 steps.cert

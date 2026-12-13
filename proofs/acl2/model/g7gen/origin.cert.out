@@ -163,7 +163,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 5905)
+(:NUMBER-OF-ENABLED-RUNES 5906)
 Goal'
 Subgoal 21
 Subgoal 21'
@@ -836,7 +836,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 5903)
+(:NUMBER-OF-ENABLED-RUNES 5904)
 Subgoal *1/2
 Subgoal *1/2'
 Subgoal *1/2''
@@ -902,10 +902,10 @@ GG-BOTH-ROUNDS
 Summary
 Form:  (CERTIFY-BOOK "origin" ...)
 Rules: NIL
-Time:  0.13 seconds (prove: 0.10, print: 0.00, other: 0.03)
+Time:  0.13 seconds (prove: 0.10, print: 0.00, other: 0.02)
 Prover steps counted:  173470
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.13 seconds realtime, 0.13 seconds runtime
-; (51,447,232 bytes allocated).
+; (51,413,664 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 4269 Dec 13 10:06 origin.cert
+-rw-rw-r-- 1 peter peter 4275 Dec 13 13:23 origin.cert

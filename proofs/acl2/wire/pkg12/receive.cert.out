@@ -141,7 +141,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "parser" ...)
 Rules: NIL
-Time:  0.36 seconds (prove: 0.00, print: 0.00, other: 0.36)
+Time:  0.37 seconds (prove: 0.00, print: 0.00, other: 0.37)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg12/parser.lisp"
 
 Summary
@@ -1114,7 +1114,7 @@ Rules: ((:DEFINITION WP-COMMON-ERROR)
         (:EXECUTABLE-COUNTERPART EQUAL)
         (:EXECUTABLE-COUNTERPART KEYWORDP)
         (:TYPE-PRESCRIPTION KEYWORDP))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  6553
 WP-COMMON-REASON
 Goal'
@@ -1676,7 +1676,7 @@ Rules: ((:DEFINITION WP-DATA-ERROR)
         (:TYPE-PRESCRIPTION WP-ENVELOPE-ERROR)
         (:TYPE-PRESCRIPTION WP-SERVICE-ERROR)
         (:TYPE-PRESCRIPTION WP-SIGNATURE-ERROR))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  3814
 WP-RECEIPT-REASON
 
@@ -1810,10 +1810,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "receive" ...)
 Rules: NIL
-Time:  0.48 seconds (prove: 0.08, print: 0.00, other: 0.39)
+Time:  0.51 seconds (prove: 0.09, print: 0.00, other: 0.41)
 Prover steps counted:  129682
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.48 seconds realtime, 0.48 seconds runtime
-; (218,455,280 bytes allocated).
+; 0.51 seconds realtime, 0.51 seconds runtime
+; (218,457,712 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 45894 Dec 13 10:06 receive.cert
+-rw-rw-r-- 1 peter peter 45894 Dec 13 13:23 receive.cert

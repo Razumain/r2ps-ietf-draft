@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "profile" ...)
 Rules: NIL
-Time:  0.96 seconds (prove: 0.00, print: 0.00, other: 0.96)
+Time:  0.94 seconds (prove: 0.00, print: 0.00, other: 0.94)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/profile.lisp"
 
 Summary
@@ -179,7 +179,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 13154)
+(:NUMBER-OF-ENABLED-RUNES 13158)
 Subgoal *1/3
 Subgoal *1/3'
 Subgoal *1/2
@@ -202,7 +202,7 @@ Rules: ((:DEFINITION ATOM)
         (:TYPE-PRESCRIPTION R-LOGGED)
         (:TYPE-PRESCRIPTION R-SIGN-ROW))
 Hint-events: ((:USE R-ACTUAL-MATCH))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  2272
 R-LOGGED-MATCH
 
@@ -280,7 +280,7 @@ Rules: ((:DEFINITION DY-SEAL)
         (:TYPE-PRESCRIPTION SP-SELECT)
         (:TYPE-PRESCRIPTION SP-TARGET))
 Hint-events: ((:USE FP-G1A))
-Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  6491
 R-FI-AGREES
 Goal'
@@ -335,7 +335,7 @@ Rules: ((:DEFINITION EQ)
 Hint-events: ((:USE R-LOGGED-MATCH)
               (:USE R-MAPPED-AGREEMENT)
               (:USE R-SEND-SOURCE))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  4810
 R-BYTE-G1A
 Goal'
@@ -353,7 +353,7 @@ Rules: ((:DEFINITION NOT)
 Hint-events: ((:USE FP-INJECTIVE)
               (:USE R-INDUCTION)
               (:USE SP-G1A-INJECTIVE-SLICE))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  375
 R-INJECTIVE-HISTORY
 
@@ -367,10 +367,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "agreement" ...)
 Rules: NIL
-Time:  1.08 seconds (prove: 0.09, print: 0.00, other: 0.98)
+Time:  1.03 seconds (prove: 0.07, print: 0.00, other: 0.95)
 Prover steps counted:  39053
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.08 seconds realtime, 1.08 seconds runtime
-; (543,937,888 bytes allocated).
+; 1.03 seconds realtime, 1.03 seconds runtime
+; (543,996,720 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 101075 Dec 13 10:07 agreement.cert
+-rw-rw-r-- 1 peter peter 101081 Dec 13 13:23 agreement.cert

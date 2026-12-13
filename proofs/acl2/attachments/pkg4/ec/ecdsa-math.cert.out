@@ -198,13 +198,13 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "ecdsa-raw" ...)
 Rules: NIL
-Time:  0.51 seconds (prove: 0.00, print: 0.00, other: 0.51)
+Time:  0.56 seconds (prove: 0.00, print: 0.00, other: 0.56)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdsa-raw.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/arithmetic-light/mod" ...)
 Rules: NIL
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 "/home/peter/acl2/books/kestrel/arithmetic-light/mod.lisp"
 Goal'
 Subgoal 2
@@ -241,7 +241,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION NONNEG-OF-MOD-TYPE-2)
         (:TYPE-PRESCRIPTION R2PS-EC-FINITE-P)
         (:TYPE-PRESCRIPTION RATIONALP-OF-MOD))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  1801
 (:DEFUND R2PS-ECDSA-VERIFY-INTEGERS)
 Goal'
@@ -328,7 +328,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION P521-VALID-POINT-P)
         (:TYPE-PRESCRIPTION R2PS-ECDSA-SIGNATURE-P)
         (:TYPE-PRESCRIPTION RATIONALP-OF-MOD))
-Time:  0.06 seconds (prove: 0.06, print: 0.00, other: 0.00)
+Time:  0.08 seconds (prove: 0.08, print: 0.00, other: 0.00)
 Prover steps counted:  2301
 R2PS-ECDSA-SIGN-WITH-K-VALID-SIGNATURE
 
@@ -342,10 +342,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "ecdsa-math" ...)
 Rules: NIL
-Time:  0.60 seconds (prove: 0.07, print: 0.00, other: 0.53)
+Time:  0.68 seconds (prove: 0.09, print: 0.00, other: 0.58)
 Prover steps counted:  5358
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.60 seconds realtime, 0.60 seconds runtime
-; (305,515,488 bytes allocated).
+; 0.68 seconds realtime, 0.68 seconds runtime
+; (305,467,904 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 53573 Dec 13 10:06 ecdsa-math.cert
+-rw-rw-r-- 1 peter peter 53573 Dec 13 13:22 ecdsa-math.cert

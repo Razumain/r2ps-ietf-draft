@@ -106,13 +106,13 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
 Rules: NIL
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/cowles/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -157,7 +157,7 @@ Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
 Summary
 Form:  ( INCLUDE-BOOK "route" ...)
 Rules: NIL
-Time:  0.32 seconds (prove: 0.00, print: 0.00, other: 0.32)
+Time:  0.37 seconds (prove: 0.00, print: 0.00, other: 0.37)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/w17/route.lisp"
 
 Summary
@@ -247,10 +247,10 @@ W17-G2TWO-OPQ
 Summary
 Form:  (CERTIFY-BOOK "session" ...)
 Rules: NIL
-Time:  0.38 seconds (prove: 0.00, print: 0.00, other: 0.38)
+Time:  0.44 seconds (prove: 0.00, print: 0.00, other: 0.44)
 Prover steps counted:  126
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.38 seconds realtime, 0.39 seconds runtime
-; (195,877,296 bytes allocated).
+; 0.44 seconds realtime, 0.44 seconds runtime
+; (195,955,600 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 53338 Dec 13 10:06 session.cert
+-rw-rw-r-- 1 peter peter 53339 Dec 13 13:23 session.cert

@@ -274,7 +274,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "u-service" ...)
 Rules: NIL
-Time:  1.02 seconds (prove: 0.00, print: 0.00, other: 1.02)
+Time:  0.97 seconds (prove: 0.00, print: 0.00, other: 0.97)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/lifecycle/u-service.lisp"
 
 Summary
@@ -578,7 +578,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 13551)
+(:NUMBER-OF-ENABLED-RUNES 13555)
 Goal'
 Subgoal 15
 Subgoal 14
@@ -814,10 +814,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "u-source" ...)
 Rules: NIL
-Time:  1.91 seconds (prove: 0.85, print: 0.00, other: 1.06)
+Time:  1.88 seconds (prove: 0.85, print: 0.00, other: 1.02)
 Prover steps counted:  532952
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.91 seconds realtime, 1.91 seconds runtime
-; (786,910,720 bytes allocated).
+; 1.88 seconds realtime, 1.88 seconds runtime
+; (786,942,736 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 103928 Dec 13 10:07 u-source.cert
+-rw-rw-r-- 1 peter peter 103933 Dec 13 13:24 u-source.cert

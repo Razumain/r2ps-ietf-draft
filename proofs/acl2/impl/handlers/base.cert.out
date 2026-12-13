@@ -347,7 +347,7 @@ Rules: ((:DEFINITION ATOM)
         (:TYPE-PRESCRIPTION CHARACTER-LISTP)
         (:TYPE-PRESCRIPTION H-ESCAPE)
         (:TYPE-PRESCRIPTION H-HEX))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  3335
 H-ESCAPE-TYPE
 Subgoal 2
@@ -366,7 +366,7 @@ Rules: ((:DEFINITION NOT)
         (:REWRITE H-ESCAPE-TYPE)
         (:TYPE-PRESCRIPTION CHARACTER-LISTP)
         (:TYPE-PRESCRIPTION STRING-APPEND-LST))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  784
 (:DEFUND H-QUOTE)
 
@@ -386,10 +386,10 @@ Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Summary
 Form:  (CERTIFY-BOOK "base" ...)
 Rules: NIL
-Time:  0.07 seconds (prove: 0.02, print: 0.00, other: 0.05)
+Time:  0.05 seconds (prove: 0.02, print: 0.00, other: 0.03)
 Prover steps counted:  8503
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.07 seconds realtime, 0.07 seconds runtime
-; (28,457,712 bytes allocated).
+; 0.05 seconds realtime, 0.05 seconds runtime
+; (28,488,800 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 3819 Dec 13 10:06 base.cert
+-rw-rw-r-- 1 peter peter 3819 Dec 13 13:22 base.cert

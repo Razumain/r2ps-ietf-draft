@@ -116,7 +116,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -383,7 +383,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "events" ...)
 Rules: NIL
-Time:  1.10 seconds (prove: 0.00, print: 0.00, other: 1.10)
+Time:  1.03 seconds (prove: 0.00, print: 0.00, other: 1.03)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/reopen/events.lisp"
 
 Summary
@@ -395,7 +395,7 @@ Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Summary
 Form:  ( INCLUDE-BOOK "../boundary" ...)
 Rules: NIL
-Time:  0.06 seconds (prove: 0.00, print: 0.00, other: 0.06)
+Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/boundary.lisp"
 
 Summary
@@ -482,9 +482,9 @@ WC-NK-CALLS
 Summary
 Form:  (CERTIFY-BOOK "rows" ...)
 Rules: NIL
-Time:  1.19 seconds (prove: 0.00, print: 0.00, other: 1.19)
+Time:  1.11 seconds (prove: 0.00, print: 0.00, other: 1.11)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.19 seconds realtime, 1.19 seconds runtime
-; (562,335,184 bytes allocated).
+; 1.11 seconds realtime, 1.11 seconds runtime
+; (562,488,944 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 108512 Dec 13 10:07 rows.cert
+-rw-rw-r-- 1 peter peter 108518 Dec 13 13:23 rows.cert

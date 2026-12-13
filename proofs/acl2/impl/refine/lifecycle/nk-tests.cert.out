@@ -274,13 +274,13 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "nk-single" ...)
 Rules: NIL
-Time:  1.10 seconds (prove: 0.00, print: 0.00, other: 1.10)
+Time:  1.05 seconds (prove: 0.00, print: 0.00, other: 1.05)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/lifecycle/nk-single.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "../witness" ...)
 Rules: NIL
-Time:  0.51 seconds (prove: 0.00, print: 0.00, other: 0.51)
+Time:  0.52 seconds (prove: 0.00, print: 0.00, other: 0.52)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/witness.lisp"
 :PASSED
 
@@ -289,9 +289,9 @@ Time:  0.51 seconds (prove: 0.00, print: 0.00, other: 0.51)
 Summary
 Form:  (CERTIFY-BOOK "nk-tests" ...)
 Rules: NIL
-Time:  10.43 seconds (prove: 0.00, print: 0.00, other: 10.43)
+Time:  10.40 seconds (prove: 0.00, print: 0.00, other: 10.40)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 10.43 seconds realtime, 10.43 seconds runtime
-; (20,732,119,904 bytes allocated).
+; 10.40 seconds realtime, 10.39 seconds runtime
+; (20,732,144,064 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 102429 Dec 13 10:07 nk-tests.cert
+-rw-rw-r-- 1 peter peter 102435 Dec 13 13:24 nk-tests.cert

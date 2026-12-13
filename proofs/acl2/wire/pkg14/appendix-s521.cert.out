@@ -356,13 +356,13 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../../attachments/pkg1/kdf/hkdf" ...)
 Rules: NIL
-Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
+Time:  0.06 seconds (prove: 0.00, print: 0.00, other: 0.06)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/hkdf.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "../../attachments/pkg4/ec/ecdh" ...)
 Rules: NIL
-Time:  0.55 seconds (prove: 0.00, print: 0.00, other: 0.55)
+Time:  0.57 seconds (prove: 0.00, print: 0.00, other: 0.57)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdh.lisp"
 
 Summary
@@ -490,9 +490,9 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "appendix-s521" ...)
 Rules: NIL
-Time:  0.66 seconds (prove: 0.00, print: 0.00, other: 0.66)
+Time:  0.69 seconds (prove: 0.00, print: 0.00, other: 0.69)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.66 seconds realtime, 0.66 seconds runtime
-; (374,427,584 bytes allocated).
+; 0.69 seconds realtime, 0.69 seconds runtime
+; (374,464,480 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 59922 Dec 13 10:06 appendix-s521.cert
+-rw-rw-r-- 1 peter peter 59922 Dec 13 13:22 appendix-s521.cert

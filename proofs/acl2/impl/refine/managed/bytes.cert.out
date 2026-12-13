@@ -330,10 +330,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "bytes" ...)
 Rules: NIL
-Time:  2.05 seconds (prove: 0.02, print: 0.00, other: 2.02)
+Time:  2.04 seconds (prove: 0.02, print: 0.00, other: 2.02)
 Prover steps counted:  11977
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 2.05 seconds realtime, 2.05 seconds runtime
-; (2,121,250,384 bytes allocated).
+; 2.04 seconds realtime, 2.04 seconds runtime
+; (2,121,219,040 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 118753 Dec 13 10:07 bytes.cert
+-rw-rw-r-- 1 peter peter 118759 Dec 13 13:23 bytes.cert

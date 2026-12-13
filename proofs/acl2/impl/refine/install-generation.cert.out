@@ -274,20 +274,20 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "install-transfer" ...)
 Rules: NIL
-Time:  1.06 seconds (prove: 0.00, print: 0.00, other: 1.06)
+Time:  0.89 seconds (prove: 0.00, print: 0.00, other: 0.89)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/install-transfer.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "ledger-transfer" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/ledger-transfer.lisp"
 
 Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 12825)
+(:NUMBER-OF-ENABLED-RUNES 12830)
 Goal'
 Goal''
 
@@ -307,7 +307,7 @@ Rules: ((:DEFINITION H-INSERT)
         (:TYPE-PRESCRIPTION R-REAL))
 Hint-events: ((:USE H-STAGE-FRAME)
               (:USE R-REAL-PROJECTIONS))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1210
 R7-FRAME
 Goal'
@@ -384,7 +384,7 @@ Rules: ((:DEFINITION H-ACTIVE-SLOT)
         (:REWRITE R7-SLOT-GENERATION))
 Hint-events: ((:USE R7-FRAME)
               (:USE R7-POSTCONDITIONS))
-Time:  0.06 seconds (prove: 0.05, print: 0.00, other: 0.00)
+Time:  0.05 seconds (prove: 0.05, print: 0.00, other: 0.00)
 Prover steps counted:  31658
 R7-GENERATION-STEP
 Goal'
@@ -432,10 +432,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "install-generation" ...)
 Rules: NIL
-Time:  1.16 seconds (prove: 0.07, print: 0.00, other: 1.09)
+Time:  0.98 seconds (prove: 0.06, print: 0.00, other: 0.92)
 Prover steps counted:  34615
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.16 seconds realtime, 1.16 seconds runtime
-; (523,675,312 bytes allocated).
+; 0.98 seconds realtime, 0.98 seconds runtime
+; (523,719,360 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 96191 Dec 13 10:07 install-generation.cert
+-rw-rw-r-- 1 peter peter 96197 Dec 13 13:23 install-generation.cert

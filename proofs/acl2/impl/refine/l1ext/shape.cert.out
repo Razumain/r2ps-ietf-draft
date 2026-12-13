@@ -324,10 +324,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "shape" ...)
 Rules: NIL
-Time:  0.47 seconds (prove: 0.06, print: 0.00, other: 0.42)
+Time:  0.48 seconds (prove: 0.06, print: 0.00, other: 0.43)
 Prover steps counted:  37016
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.47 seconds realtime, 0.47 seconds runtime
-; (219,185,600 bytes allocated).
+; 0.48 seconds realtime, 0.48 seconds runtime
+; (219,227,696 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 49316 Dec 13 10:07 shape.cert
+-rw-rw-r-- 1 peter peter 49319 Dec 13 13:23 shape.cert

@@ -99,7 +99,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "observations" ...)
 Rules: NIL
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/spike/observations.lisp"
 
 Summary
@@ -448,10 +448,10 @@ SP-ORIGIN
 Summary
 Form:  (CERTIFY-BOOK "origin" ...)
 Rules: NIL
-Time:  0.31 seconds (prove: 0.29, print: 0.00, other: 0.02)
+Time:  0.30 seconds (prove: 0.29, print: 0.00, other: 0.02)
 Prover steps counted:  626332
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.31 seconds realtime, 0.31 seconds runtime
-; (74,572,800 bytes allocated).
+; 0.30 seconds realtime, 0.30 seconds runtime
+; (74,569,184 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 3755 Dec 13 10:06 origin.cert
+-rw-rw-r-- 1 peter peter 3755 Dec 13 13:22 origin.cert

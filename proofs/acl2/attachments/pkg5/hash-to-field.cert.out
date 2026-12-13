@@ -194,7 +194,7 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/arithmetic-light/mod" ...)
 Rules: NIL
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 "/home/peter/acl2/books/kestrel/arithmetic-light/mod.lisp"
 
 Summary
@@ -300,10 +300,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "hash-to-field" ...)
 Rules: NIL
-Time:  0.07 seconds (prove: 0.00, print: 0.00, other: 0.06)
+Time:  0.07 seconds (prove: 0.01, print: 0.00, other: 0.07)
 Prover steps counted:  1557
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.07 seconds realtime, 0.07 seconds runtime
-; (47,068,848 bytes allocated).
+; (47,033,472 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 30875 Dec 13 10:06 hash-to-field.cert
+-rw-rw-r-- 1 peter peter 30875 Dec 13 13:22 hash-to-field.cert

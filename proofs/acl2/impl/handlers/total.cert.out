@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "handlers" ...)
 Rules: NIL
-Time:  0.87 seconds (prove: 0.00, print: 0.00, other: 0.86)
+Time:  0.88 seconds (prove: 0.00, print: 0.00, other: 0.88)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/handlers/handlers.lisp"
 
 Summary
@@ -552,10 +552,10 @@ H-ERROR-RESPONSE-TOTAL
 Summary
 Form:  (CERTIFY-BOOK "total" ...)
 Rules: NIL
-Time:  1.05 seconds (prove: 0.17, print: 0.00, other: 0.88)
+Time:  1.06 seconds (prove: 0.17, print: 0.00, other: 0.89)
 Prover steps counted:  69423
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.05 seconds realtime, 1.05 seconds runtime
-; (554,905,376 bytes allocated).
+; 1.06 seconds realtime, 1.06 seconds runtime
+; (554,954,928 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 93590 Dec 13 10:07 total.cert
+-rw-rw-r-- 1 peter peter 93590 Dec 13 13:23 total.cert

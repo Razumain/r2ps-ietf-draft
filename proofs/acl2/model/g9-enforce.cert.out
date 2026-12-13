@@ -157,7 +157,7 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  ( INCLUDE-BOOK "g9-wire" ...)
 Rules: NIL
-Time:  0.31 seconds (prove: 0.00, print: 0.00, other: 0.31)
+Time:  0.30 seconds (prove: 0.00, print: 0.00, other: 0.30)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/g9-wire.lisp"
 
 Summary
@@ -471,7 +471,7 @@ Rules: ((:DEFINITION ATOM)
         (:TYPE-PRESCRIPTION G9-INNER-OK)
         (:TYPE-PRESCRIPTION G9-SCAN)
         (:TYPE-PRESCRIPTION LEN))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  3006
 G9-CONSUMED-ALL
 Goal'
@@ -557,6 +557,6 @@ Time:  0.48 seconds (prove: 0.15, print: 0.00, other: 0.33)
 Prover steps counted:  123248
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.48 seconds realtime, 0.48 seconds runtime
-; (222,382,304 bytes allocated).
+; (222,382,688 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 41939 Dec 13 10:06 g9-enforce.cert
+-rw-rw-r-- 1 peter peter 41939 Dec 13 13:22 g9-enforce.cert

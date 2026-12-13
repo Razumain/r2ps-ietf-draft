@@ -970,10 +970,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "client" ...)
 Rules: NIL
-Time:  1.50 seconds (prove: 0.15, print: 0.00, other: 1.34)
+Time:  1.50 seconds (prove: 0.15, print: 0.00, other: 1.35)
 Prover steps counted:  98875
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 1.50 seconds realtime, 1.50 seconds runtime
-; (1,374,582,176 bytes allocated).
+; (1,374,545,456 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 103063 Dec 13 10:07 client.cert
+-rw-rw-r-- 1 peter peter 103063 Dec 13 13:23 client.cert

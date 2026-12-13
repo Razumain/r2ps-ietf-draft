@@ -99,7 +99,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
-Time:  0.06 seconds (prove: 0.00, print: 0.00, other: 0.06)
+Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
  "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -412,7 +412,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION NIST-CURVE-MEMBER-P)
         (:TYPE-PRESCRIPTION DM::PRIMEP))
 Hint-events: ((:USE R2PS-SW-CHORD-DERIVATIVE-AT-LEFT))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  696
 (:DEFTHMD R2PS-SW-REPEATED-ANCHOR-DERIVATIVE)
 Goal'
@@ -550,7 +550,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
 Hint-events: ((:USE R2PS-SW-MEMBER-COORDINATE-FEPS)
               (:USE R2PS-SW-REPEATED-ANCHOR-NONZERO-ORDINATE)
               (:USE R2PS-SW-SUM-WITH-ANCHOR-ABSCISSA))
-Time:  0.11 seconds (prove: 0.11, print: 0.00, other: 0.00)
+Time:  0.12 seconds (prove: 0.12, print: 0.00, other: 0.00)
 Prover steps counted:  4322
 (:DEFTHMD R2PS-SW-REVERSED-ADD-IS-FINITE)
 
@@ -732,10 +732,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "affine-cancellation" ...)
 Rules: NIL
-Time:  0.89 seconds (prove: 0.19, print: 0.00, other: 0.70)
+Time:  0.91 seconds (prove: 0.21, print: 0.00, other: 0.70)
 Prover steps counted:  29400
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.89 seconds realtime, 0.89 seconds runtime
-; (328,209,232 bytes allocated).
+; 0.91 seconds realtime, 0.91 seconds runtime
+; (328,207,792 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 51486 Dec 13 10:06 affine-cancellation.cert
+-rw-rw-r-- 1 peter peter 51486 Dec 13 13:23 affine-cancellation.cert

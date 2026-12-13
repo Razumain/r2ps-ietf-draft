@@ -141,7 +141,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "ceremony" ...)
 Rules: NIL
-Time:  0.40 seconds (prove: 0.00, print: 0.00, other: 0.40)
+Time:  0.41 seconds (prove: 0.00, print: 0.00, other: 0.41)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/w46b/ceremony.lisp"
 
 Summary
@@ -227,10 +227,10 @@ FW-G7FAIL-RECOVERY
 Summary
 Form:  (CERTIFY-BOOK "install" ...)
 Rules: NIL
-Time:  0.43 seconds (prove: 0.00, print: 0.00, other: 0.43)
+Time:  0.44 seconds (prove: 0.00, print: 0.00, other: 0.44)
 Prover steps counted:  48
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.43 seconds realtime, 0.43 seconds runtime
-; (210,989,072 bytes allocated).
+; 0.44 seconds realtime, 0.44 seconds runtime
+; (211,029,616 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 54925 Dec 13 10:06 install.cert
+-rw-rw-r-- 1 peter peter 54930 Dec 13 13:23 install.cert

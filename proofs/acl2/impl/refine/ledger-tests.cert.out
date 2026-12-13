@@ -283,13 +283,13 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "ledger-transfer" ...)
 Rules: NIL
-Time:  0.94 seconds (prove: 0.00, print: 0.00, other: 0.94)
+Time:  0.96 seconds (prove: 0.00, print: 0.00, other: 0.95)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/ledger-transfer.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "../handlers/development-inputs" ...)
 Rules: NIL
-Time:  0.42 seconds (prove: 0.00, print: 0.00, other: 0.42)
+Time:  0.43 seconds (prove: 0.00, print: 0.00, other: 0.43)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/handlers/development-inputs.lisp"
 
 Summary
@@ -305,9 +305,9 @@ R5-EXAMPLE
 Summary
 Form:  (CERTIFY-BOOK "ledger-tests" ...)
 Rules: NIL
-Time:  3.61 seconds (prove: 0.00, print: 0.00, other: 3.61)
+Time:  3.66 seconds (prove: 0.00, print: 0.00, other: 3.65)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 3.61 seconds realtime, 3.61 seconds runtime
-; (6,075,995,808 bytes allocated).
+; 3.66 seconds realtime, 3.66 seconds runtime
+; (6,076,070,864 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 95616 Dec 13 10:07 ledger-tests.cert
+-rw-rw-r-- 1 peter peter 95620 Dec 13 13:23 ledger-tests.cert

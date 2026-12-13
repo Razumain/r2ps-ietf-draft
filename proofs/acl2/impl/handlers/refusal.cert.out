@@ -286,7 +286,7 @@ Rules: ((:CONGRUENCE STR::CHARLISTEQV-IMPLIES-CHARLISTEQV-APPEND-2)
         (:TYPE-PRESCRIPTION STRING-APPEND-LST)
         (:TYPE-PRESCRIPTION TRUE-LISTP-APPEND)
         (:TYPE-PRESCRIPTION STR::TRUE-LISTP-OF-EXPLODE))
-Time:  0.31 seconds (prove: 0.31, print: 0.00, other: 0.00)
+Time:  0.30 seconds (prove: 0.30, print: 0.00, other: 0.00)
 Prover steps counted:  313002
 H-TYPED-FINISH
 Subgoal 2
@@ -574,10 +574,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "refusal" ...)
 Rules: NIL
-Time:  1.84 seconds (prove: 0.87, print: 0.00, other: 0.97)
+Time:  1.83 seconds (prove: 0.87, print: 0.00, other: 0.96)
 Prover steps counted:  908804
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.84 seconds realtime, 1.84 seconds runtime
-; (635,792,000 bytes allocated).
+; 1.83 seconds realtime, 1.83 seconds runtime
+; (635,794,640 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 92102 Dec 13 10:07 refusal.cert
+-rw-rw-r-- 1 peter peter 92102 Dec 13 13:23 refusal.cert

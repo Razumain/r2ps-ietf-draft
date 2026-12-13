@@ -96,7 +96,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -239,10 +239,10 @@ G9-SNAPSHOT-WITNESS
 Summary
 Form:  (CERTIFY-BOOK "g9-history" ...)
 Rules: NIL
-Time:  0.40 seconds (prove: 0.01, print: 0.00, other: 0.39)
+Time:  0.40 seconds (prove: 0.02, print: 0.00, other: 0.39)
 Prover steps counted:  3725
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.40 seconds realtime, 0.40 seconds runtime
-; (167,231,264 bytes allocated).
+; (167,233,888 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 43724 Dec 13 10:06 g9-history.cert
+-rw-rw-r-- 1 peter peter 43724 Dec 13 13:23 g9-history.cert

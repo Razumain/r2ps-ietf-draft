@@ -274,7 +274,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "oa-path" ...)
 Rules: NIL
-Time:  1.03 seconds (prove: 0.00, print: 0.00, other: 1.03)
+Time:  1.21 seconds (prove: 0.00, print: 0.00, other: 1.21)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/reopen/oa-path.lisp"
 
 Summary
@@ -623,7 +623,7 @@ Rules: ((:DEFINITION H-SLOT-ID)
         (:EXECUTABLE-COUNTERPART EQUAL)
         (:FAKE-RUNE-FOR-TYPE-SET NIL)
         (:REWRITE H-FIELD-STORE))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  1104
 WO-ADMIN
 Goal'
@@ -739,7 +739,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
 Hint-events: ((:USE R-REAL-PROJECTIONS)
               (:USE WO-COMMITTED)
               (:USE WO-STAGED))
-Time:  0.06 seconds (prove: 0.06, print: 0.00, other: 0.00)
+Time:  0.07 seconds (prove: 0.07, print: 0.00, other: 0.00)
 Prover steps counted:  52654
 WO-PRESERVED
 Goal'
@@ -756,7 +756,7 @@ Rules: ((:DEFINITION EQ)
         (:FAKE-RUNE-FOR-TYPE-SET NIL)
         (:TYPE-PRESCRIPTION H-FINAL)
         (:TYPE-PRESCRIPTION H-LOGIN))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  555
 WO-RX-SHAPE
 Goal'
@@ -820,7 +820,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 13898)
+(:NUMBER-OF-ENABLED-RUNES 13903)
 Subgoal *1/2
 Subgoal *1/2'
 Subgoal *1/1
@@ -873,7 +873,7 @@ Rules: ((:DEFINITION MEMBER-EQUAL)
         (:TYPE-PRESCRIPTION R-REAL)
         (:TYPE-PRESCRIPTION WC-ORDER)
         (:TYPE-PRESCRIPTION WO-PATH))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
 Prover steps counted:  4362
 WO-FROM-HISTORY
 
@@ -887,10 +887,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "oa-subject" ...)
 Rules: NIL
-Time:  1.25 seconds (prove: 0.19, print: 0.00, other: 1.05)
+Time:  1.47 seconds (prove: 0.22, print: 0.00, other: 1.24)
 Prover steps counted:  164620
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.25 seconds realtime, 1.25 seconds runtime
-; (625,962,912 bytes allocated).
+; 1.47 seconds realtime, 1.46 seconds runtime
+; (626,118,368 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 107707 Dec 13 10:07 oa-subject.cert
+-rw-rw-r-- 1 peter peter 107713 Dec 13 13:24 oa-subject.cert

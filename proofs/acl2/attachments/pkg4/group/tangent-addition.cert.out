@@ -187,7 +187,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../group-regular/coordinate-kernel" ...)
 Rules: NIL
-Time:  0.54 seconds (prove: 0.00, print: 0.00, other: 0.54)
+Time:  0.58 seconds (prove: 0.00, print: 0.00, other: 0.58)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group-regular/coordinate-kernel.lisp"
 
 Summary
@@ -465,7 +465,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION PFIELD::FEP)
         (:TYPE-PRESCRIPTION DM::PRIMEP))
 Hint-events: ((:USE R2PS-SW-TANGENT-SLOPE-EQUATION))
-Time:  0.09 seconds (prove: 0.09, print: 0.00, other: 0.00)
+Time:  0.10 seconds (prove: 0.10, print: 0.00, other: 0.00)
 Prover steps counted:  347
 (:DEFTHMD R2PS-SW-TANGENT-QUOTIENT-ZERO)
 Goal'
@@ -564,7 +564,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION DM::PRIMEP))
 Hint-events: ((:USE R2PS-SW-AFFINE-MEMBER-EQUATION)
               (:USE R2PS-SW-LINE-DEFECT-FACTORIZATION))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1437
 (:DEFTHMD R2PS-SW-CHORD-DEFECT-FACTORIZATION)
 Goal'
@@ -610,10 +610,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "tangent-addition" ...)
 Rules: NIL
-Time:  0.70 seconds (prove: 0.13, print: 0.00, other: 0.57)
+Time:  0.78 seconds (prove: 0.16, print: 0.00, other: 0.62)
 Prover steps counted:  16902
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.70 seconds realtime, 0.70 seconds runtime
-; (316,606,016 bytes allocated).
+; 0.78 seconds realtime, 0.78 seconds runtime
+; (316,598,736 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 55217 Dec 13 10:06 tangent-addition.cert
+-rw-rw-r-- 1 peter peter 55217 Dec 13 13:23 tangent-addition.cert

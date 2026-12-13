@@ -500,10 +500,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "contracts" ...)
 Rules: NIL
-Time:  0.04 seconds (prove: 0.02, print: 0.00, other: 0.02)
+Time:  0.04 seconds (prove: 0.02, print: 0.00, other: 0.03)
 Prover steps counted:  14442
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.04 seconds realtime, 0.04 seconds runtime
-; (27,572,512 bytes allocated).
+; (27,572,608 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 9222 Dec 13 10:06 contracts.cert
+-rw-rw-r-- 1 peter peter 9222 Dec 13 13:22 contracts.cert

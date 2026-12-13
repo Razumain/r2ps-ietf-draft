@@ -99,7 +99,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -111,7 +111,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -342,7 +342,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../pkg12/receive" ...)
 Rules: NIL
-Time:  0.35 seconds (prove: 0.00, print: 0.00, other: 0.34)
+Time:  0.41 seconds (prove: 0.00, print: 0.00, other: 0.41)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg12/receive.lisp"
 
 Summary
@@ -433,7 +433,7 @@ WP-TRY
 Summary
 Form:  ( DEFUN WP-EXCHANGE ...)
 Rules: ((:TYPE-PRESCRIPTION WP-TRY))
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
 WP-EXCHANGE
 :PASSED
 :PASSED
@@ -472,9 +472,9 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "exchanges" ...)
 Rules: NIL
-Time:  0.71 seconds (prove: 0.00, print: 0.00, other: 0.71)
+Time:  0.81 seconds (prove: 0.00, print: 0.00, other: 0.81)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.71 seconds realtime, 0.71 seconds runtime
-; (547,745,888 bytes allocated).
+; 0.81 seconds realtime, 0.81 seconds runtime
+; (547,473,440 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 45758 Dec 13 10:06 exchanges.cert
+-rw-rw-r-- 1 peter peter 45758 Dec 13 13:23 exchanges.cert

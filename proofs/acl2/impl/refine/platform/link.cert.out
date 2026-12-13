@@ -165,14 +165,14 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "source" ...)
 Rules: NIL
-Time:  1.26 seconds (prove: 0.00, print: 0.00, other: 1.25)
+Time:  1.26 seconds (prove: 0.00, print: 0.00, other: 1.26)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/platform/source.lisp"
 
 Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 13885)
+(:NUMBER-OF-ENABLED-RUNES 13890)
 Goal'
 Goal''
 Subgoal 2
@@ -405,7 +405,7 @@ Hint-events: ((:USE RX-OPENING)
               (:USE UF-OLDER-MEMBER)
               (:USE UF-PICKED-FIRST)
               (:USE UF-SAME-SLOT))
-Time:  6.83 seconds (prove: 6.83, print: 0.00, other: 0.00)
+Time:  6.80 seconds (prove: 6.80, print: 0.00, other: 0.00)
 Prover steps counted:  4585058
 UF-LINK-OPEN
 
@@ -419,10 +419,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "link" ...)
 Rules: NIL
-Time:  8.18 seconds (prove: 6.90, print: 0.00, other: 1.28)
+Time:  8.16 seconds (prove: 6.87, print: 0.00, other: 1.28)
 Prover steps counted:  4625073
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 8.18 seconds realtime, 8.18 seconds runtime
-; (1,846,731,024 bytes allocated).
+; 8.16 seconds realtime, 8.15 seconds runtime
+; (1,846,797,184 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 107369 Dec 13 10:07 link.cert
+-rw-rw-r-- 1 peter peter 107375 Dec 13 13:24 link.cert

@@ -100,7 +100,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
-Time:  0.06 seconds (prove: 0.00, print: 0.00, other: 0.06)
+Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
  "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -298,7 +298,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "generator-annihilation" ...)
 Rules: NIL
-Time:  0.60 seconds (prove: 0.00, print: 0.00, other: 0.60)
+Time:  0.54 seconds (prove: 0.00, print: 0.00, other: 0.53)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/generator-annihilation.lisp"
 
 Summary
@@ -316,7 +316,7 @@ Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/arithmetic-light/mod" ...)
 Rules: NIL
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 "/home/peter/acl2/books/kestrel/arithmetic-light/mod.lisp"
 
 Summary
@@ -346,7 +346,7 @@ Rules: ((:COMPOUND-RECOGNIZER ZP-COMPOUND-RECOGNIZER)
         (:REWRITE COMMUTATIVITY-OF-*)
         (:REWRITE ECURVE::CURVE-GROUP-+-RIGHT-IDENTITY)
         (:REWRITE R2PS-SW-SCALAR-ONE))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  413
 R2PS-SW-MUL-INFINITY
 
@@ -421,7 +421,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION R2PS-EC-ORDER-POSP))
 Hint-events: ((:USE R2PS-EC-GENERATOR-ANNIHILATED-BY-ORDER)
               (:USE R2PS-EC-MUL-COMPOSE-UNDER-ASSOCIATIVITY))
-Time:  1.02 seconds (prove: 1.02, print: 0.00, other: 0.00)
+Time:  0.96 seconds (prove: 0.96, print: 0.00, other: 0.00)
 Prover steps counted:  427
 (:DEFTHMD R2PS-EC-GENERATOR-MUL-MULTIPLE-OF-ORDER-UNDER-ASSOCIATIVITY)
 Goal'
@@ -513,10 +513,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "scalar-periodicity" ...)
 Rules: NIL
-Time:  1.68 seconds (prove: 1.04, print: 0.00, other: 0.64)
+Time:  1.55 seconds (prove: 0.98, print: 0.00, other: 0.57)
 Prover steps counted:  5181
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.68 seconds realtime, 1.68 seconds runtime
-; (1,925,482,928 bytes allocated).
+; 1.55 seconds realtime, 1.55 seconds runtime
+; (1,925,566,000 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 51468 Dec 13 10:06 scalar-periodicity.cert
+-rw-rw-r-- 1 peter peter 51468 Dec 13 13:22 scalar-periodicity.cert

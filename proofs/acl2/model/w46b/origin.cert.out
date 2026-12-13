@@ -255,7 +255,7 @@ Hint-events: ((:USE RB-ADDRESSED)
               (:USE RB-EMISSION-RECORD)
               (:USE RB-G4A)
               (:USE RB-SIGNED-ORIGIN))
-Time:  0.07 seconds (prove: 0.07, print: 0.00, other: 0.00)
+Time:  0.06 seconds (prove: 0.06, print: 0.00, other: 0.00)
 Prover steps counted:  17874
 RB-G4B-ORIGIN
 
@@ -312,6 +312,6 @@ Time:  0.13 seconds (prove: 0.10, print: 0.00, other: 0.02)
 Prover steps counted:  36848
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.13 seconds realtime, 0.13 seconds runtime
-; (36,580,816 bytes allocated).
+; (36,565,904 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 5816 Dec 13 10:06 origin.cert
+-rw-rw-r-- 1 peter peter 5816 Dec 13 13:22 origin.cert

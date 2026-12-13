@@ -187,7 +187,7 @@ Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Summary
 Form:  ( INCLUDE-BOOK "../handlers/fido-client" ...)
 Rules: NIL
-Time:  1.07 seconds (prove: 0.00, print: 0.00, other: 1.07)
+Time:  1.08 seconds (prove: 0.00, print: 0.00, other: 1.08)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/handlers/fido-client.lisp"
 
 Summary
@@ -800,7 +800,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION RA-STEP)
         (:TYPE-PRESCRIPTION RA-VALID))
 Hint-events: ((:USE R4-TRANSFER))
-Time:  5.99 seconds (prove: 5.99, print: 0.00, other: 0.00)
+Time:  6.02 seconds (prove: 6.02, print: 0.00, other: 0.00)
 Prover steps counted:  3322302
 R4-PROJECTION
 Goal'
@@ -837,10 +837,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "reply-local" ...)
 Rules: NIL
-Time:  7.20 seconds (prove: 6.08, print: 0.00, other: 1.12)
+Time:  7.24 seconds (prove: 6.11, print: 0.00, other: 1.12)
 Prover steps counted:  3430888
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 7.20 seconds realtime, 7.20 seconds runtime
-; (1,826,249,744 bytes allocated).
+; 7.24 seconds realtime, 7.24 seconds runtime
+; (1,826,290,272 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 100954 Dec 13 10:07 reply-local.cert
+-rw-rw-r-- 1 peter peter 100954 Dec 13 13:23 reply-local.cert

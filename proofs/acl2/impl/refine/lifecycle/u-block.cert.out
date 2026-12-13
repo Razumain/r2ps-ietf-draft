@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "u-index" ...)
 Rules: NIL
-Time:  1.14 seconds (prove: 0.00, print: 0.00, other: 1.14)
+Time:  0.98 seconds (prove: 0.00, print: 0.00, other: 0.98)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/lifecycle/u-index.lisp"
 
 Summary
@@ -185,7 +185,7 @@ Rules: ((:DEFINITION NK-EPOCH)
         (:DEFINITION R-TASK-VIEW)
         (:FAKE-RUNE-FOR-TYPE-SET NIL)
         (:TYPE-PRESCRIPTION TRUE-LISTP))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  288
 UL-FINAL-LIST
 Goal'
@@ -246,7 +246,7 @@ Summary
 Form:  ( IN-THEORY (E/D ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 13257)
+(:NUMBER-OF-ENABLED-RUNES 13261)
 Goal'
 Goal''
 Subgoal 2
@@ -318,7 +318,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION SP-CURRENT)
         (:TYPE-PRESCRIPTION UL-LABELS))
 Hint-events: ((:USE UL-CURRENT) (:USE UL-NEW-NONCE))
-Time:  0.08 seconds (prove: 0.08, print: 0.00, other: 0.00)
+Time:  0.07 seconds (prove: 0.07, print: 0.00, other: 0.00)
 Prover steps counted:  49129
 UL-OPEN-STEP
 Goal'
@@ -383,7 +383,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION LEN)
         (:TYPE-PRESCRIPTION MEMBER-EQUAL))
 Hint-events: ((:USE UL-NEW-ID))
-Time:  0.04 seconds (prove: 0.04, print: 0.00, other: 0.00)
+Time:  0.03 seconds (prove: 0.03, print: 0.00, other: 0.00)
 Prover steps counted:  15794
 UL-ADMIT-STEP
 Goal'
@@ -700,7 +700,7 @@ Rules: ((:DEFINITION DY-SEAL)
         (:TYPE-PRESCRIPTION SP-UNUSED-EPK)
         (:TYPE-PRESCRIPTION UL-ACTIVE)
         (:TYPE-PRESCRIPTION UL-NO-IV))
-Time:  2.08 seconds (prove: 2.08, print: 0.01, other: 0.00)
+Time:  2.06 seconds (prove: 2.05, print: 0.01, other: 0.00)
 Prover steps counted:  844983
 UL-EMIT-STEP
 Goal'
@@ -819,7 +819,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION SP-CURRENT)
         (:TYPE-PRESCRIPTION UL-ACTIVE))
 Hint-events: ((:USE UL-CURRENT) (:USE UL-NEW-NONCE))
-Time:  0.40 seconds (prove: 0.40, print: 0.00, other: 0.00)
+Time:  0.40 seconds (prove: 0.39, print: 0.00, other: 0.00)
 Prover steps counted:  159941
 UL-COMMIT-STEP
 
@@ -833,10 +833,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "u-block" ...)
 Rules: NIL
-Time:  3.78 seconds (prove: 2.60, print: 0.01, other: 1.16)
+Time:  3.58 seconds (prove: 2.56, print: 0.01, other: 1.01)
 Prover steps counted:  1076172
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 3.78 seconds realtime, 3.78 seconds runtime
-; (1,086,311,632 bytes allocated).
+; 3.58 seconds realtime, 3.58 seconds runtime
+; (1,086,340,912 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 100983 Dec 13 10:07 u-block.cert
+-rw-rw-r-- 1 peter peter 100989 Dec 13 13:23 u-block.cert

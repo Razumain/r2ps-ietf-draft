@@ -274,7 +274,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "events" ...)
 Rules: NIL
-Time:  0.95 seconds (prove: 0.00, print: 0.00, other: 0.95)
+Time:  1.04 seconds (prove: 0.00, print: 0.00, other: 1.04)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/reopen/events.lisp"
 
 Summary
@@ -334,7 +334,7 @@ Summary
 Form:  ( IN-THEORY (E/D ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 13856)
+(:NUMBER-OF-ENABLED-RUNES 13861)
 Goal'
 Goal''
 Subgoal 2
@@ -911,7 +911,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION UL-USED))
 Hint-events: ((:USE WC-FINAL-STEP)
               (:USE WC-RESERVE-STEP))
-Time:  3.07 seconds (prove: 3.07, print: 0.00, other: 0.00)
+Time:  3.19 seconds (prove: 3.18, print: 0.01, other: 0.00)
 Prover steps counted:  1800893
 WC-ENABLED
 
@@ -925,10 +925,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "order" ...)
 Rules: NIL
-Time:  4.21 seconds (prove: 3.17, print: 0.00, other: 1.04)
+Time:  4.44 seconds (prove: 3.29, print: 0.01, other: 1.14)
 Prover steps counted:  1862815
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 4.21 seconds realtime, 4.21 seconds runtime
-; (1,149,800,640 bytes allocated).
+; 4.44 seconds realtime, 4.44 seconds runtime
+; (1,149,874,912 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 107987 Dec 13 10:07 order.cert
+-rw-rw-r-- 1 peter peter 107992 Dec 13 13:24 order.cert

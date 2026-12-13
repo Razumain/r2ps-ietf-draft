@@ -96,7 +96,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -141,7 +141,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "exchanges" ...)
 Rules: NIL
-Time:  0.39 seconds (prove: 0.00, print: 0.00, other: 0.39)
+Time:  0.36 seconds (prove: 0.00, print: 0.00, other: 0.36)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg13/exchanges.lisp"
 
 Summary
@@ -218,9 +218,9 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "rejections" ...)
 Rules: NIL
-Time:  0.47 seconds (prove: 0.00, print: 0.00, other: 0.47)
+Time:  0.44 seconds (prove: 0.00, print: 0.00, other: 0.44)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.47 seconds realtime, 0.47 seconds runtime
-; (265,082,496 bytes allocated).
+; 0.44 seconds realtime, 0.44 seconds runtime
+; (265,097,248 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 42048 Dec 13 10:06 rejections.cert
+-rw-rw-r-- 1 peter peter 42048 Dec 13 13:23 rejections.cert

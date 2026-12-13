@@ -93,6 +93,12 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 OA-GEN
 
 Summary
+Form:  ( DEFUN OA-RUN ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+OA-RUN
+
+Summary
 Form:  ( DEFUN OA-ID ...)
 Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
@@ -140,7 +146,7 @@ Rules: ((:DEFINITION NFIX)
         (:DEFINITION OA-ID)
         (:DEFINITION OA-KEY)
         (:DEFINITION OA-REPLACEMENT)
-        (:EXECUTABLE-COUNTERPART CONS)
+        (:DEFINITION OA-RUN)
         (:EXECUTABLE-COUNTERPART EQUAL)
         (:EXECUTABLE-COUNTERPART NFIX)
         (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
@@ -151,28 +157,67 @@ Rules: ((:DEFINITION NFIX)
         (:REWRITE NTH-0-CONS)
         (:REWRITE NTH-ADD1))
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-Prover steps counted:  1726
+Prover steps counted:  2079
 OA-GENERATION-SEPARATED
 
 Summary
 Form:  ( DEFTHM OA-IDENTIFIER-INJECTIVE ...)
 Rules: ((:DEFINITION OA-ID)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CONS-EQUAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  427
+OA-IDENTIFIER-INJECTIVE
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM OA-RUN-SEPARATED ...)
+Rules: ((:DEFINITION NFIX)
+        (:DEFINITION NOT)
+        (:DEFINITION OA-GEN)
+        (:DEFINITION OA-ID)
+        (:DEFINITION OA-KEY)
+        (:DEFINITION OA-REG-EVAL)
+        (:DEFINITION OA-REPLACEMENT)
+        (:DEFINITION OA-RUN)
+        (:EXECUTABLE-COUNTERPART NFIX)
         (:FAKE-RUNE-FOR-TYPE-SET NIL)
         (:REWRITE CAR-CONS)
-        (:REWRITE CDR-CONS))
+        (:REWRITE CDR-CONS)
+        (:REWRITE NTH-0-CONS)
+        (:REWRITE NTH-ADD1))
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-Prover steps counted:  163
-OA-IDENTIFIER-INJECTIVE
+Prover steps counted:  1788
+OA-RUN-SEPARATED
+Subgoal 3
+Subgoal 2
+Subgoal 2'
+Subgoal 1
 
 Summary
 Form:  ( DEFTHM OA-REGISTRATION-INDEPENDENT ...)
-Rules: ((:DEFINITION OA-REG-EVAL)
-        (:EXECUTABLE-COUNTERPART NOT)
+Rules: ((:DEFINITION NFIX)
+        (:DEFINITION NOT)
+        (:DEFINITION OA-GEN)
+        (:DEFINITION OA-ID)
+        (:DEFINITION OA-KEY)
+        (:DEFINITION OA-REG-EVAL)
+        (:DEFINITION OA-REPLACEMENT)
+        (:DEFINITION OA-RUN)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NFIX)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
         (:REWRITE CAR-CONS)
         (:REWRITE CDR-CONS)
-        (:REWRITE OA-GENERATION-SEPARATED))
+        (:REWRITE CONS-EQUAL)
+        (:REWRITE NTH-0-CONS)
+        (:REWRITE NTH-ADD1))
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-Prover steps counted:  22
+Prover steps counted:  2092
 OA-REGISTRATION-INDEPENDENT
 Goal'
 Goal''
@@ -187,13 +232,13 @@ Rules: ((:DEFINITION NFIX)
         (:DEFINITION OA-REG-EVAL)
         (:DEFINITION OA-REG-FINAL)
         (:DEFINITION OA-REPLACEMENT)
+        (:DEFINITION OA-RUN)
         (:DEFINITION OA-SUBJECT)
         (:EXECUTABLE-COUNTERPART BINARY-+)
         (:EXECUTABLE-COUNTERPART CONS)
         (:EXECUTABLE-COUNTERPART EQUAL)
         (:EXECUTABLE-COUNTERPART NFIX)
         (:EXECUTABLE-COUNTERPART NOT)
-        (:EXECUTABLE-COUNTERPART NTH)
         (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
         (:FAKE-RUNE-FOR-TYPE-SET NIL)
         (:REWRITE CAR-CONS)
@@ -202,7 +247,7 @@ Rules: ((:DEFINITION NFIX)
         (:REWRITE NTH-0-CONS)
         (:REWRITE NTH-ADD1))
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-Prover steps counted:  8190
+Prover steps counted:  11171
 OA-FINALIZATION-BOUND
 
 Summary
@@ -310,6 +355,7 @@ Rules: ((:DEFINITION MEMBER-EQUAL)
         (:DEFINITION OA-GEN)
         (:DEFINITION OA-ID)
         (:DEFINITION OA-KEY)
+        (:DEFINITION OA-RUN)
         (:DEFINITION OA-SOURCE)
         (:DEFINITION OA-SUBJECT)
         (:DEFINITION OA-TICKET)
@@ -321,11 +367,9 @@ Rules: ((:DEFINITION MEMBER-EQUAL)
         (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
         (:EXECUTABLE-COUNTERPART NFIX)
         (:FAKE-RUNE-FOR-TYPE-SET NIL)
-        (:REWRITE CAR-CONS)
-        (:REWRITE CDR-CONS)
         (:REWRITE CONS-EQUAL))
 Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
-Prover steps counted:  30575
+Prover steps counted:  34578
 OA-SAME-TICKET-SAME-BINDING
 
 
@@ -333,10 +377,10 @@ OA-SAME-TICKET-SAME-BINDING
 Summary
 Form:  (CERTIFY-BOOK "opa-domain" ...)
 Rules: NIL
-Time:  0.05 seconds (prove: 0.03, print: 0.00, other: 0.02)
-Prover steps counted:  40903
+Time:  0.06 seconds (prove: 0.04, print: 0.00, other: 0.02)
+Prover steps counted:  52362
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.05 seconds realtime, 0.05 seconds runtime
-; (24,572,704 bytes allocated).
+; 0.06 seconds realtime, 0.06 seconds runtime
+; (27,319,632 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 6751 Dec 13 10:06 opa-domain.cert
+-rw-rw-r-- 1 peter peter 7131 Dec 13 13:22 opa-domain.cert

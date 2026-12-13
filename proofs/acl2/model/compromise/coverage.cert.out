@@ -431,10 +431,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "coverage" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.01, print: 0.00, other: 0.01)
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.01)
 Prover steps counted:  13966
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.02 seconds realtime, 0.02 seconds runtime
-; (12,826,080 bytes allocated).
+; 0.03 seconds realtime, 0.02 seconds runtime
+; (12,825,296 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 2012 Dec 13 10:06 coverage.cert
+-rw-rw-r-- 1 peter peter 2012 Dec 13 13:22 coverage.cert

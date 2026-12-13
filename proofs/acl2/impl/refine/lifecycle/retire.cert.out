@@ -229,7 +229,7 @@ Rules: ((:DEFINITION ALISTP)
         (:TYPE-PRESCRIPTION H-DROP)
         (:TYPE-PRESCRIPTION NO-DUPLICATESP-EQUAL)
         (:TYPE-PRESCRIPTION STRIP-CARS))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  2108
 URET-DROP-KEEPS-UNIQUE
 Goal'
@@ -637,7 +637,7 @@ Rules: ((:DEFINITION H-CURRENT-ID)
         (:REWRITE H-FIELD-STORE)
         (:REWRITE H-GET-PUT)
         (:REWRITE H-INSERT-ONLY))
-Time:  0.03 seconds (prove: 0.03, print: 0.00, other: 0.00)
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
 Prover steps counted:  29990
 URET-STAGE-FIELDS
 
@@ -1289,7 +1289,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION H-STATE-P))
 Hint-events: ((:USE URET-SIGN-SPENT)
               (:USE URET-UNSPENT-EXPIRED))
-Time:  0.03 seconds (prove: 0.03, print: 0.00, other: 0.00)
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
 Prover steps counted:  15077
 URET-SIGN-EXPIRED
 Goal'
@@ -1379,7 +1379,7 @@ Rules: ((:DEFINITION H-CURRENT-ID)
         (:REWRITE URET-EXPIRY-ARGS)
         (:REWRITE URET-FINISH-EMPTY)
         (:TYPE-PRESCRIPTION H-STATE-P))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  3900
 URET-EXPIRE-ABSENT
 Goal'
@@ -1441,10 +1441,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "retire" ...)
 Rules: NIL
-Time:  1.67 seconds (prove: 0.66, print: 0.01, other: 1.01)
+Time:  1.68 seconds (prove: 0.67, print: 0.00, other: 1.01)
 Prover steps counted:  479798
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.67 seconds realtime, 1.67 seconds runtime
-; (665,930,560 bytes allocated).
+; 1.68 seconds realtime, 1.67 seconds runtime
+; (665,959,728 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 96992 Dec 13 10:07 retire.cert
+-rw-rw-r-- 1 peter peter 96992 Dec 13 13:23 retire.cert

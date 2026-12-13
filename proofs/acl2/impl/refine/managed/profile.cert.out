@@ -96,7 +96,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "extension" ...)
 Rules: NIL
-Time:  1.23 seconds (prove: 0.00, print: 0.00, other: 1.23)
+Time:  1.20 seconds (prove: 0.00, print: 0.00, other: 1.20)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/managed/extension.lisp"
 Subgoal *1/4
 Subgoal *1/4'
@@ -207,7 +207,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 13913)
+(:NUMBER-OF-ENABLED-RUNES 13918)
 Goal'
 Goal''
 Goal'''
@@ -226,7 +226,7 @@ Rules: ((:DEFINITION HIDE)
         (:REWRITE CAR-CONS)
         (:REWRITE CDR-CONS))
 Hint-events: ((:USE UF-FILTER))
-Time:  0.85 seconds (prove: 0.85, print: 0.00, other: 0.00)
+Time:  0.84 seconds (prove: 0.84, print: 0.00, other: 0.00)
 Prover steps counted:  389798
 UM-FRONT
 Goal'
@@ -316,10 +316,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "profile" ...)
 Rules: NIL
-Time:  2.13 seconds (prove: 0.89, print: 0.00, other: 1.24)
+Time:  2.10 seconds (prove: 0.89, print: 0.00, other: 1.21)
 Prover steps counted:  400817
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 2.13 seconds realtime, 2.13 seconds runtime
-; (701,389,024 bytes allocated).
+; 2.10 seconds realtime, 2.10 seconds runtime
+; (701,421,136 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 108053 Dec 13 10:08 profile.cert
+-rw-rw-r-- 1 peter peter 108059 Dec 13 13:24 profile.cert

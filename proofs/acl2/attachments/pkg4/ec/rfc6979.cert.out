@@ -414,7 +414,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "ecdsa-math" ...)
 Rules: NIL
-Time:  0.51 seconds (prove: 0.00, print: 0.00, other: 0.51)
+Time:  0.52 seconds (prove: 0.00, print: 0.00, other: 0.52)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdsa-math.lisp"
 
 Summary
@@ -772,7 +772,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION R2PS-ECDSA-HASH-BYTES)
         (:TYPE-PRESCRIPTION R2PS-ECDSA-SIGN-WITH-K)
         (:TYPE-PRESCRIPTION UNSIGNED-BYTE-LISTP))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1579
 (:DEFUND R2PS-RFC6979-TRY)
 Goal'
@@ -805,10 +805,10 @@ Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Summary
 Form:  (CERTIFY-BOOK "rfc6979" ...)
 Rules: NIL
-Time:  0.66 seconds (prove: 0.03, print: 0.00, other: 0.63)
+Time:  0.67 seconds (prove: 0.03, print: 0.00, other: 0.64)
 Prover steps counted:  14163
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.66 seconds realtime, 0.66 seconds runtime
-; (350,408,128 bytes allocated).
+; 0.67 seconds realtime, 0.67 seconds runtime
+; (350,397,440 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 61825 Dec 13 10:06 rfc6979.cert
+-rw-rw-r-- 1 peter peter 61825 Dec 13 13:22 rfc6979.cert

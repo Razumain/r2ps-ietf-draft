@@ -99,7 +99,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
-Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
+Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
  "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -357,7 +357,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "agreement-p256" ...)
 Rules: NIL
-Time:  0.73 seconds (prove: 0.00, print: 0.00, other: 0.73)
+Time:  0.72 seconds (prove: 0.00, print: 0.00, other: 0.72)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/crypto/agreement-p256.lisp"
 
 Summary
@@ -443,7 +443,7 @@ Hint-events: ((:USE CI-A-CEK-AGREES)
               (:USE CI-A-S256-CEK-AGREES)
               (:USE CI-A-S256-SHARED-AGREES)
               (:USE CI-A-SHARED-AGREES))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  1838
 CI-BOTH-AGREE
 Goal'
@@ -480,10 +480,10 @@ CI-WRAP-ENDPOINTS
 Summary
 Form:  (CERTIFY-BOOK "composition" ...)
 Rules: NIL
-Time:  0.82 seconds (prove: 0.02, print: 0.00, other: 0.81)
+Time:  0.82 seconds (prove: 0.02, print: 0.00, other: 0.80)
 Prover steps counted:  8986
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.82 seconds realtime, 0.82 seconds runtime
-; (409,643,920 bytes allocated).
+; (409,673,712 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 82791 Dec 13 10:07 composition.cert
+-rw-rw-r-- 1 peter peter 82791 Dec 13 13:23 composition.cert

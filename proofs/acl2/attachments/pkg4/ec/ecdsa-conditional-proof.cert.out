@@ -198,7 +198,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "ecdsa-scalar-proof" ...)
 Rules: NIL
-Time:  0.63 seconds (prove: 0.00, print: 0.00, other: 0.63)
+Time:  0.61 seconds (prove: 0.00, print: 0.00, other: 0.61)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdsa-scalar-proof.lisp"
 
 Summary
@@ -376,7 +376,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION RATIONALP-OF-MOD))
 Hint-events: ((:USE R2PS-ECDSA-SCALAR-OF-SIGN-WITH-K)
               (:USE R2PS-ECDSA-SIGN-WITH-K-FACTS))
-Time:  0.03 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
 Prover steps counted:  7767
 (:DEFTHMD R2PS-ECDSA-SIGN-WITH-K-VERIFIES-UNDER-GENERATOR-LINEARITY)
 
@@ -390,10 +390,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "ecdsa-conditional-proof" ...)
 Rules: NIL
-Time:  0.84 seconds (prove: 0.19, print: 0.00, other: 0.65)
+Time:  0.82 seconds (prove: 0.19, print: 0.00, other: 0.63)
 Prover steps counted:  35065
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.84 seconds realtime, 0.84 seconds runtime
-; (329,114,704 bytes allocated).
+; 0.82 seconds realtime, 0.82 seconds runtime
+; (329,124,464 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 53883 Dec 13 10:06 ecdsa-conditional-proof.cert
+-rw-rw-r-- 1 peter peter 53883 Dec 13 13:23 ecdsa-conditional-proof.cert

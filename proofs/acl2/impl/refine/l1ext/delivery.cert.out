@@ -244,13 +244,13 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "registration" ...)
 Rules: NIL
-Time:  1.56 seconds (prove: 0.00, print: 0.00, other: 1.56)
+Time:  1.59 seconds (prove: 0.00, print: 0.00, other: 1.59)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/l1ext/registration.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "shape" ...)
 Rules: NIL
-Time:  0.16 seconds (prove: 0.00, print: 0.00, other: 0.16)
+Time:  0.12 seconds (prove: 0.00, print: 0.00, other: 0.12)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/l1ext/shape.lisp"
 
 Summary
@@ -463,7 +463,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION HFC-READY)
         (:TYPE-PRESCRIPTION HFC-WIRE)
         (:TYPE-PRESCRIPTION HR-WIRE))
-Time:  2.49 seconds (prove: 2.49, print: 0.00, other: 0.00)
+Time:  2.48 seconds (prove: 2.48, print: 0.00, other: 0.00)
 Prover steps counted:  19669
 RX-SENT-PROOF
 Subgoal 2
@@ -542,7 +542,7 @@ Rules: ((:DEFINITION ALISTP)
         (:TYPE-PRESCRIPTION RX-PROFILE)
         (:TYPE-PRESCRIPTION RX-REG-RECEIVE))
 Hint-events: ((:USE RX-SENT-PROOF))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
 Prover steps counted:  15348
 RX-DELIVERY-SENT
 Goal'
@@ -561,7 +561,7 @@ Rules: ((:DEFINITION NTH)
         (:EXECUTABLE-COUNTERPART R2PS-READ-JOSE-HEADER)
         (:EXECUTABLE-COUNTERPART ZP)
         (:TYPE-PRESCRIPTION R2PS-COMPACT-PARSE))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  963
 RX-OPEN-PROTECTED
 Goal'
@@ -660,10 +660,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "delivery" ...)
 Rules: NIL
-Time:  4.33 seconds (prove: 2.58, print: 0.00, other: 1.74)
+Time:  4.30 seconds (prove: 2.56, print: 0.00, other: 1.73)
 Prover steps counted:  60586
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 4.33 seconds realtime, 4.32 seconds runtime
-; (6,705,535,712 bytes allocated).
+; 4.30 seconds realtime, 4.29 seconds runtime
+; (6,705,643,952 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 102887 Dec 13 10:07 delivery.cert
+-rw-rw-r-- 1 peter peter 102893 Dec 13 13:23 delivery.cert

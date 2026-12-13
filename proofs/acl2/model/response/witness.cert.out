@@ -296,10 +296,10 @@ RA-REPEAT-DELIVERY
 Summary
 Form:  (CERTIFY-BOOK "witness" ...)
 Rules: NIL
-Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
 Prover steps counted:  222
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.04 seconds realtime, 0.03 seconds runtime
-; (24,147,024 bytes allocated).
+; 0.03 seconds realtime, 0.03 seconds runtime
+; (24,182,816 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 7985 Dec 13 10:06 witness.cert
+-rw-rw-r-- 1 peter peter 7985 Dec 13 13:22 witness.cert

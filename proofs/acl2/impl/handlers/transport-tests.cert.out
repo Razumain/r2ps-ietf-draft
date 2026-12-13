@@ -351,7 +351,7 @@ Form:  (CERTIFY-BOOK "transport-tests" ...)
 Rules: NIL
 Time:  1.94 seconds (prove: 0.00, print: 0.00, other: 1.94)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.95 seconds realtime, 1.95 seconds runtime
-; (2,723,197,792 bytes allocated).
+; 1.94 seconds realtime, 1.94 seconds runtime
+; (2,723,203,952 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 88862 Dec 13 10:07 transport-tests.cert
+-rw-rw-r-- 1 peter peter 88862 Dec 13 13:23 transport-tests.cert

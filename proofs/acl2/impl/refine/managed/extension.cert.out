@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../platform/main" ...)
 Rules: NIL
-Time:  1.21 seconds (prove: 0.00, print: 0.00, other: 1.21)
+Time:  1.22 seconds (prove: 0.00, print: 0.00, other: 1.22)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/platform/main.lisp"
 
 Summary
@@ -221,7 +221,7 @@ Summary
 Form:  ( IN-THEORY (E/D ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 13940)
+(:NUMBER-OF-ENABLED-RUNES 13945)
 Goal'
 
 Summary
@@ -294,10 +294,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "extension" ...)
 Rules: NIL
-Time:  1.26 seconds (prove: 0.03, print: 0.00, other: 1.23)
+Time:  1.27 seconds (prove: 0.03, print: 0.00, other: 1.25)
 Prover steps counted:  14862
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.26 seconds realtime, 1.26 seconds runtime
-; (581,051,120 bytes allocated).
+; 1.27 seconds realtime, 1.27 seconds runtime
+; (580,873,840 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 109160 Dec 13 10:08 extension.cert
+-rw-rw-r-- 1 peter peter 109166 Dec 13 13:24 extension.cert

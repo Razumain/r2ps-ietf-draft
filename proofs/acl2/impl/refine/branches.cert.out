@@ -99,7 +99,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -492,13 +492,13 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "boundary" ...)
 Rules: NIL
-Time:  1.09 seconds (prove: 0.00, print: 0.00, other: 1.09)
+Time:  1.07 seconds (prove: 0.00, print: 0.00, other: 1.07)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/boundary.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "coverage" ...)
 Rules: NIL
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/coverage.lisp"
 
 Summary
@@ -555,10 +555,10 @@ RB-EXPOSURES
 Summary
 Form:  (CERTIFY-BOOK "branches" ...)
 Rules: NIL
-Time:  24.91 seconds (prove: 0.00, print: 0.00, other: 24.91)
+Time:  24.85 seconds (prove: 0.00, print: 0.00, other: 24.85)
 Prover steps counted:  31
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 24.91 seconds realtime, 24.90 seconds runtime
-; (53,167,307,344 bytes allocated).
+; 24.85 seconds realtime, 24.84 seconds runtime
+; (53,167,346,096 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 137951 Dec 13 10:08 branches.cert
+-rw-rw-r-- 1 peter peter 137957 Dec 13 13:24 branches.cert

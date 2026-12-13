@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "effects" ...)
 Rules: NIL
-Time:  0.96 seconds (prove: 0.00, print: 0.00, other: 0.95)
+Time:  0.95 seconds (prove: 0.00, print: 0.00, other: 0.95)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/handlers/effects.lisp"
 Goal'
 
@@ -246,7 +246,7 @@ Rules: ((:DEFINITION H-CURRENT-ID)
         (:FAKE-RUNE-FOR-TYPE-SET NIL))
 Hint-events: ((:USE H-ACCOUNT-CHARGE-BEFORE-RELEASE)
               (:USE H-KE2-COMMITS-CHARGE))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  2120
 H-KE2-BOUNDED
 Goal'
@@ -294,7 +294,7 @@ Rules: ((:CONGRUENCE STR::CHARLISTEQV-IMPLIES-CHARLISTEQV-CONS-2)
         (:TYPE-PRESCRIPTION BINARY-APPEND)
         (:TYPE-PRESCRIPTION H-SESSION-OK)
         (:TYPE-PRESCRIPTION TRUE-LISTP-APPEND))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  2338
 H-ONCE-SIGN
 Goal'
@@ -344,6 +344,6 @@ Time:  0.99 seconds (prove: 0.03, print: 0.00, other: 0.96)
 Prover steps counted:  22211
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.99 seconds realtime, 0.99 seconds runtime
-; (491,799,280 bytes allocated).
+; (491,738,192 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 93803 Dec 13 10:07 dispatch.cert
+-rw-rw-r-- 1 peter peter 93803 Dec 13 13:23 dispatch.cert

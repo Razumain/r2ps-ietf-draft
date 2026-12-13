@@ -408,7 +408,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 13883)
+(:NUMBER-OF-ENABLED-RUNES 13888)
 Goal'
 Goal''
 Goal'''
@@ -442,7 +442,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 13881)
+(:NUMBER-OF-ENABLED-RUNES 13886)
 Goal'
 Goal''
 Subgoal 4
@@ -506,7 +506,7 @@ Rules: ((:DEFINITION EQ)
         (:TYPE-PRESCRIPTION R-ACCEPTED)
         (:TYPE-PRESCRIPTION UF-SPINE))
 Hint-events: ((:USE UF-FILTER) (:USE UF-SIGN-KIND))
-Time:  0.02 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
 Prover steps counted:  7081
 UF-COMPACT
 Goal'
@@ -548,10 +548,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "unified" ...)
 Rules: NIL
-Time:  1.30 seconds (prove: 0.07, print: 0.00, other: 1.23)
+Time:  1.30 seconds (prove: 0.08, print: 0.00, other: 1.22)
 Prover steps counted:  37020
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 1.30 seconds realtime, 1.30 seconds runtime
-; (598,943,488 bytes allocated).
+; (599,020,544 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 108633 Dec 13 10:07 unified.cert
+-rw-rw-r-- 1 peter peter 108638 Dec 13 13:24 unified.cert

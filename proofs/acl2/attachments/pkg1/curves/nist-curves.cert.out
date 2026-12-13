@@ -139,7 +139,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>Bye.
  :EOF
@@ -205,7 +205,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
  "/home/peter/acl2/books/centaur/fty/portcullis.lisp"
 ACL2 !>>
 The event ( INCLUDE-BOOK "cowles/portcullis" ...) is redundant.  See
@@ -244,7 +244,7 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  ( INCLUDE-BOOK "p384-field-prime" ...)
 Rules: NIL
-Time:  0.07 seconds (prove: 0.00, print: 0.00, other: 0.07)
+Time:  0.06 seconds (prove: 0.00, print: 0.00, other: 0.06)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/curves/p384-field-prime.lisp"
 
 Summary
@@ -281,14 +281,14 @@ IO-PAIRS-LENIENCE-TABLE
 Summary
 Form:  ( PROGN (PUSH-IO-PAIRS-LENIENCE DM::PRIMEP) ...)
 Rules: NIL
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  244
 IO-PAIRS-LENIENCE-TABLE
 
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/short-weierstrass" ...)
 Rules: NIL
-Time:  0.46 seconds (prove: 0.00, print: 0.00, other: 0.46)
+Time:  0.42 seconds (prove: 0.00, print: 0.00, other: 0.42)
 "/home/peter/acl2/books/kestrel/crypto/ecurve/short-weierstrass.lisp"
 
 Summary
@@ -561,17 +561,17 @@ P521-POINT-ADD-CLOSURE
 Summary
 Form:  ( INCLUDE-BOOK "nist-curves" ...)
 Rules: NIL
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 
 
 
 Summary
 Form:  (CERTIFY-BOOK "nist-curves" ...)
 Rules: NIL
-Time:  0.67 seconds (prove: 0.02, print: 0.00, other: 0.66)
+Time:  0.59 seconds (prove: 0.01, print: 0.00, other: 0.57)
 Prover steps counted:  3064
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.67 seconds realtime, 0.67 seconds runtime
-; (295,343,136 bytes allocated).
+; 0.59 seconds realtime, 0.59 seconds runtime
+; (295,342,432 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 49226 Dec 13 10:06 nist-curves.cert
+-rw-rw-r-- 1 peter peter 49226 Dec 13 13:22 nist-curves.cert

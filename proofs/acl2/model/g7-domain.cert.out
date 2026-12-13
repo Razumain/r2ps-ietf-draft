@@ -292,6 +292,28 @@ Form:  ( DEFUN G7-OFFER ...)
 Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 G7-OFFER
+Goal'
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM G7-OFFER-RUN-SEPARATED ...)
+Rules: ((:DEFINITION G7-ID)
+        (:DEFINITION G7-OFFER)
+        (:DEFINITION G7-OLD)
+        (:DEFINITION G7-OPAQUE)
+        (:DEFINITION G7-RUN)
+        (:DEFINITION G7-TARGET)
+        (:DEFINITION G7-UNTIL)
+        (:DEFINITION NOT)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE CONS-EQUAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1426
+G7-OFFER-RUN-SEPARATED
 
 Summary
 Form:  ( DEFUN G7-CHECK ...)
@@ -329,9 +351,9 @@ Summary
 Form:  (CERTIFY-BOOK "g7-domain" ...)
 Rules: NIL
 Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
-Prover steps counted:  150
+Prover steps counted:  1576
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.05 seconds realtime, 0.05 seconds runtime
-; (34,847,040 bytes allocated).
+; (35,084,256 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 9430 Dec 13 10:06 g7-domain.cert
+-rw-rw-r-- 1 peter peter 9609 Dec 13 13:22 g7-domain.cert

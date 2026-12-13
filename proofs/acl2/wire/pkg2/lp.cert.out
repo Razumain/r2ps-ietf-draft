@@ -538,7 +538,7 @@ Rules: ((:DEFINITION HIDE)
         (:TYPE-PRESCRIPTION BYTE-LISTP)
         (:TYPE-PRESCRIPTION UNSIGNED-BYTE-P))
 Hint-events: ((:USE R2PS-LP-PARSE-FIELD-OF-PREFIX))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  3367
 R2PS-LP-PREFIX-UNIQUE
 Goal'
@@ -571,10 +571,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "lp" ...)
 Rules: NIL
-Time:  0.08 seconds (prove: 0.02, print: 0.00, other: 0.07)
+Time:  0.09 seconds (prove: 0.02, print: 0.00, other: 0.07)
 Prover steps counted:  9455
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.09 seconds realtime, 0.09 seconds runtime
-; (52,092,480 bytes allocated).
+; (52,053,408 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 24582 Dec 13 10:06 lp.cert
+-rw-rw-r-- 1 peter peter 24582 Dec 13 13:22 lp.cert

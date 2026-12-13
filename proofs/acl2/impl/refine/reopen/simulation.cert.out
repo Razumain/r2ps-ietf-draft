@@ -99,7 +99,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -492,7 +492,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "order" ...)
 Rules: NIL
-Time:  1.19 seconds (prove: 0.00, print: 0.00, other: 1.19)
+Time:  1.18 seconds (prove: 0.00, print: 0.00, other: 1.18)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/reopen/order.lisp"
 
 Summary
@@ -517,7 +517,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 13883)
+(:NUMBER-OF-ENABLED-RUNES 13888)
 Goal'
 
 Summary
@@ -689,10 +689,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "simulation" ...)
 Rules: NIL
-Time:  1.34 seconds (prove: 0.10, print: 0.00, other: 1.24)
+Time:  1.33 seconds (prove: 0.10, print: 0.00, other: 1.23)
 Prover steps counted:  66631
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.34 seconds realtime, 1.34 seconds runtime
-; (602,224,096 bytes allocated).
+; 1.33 seconds realtime, 1.33 seconds runtime
+; (602,267,776 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 108974 Dec 13 10:07 simulation.cert
+-rw-rw-r-- 1 peter peter 108979 Dec 13 13:24 simulation.cert

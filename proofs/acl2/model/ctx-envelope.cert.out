@@ -151,7 +151,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "ctx-address" ...)
 Rules: NIL
-Time:  0.26 seconds (prove: 0.00, print: 0.00, other: 0.26)
+Time:  0.24 seconds (prove: 0.00, print: 0.00, other: 0.24)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/ctx-address.lisp"
 
 Summary
@@ -303,10 +303,10 @@ CX-ENVELOPE-SCOPED
 Summary
 Form:  (CERTIFY-BOOK "ctx-envelope" ...)
 Rules: NIL
-Time:  0.29 seconds (prove: 0.01, print: 0.00, other: 0.28)
+Time:  0.27 seconds (prove: 0.01, print: 0.00, other: 0.26)
 Prover steps counted:  9701
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.29 seconds realtime, 0.29 seconds runtime
-; (158,510,016 bytes allocated).
+; 0.27 seconds realtime, 0.27 seconds runtime
+; (158,546,208 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 38469 Dec 13 10:06 ctx-envelope.cert
+-rw-rw-r-- 1 peter peter 38469 Dec 13 13:22 ctx-envelope.cert

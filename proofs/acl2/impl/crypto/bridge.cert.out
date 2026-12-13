@@ -118,7 +118,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -445,7 +445,7 @@ Time:  0.54 seconds (prove: 0.00, print: 0.00, other: 0.54)
 Summary
 Form:  ( INCLUDE-BOOK "../../wire/pkg12/receive" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg12/receive.lisp"
 
 Summary
@@ -600,10 +600,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "bridge" ...)
 Rules: NIL
-Time:  0.92 seconds (prove: 0.02, print: 0.00, other: 0.89)
+Time:  0.90 seconds (prove: 0.02, print: 0.00, other: 0.88)
 Prover steps counted:  12041
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.92 seconds realtime, 0.92 seconds runtime
-; (457,018,848 bytes allocated).
+; 0.90 seconds realtime, 0.90 seconds runtime
+; (457,028,336 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 89730 Dec 13 10:07 bridge.cert
+-rw-rw-r-- 1 peter peter 89730 Dec 13 13:23 bridge.cert

@@ -205,7 +205,7 @@ Rules: ((:DEFINITION DY-FI-ASSERTION)
         (:REWRITE NTH-ADD1)
         (:TYPE-PRESCRIPTION FI-VERIFY))
 Hint-events: ((:USE FI-VERIFY-FIELDS))
-Time:  0.02 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  12151
 MI-VERIFIED-SIGNATURE
 Goal'
@@ -416,6 +416,6 @@ Time:  0.05 seconds (prove: 0.03, print: 0.00, other: 0.02)
 Prover steps counted:  29280
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.05 seconds realtime, 0.05 seconds runtime
-; (24,889,808 bytes allocated).
+; (24,889,136 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 5640 Dec 13 10:06 mi-contracts.cert
+-rw-rw-r-- 1 peter peter 5640 Dec 13 13:22 mi-contracts.cert

@@ -96,7 +96,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -253,10 +253,10 @@ CX-ENDINGS-WITNESS
 Summary
 Form:  (CERTIFY-BOOK "ctx-witness" ...)
 Rules: NIL
-Time:  0.28 seconds (prove: 0.00, print: 0.00, other: 0.28)
+Time:  0.29 seconds (prove: 0.00, print: 0.00, other: 0.28)
 Prover steps counted:  57
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.28 seconds realtime, 0.28 seconds runtime
-; (166,866,992 bytes allocated).
+; 0.29 seconds realtime, 0.29 seconds runtime
+; (166,878,256 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 46899 Dec 13 10:06 ctx-witness.cert
+-rw-rw-r-- 1 peter peter 46899 Dec 13 13:22 ctx-witness.cert

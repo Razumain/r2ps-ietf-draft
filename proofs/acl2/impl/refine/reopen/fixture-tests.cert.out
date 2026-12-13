@@ -283,7 +283,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "fixture" ...)
 Rules: NIL
-Time:  1.17 seconds (prove: 0.00, print: 0.00, other: 1.17)
+Time:  1.22 seconds (prove: 0.00, print: 0.00, other: 1.22)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/reopen/fixture.lisp"
 
 Summary
@@ -346,9 +346,9 @@ W7.4c failed KE3, expiry, scoped reopening, confirmed sign login :DONE
 Summary
 Form:  (CERTIFY-BOOK "fixture-tests" ...)
 Rules: NIL
-Time:  8.23 seconds (prove: 0.00, print: 0.00, other: 8.22)
+Time:  8.34 seconds (prove: 0.00, print: 0.00, other: 8.34)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 8.23 seconds realtime, 8.22 seconds runtime
-; (16,578,702,560 bytes allocated).
+; 8.34 seconds realtime, 8.34 seconds runtime
+; (16,578,727,792 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 102310 Dec 13 10:07 fixture-tests.cert
+-rw-rw-r-- 1 peter peter 102310 Dec 13 13:23 fixture-tests.cert

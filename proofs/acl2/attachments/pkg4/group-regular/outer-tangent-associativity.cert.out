@@ -98,7 +98,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
-Time:  0.06 seconds (prove: 0.00, print: 0.00, other: 0.06)
+Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
  "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -260,7 +260,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "secant-associativity" ...)
 Rules: NIL
-Time:  0.64 seconds (prove: 0.00, print: 0.00, other: 0.64)
+Time:  0.57 seconds (prove: 0.00, print: 0.00, other: 0.57)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group-regular/secant-associativity.lisp"
 
 Summary
@@ -383,7 +383,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
 Hint-events: ((:USE R2PS-SW-DERIVATIVE-OF-LINE-DEFECT)
               (:USE R2PS-SW-LINE-QUOTIENT-DIFFERENCE)
               (:USE R2PS-SW-REMAINING-FACTOR-AT-THIRD-X))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1376
 (:DEFTHMD R2PS-SW-LINE-DEFECT-DERIVATIVE-AT-THIRD-INTERSECTION)
 Goal'
@@ -454,7 +454,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION R2PS-SW-LINE-VALUE))
 Hint-events: ((:USE R2PS-SW-DERIVATIVE-DIFFERENCE-OF-TANGENTS)
               (:USE R2PS-SW-TANGENT-SLOPE-EQUATION))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1258
 (:DEFTHMD R2PS-SW-TANGENT-PRODUCT-WITH-REFLECTED-LINE)
 Goal'
@@ -495,7 +495,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION PFIELD::NATP-OF-SUB)
         (:TYPE-PRESCRIPTION DM::PRIMEP))
 Hint-events: ((:USE R2PS-SW-DIFFERENCE-OF-LINES-WITH-COMMON-ANCHOR))
-Time:  0.10 seconds (prove: 0.10, print: 0.00, other: 0.00)
+Time:  0.09 seconds (prove: 0.09, print: 0.00, other: 0.00)
 Prover steps counted:  617
 (:DEFTHMD R2PS-SW-Y-GAP-FOR-TANGENT-AT-THIRD-X)
 Goal'
@@ -711,7 +711,7 @@ Hint-events: ((:USE R2PS-SW-AFFINE-MEMBER-COORDINATES)
               (:USE R2PS-SW-MEMBER-OF-ADDITION-FOR-OUTER-TANGENT)
               (:USE R2PS-SW-SECANT-SLOPE-PRODUCT)
               (:USE R2PS-SW-SLOPE-PRODUCT-WHEN-OUTER-TANGENT))
-Time:  0.17 seconds (prove: 0.17, print: 0.00, other: 0.00)
+Time:  0.18 seconds (prove: 0.18, print: 0.00, other: 0.00)
 Prover steps counted:  66153
 (:DEFTHMD R2PS-SW-SECANT-SLOPE-PRODUCT-WHEN-OUTER-FINITE)
 Goal'
@@ -798,10 +798,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "outer-tangent-associativity" ...)
 Rules: NIL
-Time:  1.03 seconds (prove: 0.35, print: 0.00, other: 0.68)
+Time:  0.93 seconds (prove: 0.33, print: 0.00, other: 0.60)
 Prover steps counted:  89774
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.03 seconds realtime, 1.03 seconds runtime
-; (391,781,392 bytes allocated).
+; 0.93 seconds realtime, 0.93 seconds runtime
+; (391,791,360 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 54963 Dec 13 10:06 outer-tangent-associativity.cert
+-rw-rw-r-- 1 peter peter 54963 Dec 13 13:23 outer-tangent-associativity.cert

@@ -379,10 +379,10 @@ CP-NO-PRIVATE-IN-LATE
 Summary
 Form:  (CERTIFY-BOOK "schedule" ...)
 Rules: NIL
-Time:  0.23 seconds (prove: 0.19, print: 0.00, other: 0.03)
+Time:  0.24 seconds (prove: 0.20, print: 0.00, other: 0.04)
 Prover steps counted:  349248
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.23 seconds realtime, 0.23 seconds runtime
-; (69,507,696 bytes allocated).
+; (69,508,256 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 6581 Dec 13 10:06 schedule.cert
+-rw-rw-r-- 1 peter peter 6581 Dec 13 13:22 schedule.cert

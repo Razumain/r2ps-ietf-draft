@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../transfer" ...)
 Rules: NIL
-Time:  1.07 seconds (prove: 0.00, print: 0.00, other: 1.07)
+Time:  1.06 seconds (prove: 0.00, print: 0.00, other: 1.06)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/transfer.lisp"
 
 Summary
@@ -339,9 +339,9 @@ UL-ORDER
 Summary
 Form:  (CERTIFY-BOOK "u-state" ...)
 Rules: NIL
-Time:  1.12 seconds (prove: 0.00, print: 0.00, other: 1.12)
+Time:  1.11 seconds (prove: 0.00, print: 0.00, other: 1.11)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.12 seconds realtime, 1.12 seconds runtime
-; (536,773,808 bytes allocated).
+; 1.11 seconds realtime, 1.10 seconds runtime
+; (536,829,648 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 106015 Dec 13 10:07 u-state.cert
+-rw-rw-r-- 1 peter peter 106021 Dec 13 13:23 u-state.cert

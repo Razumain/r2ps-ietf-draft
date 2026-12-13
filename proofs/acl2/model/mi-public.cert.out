@@ -125,13 +125,13 @@ Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Summary
 Form:  ( INCLUDE-BOOK "response/origin" ...)
 Rules: NIL
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/response/origin.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "fido/server" ...)
 Rules: NIL
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/fido/server.lisp"
 
 Summary
@@ -335,6 +335,6 @@ Time:  0.05 seconds (prove: 0.01, print: 0.00, other: 0.04)
 Prover steps counted:  11450
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.05 seconds realtime, 0.05 seconds runtime
-; (28,213,920 bytes allocated).
+; (28,181,920 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 7938 Dec 13 10:06 mi-public.cert
+-rw-rw-r-- 1 peter peter 7938 Dec 13 13:23 mi-public.cert

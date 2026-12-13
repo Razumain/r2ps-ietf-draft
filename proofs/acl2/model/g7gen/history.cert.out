@@ -106,7 +106,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 5904)
+(:NUMBER-OF-ENABLED-RUNES 5905)
 Subgoal *1/2
 Subgoal *1/2'
 Subgoal *1/2''
@@ -189,6 +189,6 @@ Time:  0.02 seconds (prove: 0.01, print: 0.00, other: 0.02)
 Prover steps counted:  4052
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.02 seconds realtime, 0.02 seconds runtime
-; (12,163,520 bytes allocated).
+; (12,167,984 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 2304 Dec 13 10:06 history.cert
+-rw-rw-r-- 1 peter peter 2310 Dec 13 13:23 history.cert

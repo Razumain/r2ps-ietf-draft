@@ -937,7 +937,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 5743)
+(:NUMBER-OF-ENABLED-RUNES 5744)
 Goal'
 Goal''
 
@@ -2174,7 +2174,7 @@ Rules: ((:DEFINITION EQ)
         (:TYPE-PRESCRIPTION G7-STEP))
 Hint-events: ((:USE G7-COMMIT-STATE)
               (:USE G7-PRECONDITIONS))
-Time:  2.18 seconds (prove: 2.17, print: 0.00, other: 0.00)
+Time:  2.20 seconds (prove: 2.20, print: 0.00, other: 0.00)
 Prover steps counted:  1407479
 G7-INSTALL-IFF-NOTICE
 Goal'
@@ -2209,10 +2209,10 @@ G7-INVALIDATION
 Summary
 Form:  (CERTIFY-BOOK "g7-commit" ...)
 Rules: NIL
-Time:  3.15 seconds (prove: 3.13, print: 0.01, other: 0.01)
+Time:  3.16 seconds (prove: 3.15, print: 0.00, other: 0.01)
 Prover steps counted:  1990773
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 3.15 seconds realtime, 3.15 seconds runtime
-; (1,214,988,016 bytes allocated).
+; 3.16 seconds realtime, 3.16 seconds runtime
+; (1,214,994,016 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 4329 Dec 13 10:06 g7-commit.cert
+-rw-rw-r-- 1 peter peter 4335 Dec 13 13:22 g7-commit.cert

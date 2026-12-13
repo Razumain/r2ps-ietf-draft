@@ -116,7 +116,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -128,7 +128,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -161,7 +161,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "joint" ...)
 Rules: NIL
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/compromise/joint.lisp"
 
 Summary
@@ -173,7 +173,7 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  ( INCLUDE-BOOK "../response/joint" ...)
 Rules: NIL
-Time:  0.34 seconds (prove: 0.00, print: 0.00, other: 0.34)
+Time:  0.43 seconds (prove: 0.00, print: 0.00, other: 0.43)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/response/joint.lisp"
 
 Summary
@@ -292,10 +292,10 @@ CP-LATER-EXPOSURE-EXAMPLE
 Summary
 Form:  (CERTIFY-BOOK "witness" ...)
 Rules: NIL
-Time:  0.38 seconds (prove: 0.00, print: 0.00, other: 0.37)
+Time:  0.47 seconds (prove: 0.00, print: 0.00, other: 0.47)
 Prover steps counted:  258
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.38 seconds realtime, 0.38 seconds runtime
-; (188,054,816 bytes allocated).
+; 0.47 seconds realtime, 0.47 seconds runtime
+; (188,110,352 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 51457 Dec 13 10:06 witness.cert
+-rw-rw-r-- 1 peter peter 51460 Dec 13 13:23 witness.cert

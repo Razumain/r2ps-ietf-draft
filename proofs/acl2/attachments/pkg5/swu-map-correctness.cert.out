@@ -97,7 +97,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
-Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
+Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
  "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -536,10 +536,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "swu-map-correctness" ...)
 Rules: NIL
-Time:  0.06 seconds (prove: 0.02, print: 0.00, other: 0.04)
+Time:  0.06 seconds (prove: 0.02, print: 0.00, other: 0.03)
 Prover steps counted:  8760
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.06 seconds realtime, 0.06 seconds runtime
-; (39,458,608 bytes allocated).
+; (39,424,736 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 24915 Dec 13 10:06 swu-map-correctness.cert
+-rw-rw-r-- 1 peter peter 24915 Dec 13 13:22 swu-map-correctness.cert

@@ -96,7 +96,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -141,14 +141,14 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "profile" ...)
 Rules: NIL
-Time:  0.35 seconds (prove: 0.00, print: 0.00, other: 0.35)
+Time:  0.36 seconds (prove: 0.00, print: 0.00, other: 0.36)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/w46b/profile.lisp"
 
 Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 8952)
+(:NUMBER-OF-ENABLED-RUNES 8956)
 Goal'
 Goal''
 
@@ -187,7 +187,7 @@ Hint-events: ((:USE FI-ACCEPT-STEP)
               (:USE MI-FI-SHAPES)
               (:USE SP-ACCEPT-VERIFIED)
               (:USE SP-UNFORGEABLE))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  1500
 FP-SENDER
 Goal'
@@ -234,7 +234,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 8952)
+(:NUMBER-OF-ENABLED-RUNES 8956)
 Goal'
 Goal''
 
@@ -483,7 +483,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 8957)
+(:NUMBER-OF-ENABLED-RUNES 8961)
 
 Summary
 Form:  ( DEFTHM FP-G1A-PLATFORM ...)
@@ -518,10 +518,10 @@ FP-G1B-FIDO2-MANAGED
 Summary
 Form:  (CERTIFY-BOOK "agreement" ...)
 Rules: NIL
-Time:  0.41 seconds (prove: 0.03, print: 0.00, other: 0.38)
+Time:  0.42 seconds (prove: 0.04, print: 0.00, other: 0.39)
 Prover steps counted:  12994
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.41 seconds realtime, 0.41 seconds runtime
-; (205,306,816 bytes allocated).
+; 0.42 seconds realtime, 0.42 seconds runtime
+; (205,350,320 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 49586 Dec 13 10:06 agreement.cert
+-rw-rw-r-- 1 peter peter 49589 Dec 13 13:23 agreement.cert

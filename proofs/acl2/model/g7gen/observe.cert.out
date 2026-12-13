@@ -99,7 +99,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "commit" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/g7gen/commit.lisp"
 
 Summary
@@ -112,7 +112,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 5907)
+(:NUMBER-OF-ENABLED-RUNES 5908)
 Goal'
 Goal''
 
@@ -178,10 +178,10 @@ GG-WRITE-HISTORY
 Summary
 Form:  (CERTIFY-BOOK "observe" ...)
 Rules: NIL
-Time:  0.04 seconds (prove: 0.01, print: 0.00, other: 0.03)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.02)
 Prover steps counted:  2995
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.04 seconds realtime, 0.04 seconds runtime
-; (15,992,464 bytes allocated).
+; 0.03 seconds realtime, 0.03 seconds runtime
+; (16,025,856 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 2861 Dec 13 10:06 observe.cert
+-rw-rw-r-- 1 peter peter 2867 Dec 13 13:23 observe.cert

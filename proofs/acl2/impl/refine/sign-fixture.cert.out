@@ -103,7 +103,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
  "/home/peter/acl2/books/cowles/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -115,7 +115,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -274,7 +274,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "witness" ...)
 Rules: NIL
-Time:  1.74 seconds (prove: 0.00, print: 0.00, other: 1.73)
+Time:  1.63 seconds (prove: 0.00, print: 0.00, other: 1.63)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/witness.lisp"
 
 Summary
@@ -342,7 +342,7 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  ( MAKE-EVENT (VALUE ...))
 Rules: NIL
-Time:  3.72 seconds (prove: 0.00, print: 0.00, other: 3.72)
+Time:  3.75 seconds (prove: 0.00, print: 0.00, other: 3.75)
 *RS-SIGNED*
 :PASSED
 
@@ -392,10 +392,10 @@ RS-TRANSFER
 Summary
 Form:  (CERTIFY-BOOK "sign-fixture" ...)
 Rules: NIL
-Time:  10.20 seconds (prove: 0.00, print: 0.00, other: 10.19)
+Time:  10.15 seconds (prove: 0.00, print: 0.00, other: 10.15)
 Prover steps counted:  2459
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 10.20 seconds realtime, 10.20 seconds runtime
-; (19,841,614,656 bytes allocated).
+; 10.15 seconds realtime, 10.14 seconds runtime
+; (19,841,481,696 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 155534 Dec 13 10:07 sign-fixture.cert
+-rw-rw-r-- 1 peter peter 155540 Dec 13 13:23 sign-fixture.cert

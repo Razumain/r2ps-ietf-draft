@@ -363,7 +363,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:REWRITE UNICITY-OF-1)
         (:TYPE-PRESCRIPTION NK-N-TYPE))
 Hint-events: ((:USE SP-GENERIC-OBLIGATIONS))
-Time:  0.34 seconds (prove: 0.34, print: 0.00, other: 0.00)
+Time:  0.36 seconds (prove: 0.36, print: 0.00, other: 0.00)
 Prover steps counted:  202154
 SP-NK-OBLIGATIONS
 
@@ -372,10 +372,10 @@ SP-NK-OBLIGATIONS
 Summary
 Form:  (CERTIFY-BOOK "goals" ...)
 Rules: NIL
-Time:  0.37 seconds (prove: 0.34, print: 0.00, other: 0.02)
+Time:  0.40 seconds (prove: 0.37, print: 0.00, other: 0.03)
 Prover steps counted:  207486
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.37 seconds realtime, 0.37 seconds runtime
-; (93,471,120 bytes allocated).
+; 0.40 seconds realtime, 0.40 seconds runtime
+; (93,470,512 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 4541 Dec 13 10:06 goals.cert
+-rw-rw-r-- 1 peter peter 4541 Dec 13 13:22 goals.cert

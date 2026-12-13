@@ -163,7 +163,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 5738)
+(:NUMBER-OF-ENABLED-RUNES 5739)
 Goal'
 Subgoal 21
 Subgoal 21'
@@ -837,7 +837,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 5736)
+(:NUMBER-OF-ENABLED-RUNES 5737)
 Subgoal *1/2
 Subgoal *1/2'
 Subgoal *1/2''
@@ -906,6 +906,6 @@ Time:  0.12 seconds (prove: 0.10, print: 0.00, other: 0.02)
 Prover steps counted:  173572
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.12 seconds realtime, 0.12 seconds runtime
-; (49,062,320 bytes allocated).
+; (49,063,472 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 3897 Dec 13 10:06 g7-origin.cert
+-rw-rw-r-- 1 peter peter 3902 Dec 13 13:23 g7-origin.cert

@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "physical" ...)
 Rules: NIL
-Time:  0.95 seconds (prove: 0.00, print: 0.00, other: 0.95)
+Time:  0.98 seconds (prove: 0.00, print: 0.00, other: 0.98)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/physical.lisp"
 Subgoal *1/3
 Subgoal *1/3'
@@ -189,7 +189,7 @@ Rules: ((:DEFINITION ATOM)
         (:REWRITE OA-MEMBER-SUBSET)
         (:TYPE-PRESCRIPTION H-DROP)
         (:TYPE-PRESCRIPTION MEMBER-EQUAL))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  2058
 RAUX-DROP
 Subgoal *1/3
@@ -214,7 +214,7 @@ Rules: ((:DEFINITION ATOM)
         (:REWRITE OA-MEMBER-SUBSET)
         (:TYPE-PRESCRIPTION H-PURGE)
         (:TYPE-PRESCRIPTION MEMBER-EQUAL))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  2078
 RAUX-PURGE
 Goal'
@@ -250,7 +250,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 13355)
+(:NUMBER-OF-ENABLED-RUNES 13359)
 
 Summary
 Form:  ( DEFUN RX-FIRST ...)
@@ -565,7 +565,7 @@ Rules: ((:DEFINITION EQ)
         (:REWRITE RAUX-DROP)
         (:REWRITE RAUX-PURGE)
         (:REWRITE RAUX-PUT))
-Time:  0.09 seconds (prove: 0.08, print: 0.00, other: 0.00)
+Time:  0.09 seconds (prove: 0.09, print: 0.00, other: 0.00)
 Prover steps counted:  94488
 RX-WRITE
 Goal'
@@ -767,7 +767,7 @@ Rules: ((:DEFINITION ATOM)
         (:TYPE-PRESCRIPTION R-REAL)
         (:TYPE-PRESCRIPTION RX-FIRST))
 Hint-events: ((:USE RX-ROW))
-Time:  0.08 seconds (prove: 0.08, print: 0.00, other: 0.00)
+Time:  0.09 seconds (prove: 0.09, print: 0.00, other: 0.00)
 Prover steps counted:  50652
 RX-HISTORY
 
@@ -835,7 +835,7 @@ Hint-events: ((:USE R-REAL-PROJECTIONS)
               (:USE RX-HAS-RUN)
               (:USE RX-HISTORY)
               (:USE RX-STAGE))
-Time:  0.04 seconds (prove: 0.04, print: 0.00, other: 0.00)
+Time:  0.05 seconds (prove: 0.05, print: 0.00, other: 0.00)
 Prover steps counted:  28901
 RX-OPENING
 
@@ -849,10 +849,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "activation" ...)
 Rules: NIL
-Time:  1.31 seconds (prove: 0.34, print: 0.00, other: 0.97)
+Time:  1.39 seconds (prove: 0.38, print: 0.00, other: 1.01)
 Prover steps counted:  271674
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.31 seconds realtime, 1.31 seconds runtime
-; (636,494,896 bytes allocated).
+; 1.39 seconds realtime, 1.39 seconds runtime
+; (636,534,800 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 103092 Dec 13 10:07 activation.cert
+-rw-rw-r-- 1 peter peter 103098 Dec 13 13:23 activation.cert

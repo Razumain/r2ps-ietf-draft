@@ -292,9 +292,9 @@ CI-SESSION-TEST
 Summary
 Form:  (CERTIFY-BOOK "composition-tests" ...)
 Rules: NIL
-Time:  0.88 seconds (prove: 0.00, print: 0.00, other: 0.88)
+Time:  0.89 seconds (prove: 0.00, print: 0.00, other: 0.89)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.88 seconds realtime, 0.88 seconds runtime
-; (613,054,080 bytes allocated).
+; 0.89 seconds realtime, 0.89 seconds runtime
+; (613,085,040 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 81127 Dec 13 10:07 composition-tests.cert
+-rw-rw-r-- 1 peter peter 81127 Dec 13 13:23 composition-tests.cert

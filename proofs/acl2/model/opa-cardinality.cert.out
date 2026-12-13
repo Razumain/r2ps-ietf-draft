@@ -282,10 +282,10 @@ OA-INJECTION-COUNT
 Summary
 Form:  (CERTIFY-BOOK "opa-cardinality" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  9837
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.01 seconds realtime, 0.02 seconds runtime
-; (10,026,864 bytes allocated).
+; 0.01 seconds realtime, 0.01 seconds runtime
+; (10,027,520 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 1560 Dec 13 10:06 opa-cardinality.cert
+-rw-rw-r-- 1 peter peter 1560 Dec 13 13:22 opa-cardinality.cert

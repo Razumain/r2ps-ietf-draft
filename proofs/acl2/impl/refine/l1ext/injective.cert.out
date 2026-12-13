@@ -141,14 +141,14 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "origin" ...)
 Rules: NIL
-Time:  0.36 seconds (prove: 0.00, print: 0.00, other: 0.36)
+Time:  0.43 seconds (prove: 0.00, print: 0.00, other: 0.43)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/l1ext/origin.lisp"
 
 Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 9397)
+(:NUMBER-OF-ENABLED-RUNES 9401)
 Goal'
 Goal''
 Subgoal 2
@@ -261,10 +261,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "injective" ...)
 Rules: NIL
-Time:  0.41 seconds (prove: 0.04, print: 0.00, other: 0.37)
+Time:  0.48 seconds (prove: 0.04, print: 0.00, other: 0.44)
 Prover steps counted:  13820
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.41 seconds realtime, 0.41 seconds runtime
-; (211,982,752 bytes allocated).
+; 0.48 seconds realtime, 0.48 seconds runtime
+; (212,062,288 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 49011 Dec 13 10:07 injective.cert
+-rw-rw-r-- 1 peter peter 49014 Dec 13 13:23 injective.cert

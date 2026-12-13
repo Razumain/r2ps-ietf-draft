@@ -223,7 +223,7 @@ Rules: ((:DEFINITION ACL2-COUNT)
         (:TYPE-PRESCRIPTION ACL2-COUNT)
         (:TYPE-PRESCRIPTION MEMBER-EQUAL)
         (:TYPE-PRESCRIPTION R2PS-JSON-NUMBERP))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  2906
 R2PS-JSON-TREE-P
 
@@ -399,10 +399,10 @@ R2PS-JSON-AT-VALID
 Summary
 Form:  (CERTIFY-BOOK "domain" ...)
 Rules: NIL
-Time:  0.09 seconds (prove: 0.02, print: 0.00, other: 0.07)
+Time:  0.09 seconds (prove: 0.02, print: 0.00, other: 0.08)
 Prover steps counted:  16175
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.09 seconds realtime, 0.09 seconds runtime
-; (54,715,712 bytes allocated).
+; (54,710,832 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 24978 Dec 13 10:06 domain.cert
+-rw-rw-r-- 1 peter peter 24978 Dec 13 13:22 domain.cert

@@ -96,7 +96,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -165,14 +165,14 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "nk-policy" ...)
 Rules: NIL
-Time:  1.09 seconds (prove: 0.00, print: 0.00, other: 1.09)
+Time:  1.04 seconds (prove: 0.00, print: 0.00, other: 1.04)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/reopen/nk-policy.lisp"
 
 Summary
 Form:  ( IN-THEORY (E/D ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 13279)
+(:NUMBER-OF-ENABLED-RUNES 13283)
 Goal'
 Goal''
 Subgoal 24
@@ -268,10 +268,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "nk" ...)
 Rules: NIL
-Time:  1.33 seconds (prove: 0.22, print: 0.00, other: 1.10)
+Time:  1.28 seconds (prove: 0.22, print: 0.00, other: 1.05)
 Prover steps counted:  141865
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.33 seconds realtime, 1.33 seconds runtime
-; (569,657,616 bytes allocated).
+; 1.28 seconds realtime, 1.28 seconds runtime
+; (569,701,552 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 100633 Dec 13 10:07 nk.cert
+-rw-rw-r-- 1 peter peter 100638 Dec 13 13:23 nk.cert

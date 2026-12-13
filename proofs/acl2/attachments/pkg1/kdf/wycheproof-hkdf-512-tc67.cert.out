@@ -191,6 +191,6 @@ Rules: NIL
 Time:  0.35 seconds (prove: 0.00, print: 0.00, other: 0.35)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.35 seconds realtime, 0.35 seconds runtime
-; (581,258,208 bytes allocated).
+; (581,258,496 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 28496 Dec 13 10:06 wycheproof-hkdf-512-tc67.cert
+-rw-rw-r-- 1 peter peter 28496 Dec 13 13:22 wycheproof-hkdf-512-tc67.cert

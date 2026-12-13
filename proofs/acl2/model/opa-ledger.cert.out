@@ -219,7 +219,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 5547)
+(:NUMBER-OF-ENABLED-RUNES 5551)
 Subgoal *1/3
 Subgoal *1/3'
 Subgoal *1/2
@@ -450,10 +450,10 @@ OA-RETRANSMISSION
 Summary
 Form:  (CERTIFY-BOOK "opa-ledger" ...)
 Rules: NIL
-Time:  0.05 seconds (prove: 0.02, print: 0.00, other: 0.03)
+Time:  0.04 seconds (prove: 0.02, print: 0.00, other: 0.02)
 Prover steps counted:  27574
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.05 seconds realtime, 0.05 seconds runtime
-; (26,237,312 bytes allocated).
+; 0.05 seconds realtime, 0.04 seconds runtime
+; (26,287,472 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 5486 Dec 13 10:06 opa-ledger.cert
+-rw-rw-r-- 1 peter peter 5491 Dec 13 13:22 opa-ledger.cert

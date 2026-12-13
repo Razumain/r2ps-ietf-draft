@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "nk" ...)
 Rules: NIL
-Time:  1.09 seconds (prove: 0.00, print: 0.00, other: 1.09)
+Time:  1.12 seconds (prove: 0.00, print: 0.00, other: 1.11)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/lifecycle/nk.lisp"
 Subgoal *1/2
 Subgoal *1/2'
@@ -216,7 +216,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 13287)
+(:NUMBER-OF-ENABLED-RUNES 13291)
 Goal'
 Goal''
 
@@ -300,7 +300,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 13280)
+(:NUMBER-OF-ENABLED-RUNES 13284)
 Subgoal *1/2
 Subgoal *1/2'
 Subgoal *1/2''
@@ -357,10 +357,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "nk-necessary" ...)
 Rules: NIL
-Time:  1.16 seconds (prove: 0.06, print: 0.00, other: 1.11)
+Time:  1.19 seconds (prove: 0.05, print: 0.00, other: 1.13)
 Prover steps counted:  22278
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.16 seconds realtime, 1.16 seconds runtime
-; (543,504,288 bytes allocated).
+; 1.19 seconds realtime, 1.19 seconds runtime
+; (543,524,784 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 100572 Dec 13 10:07 nk-necessary.cert
+-rw-rw-r-- 1 peter peter 100578 Dec 13 13:23 nk-necessary.cert

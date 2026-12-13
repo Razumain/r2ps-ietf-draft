@@ -141,7 +141,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "conservative" ...)
 Rules: NIL
-Time:  0.35 seconds (prove: 0.00, print: 0.00, other: 0.35)
+Time:  0.36 seconds (prove: 0.00, print: 0.00, other: 0.35)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/l1ext/conservative.lisp"
 Goal'
 Goal''
@@ -347,6 +347,6 @@ Time:  0.39 seconds (prove: 0.02, print: 0.00, other: 0.37)
 Prover steps counted:  8934
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.39 seconds realtime, 0.39 seconds runtime
-; (215,377,536 bytes allocated).
+; (215,441,872 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 57254 Dec 13 10:07 legacy.cert
+-rw-rw-r-- 1 peter peter 57257 Dec 13 13:23 legacy.cert

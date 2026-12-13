@@ -438,7 +438,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION PFIELD::FEP)
         (:TYPE-PRESCRIPTION PFIELD::NATP-OF-MUL)
         (:TYPE-PRESCRIPTION DM::PRIMEP))
-Time:  0.02 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  1803
 SWU-MAP
 
@@ -592,10 +592,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "swu-curves" ...)
 Rules: NIL
-Time:  0.69 seconds (prove: 0.04, print: 0.00, other: 0.65)
+Time:  0.68 seconds (prove: 0.04, print: 0.00, other: 0.64)
 Prover steps counted:  8306
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.69 seconds realtime, 0.69 seconds runtime
-; (340,909,168 bytes allocated).
+; 0.68 seconds realtime, 0.68 seconds runtime
+; (340,916,944 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 45375 Dec 13 10:06 swu-curves.cert
+-rw-rw-r-- 1 peter peter 45375 Dec 13 13:22 swu-curves.cert

@@ -480,7 +480,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "transfer" ...)
 Rules: NIL
-Time:  1.69 seconds (prove: 0.00, print: 0.00, other: 1.69)
+Time:  1.55 seconds (prove: 0.00, print: 0.00, other: 1.55)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/l1ext/transfer.lisp"
 
 Summary
@@ -560,9 +560,9 @@ Extended G4a/b FIDO2 31 32 33 [35 36] 34 37 38
 Summary
 Form:  (CERTIFY-BOOK "tests" ...)
 Rules: NIL
-Time:  28.64 seconds (prove: 0.00, print: 0.00, other: 28.64)
+Time:  28.51 seconds (prove: 0.00, print: 0.00, other: 28.51)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 28.64 seconds realtime, 28.64 seconds runtime
-; (61,695,415,136 bytes allocated).
+; 28.51 seconds realtime, 28.50 seconds runtime
+; (61,695,492,512 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 107504 Dec 13 10:08 tests.cert
+-rw-rw-r-- 1 peter peter 107509 Dec 13 13:24 tests.cert

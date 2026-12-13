@@ -274,7 +274,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../lifecycle/u-block" ...)
 Rules: NIL
-Time:  0.90 seconds (prove: 0.00, print: 0.00, other: 0.90)
+Time:  1.14 seconds (prove: 0.00, print: 0.00, other: 1.14)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/lifecycle/u-block.lisp"
 
 Summary
@@ -286,7 +286,7 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  ( DEFUN WC-CHUNK ...)
 Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 WC-CHUNK
 
 
@@ -294,9 +294,9 @@ WC-CHUNK
 Summary
 Form:  (CERTIFY-BOOK "events" ...)
 Rules: NIL
-Time:  0.92 seconds (prove: 0.00, print: 0.00, other: 0.92)
+Time:  1.16 seconds (prove: 0.00, print: 0.00, other: 1.16)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.92 seconds realtime, 0.92 seconds runtime
-; (520,902,272 bytes allocated).
+; 1.16 seconds realtime, 1.16 seconds runtime
+; (520,795,200 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 100993 Dec 13 10:07 events.cert
+-rw-rw-r-- 1 peter peter 100999 Dec 13 13:23 events.cert

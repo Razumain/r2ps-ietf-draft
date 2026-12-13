@@ -474,7 +474,7 @@ IO-PAIRS-LENIENCE-TABLE
 Summary
 Form:  ( PROGN (PUSH-IO-PAIRS-LENIENCE DM::PRIMEP) ...)
 Rules: NIL
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  291
 IO-PAIRS-LENIENCE-TABLE
 
@@ -644,6 +644,6 @@ Time:  0.72 seconds (prove: 0.00, print: 0.00, other: 0.72)
 Prover steps counted:  291
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.72 seconds realtime, 0.72 seconds runtime
-; (354,993,472 bytes allocated).
+; (354,972,016 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 61658 Dec 13 10:06 appendix-s256.cert
+-rw-rw-r-- 1 peter peter 61658 Dec 13 13:22 appendix-s256.cert

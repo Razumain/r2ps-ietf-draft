@@ -171,7 +171,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "server" ...)
 Rules: NIL
-Time:  1.74 seconds (prove: 0.00, print: 0.00, other: 1.74)
+Time:  1.69 seconds (prove: 0.00, print: 0.00, other: 1.69)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/l1ext/server.lisp"
 
 Summary
@@ -330,7 +330,7 @@ Hint-events: ((:USE RX-ACCEPTED-SHAPE)
               (:USE RX-LINK)
               (:USE RX-SAME-REQUEST-INPUT)
               (:USE RX-SERVER-SHAPE))
-Time:  0.23 seconds (prove: 0.23, print: 0.00, other: 0.00)
+Time:  0.24 seconds (prove: 0.23, print: 0.00, other: 0.00)
 Prover steps counted:  123471
 RX-G4B-BYTES
 
@@ -344,10 +344,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "transfer" ...)
 Rules: NIL
-Time:  2.06 seconds (prove: 0.29, print: 0.00, other: 1.77)
+Time:  2.01 seconds (prove: 0.29, print: 0.00, other: 1.72)
 Prover steps counted:  151160
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 2.06 seconds realtime, 2.06 seconds runtime
-; (1,517,222,720 bytes allocated).
+; 2.01 seconds realtime, 2.01 seconds runtime
+; (1,517,275,488 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 104127 Dec 13 10:07 transfer.cert
+-rw-rw-r-- 1 peter peter 104133 Dec 13 13:23 transfer.cert

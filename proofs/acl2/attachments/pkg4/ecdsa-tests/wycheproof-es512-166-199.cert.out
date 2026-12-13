@@ -227,9 +227,9 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "wycheproof-es512-166-199" ...)
 Rules: NIL
-Time:  14.05 seconds (prove: 0.00, print: 0.00, other: 14.05)
+Time:  13.96 seconds (prove: 0.00, print: 0.00, other: 13.96)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 14.05 seconds realtime, 14.05 seconds runtime
-; (26,039,905,728 bytes allocated).
+; 13.96 seconds realtime, 13.96 seconds runtime
+; (26,039,877,504 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 57218 Dec 13 10:07 wycheproof-es512-166-199.cert
+-rw-rw-r-- 1 peter peter 57218 Dec 13 13:23 wycheproof-es512-166-199.cert

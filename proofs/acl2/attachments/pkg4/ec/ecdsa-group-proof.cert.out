@@ -299,7 +299,7 @@ Time:  0.72 seconds (prove: 0.00, print: 0.00, other: 0.72)
 Summary
 Form:  ( INCLUDE-BOOK "../group/scalar-periodicity" ...)
 Rules: NIL
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/scalar-periodicity.lisp"
 
 Summary
@@ -560,6 +560,6 @@ Time:  0.78 seconds (prove: 0.03, print: 0.00, other: 0.75)
 Prover steps counted:  9411
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.78 seconds realtime, 0.78 seconds runtime
-; (335,911,744 bytes allocated).
+; (335,984,960 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 60681 Dec 13 10:06 ecdsa-group-proof.cert
+-rw-rw-r-- 1 peter peter 60681 Dec 13 13:23 ecdsa-group-proof.cert

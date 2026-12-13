@@ -141,7 +141,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "headers" ...)
 Rules: NIL
-Time:  0.30 seconds (prove: 0.00, print: 0.00, other: 0.30)
+Time:  0.31 seconds (prove: 0.00, print: 0.00, other: 0.31)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg11/headers.lisp"
 
 Summary
@@ -171,7 +171,7 @@ WP-H-TEST-JWS
 Summary
 Form:  ( DEFUN WP-H-TEST-POINT ...)
 Rules: ((:TYPE-PRESCRIPTION STRING-APPEND-LST))
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 WP-H-TEST-POINT
 
 Summary
@@ -256,9 +256,9 @@ WP-H-TEST-INNER-ERROR
 Summary
 Form:  (CERTIFY-BOOK "header-tests" ...)
 Rules: NIL
-Time:  0.47 seconds (prove: 0.00, print: 0.00, other: 0.47)
+Time:  0.48 seconds (prove: 0.00, print: 0.00, other: 0.48)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.47 seconds realtime, 0.47 seconds runtime
-; (290,596,672 bytes allocated).
+; 0.48 seconds realtime, 0.48 seconds runtime
+; (290,498,608 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 41726 Dec 13 10:06 header-tests.cert
+-rw-rw-r-- 1 peter peter 41726 Dec 13 13:22 header-tests.cert

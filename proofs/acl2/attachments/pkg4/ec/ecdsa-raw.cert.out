@@ -97,7 +97,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
-Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
+Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
  "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !>
 Summary
@@ -303,13 +303,13 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "ec-key" ...)
 Rules: NIL
-Time:  0.51 seconds (prove: 0.00, print: 0.00, other: 0.51)
+Time:  0.52 seconds (prove: 0.00, print: 0.00, other: 0.52)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ec-key.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/bv-lists/packbv-and-unpackbv" ...)
 Rules: NIL
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
 "/home/peter/acl2/books/kestrel/bv-lists/packbv-and-unpackbv.lisp"
 
 The event ( INCLUDE-BOOK "kestrel/bv-lists/unsigned-byte-listp" ...)
@@ -392,7 +392,7 @@ Rules: ((:DEFINITION NOT)
         (:REWRITE INTEGER-LISTP-WHEN-UNSIGNED-BYTE-LIST-P)
         (:TYPE-PRESCRIPTION PACKBV)
         (:TYPE-PRESCRIPTION UNSIGNED-BYTE-LISTP))
-Time:  0.07 seconds (prove: 0.07, print: 0.00, other: 0.00)
+Time:  0.08 seconds (prove: 0.08, print: 0.00, other: 0.00)
 Prover steps counted:  762
 (:DEFUND R2PS-ECDSA-RAW-DECODE)
 Goal'
@@ -476,10 +476,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "ecdsa-raw" ...)
 Rules: NIL
-Time:  0.64 seconds (prove: 0.08, print: 0.00, other: 0.57)
+Time:  0.66 seconds (prove: 0.08, print: 0.00, other: 0.58)
 Prover steps counted:  2152
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.64 seconds realtime, 0.64 seconds runtime
-; (306,990,960 bytes allocated).
+; 0.66 seconds realtime, 0.66 seconds runtime
+; (306,998,608 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 53422 Dec 13 10:06 ecdsa-raw.cert
+-rw-rw-r-- 1 peter peter 53422 Dec 13 13:22 ecdsa-raw.cert

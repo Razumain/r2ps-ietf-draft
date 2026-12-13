@@ -197,9 +197,9 @@ Time:  0.51 seconds (prove: 0.00, print: 0.00, other: 0.51)
 Summary
 Form:  (CERTIFY-BOOK "wycheproof-ecdh-p384-241-288" ...)
 Rules: NIL
-Time:  5.56 seconds (prove: 0.00, print: 0.00, other: 5.56)
+Time:  5.42 seconds (prove: 0.00, print: 0.00, other: 5.42)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 5.56 seconds realtime, 5.56 seconds runtime
-; (9,306,324,096 bytes allocated).
+; 5.42 seconds realtime, 5.42 seconds runtime
+; (9,306,319,904 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 52650 Dec 13 10:06 wycheproof-ecdh-p384-241-288.cert
+-rw-rw-r-- 1 peter peter 52650 Dec 13 13:22 wycheproof-ecdh-p384-241-288.cert

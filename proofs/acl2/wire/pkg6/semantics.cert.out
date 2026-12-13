@@ -387,10 +387,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "semantics" ...)
 Rules: NIL
-Time:  0.10 seconds (prove: 0.02, print: 0.00, other: 0.09)
+Time:  0.11 seconds (prove: 0.02, print: 0.00, other: 0.10)
 Prover steps counted:  10725
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.10 seconds realtime, 0.11 seconds runtime
-; (62,180,176 bytes allocated).
+; 0.11 seconds realtime, 0.11 seconds runtime
+; (62,180,224 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 25580 Dec 13 10:06 semantics.cert
+-rw-rw-r-- 1 peter peter 25580 Dec 13 13:22 semantics.cert

@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "simulation" ...)
 Rules: NIL
-Time:  0.93 seconds (prove: 0.00, print: 0.00, other: 0.93)
+Time:  1.08 seconds (prove: 0.00, print: 0.00, other: 1.08)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/simulation.lisp"
 
 Summary
@@ -344,7 +344,7 @@ Rules: ((:CONGRUENCE LIST-EQUIV-IMPLIES-IFF-MEMBER-2)
         (:REWRITE DY-IN-APPEND)
         (:REWRITE FOLD-CONSTS-IN-+)
         (:REWRITE LIST-FIX-UNDER-LIST-EQUIV))
-Time:  0.06 seconds (prove: 0.06, print: 0.00, other: 0.00)
+Time:  0.07 seconds (prove: 0.07, print: 0.00, other: 0.00)
 Prover steps counted:  64934
 R-NO-LOGIN-SEND
 Goal'
@@ -436,7 +436,7 @@ Rules: ((:DEFINITION MEMBER-EQUAL)
         (:REWRITE DY-REFLEXIVE)
         (:REWRITE OA-MEMBER-SUBSET)
         (:TYPE-PRESCRIPTION MEMBER-EQUAL))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  399
 R-MEMBER-OF-OCC
 Goal'
@@ -533,10 +533,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "origin" ...)
 Rules: NIL
-Time:  1.08 seconds (prove: 0.14, print: 0.00, other: 0.94)
+Time:  1.27 seconds (prove: 0.16, print: 0.01, other: 1.10)
 Prover steps counted:  119755
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.08 seconds realtime, 1.08 seconds runtime
-; (582,377,296 bytes allocated).
+; 1.27 seconds realtime, 1.27 seconds runtime
+; (582,391,552 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 99575 Dec 13 10:07 origin.cert
+-rw-rw-r-- 1 peter peter 99581 Dec 13 13:23 origin.cert

@@ -299,7 +299,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 13789)
+(:NUMBER-OF-ENABLED-RUNES 13794)
 Goal'
 
 Summary
@@ -406,10 +406,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "u-cycle" ...)
 Rules: NIL
-Time:  1.30 seconds (prove: 0.06, print: 0.00, other: 1.23)
+Time:  1.30 seconds (prove: 0.06, print: 0.00, other: 1.24)
 Prover steps counted:  38026
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 1.30 seconds realtime, 1.30 seconds runtime
-; (583,505,904 bytes allocated).
+; (583,543,376 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 108548 Dec 13 10:07 u-cycle.cert
+-rw-rw-r-- 1 peter peter 108553 Dec 13 13:24 u-cycle.cert

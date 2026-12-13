@@ -97,7 +97,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -367,6 +367,6 @@ Rules: NIL
 Time:  1.35 seconds (prove: 0.00, print: 0.00, other: 1.35)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 1.35 seconds realtime, 1.35 seconds runtime
-; (1,164,622,816 bytes allocated).
+; (1,164,610,288 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 98161 Dec 13 10:07 fixture.cert
+-rw-rw-r-- 1 peter peter 98161 Dec 13 13:23 fixture.cert

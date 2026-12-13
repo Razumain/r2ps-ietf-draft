@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "witness" ...)
 Rules: NIL
-Time:  1.71 seconds (prove: 0.00, print: 0.00, other: 1.71)
+Time:  1.75 seconds (prove: 0.00, print: 0.00, other: 1.75)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/witness.lisp"
 
 Summary
@@ -176,7 +176,7 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  ( MAKE-EVENT (VALUE ...))
 Rules: NIL
-Time:  5.88 seconds (prove: 0.00, print: 0.00, other: 5.88)
+Time:  5.85 seconds (prove: 0.00, print: 0.00, other: 5.85)
 *R-HD*
 
 Summary
@@ -200,10 +200,10 @@ R-HD-SYMBOLIC
 Summary
 Form:  (CERTIFY-BOOK "hd" ...)
 Rules: NIL
-Time:  14.98 seconds (prove: 0.00, print: 0.00, other: 14.98)
+Time:  14.95 seconds (prove: 0.00, print: 0.00, other: 14.95)
 Prover steps counted:  44
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 14.98 seconds realtime, 14.98 seconds runtime
-; (30,852,215,904 bytes allocated).
+; 14.95 seconds realtime, 14.94 seconds runtime
+; (30,852,221,824 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 160348 Dec 13 10:07 hd.cert
+-rw-rw-r-- 1 peter peter 160354 Dec 13 13:23 hd.cert

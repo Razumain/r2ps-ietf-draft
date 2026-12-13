@@ -187,7 +187,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "coordinate-kernel" ...)
 Rules: NIL
-Time:  0.54 seconds (prove: 0.00, print: 0.00, other: 0.54)
+Time:  0.58 seconds (prove: 0.00, print: 0.00, other: 0.58)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group-regular/coordinate-kernel.lisp"
 
 Summary
@@ -304,7 +304,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION PFIELD::FEP)
         (:TYPE-PRESCRIPTION DM::PRIMEP))
 Hint-events: ((:USE R2PS-SW-SECANT-DEFECT-FACTORIZATION))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1338
 (:DEFTHMD R2PS-SW-CHORD-PRODUCTS)
 Goal'
@@ -439,7 +439,7 @@ Hint-events: ((:USE R2PS-SW-CANCEL-TWO-CHORD-FACTORS)
               (:USE R2PS-SW-CHORD-PRODUCTS)
               (:USE R2PS-SW-SLOPE-DIFFERENCE-AT-THIRD-POINT)
               (:USE R2PS-SW-SLOPE-SUM-AT-THIRD-POINT))
-Time:  0.11 seconds (prove: 0.11, print: 0.00, other: 0.00)
+Time:  0.12 seconds (prove: 0.12, print: 0.00, other: 0.00)
 Prover steps counted:  10765
 (:DEFTHMD R2PS-SW-SECANT-SLOPE-PRODUCT)
 
@@ -453,10 +453,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "secant-slopes" ...)
 Rules: NIL
-Time:  0.69 seconds (prove: 0.13, print: 0.00, other: 0.56)
+Time:  0.76 seconds (prove: 0.16, print: 0.00, other: 0.61)
 Prover steps counted:  15615
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.69 seconds realtime, 0.69 seconds runtime
-; (315,186,800 bytes allocated).
+; 0.76 seconds realtime, 0.77 seconds runtime
+; (315,192,544 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 53904 Dec 13 10:06 secant-slopes.cert
+-rw-rw-r-- 1 peter peter 53904 Dec 13 13:23 secant-slopes.cert

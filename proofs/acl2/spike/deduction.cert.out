@@ -626,7 +626,7 @@ Rules: ((:DEFINITION ACL2-COUNT)
         (:REWRITE FOLD-CONSTS-IN-+)
         (:REWRITE UNICITY-OF-0)
         (:TYPE-PRESCRIPTION ACL2-COUNT))
-Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Time:  0.02 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  22926
 DS-CERTIFICATE
 Subgoal *1/5
@@ -661,7 +661,7 @@ Rules: ((:DEFINITION DS-CERTIFICATE)
         (:TYPE-PRESCRIPTION DS-CHECK)
         (:TYPE-PRESCRIPTION DS-PROOF)
         (:TYPE-PRESCRIPTION MEMBER-EQUAL))
-Time:  0.04 seconds (prove: 0.04, print: 0.00, other: 0.00)
+Time:  0.03 seconds (prove: 0.03, print: 0.00, other: 0.00)
 Prover steps counted:  45933
 DS-SOUND
 
@@ -906,10 +906,10 @@ DS-IFF
 Summary
 Form:  (CERTIFY-BOOK "deduction" ...)
 Rules: NIL
-Time:  0.20 seconds (prove: 0.16, print: 0.00, other: 0.05)
+Time:  0.19 seconds (prove: 0.15, print: 0.00, other: 0.04)
 Prover steps counted:  204437
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.20 seconds realtime, 0.20 seconds runtime
-; (73,074,624 bytes allocated).
+; 0.19 seconds realtime, 0.19 seconds runtime
+; (73,071,568 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 5336 Dec 13 10:06 deduction.cert
+-rw-rw-r-- 1 peter peter 5336 Dec 13 13:22 deduction.cert

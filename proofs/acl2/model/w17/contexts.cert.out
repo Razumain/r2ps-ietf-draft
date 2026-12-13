@@ -109,7 +109,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -214,7 +214,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "session" ...)
 Rules: NIL
-Time:  0.35 seconds (prove: 0.00, print: 0.00, other: 0.35)
+Time:  0.40 seconds (prove: 0.00, print: 0.00, other: 0.40)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/w17/session.lisp"
 
 Summary
@@ -314,10 +314,10 @@ W17-G8A-OPQ-ERROR
 Summary
 Form:  (CERTIFY-BOOK "contexts" ...)
 Rules: NIL
-Time:  0.42 seconds (prove: 0.00, print: 0.00, other: 0.41)
+Time:  0.48 seconds (prove: 0.00, print: 0.00, other: 0.48)
 Prover steps counted:  20
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.42 seconds realtime, 0.42 seconds runtime
-; (209,500,496 bytes allocated).
+; 0.48 seconds realtime, 0.48 seconds runtime
+; (209,519,696 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 52783 Dec 13 10:06 contexts.cert
+-rw-rw-r-- 1 peter peter 52784 Dec 13 13:23 contexts.cert

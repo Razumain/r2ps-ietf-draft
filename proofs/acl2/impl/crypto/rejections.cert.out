@@ -212,9 +212,9 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "rejections" ...)
 Rules: NIL
-Time:  2.12 seconds (prove: 0.00, print: 0.00, other: 2.12)
+Time:  2.11 seconds (prove: 0.00, print: 0.00, other: 2.11)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 2.12 seconds realtime, 2.12 seconds runtime
-; (3,171,278,032 bytes allocated).
+; 2.11 seconds realtime, 2.11 seconds runtime
+; (3,171,284,288 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 89617 Dec 13 10:07 rejections.cert
+-rw-rw-r-- 1 peter peter 89617 Dec 13 13:23 rejections.cert

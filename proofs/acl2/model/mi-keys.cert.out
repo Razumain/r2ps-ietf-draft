@@ -313,7 +313,7 @@ Hint-events: ((:USE CP-EXTENDED-DECISION)
               (:USE CP-MATCHED-INTACT)
               (:USE MI-CEK-CHECK)
               (:USE MI-LATE-EXACT))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  2683
 MI-LATE-CEK
 
@@ -322,10 +322,10 @@ MI-LATE-CEK
 Summary
 Form:  (CERTIFY-BOOK "mi-keys" ...)
 Rules: NIL
-Time:  0.08 seconds (prove: 0.02, print: 0.00, other: 0.05)
+Time:  0.07 seconds (prove: 0.02, print: 0.00, other: 0.05)
 Prover steps counted:  12161
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.08 seconds realtime, 0.08 seconds runtime
-; (36,081,104 bytes allocated).
+; 0.07 seconds realtime, 0.07 seconds runtime
+; (36,060,128 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 9452 Dec 13 10:06 mi-keys.cert
+-rw-rw-r-- 1 peter peter 9452 Dec 13 13:23 mi-keys.cert

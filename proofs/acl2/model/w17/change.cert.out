@@ -151,7 +151,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "contexts" ...)
 Rules: NIL
-Time:  0.38 seconds (prove: 0.00, print: 0.00, other: 0.38)
+Time:  0.41 seconds (prove: 0.00, print: 0.00, other: 0.41)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/w17/contexts.lisp"
 
 Summary
@@ -184,10 +184,10 @@ W17-G8B
 Summary
 Form:  (CERTIFY-BOOK "change" ...)
 Rules: NIL
-Time:  0.40 seconds (prove: 0.00, print: 0.00, other: 0.40)
+Time:  0.43 seconds (prove: 0.00, print: 0.00, other: 0.42)
 Prover steps counted:  2
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.40 seconds realtime, 0.40 seconds runtime
-; (202,559,040 bytes allocated).
+; 0.43 seconds realtime, 0.43 seconds runtime
+; (202,626,512 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 50196 Dec 13 10:06 change.cert
+-rw-rw-r-- 1 peter peter 50197 Dec 13 13:23 change.cert

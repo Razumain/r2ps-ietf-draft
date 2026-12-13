@@ -289,7 +289,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../reply" ...)
 Rules: NIL
-Time:  1.35 seconds (prove: 0.00, print: 0.00, other: 1.35)
+Time:  1.30 seconds (prove: 0.00, print: 0.00, other: 1.29)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/reply.lisp"
 
 Summary
@@ -550,10 +550,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "registration" ...)
 Rules: NIL
-Time:  1.70 seconds (prove: 0.22, print: 0.00, other: 1.48)
+Time:  1.66 seconds (prove: 0.23, print: 0.00, other: 1.43)
 Prover steps counted:  136568
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.70 seconds realtime, 1.70 seconds runtime
-; (1,444,558,896 bytes allocated).
+; 1.66 seconds realtime, 1.66 seconds runtime
+; (1,444,581,072 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 98672 Dec 13 10:07 registration.cert
+-rw-rw-r-- 1 peter peter 98672 Dec 13 13:23 registration.cert

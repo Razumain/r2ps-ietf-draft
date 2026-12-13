@@ -97,7 +97,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
-Time:  0.06 seconds (prove: 0.00, print: 0.00, other: 0.06)
+Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
  "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -187,7 +187,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "secant-slopes" ...)
 Rules: NIL
-Time:  0.62 seconds (prove: 0.00, print: 0.00, other: 0.62)
+Time:  0.55 seconds (prove: 0.00, print: 0.00, other: 0.55)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group-regular/secant-slopes.lisp"
 
 Summary
@@ -255,7 +255,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION DM::PRIMEP))
 Hint-events: ((:USE PFIELD::EQUAL-OF-MUL-AND-MUL-SAME)
               (:USE R2PS-SW-SLOPE-PRODUCT-REVERSE-SIGNS))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1533
 R2PS-SW-SLOPE-SUMS-EQUAL
 Goal'
@@ -280,7 +280,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION DM::PRIMEP))
 Hint-events: ((:USE R2PS-SW-COMPOSE-LINE-SUMS-SAME)
               (:USE R2PS-SW-SLOPE-SUMS-EQUAL))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1274
 (:DEFTHMD R2PS-SW-COMPOSE-LINE-SUMS-SAME-FROM-SLOPE-PRODUCTS)
 Goal'
@@ -306,7 +306,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION DM::PRIMEP))
 Hint-events: ((:USE R2PS-SW-COMPOSE-LINE-SUMS-SAME-FROM-SLOPE-PRODUCTS)
               (:USE R2PS-SW-SECANT-SLOPE-PRODUCT))
-Time:  0.11 seconds (prove: 0.11, print: 0.00, other: 0.00)
+Time:  0.10 seconds (prove: 0.10, print: 0.00, other: 0.00)
 Prover steps counted:  3782
 (:DEFTHMD R2PS-SW-COMPOSE-LINE-SUMS-SAME-FOR-SECANTS)
 Goal'
@@ -499,7 +499,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:REWRITE PFIELD::ADD-COMMUTATIVE-2)
         (:REWRITE PFIELD::FEP-HOLDS)
         (:TYPE-PRESCRIPTION PFIELD::FEP))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  699
 (:DEFTHMD R2PS-SW-AFFINE-MEMBER-COORDINATES)
 Goal'
@@ -562,7 +562,7 @@ Hint-events: ((:USE R2PS-SW-AFFINE-MEMBER-COORDINATES)
               (:USE R2PS-SW-GROUP-ADD-WHEN-SECANT-SWAPPED)
               (:USE R2PS-SW-LEFT-SECANT-COMPOSE)
               (:USE R2PS-SW-RIGHT-SECANT-COMPOSE))
-Time:  0.11 seconds (prove: 0.11, print: 0.00, other: 0.00)
+Time:  0.10 seconds (prove: 0.10, print: 0.00, other: 0.00)
 Prover steps counted:  55931
 (:DEFTHMD R2PS-SW-ADD-ASSOCIATIVE-PAIRWISE-DISTINCT-SECANTS)
 
@@ -576,10 +576,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "secant-associativity" ...)
 Rules: NIL
-Time:  0.93 seconds (prove: 0.28, print: 0.00, other: 0.64)
+Time:  0.82 seconds (prove: 0.24, print: 0.00, other: 0.58)
 Prover steps counted:  74724
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.93 seconds realtime, 0.93 seconds runtime
-; (368,513,440 bytes allocated).
+; 0.82 seconds realtime, 0.82 seconds runtime
+; (368,520,320 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 52816 Dec 13 10:06 secant-associativity.cert
+-rw-rw-r-- 1 peter peter 52816 Dec 13 13:23 secant-associativity.cert

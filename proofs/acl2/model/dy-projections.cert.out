@@ -109,7 +109,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -250,7 +250,7 @@ Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Summary
 Form:  ( INCLUDE-BOOK "ctx-envelope" ...)
 Rules: NIL
-Time:  0.29 seconds (prove: 0.00, print: 0.00, other: 0.29)
+Time:  0.34 seconds (prove: 0.00, print: 0.00, other: 0.34)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/ctx-envelope.lisp"
 
 Summary
@@ -268,7 +268,7 @@ Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Summary
 Form:  ( INCLUDE-BOOK "g9-enforce" ...)
 Rules: NIL
-Time:  0.07 seconds (prove: 0.00, print: 0.00, other: 0.07)
+Time:  0.08 seconds (prove: 0.00, print: 0.00, other: 0.08)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/g9-enforce.lisp"
 
 Summary
@@ -289,11 +289,10 @@ Rules: ((:DEFINITION DY-OA)
         (:DEFINITION OA-KEY)
         (:DEFINITION OA-REG-EVAL)
         (:DEFINITION OA-REPLACEMENT)
+        (:DEFINITION OA-RUN)
         (:EXECUTABLE-COUNTERPART BINARY-+)
-        (:EXECUTABLE-COUNTERPART CONS)
         (:EXECUTABLE-COUNTERPART EQUAL)
         (:EXECUTABLE-COUNTERPART NFIX)
-        (:EXECUTABLE-COUNTERPART NTH)
         (:FAKE-RUNE-FOR-TYPE-SET NIL)
         (:REWRITE CAR-CONS)
         (:REWRITE CDR-CONS)
@@ -302,7 +301,7 @@ Rules: ((:DEFINITION DY-OA)
         (:TYPE-PRESCRIPTION OA-RELEASE)
         (:TYPE-PRESCRIPTION OA-RESULT))
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-Prover steps counted:  1566
+Prover steps counted:  1747
 DY-OA-REPEATED
 Goal'
 
@@ -424,10 +423,10 @@ DY-SUITE-CHECKED
 Summary
 Form:  (CERTIFY-BOOK "dy-projections" ...)
 Rules: NIL
-Time:  0.41 seconds (prove: 0.01, print: 0.00, other: 0.40)
-Prover steps counted:  2991
+Time:  0.48 seconds (prove: 0.02, print: 0.00, other: 0.46)
+Prover steps counted:  3172
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.41 seconds realtime, 0.41 seconds runtime
-; (194,122,240 bytes allocated).
+; 0.48 seconds realtime, 0.48 seconds runtime
+; (194,172,832 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 46761 Dec 13 10:06 dy-projections.cert
+-rw-rw-r-- 1 peter peter 46766 Dec 13 13:23 dy-projections.cert

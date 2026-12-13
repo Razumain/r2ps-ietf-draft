@@ -106,7 +106,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -157,7 +157,7 @@ Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Summary
 Form:  ( INCLUDE-BOOK "../fido/witness" ...)
 Rules: NIL
-Time:  0.38 seconds (prove: 0.00, print: 0.00, other: 0.38)
+Time:  0.34 seconds (prove: 0.00, print: 0.00, other: 0.34)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/fido/witness.lisp"
 
 Summary
@@ -182,10 +182,10 @@ RA-V1-EXAMPLE
 Summary
 Form:  (CERTIFY-BOOK "joint" ...)
 Rules: NIL
-Time:  0.39 seconds (prove: 0.00, print: 0.00, other: 0.39)
+Time:  0.35 seconds (prove: 0.00, print: 0.00, other: 0.35)
 Prover steps counted:  205
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.39 seconds realtime, 0.39 seconds runtime
-; (178,121,696 bytes allocated).
+; 0.35 seconds realtime, 0.35 seconds runtime
+; (178,131,984 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 49658 Dec 13 10:06 joint.cert
+-rw-rw-r-- 1 peter peter 49661 Dec 13 13:23 joint.cert

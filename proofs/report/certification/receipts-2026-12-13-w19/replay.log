@@ -1,0 +1,14 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+replay/TRACE-SCHEMA.json: OK
+replay/data/index.psv: OK
+replay/data/SHA256SUMS: OK
+../../report/w1.8/witness-index.psv: OK
+103 digests verified
+Build completed successfully (24 jobs).
+reader control passed, 22 malformed files rejected, byte checks passed
+721 audited declarations
+103 files, 1313 events, 103 finite projection matches
+2 closed histories, 101 parametric
+62 unconditional reference passes, 40 conditional, 1 failed
+f10e17f7ffa8d297239044faa5404394bae81e05b8b614eb801e2d10cbcd43db  results.psv
+8069a37a95baae59eb347604756dd8f1e65cac1844db5cd4b7fe42c7ffd3820d  axioms.log

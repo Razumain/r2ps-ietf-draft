@@ -97,7 +97,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -151,7 +151,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../../model/w46b/agreement" ...)
 Rules: NIL
-Time:  0.36 seconds (prove: 0.00, print: 0.00, other: 0.36)
+Time:  0.38 seconds (prove: 0.00, print: 0.00, other: 0.38)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/w46b/agreement.lisp"
 
 The event ( INCLUDE-BOOK "../../spike/goals" ...) is redundant.  See
@@ -202,7 +202,7 @@ Rules: ((:DEFINITION DS-CHECK)
         (:REWRITE OA-MEMBER-SUBSET)
         (:TYPE-PRESCRIPTION DS-CHECK)
         (:TYPE-PRESCRIPTION MEMBER-EQUAL))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  775
 R-AVAILABLE
 Goal'
@@ -297,24 +297,24 @@ Rules: ((:DEFINITION DY-SEAL)
         (:TYPE-PRESCRIPTION SP-ACCEPT-OK)
         (:TYPE-PRESCRIPTION SP-CURRENT))
 Hint-events: ((:USE R-NETWORK-KNOWLEDGE))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  3043
 R-ENABLED-RECEIPT
 
 Summary
 Form:  ( INCLUDE-BOOK "primitive" ...)
 Rules: NIL
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 
 
 
 Summary
 Form:  (CERTIFY-BOOK "primitive" ...)
 Rules: NIL
-Time:  0.39 seconds (prove: 0.01, print: 0.00, other: 0.38)
+Time:  0.44 seconds (prove: 0.01, print: 0.00, other: 0.42)
 Prover steps counted:  7788
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.39 seconds realtime, 0.39 seconds runtime
-; (194,320,096 bytes allocated).
+; 0.44 seconds realtime, 0.44 seconds runtime
+; (194,342,176 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 47967 Dec 13 10:06 primitive.cert
+-rw-rw-r-- 1 peter peter 47970 Dec 13 13:23 primitive.cert

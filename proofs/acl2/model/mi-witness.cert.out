@@ -127,7 +127,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -139,7 +139,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -262,7 +262,7 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  ( INCLUDE-BOOK "mi-observations" ...)
 Rules: NIL
-Time:  0.43 seconds (prove: 0.00, print: 0.00, other: 0.43)
+Time:  0.38 seconds (prove: 0.00, print: 0.00, other: 0.38)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/mi-observations.lisp"
 
 Summary
@@ -309,10 +309,10 @@ MI-OBSERVATION-EXAMPLE
 Summary
 Form:  (CERTIFY-BOOK "mi-witness" ...)
 Rules: NIL
-Time:  0.52 seconds (prove: 0.00, print: 0.00, other: 0.52)
+Time:  0.46 seconds (prove: 0.00, print: 0.00, other: 0.45)
 Prover steps counted:  150
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.52 seconds realtime, 0.52 seconds runtime
-; (216,004,464 bytes allocated).
+; 0.46 seconds realtime, 0.45 seconds runtime
+; (216,014,224 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 59157 Dec 13 10:06 mi-witness.cert
+-rw-rw-r-- 1 peter peter 59162 Dec 13 13:23 mi-witness.cert

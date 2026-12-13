@@ -252,7 +252,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION H-ACCOUNT-EFFECT)
         (:TYPE-PRESCRIPTION H-OPEN-NK)
         (:TYPE-PRESCRIPTION NK-N-TYPE))
-Time:  0.07 seconds (prove: 0.07, print: 0.00, other: 0.00)
+Time:  0.08 seconds (prove: 0.07, print: 0.00, other: 0.00)
 Prover steps counted:  55534
 H-NK-ACCOUNT-EFFECT
 Goal'
@@ -754,6 +754,6 @@ Time:  0.20 seconds (prove: 0.14, print: 0.00, other: 0.06)
 Prover steps counted:  77797
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.20 seconds realtime, 0.20 seconds runtime
-; (68,268,368 bytes allocated).
+; (68,300,880 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 7041 Dec 13 10:06 accounting.cert
+-rw-rw-r-- 1 peter peter 7041 Dec 13 13:22 accounting.cert

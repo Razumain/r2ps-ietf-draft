@@ -155,10 +155,10 @@ G9-STAGE-DETAILS
 Summary
 Form:  (CERTIFY-BOOK "g9-profile" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.02)
 Prover steps counted:  1403
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.03 seconds realtime, 0.03 seconds runtime
-; (18,063,920 bytes allocated).
+; (18,063,280 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 6139 Dec 13 10:06 g9-profile.cert
+-rw-rw-r-- 1 peter peter 6139 Dec 13 13:22 g9-profile.cert

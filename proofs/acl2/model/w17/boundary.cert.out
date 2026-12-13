@@ -106,7 +106,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
-Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -118,13 +118,13 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
  "/home/peter/acl2/books/centaur/fty/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -157,7 +157,7 @@ Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Summary
 Form:  ( INCLUDE-BOOK "../mi-witness" ...)
 Rules: NIL
-Time:  0.45 seconds (prove: 0.00, print: 0.00, other: 0.45)
+Time:  0.46 seconds (prove: 0.00, print: 0.00, other: 0.46)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/mi-witness.lisp"
 
 Summary
@@ -253,10 +253,10 @@ W17-FIDO-PROJECTIONS
 Summary
 Form:  (CERTIFY-BOOK "boundary" ...)
 Rules: NIL
-Time:  0.48 seconds (prove: 0.00, print: 0.00, other: 0.48)
+Time:  0.49 seconds (prove: 0.00, print: 0.00, other: 0.49)
 Prover steps counted:  216
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.48 seconds realtime, 0.48 seconds runtime
-; (224,302,368 bytes allocated).
+; 0.49 seconds realtime, 0.49 seconds runtime
+; (224,316,192 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 61491 Dec 13 10:06 boundary.cert
+-rw-rw-r-- 1 peter peter 61496 Dec 13 13:23 boundary.cert

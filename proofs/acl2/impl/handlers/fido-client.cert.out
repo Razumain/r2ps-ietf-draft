@@ -402,7 +402,7 @@ Rules: ((:DEFINITION EQL)
         (:TYPE-PRESCRIPTION H-QUOTE-STRING)
         (:TYPE-PRESCRIPTION STRING-APPEND)
         (:TYPE-PRESCRIPTION STRING-APPEND-LST))
-Time:  0.10 seconds (prove: 0.00, print: 0.00, other: 0.10)
+Time:  0.11 seconds (prove: 0.00, print: 0.00, other: 0.10)
 Prover steps counted:  1588
 (:DEFUND HFC-DATA)
 Goal'
@@ -424,7 +424,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION HFC-DATA)
         (:TYPE-PRESCRIPTION NFIX)
         (:TYPE-PRESCRIPTION STR::STRINGP-OF-NAT-TO-DEC-STRING))
-Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
 Prover steps counted:  746
 (:DEFUND HFC-WIRE)
 
@@ -750,10 +750,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "fido-client" ...)
 Rules: NIL
-Time:  1.57 seconds (prove: 0.09, print: 0.00, other: 1.47)
+Time:  1.57 seconds (prove: 0.09, print: 0.00, other: 1.48)
 Prover steps counted:  57890
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 1.57 seconds realtime, 1.57 seconds runtime
-; (1,419,130,032 bytes allocated).
+; (1,419,544,528 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 103785 Dec 13 10:07 fido-client.cert
+-rw-rw-r-- 1 peter peter 103785 Dec 13 13:23 fido-client.cert

@@ -251,13 +251,13 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "check" ...)
 Rules: NIL
-Time:  0.21 seconds (prove: 0.00, print: 0.00, other: 0.21)
+Time:  0.20 seconds (prove: 0.00, print: 0.00, other: 0.20)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/w59/check.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "export" ...)
 Rules: NIL
-Time:  0.22 seconds (prove: 0.00, print: 0.00, other: 0.22)
+Time:  0.21 seconds (prove: 0.00, print: 0.00, other: 0.21)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/w59/export.lisp"
 
 Summary
@@ -312,10 +312,10 @@ TX-NEGATIVE-CONTROLS
 Summary
 Form:  (CERTIFY-BOOK "roundtrip" ...)
 Rules: NIL
-Time:  0.76 seconds (prove: 0.33, print: 0.00, other: 0.43)
+Time:  0.76 seconds (prove: 0.33, print: 0.00, other: 0.42)
 Prover steps counted:  102
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.76 seconds realtime, 0.76 seconds runtime
-; (859,254,720 bytes allocated).
+; (859,486,192 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 70191 Dec 13 10:07 roundtrip.cert
+-rw-rw-r-- 1 peter peter 70196 Dec 13 13:23 roundtrip.cert

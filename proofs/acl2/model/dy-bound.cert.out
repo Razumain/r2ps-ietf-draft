@@ -495,7 +495,7 @@ Rules: NIL
 Time:  0.04 seconds (prove: 0.03, print: 0.00, other: 0.01)
 Prover steps counted:  38826
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.05 seconds realtime, 0.04 seconds runtime
-; (19,963,888 bytes allocated).
+; 0.04 seconds realtime, 0.04 seconds runtime
+; (19,962,976 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 3622 Dec 13 10:06 dy-bound.cert
+-rw-rw-r-- 1 peter peter 3622 Dec 13 13:22 dy-bound.cert

@@ -171,7 +171,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "development" ...)
 Rules: NIL
-Time:  1.22 seconds (prove: 0.00, print: 0.00, other: 1.22)
+Time:  1.23 seconds (prove: 0.00, print: 0.00, other: 1.23)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/handlers/development.lisp"
 
 Summary
@@ -225,9 +225,9 @@ W7.3 refusal branches :DONE
 Summary
 Form:  (CERTIFY-BOOK "failure-tests" ...)
 Rules: NIL
-Time:  5.54 seconds (prove: 0.00, print: 0.00, other: 5.54)
+Time:  5.56 seconds (prove: 0.00, print: 0.00, other: 5.56)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 5.54 seconds realtime, 5.54 seconds runtime
-; (10,574,534,080 bytes allocated).
+; 5.56 seconds realtime, 5.57 seconds runtime
+; (10,574,476,256 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 96553 Dec 13 10:07 failure-tests.cert
+-rw-rw-r-- 1 peter peter 96553 Dec 13 13:23 failure-tests.cert

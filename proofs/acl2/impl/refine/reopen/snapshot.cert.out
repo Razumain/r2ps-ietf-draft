@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "simulation" ...)
 Rules: NIL
-Time:  1.05 seconds (prove: 0.00, print: 0.00, other: 1.05)
+Time:  1.06 seconds (prove: 0.00, print: 0.00, other: 1.06)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/reopen/simulation.lisp"
 
 Summary
@@ -199,7 +199,7 @@ Rules: ((:DEFINITION H-DECIDE)
         (:REWRITE H-OP-OF-PLAN)
         (:TYPE-PRESCRIPTION H-ALLOWED)
         (:TYPE-PRESCRIPTION H-AUTHORITY-ERROR))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  532
 WC-PLANNED
 
@@ -207,7 +207,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 13900)
+(:NUMBER-OF-ENABLED-RUNES 13905)
 Goal'
 
 Summary
@@ -2006,7 +2006,7 @@ Rules: ((:COMPOUND-RECOGNIZER BOOLEANP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION STR::TRUE-LISTP-OF-EXPLODE))
 Hint-events: ((:USE R-REAL-PROJECTIONS)
               (:USE RE-EARLY))
-Time:  8.84 seconds (prove: 8.81, print: 0.03, other: 0.00)
+Time:  8.86 seconds (prove: 8.82, print: 0.03, other: 0.00)
 Prover steps counted:  4770213
 WC-EARLY-SAME
 Goal'
@@ -2154,10 +2154,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "snapshot" ...)
 Rules: NIL
-Time:  10.01 seconds (prove: 8.91, print: 0.03, other: 1.07)
+Time:  10.03 seconds (prove: 8.92, print: 0.04, other: 1.08)
 Prover steps counted:  4834034
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 10.01 seconds realtime, 10.01 seconds runtime
-; (3,382,974,640 bytes allocated).
+; 10.03 seconds realtime, 10.03 seconds runtime
+; (3,383,086,784 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 108760 Dec 13 10:07 snapshot.cert
+-rw-rw-r-- 1 peter peter 108766 Dec 13 13:24 snapshot.cert

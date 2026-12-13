@@ -97,7 +97,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -274,13 +274,13 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../lifecycle/u-cycle" ...)
 Rules: NIL
-Time:  0.99 seconds (prove: 0.00, print: 0.00, other: 0.99)
+Time:  1.23 seconds (prove: 0.00, print: 0.00, other: 1.23)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/lifecycle/u-cycle.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "../cut" ...)
 Rules: NIL
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/cut.lisp"
 
 Summary
@@ -343,7 +343,7 @@ Rules: ((:DEFINITION NOT)
         (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
         (:FAKE-RUNE-FOR-TYPE-SET NIL)
         (:TYPE-PRESCRIPTION TRUE-LISTP))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1563
 UF-FINISH-LIST
 Goal'
@@ -396,7 +396,7 @@ Rules: ((:DEFINITION EQ)
         (:REWRITE UF-FINISH-LIST)
         (:TYPE-PRESCRIPTION R-FIDO-START)
         (:TYPE-PRESCRIPTION R-SIGN-ROW))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.02 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  6005
 UF-BLOCK
 Goal'
@@ -469,7 +469,7 @@ Rules: ((:DEFINITION ATOM)
         (:TYPE-PRESCRIPTION MEMBER-EQUAL)
         (:TYPE-PRESCRIPTION UF-KIND)
         (:TYPE-PRESCRIPTION UF-SPINE))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  1382
 UF-SELECTED
 Goal'
@@ -505,10 +505,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "spine" ...)
 Rules: NIL
-Time:  1.04 seconds (prove: 0.02, print: 0.00, other: 1.02)
+Time:  1.31 seconds (prove: 0.04, print: 0.00, other: 1.27)
 Prover steps counted:  12227
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.04 seconds realtime, 1.04 seconds runtime
-; (580,295,216 bytes allocated).
+; 1.31 seconds realtime, 1.31 seconds runtime
+; (580,307,040 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 109154 Dec 13 10:07 spine.cert
+-rw-rw-r-- 1 peter peter 109160 Dec 13 13:24 spine.cert

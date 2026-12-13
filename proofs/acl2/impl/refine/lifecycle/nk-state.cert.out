@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "u-unified" ...)
 Rules: NIL
-Time:  1.12 seconds (prove: 0.00, print: 0.00, other: 1.11)
+Time:  0.94 seconds (prove: 0.00, print: 0.00, other: 0.94)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/lifecycle/u-unified.lisp"
 
 Summary
@@ -209,7 +209,7 @@ Rules: ((:DEFINITION NK-EPOCH)
         (:EXECUTABLE-COUNTERPART UL-AT)
         (:EXECUTABLE-COUNTERPART UL-ZERO)
         (:TYPE-PRESCRIPTION UL-NK-SYNC))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  434
 UL-NK-INITIAL
 
@@ -218,10 +218,10 @@ UL-NK-INITIAL
 Summary
 Form:  (CERTIFY-BOOK "nk-state" ...)
 Rules: NIL
-Time:  1.14 seconds (prove: 0.01, print: 0.00, other: 1.13)
+Time:  0.96 seconds (prove: 0.00, print: 0.00, other: 0.96)
 Prover steps counted:  434
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.14 seconds realtime, 1.14 seconds runtime
-; (526,462,512 bytes allocated).
+; 0.96 seconds realtime, 0.96 seconds runtime
+; (526,432,944 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 101280 Dec 13 10:07 nk-state.cert
+-rw-rw-r-- 1 peter peter 101286 Dec 13 13:23 nk-state.cert

@@ -362,7 +362,7 @@ Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
 Summary
 Form:  ( INCLUDE-BOOK "../../attachments/pkg4/ec/ecdh" ...)
 Rules: NIL
-Time:  0.59 seconds (prove: 0.00, print: 0.00, other: 0.59)
+Time:  0.55 seconds (prove: 0.00, print: 0.00, other: 0.55)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdh.lisp"
 
 Summary
@@ -490,9 +490,9 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "appendix-s384" ...)
 Rules: NIL
-Time:  0.70 seconds (prove: 0.00, print: 0.00, other: 0.70)
+Time:  0.66 seconds (prove: 0.00, print: 0.00, other: 0.66)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.70 seconds realtime, 0.69 seconds runtime
-; (362,764,384 bytes allocated).
+; 0.66 seconds realtime, 0.66 seconds runtime
+; (362,758,000 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 59922 Dec 13 10:06 appendix-s384.cert
+-rw-rw-r-- 1 peter peter 59922 Dec 13 13:22 appendix-s384.cert

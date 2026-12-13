@@ -274,7 +274,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "spine" ...)
 Rules: NIL
-Time:  1.03 seconds (prove: 0.00, print: 0.00, other: 1.03)
+Time:  1.00 seconds (prove: 0.00, print: 0.00, other: 1.00)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/platform/spine.lisp"
 
 The event ( INCLUDE-BOOK "../lifecycle/retire" ...) is redundant. 
@@ -290,7 +290,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 13880)
+(:NUMBER-OF-ENABLED-RUNES 13885)
 Goal'
 Goal''
 
@@ -348,7 +348,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION R-COUPLED)
         (:TYPE-PRESCRIPTION R-REAL))
 Hint-events: ((:USE UF-RETRY-DATA))
-Time:  0.06 seconds (prove: 0.06, print: 0.00, other: 0.00)
+Time:  0.05 seconds (prove: 0.05, print: 0.00, other: 0.00)
 Prover steps counted:  30754
 UF-RETRY-STEP
 
@@ -421,10 +421,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "probe" ...)
 Rules: NIL
-Time:  1.12 seconds (prove: 0.08, print: 0.00, other: 1.04)
+Time:  1.10 seconds (prove: 0.08, print: 0.00, other: 1.01)
 Prover steps counted:  44863
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.12 seconds realtime, 1.12 seconds runtime
-; (591,827,440 bytes allocated).
+; 1.10 seconds realtime, 1.10 seconds runtime
+; (591,885,296 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 108484 Dec 13 10:07 probe.cert
+-rw-rw-r-- 1 peter peter 108489 Dec 13 13:24 probe.cert

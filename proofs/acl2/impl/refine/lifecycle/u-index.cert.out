@@ -96,7 +96,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "u-state" ...)
 Rules: NIL
-Time:  1.22 seconds (prove: 0.00, print: 0.00, other: 1.22)
+Time:  1.26 seconds (prove: 0.00, print: 0.00, other: 1.26)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/lifecycle/u-state.lisp"
 
 Summary
@@ -402,10 +402,10 @@ UL-CURRENT
 Summary
 Form:  (CERTIFY-BOOK "u-index" ...)
 Rules: NIL
-Time:  1.34 seconds (prove: 0.08, print: 0.00, other: 1.26)
+Time:  1.38 seconds (prove: 0.08, print: 0.00, other: 1.30)
 Prover steps counted:  22250
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.34 seconds realtime, 1.34 seconds runtime
-; (544,041,008 bytes allocated).
+; 1.38 seconds realtime, 1.38 seconds runtime
+; (544,060,096 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 102769 Dec 13 10:07 u-index.cert
+-rw-rw-r-- 1 peter peter 102775 Dec 13 13:23 u-index.cert

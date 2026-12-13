@@ -181,7 +181,7 @@ Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL)
         (:TYPE-PRESCRIPTION SP-DISPATCH)
         (:TYPE-PRESCRIPTION SP-UNUSED-EPK)
         (:TYPE-PRESCRIPTION SP-UNUSED-IV))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 SP-STEP-P
 
 Summary
@@ -341,10 +341,10 @@ SP-G3S-PRIVATE-DATA-SLICE
 Summary
 Form:  (CERTIFY-BOOK "trace" ...)
 Rules: NIL
-Time:  0.06 seconds (prove: 0.01, print: 0.00, other: 0.05)
+Time:  0.05 seconds (prove: 0.01, print: 0.00, other: 0.05)
 Prover steps counted:  5725
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.05 seconds realtime, 0.06 seconds runtime
-; (33,131,904 bytes allocated).
+; 0.05 seconds realtime, 0.05 seconds runtime
+; (33,127,312 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 9212 Dec 13 10:06 trace.cert
+-rw-rw-r-- 1 peter peter 9212 Dec 13 13:22 trace.cert

@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "binding" ...)
 Rules: NIL
-Time:  1.87 seconds (prove: 0.00, print: 0.00, other: 1.86)
+Time:  1.87 seconds (prove: 0.00, print: 0.00, other: 1.87)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/managed/binding.lisp"
 
 Summary
@@ -228,7 +228,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 14134)
+(:NUMBER-OF-ENABLED-RUNES 14139)
 Goal'
 Goal''
 
@@ -289,10 +289,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "transfer" ...)
 Rules: NIL
-Time:  2.01 seconds (prove: 0.12, print: 0.00, other: 1.88)
+Time:  2.01 seconds (prove: 0.12, print: 0.00, other: 1.89)
 Prover steps counted:  16520
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 2.01 seconds realtime, 2.01 seconds runtime
-; (2,154,189,728 bytes allocated).
+; (2,154,207,248 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 112384 Dec 13 10:08 transfer.cert
+-rw-rw-r-- 1 peter peter 112389 Dec 13 13:24 transfer.cert

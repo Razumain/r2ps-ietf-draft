@@ -250,7 +250,7 @@ Rules: NIL
 Time:  0.54 seconds (prove: 0.01, print: 0.00, other: 0.53)
 Prover steps counted:  6266
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.54 seconds realtime, 0.54 seconds runtime
-; (290,002,192 bytes allocated).
+; 0.55 seconds realtime, 0.54 seconds runtime
+; (289,996,128 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 51599 Dec 13 10:06 outer-vertical.cert
+-rw-rw-r-- 1 peter peter 51599 Dec 13 13:22 outer-vertical.cert

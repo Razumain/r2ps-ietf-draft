@@ -91,7 +91,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
-Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
+Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
  "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !>
 Summary
@@ -189,7 +189,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../../pkg1/curves/nist-curves" ...)
 Rules: NIL
-Time:  0.52 seconds (prove: 0.00, print: 0.00, other: 0.52)
+Time:  0.50 seconds (prove: 0.00, print: 0.00, other: 0.50)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/curves/nist-curves.lisp"
 
 Summary
@@ -380,10 +380,10 @@ Prover steps counted:  57
 Summary
 Form:  (CERTIFY-BOOK "ec-key" ...)
 Rules: NIL
-Time:  0.56 seconds (prove: 0.01, print: 0.00, other: 0.55)
+Time:  0.54 seconds (prove: 0.01, print: 0.00, other: 0.54)
 Prover steps counted:  1284
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.56 seconds realtime, 0.56 seconds runtime
-; (288,908,192 bytes allocated).
+; 0.54 seconds realtime, 0.54 seconds runtime
+; (288,909,760 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 53278 Dec 13 10:06 ec-key.cert
+-rw-rw-r-- 1 peter peter 53278 Dec 13 13:22 ec-key.cert

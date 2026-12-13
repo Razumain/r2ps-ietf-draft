@@ -96,7 +96,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -114,7 +114,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
  "/home/peter/acl2/books/centaur/fty/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -167,7 +167,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 8977)
+(:NUMBER-OF-ENABLED-RUNES 8981)
 
 Summary
 Form:  ( DEFTHM R-OPAQUE-ENABLED ...)
@@ -229,7 +229,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 8986)
+(:NUMBER-OF-ENABLED-RUNES 8990)
 
 Summary
 Form:  ( DEFTHM R-FIDO-ENABLED ...)
@@ -322,10 +322,10 @@ Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Summary
 Form:  (CERTIFY-BOOK "enabled" ...)
 Rules: NIL
-Time:  0.44 seconds (prove: 0.02, print: 0.00, other: 0.42)
+Time:  0.45 seconds (prove: 0.02, print: 0.00, other: 0.42)
 Prover steps counted:  12066
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.44 seconds realtime, 0.44 seconds runtime
-; (216,751,136 bytes allocated).
+; 0.45 seconds realtime, 0.44 seconds runtime
+; (216,788,800 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 51790 Dec 13 10:06 enabled.cert
+-rw-rw-r-- 1 peter peter 51793 Dec 13 13:23 enabled.cert

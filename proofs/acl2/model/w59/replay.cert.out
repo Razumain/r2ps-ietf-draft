@@ -129,7 +129,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "parse" ...)
 Rules: NIL
-Time:  0.21 seconds (prove: 0.00, print: 0.00, other: 0.21)
+Time:  0.22 seconds (prove: 0.00, print: 0.00, other: 0.22)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/w59/parse.lisp"
 
 Summary
@@ -316,10 +316,10 @@ TX-FLOW-CHECK
 Summary
 Form:  (CERTIFY-BOOK "replay" ...)
 Rules: NIL
-Time:  0.50 seconds (prove: 0.25, print: 0.00, other: 0.25)
+Time:  0.51 seconds (prove: 0.25, print: 0.00, other: 0.26)
 Prover steps counted:  128310
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.50 seconds realtime, 0.50 seconds runtime
-; (191,572,544 bytes allocated).
+; 0.51 seconds realtime, 0.51 seconds runtime
+; (191,543,568 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 40657 Dec 13 10:06 replay.cert
+-rw-rw-r-- 1 peter peter 40657 Dec 13 13:22 replay.cert

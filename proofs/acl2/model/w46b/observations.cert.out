@@ -97,19 +97,19 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
-Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
  "/home/peter/acl2/books/cowles/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -214,7 +214,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "gate" ...)
 Rules: NIL
-Time:  0.39 seconds (prove: 0.00, print: 0.00, other: 0.39)
+Time:  0.35 seconds (prove: 0.00, print: 0.00, other: 0.35)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/w46b/gate.lisp"
 
 Summary
@@ -334,10 +334,10 @@ RW-PROFILE-CHECK
 Summary
 Form:  (CERTIFY-BOOK "observations" ...)
 Rules: NIL
-Time:  0.49 seconds (prove: 0.00, print: 0.00, other: 0.49)
+Time:  0.43 seconds (prove: 0.00, print: 0.00, other: 0.43)
 Prover steps counted:  27
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.49 seconds realtime, 0.49 seconds runtime
-; (207,951,072 bytes allocated).
+; 0.43 seconds realtime, 0.43 seconds runtime
+; (208,013,680 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 55692 Dec 13 10:06 observations.cert
+-rw-rw-r-- 1 peter peter 55697 Dec 13 13:23 observations.cert

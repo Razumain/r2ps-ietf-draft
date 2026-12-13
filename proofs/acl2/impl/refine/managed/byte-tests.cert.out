@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "bytes" ...)
 Rules: NIL
-Time:  1.69 seconds (prove: 0.00, print: 0.00, other: 1.69)
+Time:  1.85 seconds (prove: 0.00, print: 0.00, other: 1.85)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/managed/bytes.lisp"
 
 Summary
@@ -181,7 +181,7 @@ Rules: ((:EXECUTABLE-COUNTERPART CAR)
         (:EXECUTABLE-COUNTERPART NTH)
         (:EXECUTABLE-COUNTERPART UM-BYTES)
         (:EXECUTABLE-COUNTERPART UM-FIXTURE))
-Time:  0.55 seconds (prove: 0.55, print: 0.00, other: 0.00)
+Time:  0.60 seconds (prove: 0.60, print: 0.00, other: 0.00)
 Prover steps counted:  17
 UM-PUBLIC-BYTES
 
@@ -225,7 +225,7 @@ Rules: ((:EXECUTABLE-COUNTERPART CAR)
         (:EXECUTABLE-COUNTERPART UM-BYTE-RETURN)
         (:EXECUTABLE-COUNTERPART UM-FIXTURE)
         (:EXECUTABLE-COUNTERPART UPDATE-NTH))
-Time:  0.50 seconds (prove: 0.50, print: 0.00, other: 0.00)
+Time:  0.51 seconds (prove: 0.51, print: 0.00, other: 0.00)
 Prover steps counted:  97
 UM-WRONG-INPUT-OR-COMPLETION
 
@@ -249,10 +249,10 @@ UM-WRONG-PAIRED-TRANSFER
 Summary
 Form:  (CERTIFY-BOOK "byte-tests" ...)
 Rules: NIL
-Time:  2.76 seconds (prove: 1.06, print: 0.00, other: 1.70)
+Time:  2.99 seconds (prove: 1.12, print: 0.00, other: 1.87)
 Prover steps counted:  256
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 2.76 seconds realtime, 2.76 seconds runtime
-; (4,388,191,360 bytes allocated).
+; 2.99 seconds realtime, 2.99 seconds runtime
+; (4,388,295,360 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 127128 Dec 13 10:07 byte-tests.cert
+-rw-rw-r-- 1 peter peter 127134 Dec 13 13:24 byte-tests.cert

@@ -139,7 +139,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "gcm-proofs" ...)
 Rules: NIL
-Time:  0.09 seconds (prove: 0.00, print: 0.00, other: 0.09)
+Time:  0.10 seconds (prove: 0.00, print: 0.00, other: 0.10)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg3/gcm-proofs.lisp"
 
 Summary
@@ -223,7 +223,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:REWRITE UNSIGNED-BYTE-P-OF-SLICE-GEN)
         (:TYPE-PRESCRIPTION SLICE)
         (:TYPE-PRESCRIPTION UNSIGNED-BYTE-P))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  816
 GCM-GF128-MUL-STEP
 
@@ -898,10 +898,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "gcm-guards" ...)
 Rules: NIL
-Time:  0.24 seconds (prove: 0.14, print: 0.00, other: 0.10)
+Time:  0.26 seconds (prove: 0.14, print: 0.00, other: 0.11)
 Prover steps counted:  60440
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.24 seconds realtime, 0.24 seconds runtime
-; (124,260,496 bytes allocated).
+; 0.25 seconds realtime, 0.25 seconds runtime
+; (124,261,168 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 33449 Dec 13 10:06 gcm-guards.cert
+-rw-rw-r-- 1 peter peter 33449 Dec 13 13:22 gcm-guards.cert

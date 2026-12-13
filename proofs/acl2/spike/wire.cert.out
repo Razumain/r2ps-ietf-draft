@@ -151,7 +151,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../wire/pkg7/header" ...)
 Rules: NIL
-Time:  0.27 seconds (prove: 0.00, print: 0.00, other: 0.27)
+Time:  0.30 seconds (prove: 0.00, print: 0.00, other: 0.30)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg7/header.lisp"
 
 Summary
@@ -215,7 +215,7 @@ Rules: ((:DEFINITION NOT)
         (:TYPE-PRESCRIPTION SP-RECEIVE)
         (:TYPE-PRESCRIPTION SP-WIRE-KID))
 Hint-events: ((:USE R2PS-DIRECT-JWE-FRAMING))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  2962
 SP-WIRE-TO-RECEIVER
 Goal'
@@ -272,10 +272,10 @@ SP-WIRE-SINGLE-HEADER
 Summary
 Form:  (CERTIFY-BOOK "wire" ...)
 Rules: NIL
-Time:  0.32 seconds (prove: 0.01, print: 0.00, other: 0.31)
+Time:  0.35 seconds (prove: 0.01, print: 0.00, other: 0.34)
 Prover steps counted:  4929
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.32 seconds realtime, 0.32 seconds runtime
-; (180,167,184 bytes allocated).
+; 0.35 seconds realtime, 0.35 seconds runtime
+; (180,183,392 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 43040 Dec 13 10:06 wire.cert
+-rw-rw-r-- 1 peter peter 43040 Dec 13 13:22 wire.cert

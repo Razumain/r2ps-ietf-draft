@@ -90,7 +90,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
-Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
+Time:  0.06 seconds (prove: 0.00, print: 0.00, other: 0.06)
  "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !>
 Summary
@@ -173,7 +173,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "ecdsa" ...)
 Rules: NIL
-Time:  0.78 seconds (prove: 0.00, print: 0.00, other: 0.78)
+Time:  0.79 seconds (prove: 0.00, print: 0.00, other: 0.79)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdsa.lisp"
 
 Summary
@@ -229,9 +229,9 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "rfc6979-es512-tests" ...)
 Rules: NIL
-Time:  4.13 seconds (prove: 0.00, print: 0.00, other: 4.13)
+Time:  4.21 seconds (prove: 0.00, print: 0.00, other: 4.21)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 4.13 seconds realtime, 4.13 seconds runtime
-; (6,871,617,792 bytes allocated).
+; 4.21 seconds realtime, 4.21 seconds runtime
+; (6,871,635,744 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 57882 Dec 13 10:06 rfc6979-es512-tests.cert
+-rw-rw-r-- 1 peter peter 57882 Dec 13 13:23 rfc6979-es512-tests.cert

@@ -145,7 +145,7 @@ Rules: ((:EXECUTABLE-COUNTERPART CAR)
         (:EXECUTABLE-COUNTERPART OA-NK-VALID)
         (:EXECUTABLE-COUNTERPART OA-OFFER))
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-Prover steps counted:  45
+Prover steps counted:  65
 OA-REGISTRATION-WITNESS
 
 Summary
@@ -333,9 +333,9 @@ Summary
 Form:  (CERTIFY-BOOK "opa-witness" ...)
 Rules: NIL
 Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
-Prover steps counted:  260
+Prover steps counted:  280
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.03 seconds realtime, 0.03 seconds runtime
-; (23,537,808 bytes allocated).
+; (23,578,848 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 6412 Dec 13 10:06 opa-witness.cert
+-rw-rw-r-- 1 peter peter 6593 Dec 13 13:22 opa-witness.cert

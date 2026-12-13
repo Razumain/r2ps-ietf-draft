@@ -97,7 +97,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
-Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
+Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
  "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -115,7 +115,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -187,7 +187,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "line-intersection" ...)
 Rules: NIL
-Time:  0.52 seconds (prove: 0.00, print: 0.00, other: 0.52)
+Time:  0.53 seconds (prove: 0.00, print: 0.00, other: 0.53)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group-regular/line-intersection.lisp"
 
 Summary
@@ -244,7 +244,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION PFIELD::NATP-OF-ADD)
         (:TYPE-PRESCRIPTION PFIELD::NATP-OF-MUL)
         (:TYPE-PRESCRIPTION PFIELD::NATP-OF-NEG))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  853
 (:DEFTHMD R2PS-SW-LINE-SUM-X-NORMALIZED)
 Goal'
@@ -423,7 +423,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
 Hint-events: ((:USE R2PS-SW-COMPOSE-LINE-SUMS-SAME-NORMALIZED)
               (:USE R2PS-SW-SUBTRACT-FIRST-ADDEND)
               (:USE PFIELD::SUB-SAME-2))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  1716
 (:DEFTHMD R2PS-SW-COMPOSE-LINE-SUMS-SAME)
 
@@ -437,10 +437,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "coordinate-kernel" ...)
 Rules: NIL
-Time:  0.65 seconds (prove: 0.10, print: 0.00, other: 0.54)
+Time:  0.65 seconds (prove: 0.10, print: 0.00, other: 0.55)
 Prover steps counted:  8996
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.65 seconds realtime, 0.65 seconds runtime
-; (307,185,088 bytes allocated).
+; 0.65 seconds realtime, 0.66 seconds runtime
+; (307,168,480 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 51313 Dec 13 10:06 coordinate-kernel.cert
+-rw-rw-r-- 1 peter peter 51313 Dec 13 13:22 coordinate-kernel.cert

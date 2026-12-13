@@ -299,6 +299,6 @@ Time:  0.04 seconds (prove: 0.01, print: 0.00, other: 0.03)
 Prover steps counted:  4080
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.04 seconds realtime, 0.04 seconds runtime
-; (23,195,184 bytes allocated).
+; (23,196,096 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 5989 Dec 13 10:06 events.cert
+-rw-rw-r-- 1 peter peter 5989 Dec 13 13:22 events.cert

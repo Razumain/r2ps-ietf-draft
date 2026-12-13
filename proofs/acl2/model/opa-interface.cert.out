@@ -182,6 +182,7 @@ Rules: ((:DEFINITION EQ)
         (:DEFINITION OA-NEXT)
         (:DEFINITION OA-PHASE)
         (:DEFINITION OA-REOPEN)
+        (:DEFINITION OA-RUN)
         (:DEFINITION OA-SUBJECT)
         (:DEFINITION OA-TRANSITION)
         (:EXECUTABLE-COUNTERPART EQUAL)
@@ -193,7 +194,7 @@ Rules: ((:DEFINITION EQ)
         (:TYPE-PRESCRIPTION OA-REG-FINAL))
 Hint-events: ((:USE OA-FINALIZATION-BOUND))
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-Prover steps counted:  2092
+Prover steps counted:  2187
 OA-COMMIT-REPLACES
 Goal'
 
@@ -233,9 +234,9 @@ Summary
 Form:  (CERTIFY-BOOK "opa-interface" ...)
 Rules: NIL
 Time:  0.04 seconds (prove: 0.01, print: 0.00, other: 0.03)
-Prover steps counted:  5743
+Prover steps counted:  5838
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.04 seconds realtime, 0.03 seconds runtime
-; (21,608,496 bytes allocated).
+; 0.04 seconds realtime, 0.04 seconds runtime
+; (22,006,016 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 6468 Dec 13 10:06 opa-interface.cert
+-rw-rw-r-- 1 peter peter 6533 Dec 13 13:22 opa-interface.cert

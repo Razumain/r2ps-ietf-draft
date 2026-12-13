@@ -290,7 +290,7 @@ Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Summary
 Form:  ( INCLUDE-BOOK "../handlers/atomic" ...)
 Rules: NIL
-Time:  0.95 seconds (prove: 0.00, print: 0.00, other: 0.95)
+Time:  0.94 seconds (prove: 0.00, print: 0.00, other: 0.94)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/handlers/atomic.lisp"
 
 Summary
@@ -380,7 +380,7 @@ Rules: ((:DEFINITION G7-SLOTP)
         (:FAKE-RUNE-FOR-TYPE-SET NIL)
         (:REWRITE CAR-CONS)
         (:REWRITE CDR-CONS))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  2695
 R7-SLOT
 Goal'
@@ -570,7 +570,7 @@ Rules: ((:DEFINITION H-UPDATE)
         (:TYPE-PRESCRIPTION R7-SHAPE))
 Hint-events: ((:USE R7-CONDITIONS)
               (:USE R7-INSTALL-FACTS))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  2059
 R7-CUT-SHAPE
 
@@ -578,7 +578,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 12414)
+(:NUMBER-OF-ENABLED-RUNES 12415)
 Goal'
 Goal''
 
@@ -611,10 +611,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "install-view" ...)
 Rules: NIL
-Time:  1.13 seconds (prove: 0.13, print: 0.00, other: 1.00)
+Time:  1.12 seconds (prove: 0.13, print: 0.00, other: 0.99)
 Prover steps counted:  54516
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.13 seconds realtime, 1.13 seconds runtime
-; (544,051,520 bytes allocated).
+; 1.12 seconds realtime, 1.12 seconds runtime
+; (544,085,248 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 99894 Dec 13 10:07 install-view.cert
+-rw-rw-r-- 1 peter peter 99900 Dec 13 13:23 install-view.cert

@@ -187,7 +187,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../ec/ec-key" ...)
 Rules: NIL
-Time:  0.49 seconds (prove: 0.00, print: 0.00, other: 0.49)
+Time:  0.52 seconds (prove: 0.00, print: 0.00, other: 0.52)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ec-key.lisp"
 
 Summary
@@ -499,7 +499,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION ECURVE::POINT-ON-WEIERSTRASS-ELLIPTIC-CURVE-P)
         (:TYPE-PRESCRIPTION DM::PRIMEP))
 Hint-events: ((:USE R2PS-SW-EQUAL-X-CASES))
-Time:  0.08 seconds (prove: 0.08, print: 0.00, other: 0.00)
+Time:  0.09 seconds (prove: 0.09, print: 0.00, other: 0.00)
 Prover steps counted:  14481
 (:DEFTHMD R2PS-SW-ADD-COMMUTATIVE)
 
@@ -532,10 +532,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "affine-addition" ...)
 Rules: NIL
-Time:  0.62 seconds (prove: 0.10, print: 0.00, other: 0.51)
+Time:  0.66 seconds (prove: 0.12, print: 0.00, other: 0.54)
 Prover steps counted:  21759
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.62 seconds realtime, 0.62 seconds runtime
-; (308,471,328 bytes allocated).
+; 0.66 seconds realtime, 0.66 seconds runtime
+; (308,505,264 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 52081 Dec 13 10:06 affine-addition.cert
+-rw-rw-r-- 1 peter peter 52081 Dec 13 13:22 affine-addition.cert

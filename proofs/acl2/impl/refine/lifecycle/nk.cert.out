@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "nk-block" ...)
 Rules: NIL
-Time:  1.12 seconds (prove: 0.00, print: 0.00, other: 1.12)
+Time:  0.94 seconds (prove: 0.00, print: 0.00, other: 0.93)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/lifecycle/nk-block.lisp"
 Subgoal 2
 Subgoal 1
@@ -192,7 +192,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 13287)
+(:NUMBER-OF-ENABLED-RUNES 13291)
 Goal'
 Goal''
 Subgoal 93
@@ -604,7 +604,7 @@ Hint-events: ((:USE UL-NK-FINISH)
               (:USE UL-NK-SEND)
               (:USE UL-NK-SIGN)
               (:USE UL-NK-START))
-Time:  0.23 seconds (prove: 0.23, print: 0.00, other: 0.00)
+Time:  0.22 seconds (prove: 0.22, print: 0.00, other: 0.00)
 Prover steps counted:  215250
 UL-NK-PRESERVE
 Subgoal *1/2
@@ -650,7 +650,7 @@ Rules: ((:DEFINITION NOT)
         (:TYPE-PRESCRIPTION UL-SYNC))
 Hint-events: ((:USE UL-NK-CONFORM)
               (:USE UL-SIMULATION))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  586
 UL-NK-VALID
 
@@ -664,10 +664,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "nk" ...)
 Rules: NIL
-Time:  1.37 seconds (prove: 0.24, print: 0.00, other: 1.13)
+Time:  1.19 seconds (prove: 0.24, print: 0.00, other: 0.95)
 Prover steps counted:  219867
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.37 seconds realtime, 1.37 seconds runtime
-; (622,556,928 bytes allocated).
+; 1.19 seconds realtime, 1.19 seconds runtime
+; (622,593,344 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 101015 Dec 13 10:07 nk.cert
+-rw-rw-r-- 1 peter peter 101021 Dec 13 13:23 nk.cert

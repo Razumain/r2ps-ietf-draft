@@ -270,10 +270,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "fido-framing" ...)
 Rules: NIL
-Time:  0.12 seconds (prove: 0.05, print: 0.00, other: 0.08)
+Time:  0.12 seconds (prove: 0.05, print: 0.00, other: 0.07)
 Prover steps counted:  11863
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.13 seconds realtime, 0.12 seconds runtime
-; (62,188,624 bytes allocated).
+; 0.12 seconds realtime, 0.12 seconds runtime
+; (62,224,944 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 24601 Dec 13 10:06 fido-framing.cert
+-rw-rw-r-- 1 peter peter 24601 Dec 13 13:22 fido-framing.cert

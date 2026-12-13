@@ -97,7 +97,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
-Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
+Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
  "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -187,7 +187,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "line-intersection" ...)
 Rules: NIL
-Time:  0.53 seconds (prove: 0.00, print: 0.00, other: 0.53)
+Time:  0.50 seconds (prove: 0.00, print: 0.00, other: 0.50)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group-regular/line-intersection.lisp"
 
 Summary
@@ -331,10 +331,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "nonsingularity" ...)
 Rules: NIL
-Time:  0.63 seconds (prove: 0.01, print: 0.00, other: 0.62)
+Time:  0.58 seconds (prove: 0.01, print: 0.00, other: 0.58)
 Prover steps counted:  2111
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.63 seconds realtime, 0.63 seconds runtime
-; (292,900,784 bytes allocated).
+; 0.58 seconds realtime, 0.59 seconds runtime
+; (292,883,296 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 51386 Dec 13 10:06 nonsingularity.cert
+-rw-rw-r-- 1 peter peter 51386 Dec 13 13:22 nonsingularity.cert

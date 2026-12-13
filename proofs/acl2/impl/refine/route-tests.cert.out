@@ -501,7 +501,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "context" ...)
 Rules: NIL
-Time:  1.08 seconds (prove: 0.00, print: 0.00, other: 1.08)
+Time:  1.03 seconds (prove: 0.00, print: 0.00, other: 1.03)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/context.lisp"
 
 Summary
@@ -553,9 +553,9 @@ R9-SCRIPT
 Summary
 Form:  (CERTIFY-BOOK "route-tests" ...)
 Rules: NIL
-Time:  13.98 seconds (prove: 0.00, print: 0.00, other: 13.98)
+Time:  14.00 seconds (prove: 0.00, print: 0.00, other: 14.00)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 13.98 seconds realtime, 13.97 seconds runtime
-; (28,806,302,576 bytes allocated).
+; 14.00 seconds realtime, 14.00 seconds runtime
+; (28,806,262,192 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 100466 Dec 13 10:07 route-tests.cert
+-rw-rw-r-- 1 peter peter 100466 Dec 13 13:23 route-tests.cert

@@ -254,10 +254,10 @@ G9-FIXED-REQUIREMENTS
 Summary
 Form:  (CERTIFY-BOOK "g9-map" ...)
 Rules: NIL
-Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
+Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.04)
 Prover steps counted:  2295
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.04 seconds realtime, 0.04 seconds runtime
-; (27,721,616 bytes allocated).
+; 0.05 seconds realtime, 0.05 seconds runtime
+; (27,740,896 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 8053 Dec 13 10:06 g9-map.cert
+-rw-rw-r-- 1 peter peter 8053 Dec 13 13:22 g9-map.cert

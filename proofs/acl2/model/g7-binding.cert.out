@@ -351,7 +351,7 @@ Rules: ((:DEFINITION EQ)
         (:TYPE-PRESCRIPTION G7-OPAQUE))
 Hint-events: ((:USE G7-COMMIT-STATE)
               (:USE G7-PRECONDITIONS))
-Time:  0.26 seconds (prove: 0.26, print: 0.00, other: 0.00)
+Time:  0.25 seconds (prove: 0.25, print: 0.00, other: 0.00)
 Prover steps counted:  150475
 G7-CHECKED-CONTENTS
 Goal'
@@ -447,10 +447,10 @@ G7-RETIRED-SESSION
 Summary
 Form:  (CERTIFY-BOOK "g7-binding" ...)
 Rules: NIL
-Time:  0.33 seconds (prove: 0.31, print: 0.00, other: 0.02)
+Time:  0.32 seconds (prove: 0.30, print: 0.00, other: 0.02)
 Prover steps counted:  184928
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.33 seconds realtime, 0.33 seconds runtime
-; (101,265,520 bytes allocated).
+; 0.32 seconds realtime, 0.32 seconds runtime
+; (101,300,000 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 3250 Dec 13 10:06 g7-binding.cert
+-rw-rw-r-- 1 peter peter 3256 Dec 13 13:23 g7-binding.cert

@@ -141,7 +141,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "ctx-receiver" ...)
 Rules: NIL
-Time:  0.28 seconds (prove: 0.00, print: 0.00, other: 0.28)
+Time:  0.26 seconds (prove: 0.00, print: 0.00, other: 0.26)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/ctx-receiver.lisp"
 
 Summary
@@ -263,10 +263,10 @@ CX-G8-DIRECT-EVIDENCE
 Summary
 Form:  (CERTIFY-BOOK "ctx-isolation" ...)
 Rules: NIL
-Time:  0.30 seconds (prove: 0.02, print: 0.00, other: 0.28)
+Time:  0.29 seconds (prove: 0.02, print: 0.00, other: 0.27)
 Prover steps counted:  15818
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.30 seconds realtime, 0.30 seconds runtime
-; (156,431,248 bytes allocated).
+; 0.29 seconds realtime, 0.29 seconds runtime
+; (156,394,912 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 38103 Dec 13 10:06 ctx-isolation.cert
+-rw-rw-r-- 1 peter peter 38103 Dec 13 13:22 ctx-isolation.cert

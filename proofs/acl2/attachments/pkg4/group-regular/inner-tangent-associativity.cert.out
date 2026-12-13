@@ -98,7 +98,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
-Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
+Time:  0.06 seconds (prove: 0.00, print: 0.00, other: 0.06)
  "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -260,7 +260,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "outer-tangent-associativity" ...)
 Rules: NIL
-Time:  0.62 seconds (prove: 0.00, print: 0.00, other: 0.62)
+Time:  0.63 seconds (prove: 0.00, print: 0.00, other: 0.63)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group-regular/outer-tangent-associativity.lisp"
 
 Summary
@@ -667,10 +667,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "inner-tangent-associativity" ...)
 Rules: NIL
-Time:  1.05 seconds (prove: 0.40, print: 0.00, other: 0.65)
+Time:  1.06 seconds (prove: 0.39, print: 0.00, other: 0.66)
 Prover steps counted:  140084
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.05 seconds realtime, 1.05 seconds runtime
-; (415,583,728 bytes allocated).
+; 1.06 seconds realtime, 1.06 seconds runtime
+; (415,598,896 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 52665 Dec 13 10:06 inner-tangent-associativity.cert
+-rw-rw-r-- 1 peter peter 52665 Dec 13 13:23 inner-tangent-associativity.cert

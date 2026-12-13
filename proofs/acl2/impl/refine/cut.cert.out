@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "activation" ...)
 Rules: NIL
-Time:  1.00 seconds (prove: 0.00, print: 0.00, other: 1.00)
+Time:  1.05 seconds (prove: 0.00, print: 0.00, other: 1.05)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/activation.lisp"
 
 Summary
@@ -278,7 +278,7 @@ Rules: ((:DEFINITION ATOM)
         (:TYPE-PRESCRIPTION LEN)
         (:TYPE-PRESCRIPTION R-CONCRETE)
         (:TYPE-PRESCRIPTION R-REAL))
-Time:  0.06 seconds (prove: 0.06, print: 0.00, other: 0.00)
+Time:  0.07 seconds (prove: 0.06, print: 0.00, other: 0.00)
 Prover steps counted:  36254
 RX-SUFFIX
 
@@ -452,10 +452,10 @@ RX-REAL-SENDER
 Summary
 Form:  (CERTIFY-BOOK "cut" ...)
 Rules: NIL
-Time:  1.17 seconds (prove: 0.15, print: 0.00, other: 1.02)
+Time:  1.24 seconds (prove: 0.16, print: 0.00, other: 1.08)
 Prover steps counted:  92103
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.17 seconds realtime, 1.17 seconds runtime
-; (575,284,064 bytes allocated).
+; 1.24 seconds realtime, 1.24 seconds runtime
+; (575,382,080 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 104648 Dec 13 10:07 cut.cert
+-rw-rw-r-- 1 peter peter 104653 Dec 13 13:23 cut.cert

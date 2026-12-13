@@ -96,7 +96,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -165,14 +165,14 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "rows" ...)
 Rules: NIL
-Time:  1.14 seconds (prove: 0.00, print: 0.00, other: 1.14)
+Time:  1.09 seconds (prove: 0.00, print: 0.00, other: 1.09)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/reopen/rows.lisp"
 
 Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 13837)
+(:NUMBER-OF-ENABLED-RUNES 13842)
 Goal'
 Goal''
 Subgoal 2
@@ -200,7 +200,7 @@ Rules: ((:DEFINITION EQ)
         (:TYPE-PRESCRIPTION R-REAL)
         (:TYPE-PRESCRIPTION RC-PAYMENT))
 Hint-events: ((:USE R5-ACTUAL) (:USE RC-ACCOUNTED))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  2782
 WC-RESERVE
 
@@ -241,10 +241,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "start" ...)
 Rules: NIL
-Time:  1.16 seconds (prove: 0.01, print: 0.00, other: 1.15)
+Time:  1.11 seconds (prove: 0.01, print: 0.00, other: 1.11)
 Prover steps counted:  4102
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.16 seconds realtime, 1.16 seconds runtime
-; (558,199,680 bytes allocated).
+; 1.11 seconds realtime, 1.11 seconds runtime
+; (558,583,456 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 105857 Dec 13 10:07 start.cert
+-rw-rw-r-- 1 peter peter 105862 Dec 13 13:23 start.cert

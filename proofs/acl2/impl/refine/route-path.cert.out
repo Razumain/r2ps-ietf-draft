@@ -440,7 +440,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION H-STAGE)
         (:TYPE-PRESCRIPTION H-STATE-P))
 Hint-events: ((:USE R9-DECISION))
-Time:  0.11 seconds (prove: 0.10, print: 0.00, other: 0.00)
+Time:  0.11 seconds (prove: 0.11, print: 0.00, other: 0.00)
 Prover steps counted:  176101
 R9-COMPUTED
 Goal'
@@ -477,7 +477,7 @@ Rules: ((:CONGRUENCE IFF-IMPLIES-EQUAL-NOT)
         (:TYPE-PRESCRIPTION H-READ)
         (:TYPE-PRESCRIPTION H-REPLAY-ERROR))
 Hint-events: ((:USE R9-COMPUTED))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  3949
 R9-ENTERED
 
@@ -683,7 +683,7 @@ Rules: ((:DEFINITION EQ)
         (:TYPE-PRESCRIPTION R9-VERIFIED)
         (:TYPE-PRESCRIPTION SP-DISPATCH))
 Hint-events: ((:USE R9-SP-EXISTS) (:USE SP-G2-SLICE))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  1647
 R9-G2
 
@@ -701,6 +701,6 @@ Time:  1.13 seconds (prove: 0.17, print: 0.00, other: 0.96)
 Prover steps counted:  215447
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 1.13 seconds realtime, 1.13 seconds runtime
-; (549,304,928 bytes allocated).
+; (549,260,704 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 98251 Dec 13 10:07 route-path.cert
+-rw-rw-r-- 1 peter peter 98251 Dec 13 13:23 route-path.cert

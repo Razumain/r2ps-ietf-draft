@@ -294,7 +294,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 13981)
+(:NUMBER-OF-ENABLED-RUNES 13986)
 Goal'
 Goal''
 
@@ -365,7 +365,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 13973)
+(:NUMBER-OF-ENABLED-RUNES 13978)
 Subgoal *1/2
 Subgoal *1/2'
 Subgoal *1/2''
@@ -417,6 +417,6 @@ Time:  1.32 seconds (prove: 0.05, print: 0.00, other: 1.27)
 Prover steps counted:  40041
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 1.32 seconds realtime, 1.32 seconds runtime
-; (596,695,168 bytes allocated).
+; (596,742,816 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 109611 Dec 13 10:07 bridge.cert
+-rw-rw-r-- 1 peter peter 109617 Dec 13 13:24 bridge.cert

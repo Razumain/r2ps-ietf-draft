@@ -141,20 +141,20 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "trace" ...)
 Rules: NIL
-Time:  0.41 seconds (prove: 0.00, print: 0.00, other: 0.41)
+Time:  0.47 seconds (prove: 0.00, print: 0.00, other: 0.47)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/l1ext/trace.lisp"
 
 Summary
 Form:  ( IN-THEORY (ENABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 9396)
+(:NUMBER-OF-ENABLED-RUNES 9400)
 
 Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 9393)
+(:NUMBER-OF-ENABLED-RUNES 9397)
 Goal'
 Goal''
 Subgoal 11
@@ -242,7 +242,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION RA-SIGNED-P)
         (:TYPE-PRESCRIPTION RA-WIRE-PEER))
 Hint-events: ((:USE RA-OPEN-EVIDENCE))
-Time:  0.32 seconds (prove: 0.31, print: 0.00, other: 0.00)
+Time:  0.32 seconds (prove: 0.32, print: 0.00, other: 0.00)
 Prover steps counted:  156813
 RX-CLIENT-EVIDENCE
 Goal'
@@ -341,7 +341,7 @@ Hint-events: ((:USE RA-AT-INDEX)
               (:USE RX-CLIENT-EVIDENCE)
               (:USE RX-ONLY-ELIGIBLE)
               (:USE RX-VALID-A7B))
-Time:  0.12 seconds (prove: 0.12, print: 0.00, other: 0.00)
+Time:  0.13 seconds (prove: 0.12, print: 0.00, other: 0.00)
 Prover steps counted:  51183
 RX-G4A
 Goal'
@@ -405,17 +405,17 @@ RX-ACCEPTED-ERROR
 Summary
 Form:  ( INCLUDE-BOOK "local" ...)
 Rules: NIL
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 
 
 
 Summary
 Form:  (CERTIFY-BOOK "local" ...)
 Rules: NIL
-Time:  0.90 seconds (prove: 0.46, print: 0.00, other: 0.44)
+Time:  0.96 seconds (prove: 0.46, print: 0.00, other: 0.50)
 Prover steps counted:  212299
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.90 seconds realtime, 0.90 seconds runtime
-; (281,383,776 bytes allocated).
+; 0.96 seconds realtime, 0.96 seconds runtime
+; (281,401,392 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 50143 Dec 13 10:06 local.cert
+-rw-rw-r-- 1 peter peter 50146 Dec 13 13:23 local.cert

@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "combined" ...)
 Rules: NIL
-Time:  1.24 seconds (prove: 0.00, print: 0.00, other: 1.24)
+Time:  1.22 seconds (prove: 0.00, print: 0.00, other: 1.22)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/reopen/combined.lisp"
 
 Summary
@@ -205,7 +205,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 13969)
+(:NUMBER-OF-ENABLED-RUNES 13974)
 Subgoal *1/3
 Subgoal *1/3'
 Subgoal *1/2
@@ -236,7 +236,7 @@ Rules: ((:DEFINITION ATOM)
         (:REWRITE WC-IGNORE)
         (:TYPE-PRESCRIPTION WC-KIND)
         (:TYPE-PRESCRIPTION WC-SELECT))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  2862
 WC-FILTER
 
@@ -393,7 +393,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 13963)
+(:NUMBER-OF-ENABLED-RUNES 13968)
 Goal'
 Goal''
 
@@ -453,10 +453,10 @@ Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Summary
 Form:  (CERTIFY-BOOK "script" ...)
 Rules: NIL
-Time:  1.34 seconds (prove: 0.06, print: 0.00, other: 1.28)
+Time:  1.32 seconds (prove: 0.06, print: 0.00, other: 1.26)
 Prover steps counted:  38432
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.34 seconds realtime, 1.34 seconds runtime
-; (616,146,512 bytes allocated).
+; 1.32 seconds realtime, 1.32 seconds runtime
+; (616,228,608 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 112588 Dec 13 10:07 script.cert
+-rw-rw-r-- 1 peter peter 112594 Dec 13 13:24 script.cert

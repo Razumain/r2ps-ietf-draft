@@ -265,7 +265,7 @@ Rules: ((:EXECUTABLE-COUNTERPART CAR)
         (:EXECUTABLE-COUNTERPART W17-SETUP)
         (:EXECUTABLE-COUNTERPART W17-SUBJECT))
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-Prover steps counted:  58
+Prover steps counted:  60
 W17-G5OTHER-INDEPENDENT
 
 
@@ -273,10 +273,10 @@ W17-G5OTHER-INDEPENDENT
 Summary
 Form:  (CERTIFY-BOOK "account" ...)
 Rules: NIL
-Time:  0.06 seconds (prove: 0.00, print: 0.00, other: 0.06)
-Prover steps counted:  86
+Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
+Prover steps counted:  88
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.06 seconds realtime, 0.06 seconds runtime
-; (30,394,144 bytes allocated).
+; 0.05 seconds realtime, 0.05 seconds runtime
+; (30,442,944 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 9708 Dec 13 10:06 account.cert
+-rw-rw-r-- 1 peter peter 9734 Dec 13 13:23 account.cert

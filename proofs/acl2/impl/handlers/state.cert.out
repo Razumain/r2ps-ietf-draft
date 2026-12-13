@@ -127,7 +127,7 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/unsigned-byte-listp" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
 "/home/peter/acl2/books/std/typed-lists/unsigned-byte-listp.lisp"
 
 Summary
@@ -457,10 +457,10 @@ H-DUPLICATE-IN-WINDOW
 Summary
 Form:  (CERTIFY-BOOK "state" ...)
 Rules: NIL
-Time:  0.09 seconds (prove: 0.03, print: 0.00, other: 0.06)
+Time:  0.08 seconds (prove: 0.02, print: 0.00, other: 0.05)
 Prover steps counted:  30500
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.09 seconds realtime, 0.09 seconds runtime
-; (37,919,008 bytes allocated).
+; 0.08 seconds realtime, 0.08 seconds runtime
+; (37,917,920 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 10277 Dec 13 10:06 state.cert
+-rw-rw-r-- 1 peter peter 10277 Dec 13 13:22 state.cert

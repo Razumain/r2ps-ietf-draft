@@ -110,7 +110,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -287,7 +287,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "service" ...)
 Rules: NIL
-Time:  0.41 seconds (prove: 0.00, print: 0.00, other: 0.41)
+Time:  0.34 seconds (prove: 0.00, print: 0.00, other: 0.34)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg12/service.lisp"
 
 Summary
@@ -596,10 +596,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "parser" ...)
 Rules: NIL
-Time:  0.48 seconds (prove: 0.02, print: 0.00, other: 0.46)
+Time:  0.40 seconds (prove: 0.01, print: 0.00, other: 0.39)
 Prover steps counted:  2321
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.48 seconds realtime, 0.48 seconds runtime
-; (202,179,104 bytes allocated).
+; 0.40 seconds realtime, 0.40 seconds runtime
+; (202,127,008 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 47698 Dec 13 10:06 parser.cert
+-rw-rw-r-- 1 peter peter 47698 Dec 13 13:23 parser.cert

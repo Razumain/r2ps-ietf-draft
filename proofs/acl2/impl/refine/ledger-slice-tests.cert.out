@@ -283,13 +283,13 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "ledger-slice" ...)
 Rules: NIL
-Time:  0.90 seconds (prove: 0.00, print: 0.00, other: 0.90)
+Time:  1.05 seconds (prove: 0.00, print: 0.00, other: 1.05)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/ledger-slice.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "../handlers/development-inputs" ...)
 Rules: NIL
-Time:  0.40 seconds (prove: 0.00, print: 0.00, other: 0.40)
+Time:  0.45 seconds (prove: 0.00, print: 0.00, other: 0.45)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/handlers/development-inputs.lisp"
 :PASSED
 
@@ -298,9 +298,9 @@ Time:  0.40 seconds (prove: 0.00, print: 0.00, other: 0.40)
 Summary
 Form:  (CERTIFY-BOOK "ledger-slice-tests" ...)
 Rules: NIL
-Time:  5.48 seconds (prove: 0.00, print: 0.00, other: 5.48)
+Time:  5.73 seconds (prove: 0.00, print: 0.00, other: 5.73)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 5.48 seconds realtime, 5.48 seconds runtime
-; (10,306,056,176 bytes allocated).
+; 5.73 seconds realtime, 5.73 seconds runtime
+; (10,306,106,496 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 94351 Dec 13 10:07 ledger-slice-tests.cert
+-rw-rw-r-- 1 peter peter 94356 Dec 13 13:23 ledger-slice-tests.cert

@@ -96,7 +96,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
-Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
+Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
  "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !> T
 ACL2 !>
@@ -287,13 +287,13 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "nist-curves" ...)
 Rules: NIL
-Time:  0.47 seconds (prove: 0.00, print: 0.00, other: 0.47)
+Time:  0.51 seconds (prove: 0.00, print: 0.00, other: 0.51)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/curves/nist-curves.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/bv-lists/packbv-and-unpackbv" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
 "/home/peter/acl2/books/kestrel/bv-lists/packbv-and-unpackbv.lisp"
 
 The event ( INCLUDE-BOOK "kestrel/bv-lists/unsigned-byte-listp" ...)
@@ -487,17 +487,17 @@ P521-SEC1-DECODE-OF-ENCODE
 Summary
 Form:  ( INCLUDE-BOOK "sec1-uncompressed" ...)
 Rules: NIL
-Time:  0.06 seconds (prove: 0.00, print: 0.00, other: 0.06)
+Time:  0.07 seconds (prove: 0.00, print: 0.00, other: 0.07)
 
 
 
 Summary
 Form:  (CERTIFY-BOOK "sec1-uncompressed" ...)
 Rules: NIL
-Time:  0.60 seconds (prove: 0.01, print: 0.00, other: 0.59)
+Time:  0.66 seconds (prove: 0.01, print: 0.00, other: 0.65)
 Prover steps counted:  1728
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.60 seconds realtime, 0.60 seconds runtime
-; (306,107,936 bytes allocated).
+; 0.66 seconds realtime, 0.66 seconds runtime
+; (306,085,664 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 53383 Dec 13 10:06 sec1-uncompressed.cert
+-rw-rw-r-- 1 peter peter 53383 Dec 13 13:22 sec1-uncompressed.cert

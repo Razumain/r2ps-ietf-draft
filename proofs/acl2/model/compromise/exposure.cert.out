@@ -99,7 +99,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "forward" ...)
 Rules: NIL
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/model/compromise/forward.lisp"
 
 Summary
@@ -394,10 +394,10 @@ CP-G3F-EXPOSED
 Summary
 Form:  (CERTIFY-BOOK "exposure" ...)
 Rules: NIL
-Time:  0.09 seconds (prove: 0.06, print: 0.00, other: 0.02)
+Time:  0.10 seconds (prove: 0.06, print: 0.00, other: 0.03)
 Prover steps counted:  76849
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.09 seconds realtime, 0.09 seconds runtime
-; (40,429,088 bytes allocated).
+; (40,466,176 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 4756 Dec 13 10:06 exposure.cert
+-rw-rw-r-- 1 peter peter 4756 Dec 13 13:22 exposure.cert

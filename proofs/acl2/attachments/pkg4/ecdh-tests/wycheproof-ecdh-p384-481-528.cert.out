@@ -96,7 +96,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
-Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
+Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
  "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -114,7 +114,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -197,9 +197,9 @@ Time:  0.61 seconds (prove: 0.00, print: 0.00, other: 0.61)
 Summary
 Form:  (CERTIFY-BOOK "wycheproof-ecdh-p384-481-528" ...)
 Rules: NIL
-Time:  5.70 seconds (prove: 0.00, print: 0.00, other: 5.70)
+Time:  5.71 seconds (prove: 0.00, print: 0.00, other: 5.71)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 5.70 seconds realtime, 5.69 seconds runtime
-; (9,306,224,288 bytes allocated).
+; 5.71 seconds realtime, 5.71 seconds runtime
+; (9,306,212,752 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 52650 Dec 13 10:06 wycheproof-ecdh-p384-481-528.cert
+-rw-rw-r-- 1 peter peter 52650 Dec 13 13:22 wycheproof-ecdh-p384-481-528.cert

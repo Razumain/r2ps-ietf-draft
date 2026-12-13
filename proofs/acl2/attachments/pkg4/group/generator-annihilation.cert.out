@@ -141,7 +141,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../ec/ec-key" ...)
 Rules: NIL
-Time:  0.52 seconds (prove: 0.00, print: 0.00, other: 0.52)
+Time:  0.49 seconds (prove: 0.00, print: 0.00, other: 0.49)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ec-key.lisp"
 
 Summary
@@ -150,7 +150,7 @@ Rules: ((:EXECUTABLE-COUNTERPART EQUAL)
         (:EXECUTABLE-COUNTERPART R2PS-EC-GENERATOR)
         (:EXECUTABLE-COUNTERPART R2PS-EC-MUL)
         (:EXECUTABLE-COUNTERPART R2PS-EC-ORDER))
-Time:  0.16 seconds (prove: 0.16, print: 0.00, other: 0.00)
+Time:  0.15 seconds (prove: 0.15, print: 0.00, other: 0.00)
 Prover steps counted:  8
 R2PS-P384-GENERATOR-ANNIHILATED-BY-N
 
@@ -185,10 +185,10 @@ R2PS-EC-GENERATOR-ANNIHILATED-BY-ORDER
 Summary
 Form:  (CERTIFY-BOOK "generator-annihilation" ...)
 Rules: NIL
-Time:  1.81 seconds (prove: 1.28, print: 0.00, other: 0.53)
+Time:  1.75 seconds (prove: 1.26, print: 0.00, other: 0.49)
 Prover steps counted:  81
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.81 seconds realtime, 1.82 seconds runtime
-; (2,716,525,712 bytes allocated).
+; 1.75 seconds realtime, 1.75 seconds runtime
+; (2,716,544,304 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 50231 Dec 13 10:06 generator-annihilation.cert
+-rw-rw-r-- 1 peter peter 50231 Dec 13 13:22 generator-annihilation.cert

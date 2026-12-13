@@ -165,7 +165,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "ledger-transfer" ...)
 Rules: NIL
-Time:  0.94 seconds (prove: 0.00, print: 0.00, other: 0.94)
+Time:  0.95 seconds (prove: 0.00, print: 0.00, other: 0.95)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/ledger-transfer.lisp"
 
 Summary
@@ -196,7 +196,7 @@ Summary
 Form:  ( IN-THEORY (DISABLE ...))
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-(:NUMBER-OF-ENABLED-RUNES 12604)
+(:NUMBER-OF-ENABLED-RUNES 12608)
 Goal'
 
 Summary
@@ -291,7 +291,7 @@ Rules: ((:DEFINITION ATOM)
         (:REWRITE CAR-CONS)
         (:REWRITE CDR-CONS)
         (:TYPE-PRESCRIPTION OA-HISTORY))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1000
 R5-SLICE-LENGTH
 Subgoal *1/2
@@ -377,6 +377,6 @@ Time:  1.03 seconds (prove: 0.06, print: 0.00, other: 0.97)
 Prover steps counted:  33013
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 1.03 seconds realtime, 1.03 seconds runtime
-; (518,536,496 bytes allocated).
+; (518,618,288 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 95933 Dec 13 10:07 ledger-slice.cert
+-rw-rw-r-- 1 peter peter 95937 Dec 13 13:23 ledger-slice.cert
