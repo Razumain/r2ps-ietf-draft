@@ -290,3 +290,9 @@ Revisited the W5.10b search above. VCVio's game interfaces and the surveyed PAKE
 - Searched DyLean Trace and TraceRuntime and LeanDY SimpleAuth and TraceOperations. Reused the repository's typed histories and replay12 source binding since they already represent the W1.9 predicates and the exact exports.
 - Searched Community Books projects and Kestrel alists-light for lookup and replay results. Used the certified Package B cache and first-completion lemmas for the actual scoped receiver. Used the existing G9 public framing fixtures with a separate provider schedule.
 - Inspected Phase 4 P at 08e399f for cp-history, cp-linked-accept, cp-consumed-once and cp-local-disposition. Transfer of the continuous client history remains an explicit dependency. No Phase 4 files changed.
+
+## 2026-12-13 · W5.10c C1b
+
+- Revisited the local W8.1 VCVio audit, W1.1 and W3.1 reuse notes and their OPAQUE and WebAuthn model references. None provides the project-specific receiver role ledger or the continuous pending-store projection.
+- Inspected DyLean TraceRuntime and Trace, and LeanDY SimpleAuth.TraceOperations. The local Privacy.P4Client projection already preserves receipt ownership and eligibility for exactly these types. Reused it with Flight.certify.
+- Searched Kestrel alists-light and Community Books for table and replay lemmas. Reused the certified CX operations, Package B lookup functions and stage checks instead of importing a second cache. Used cp-history and cp-qualified with a proved single-pass fold of the Phase 4 P schedule.
