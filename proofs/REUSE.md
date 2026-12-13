@@ -285,3 +285,10 @@ Search before new proofs on `ae42e4c` for serialized handler writes, delivery hi
 - Searched VCVio and its dependencies for paired worlds and indistinguishability, and LeanDY and DyLean for attacker knowledge. Perfect secrecy and symbolic closures lack the candidate's session, delivery and provider observations.
 - Searched Kestrel and Community Books projects for key inventories, erasure and paired worlds. No matching adapter surfaced. The [published model survey](report/reuse/W1.1-reuse.md) records Cryptis OPAQUE's different disclosure game.
 - Reuse the full W5.10b transition function and plan inputs, Package C, Phase 4 P producers, per-cut frame, cleanup, P2 boundary and role lemmas. Check the actual rows independently of the earlier classifications. Use the existing Privacy predicates on the Lean side.
+
+## 2026-12-13 · W5.10c C3b paired tests
+
+- Searched VCVio, LeanDY and DyLean sources for paired worlds, admissible queries, allowed disclosures, direct returns and left/right tests. The VCVio relational program logic and DyLean Merkle tree example do not encode the WSCA observer or this service contract. No suitable LeanDY match surfaced.
+- Searched Kestrel and Community Books projects for the same terms. The left/right matches in ATC and Leo describe syntax and evaluation. Use ACL2 list equality, finite plans and the existing certified producer results.
+- Checked the [W1.1 survey](report/reuse/W1.1-reuse.md) and [symbolic inventory](report/reuse/W3.1-dsym-reuse.md). The PAKE and WebAuthn results do not give a two-choice service authorization or physical error encoding. Keep those assumptions explicit.
+- Reuse C3's full WB executions, annotated test bindings, CX interpretation and provisioning, the W5.10a policy sequence, Phase 4 P projection and displacement results, and Lean Privacy.trialOK, scheduled, selected and view. Compare the projected frames separately from raw ciphertext observations.

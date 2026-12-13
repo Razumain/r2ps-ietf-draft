@@ -355,3 +355,8 @@ import Statements
 #print axioms Statements.W510c3.Ordinary.controls
 #print axioms Statements.W510c3.Ordinary.concrete
 #print axioms Statements.W510c3.Ordinary.allKeys
+#print axioms Statements.W510c3b.aliasDenied
+#print axioms Statements.W510c3b.directDenied
+#print axioms Statements.W510c3b.projectedCuts
+#print axioms Statements.W510c3b.protectedQuery
+#print axioms Statements.W510c3b.scopedQueries
