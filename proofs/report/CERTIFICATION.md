@@ -92,3 +92,15 @@ The `.cert`, `.port` and `.cert.out` files were committed in `3f69d61`. `MANIFES
 3. Commit the sources, `.cert`, `.port` and `.cert.out` files and the receipt. Update `MANIFEST.sha256`.
 4. Archive the worker's own report, unchanged, under `report/certification/`.
 5. Add an entry to section 5. Update sections 3 and 4, and the status line at the top. Never edit an earlier entry.
+
+### 5.3 Night 2 provisional wire-format results (2026-12-13)
+
+Branch `codex/night-2`, source `9317041`. All 13 new ACL2 books passed on 9950 with 66 exported theorems, 13 local lemmas and 65 assertions. The slowest book took 0.373 s. The three test books also loaded together. This batch precedes W5.8 and establishes wire-format results only.
+
+| Package | Books | Assertions | Coverage |
+|---|---:|---:|---|
+| wire/pkg6 | 6 | 33 | W6.1 and W6.3, strict UTF-8, recursive JSON domain, equality and rejection of duplicate names |
+| wire/pkg7 | 4 | 24 | W6.4, lossless compact segments, original signing input, header parsing and jwe_hash |
+| wire/pkg8 | 3 | 8 | W6.5, DE-PWD, Concat KDF, conditional FIDO2 framing and boundary witnesses |
+
+The draft leaves the FIDO2 transcript boundaries underspecified. The byte-level counterexample makes no claim of signature validity. See [the report](certification/2026-12-13-night-2-codex.md) for assumptions, proposed fixes, fixtures and timings. Evidence is in `acl2/receipts/9317041-9950-night2-pkg{6,7,8}.log` and the appended section of `acl2/MANIFEST.sha256`. Certificates are provisional at the worktree and private books paths. Entry 5.2 remains the last final-path batch until merge approval and recertification.

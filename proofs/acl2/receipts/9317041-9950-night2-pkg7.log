@@ -1,0 +1,41 @@
+package=pkg7
+commit=9317041c4093238c3997dc837e92219086805573
+worktree=/home/peter/r2ps-wt-night2
+acl2_system_books=/home/peter/receipts/night2-dev/books (bc6f4f49e81a0711214a8d91f0d06e0e084d2204)
+command=one cert.pl invocation per source listed below
+mode=detached tmux, parallel packages, per-invocation capped 8 in proofs.slice, ACL2=/home/peter/receipts/night2-dev/measure runs /usr/bin/time timeout 59 /home/peter/acl2/saved_acl2, successful ACL2 exit 43. Fresh targets. Worktree certificates provisional.
+result=PASS
+book_count=4
+first_measured_job_utc=2026-12-13T00:09:33.296Z
+last_measured_job_utc=2026-12-13T00:09:37.815Z
+wall_span_s=4.519
+sum_of_per_book_cert_pl_wall_s=1.373
+max_single_job_peak_kib=432388
+
+book=proofs/acl2/wire/pkg7/compact.lisp status=PASS cert_pl_wall_s=0.315 process_wall_s=0.30 peak_rss_kib=390336 start=2026-12-13T00:09:33.296Z finish=2026-12-13T00:09:33.940Z
+command=cd /home/peter/r2ps-wt-night2/proofs/acl2/wire/pkg7 && /home/peter/.local/bin/capped 8 /home/peter/receipts/night2-dev/books/build/cert.pl compact.lisp
+cert_pl_log=/home/peter/receipts/night2-dev/gate-9317041-1797120573293880674/compact.log
+process_record=/home/peter/receipts/night2-dev/gate-9317041-1797120573293880674/compact.meta
+source_sha256=c6ca5e301bb0e71ab269b3a2f97a1aab68ebedf4ef9ab8ee8b0e61a0b3d1afd5
+cert_sha256=99ed45026237c3d284d0c59adb74208c037086eeb1593163ca9d4a9568e35723
+
+book=proofs/acl2/wire/pkg7/jwe-hash.lisp status=PASS cert_pl_wall_s=0.373 process_wall_s=0.36 peak_rss_kib=431228 start=2026-12-13T00:09:33.942Z finish=2026-12-13T00:09:34.857Z
+command=cd /home/peter/r2ps-wt-night2/proofs/acl2/wire/pkg7 && /home/peter/.local/bin/capped 8 /home/peter/receipts/night2-dev/books/build/cert.pl jwe-hash.lisp
+cert_pl_log=/home/peter/receipts/night2-dev/gate-9317041-1797120573293880674/jwe-hash.log
+process_record=/home/peter/receipts/night2-dev/gate-9317041-1797120573293880674/jwe-hash.meta
+source_sha256=0b683870cfef1009b9c2e2afe5c1075be6ed8b96f919a7f9665925d1c1c2d5eb
+cert_sha256=4db0d402b43ba6952e7bba58180711417d7fac9f52a7fcd1669c5d0a4970ff0a
+
+book=proofs/acl2/wire/pkg7/header.lisp status=PASS cert_pl_wall_s=0.344 process_wall_s=0.33 peak_rss_kib=432388 start=2026-12-13T00:09:35.981Z finish=2026-12-13T00:09:36.897Z
+command=cd /home/peter/r2ps-wt-night2/proofs/acl2/wire/pkg7 && /home/peter/.local/bin/capped 8 /home/peter/receipts/night2-dev/books/build/cert.pl header.lisp
+cert_pl_log=/home/peter/receipts/night2-dev/gate-9317041-1797120573293880674/header.log
+process_record=/home/peter/receipts/night2-dev/gate-9317041-1797120573293880674/header.meta
+source_sha256=376e8b21ed0d4e9131bc1a8e5e4550634a03375e226a7d3ffbb09d8ec861e7e9
+cert_sha256=832ae8446339540c7cef27564154b5baf63a1372b236c2b01d675acc5502994c
+
+book=proofs/acl2/wire/pkg7/compact-tests.lisp status=PASS cert_pl_wall_s=0.341 process_wall_s=0.33 peak_rss_kib=431876 start=2026-12-13T00:09:36.898Z finish=2026-12-13T00:09:37.815Z
+command=cd /home/peter/r2ps-wt-night2/proofs/acl2/wire/pkg7 && /home/peter/.local/bin/capped 8 /home/peter/receipts/night2-dev/books/build/cert.pl compact-tests.lisp
+cert_pl_log=/home/peter/receipts/night2-dev/gate-9317041-1797120573293880674/compact-tests.log
+process_record=/home/peter/receipts/night2-dev/gate-9317041-1797120573293880674/compact-tests.meta
+source_sha256=27ede0bbfe332a550d739d61db45de20b622c2286865e0802ef012b099272e96
+cert_sha256=350298b4ab3e4d7f5de8bbc950d96e67209032cd948d989efb3e2fbb5d755cd5

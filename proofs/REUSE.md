@@ -161,3 +161,39 @@ Base b1310f7; ACL2/community books bc6f4f49e81a0711214a8d91f0d06e0e084d2204. The
 The package 4 group-law search additionally inspected projects/curve25519, projects/groups and kestrel/algebra/groups-encap at the same ACL2 revision. The Curve25519 associativity proof specializes a different field and Montgomery curve. The abstract group theorems require their group hypotheses to be discharged. The short-Weierstrass book supplies point-addition and scalar-multiplication closure and neutral-element laws; its scalar multiplication uses double-and-add. A generic certified short-Weierstrass associativity theorem was not located. Package 4 uses the package 2 length-prefix codec, Kestrel unpackbv, the SHA-256 octet interface and its length theorem for JOSE Concat KDF.
 
 The package 1 field-primality obligations use Kestrel defprime and Pratt certificates published with the Isabelle Archive of Formal Proofs entry Pratt_Certificate (2025-03-17). The downloaded source SHA-256 is e0425673f62e47bc410f773af2bc5a47612c8129cb1fc4d68595d4d8d823bc69. ACL2 checks the certificate data. Package 5 uses the RFC 9380 test fixtures in cfrg/draft-irtf-cfrg-hash-to-curve at 664b13592116cecc9e52fb192dcde0ade36f904e. Packages 1, 3 and 4 use C2SP/Wycheproof at c0cfeee0654850a5f407628a00381e6e685227cd where indicated in the books.
+
+## 2026-12-13 — W6.1 (JSON), W6.3–W6.5, night 2
+
+Ahead of W5.8, only wire building blocks. Searched the draft and proofs at
+bc958ad and the [pinned Community Books](https://github.com/acl2/acl2/tree/bc6f4f49e81a0711214a8d91f0d06e0e084d2204/books)
+by tracked paths and symbol searches for JSON, UTF8, Unicode, duplicate, escape,
+rational, JOSE, JWE, JWS, split, base64, SHA-256, LP, concat, R2PS and FIDO2.
+This extends the first survey for the ACL2 target.
+
+- **pkg6.** Kestrel json/values and operations give typed definitions but
+  allow duplicate names, arbitrary rationals and byte strings. The
+  parser-output-to-values bridge changes representation without enforcing
+  our invariants. Use json-parser/parse-json and parsed-json directly,
+  preserving member lists and processing escapes before name comparison.
+  Reuse unicode/utf8-decode (scalar values, partition and inverse theorems).
+  No ready recursive JOSE policy or object-order-independent equality found.
+  Add an encodable numeric domain, UTF-8 validation of text and decoded
+  names/values, recursive uniqueness and semantic comparison.
+- **pkg7.** Kestrel strings-light/split-chars-repeatedly retains empty
+  components unlike std/strings/strtok. Reuse it, pkg2 canonical base64url
+  decoder and standard base64 encoder, and Kestrel crypto/sha-2/sha-256
+  definition and size theorem. No JOSE codec or jwe_hash found. Add inverse,
+  shape and segment-binding results. RFC 7515 and 7516 supply fixtures.
+- **pkg8.** Searched draft hash, SHA, KDF, concatenations, OPAQUE and LP,
+  local transcript and Concat KDF symbols and Community Books paths.
+  Reuse pkg2 lp-fields parser, injectivity and prefix uniqueness, Kestrel
+  list lemmas, pkg4/kdf/concat-kdf definitions and RFC 7518 Appendix C
+  fixture where applicable. No R2PS FIDO transcript theorem found.
+  Distinguish LP and fixed-width results from underspecified byte layouts.
+
+Night 2 implementation detail. At the same pin, std/osets/primitives
+and membership supply ordered insertion, membership and extensionality
+for semantic objects. Kestrel utilities/strings/chars-codes supplies the
+ASCII projections for pkg7. The combined header reader reuses pkg6
+directly. RFC examples and locally derived cases are distinguished in
+each test book.
