@@ -118,6 +118,8 @@ def typedTerm (r : R12) : String :=
   | "ChallengeInvalidated" => "(.ChallengeInvalidated " ++ code (v "challenge") ++ " " ++ code (v "reason") ++ ")"
   | "RequestReceived" => "(.RequestReceived " ++ code (v "server") ++ " " ++ code (v "route") ++
     " (bytes b " ++ toString r.id ++ " \"wire\" " ++ (v "wire").src ++ "))"
+  | "TrustChecked" => "(.TrustChecked " ++ code (v "endpoint") ++ " " ++ code (v "contract") ++
+    " " ++ get "Target" (v "target") ++ " " ++ code (v "evidence") ++ " " ++ toString (v "ok").flag ++ ")"
   | "Rejected" => "(.Rejected " ++ idx (v "rx").num ++ " " ++ code (v "stage") ++ " " ++ code (v "reason") ++ ")"
   | _ => "(event12 b (fun n => ⟨n⟩) rs12 " ++ r.src ++ ")"
 
@@ -135,39 +137,114 @@ def unlockAuthorization (admin : R12) :=
   "p.obs.unlockAuthorized (tr12 b rs12) " ++ idx admin.stamp ++ " " ++
     get "Subject" (admin.arg "subject") ++ " " ++ code (admin.arg "lock") ++ " " ++ code (admin.arg "authorization")
 
+def historyShape (rs : Rows12) : String :=
+  let rows := rs.map fun r => "⟨" ++ idx r.stamp ++ ", " ++ idx r.id ++ ", " ++ typedTerm r ++ "⟩"
+  "(⟨[" ++ String.intercalate ",\n      " rows ++ "]⟩ : History)"
+
+def associatedProof (r : R12) :=
+  let slot := get "Slot" (r.arg "slot")
+  let key := code (r.arg "key")
+  let run := code (r.arg "run")
+  let row := "(⟨" ++ idx r.stamp ++ ", " ++ idx r.id ++ ", " ++ typedTerm r ++ "⟩ : Row)"
+  let premises := " (p : Policy) (s : Subject) (slot : s.slot = " ++ slot ++ ")" ++
+    "\n    (classification : p.obs.unchargedInstalled (tr12 b rs12) s " ++ row ++ " = false)" ++
+    "\n    (provider : p.obs.independent " ++ slot ++ " " ++ run ++ " " ++ key ++ " .registration)"
+  let proof := "by\n    have shape : (tr12 b rs12).rows = [" ++ row ++ "] := rfl\n" ++
+    "    refine ⟨?_, ?_, ?_, ?_⟩\n" ++
+    "    · intro z hz\n      rw [shape, List.mem_singleton] at hz\n      exact hz.symm ▸ classification\n" ++
+    "    · intro i o ch out h\n      simp [Has, shape] at h\n" ++
+    "    · intro i o ch a d j oid ch' a' d' h\n      simp [Has, shape] at h\n" ++
+    "    · intro i o run key src h\n      simp [Has, shape, slot] at h\n" ++
+    "      obtain ⟨_, _, rfl, rfl, rfl⟩ := h\n      exact slot.symm ▸ provider"
+  verifyRows [r] premises [("G5.Associated p (tr12 b rs12) s",proof)]
+
+def policyProof (rs : Rows12) (lock admin reopen : R12) :=
+  let s := get "Subject" (admin.arg "subject")
+  let i := idx admin.stamp
+  let a := idx admin.id
+  let r := idx reopen.id
+  let args := " (p : Policy) (enabled : p.unlock = true)\n    (authorized : " ++ unlockAuthorization admin ++
+    ")\n    (frame : p.obs.preservesBlockRevocationGeneration (tr12 b rs12) " ++ i ++ " " ++ s ++
+    ")\n    (links : ∀ o, p.obs.appliedUnlock (tr12 b rs12) o = if o = (" ++ a ++
+    " : Occurrence) then some " ++ r ++ " else none)"
+  let witness := r ++ ", " ++ code (reopen.arg "cause") ++ ", " ++
+    get "Count" (reopen.arg "before") ++ ", " ++ get "Count" (reopen.arg "after") ++ ", " ++ rowProof reopen
+  let proof := "by\n    have shape : tr12 b rs12 = " ++ historyShape rs ++ " := rfl\n" ++
+    "    refine ⟨?_, ?_, ?_, ?_⟩\n" ++
+    "    · intro i o s l a h\n      simp [Has, shape] at h\n" ++
+    "      obtain ⟨rfl, rfl, rfl, rfl, rfl⟩ := h\n      exact ⟨enabled, authorized⟩\n" ++
+    "    · intro i o s l now h\n      simp [Has, shape] at h\n" ++
+    "    · intro i o s l _ h\n      rcases h with ⟨auth,h⟩ | ⟨now,h⟩\n" ++
+    "      · simp [Has, shape] at h\n        obtain ⟨rfl, rfl, rfl, rfl, rfl⟩ := h\n" ++
+    "        refine ⟨" ++ witness ++ ", by simp [links], ?_⟩\n" ++
+    "        intro o' he\n        rw [links] at he\n        split at he\n        · assumption\n        · contradiction\n" ++
+    "      · simp [Has, shape] at h\n" ++
+    "    · intro i s h\n      rcases h with ⟨o,l,auth,h⟩ | ⟨o,l,now,h⟩\n" ++
+    "      · simp [Has, shape] at h\n        obtain ⟨rfl, rfl, rfl, rfl, rfl⟩ := h\n" ++
+    "        refine ⟨frame, fun _ => ⟨" ++ witness ++ ", ?_⟩⟩\n" ++
+    "        intro o' x y z h'\n        simp [Has, shape] at h'\n        exact h'.1\n" ++
+    "      · simp [Has, shape] at h"
+  verifyRows [lock,admin,reopen] args [("Policy.Unlock p (tr12 b rs12)",proof)]
+
+def lifeProof (lock admin reopen : R12) :=
+  let s := get "Subject" (admin.arg "subject")
+  let i := idx admin.stamp
+  let l := "(W789.Life.lift " ++ s ++ " " ++ code (admin.arg "lock") ++ " " ++
+    code (admin.arg "authorization") ++ ")"
+  let args := " (v : W789.View) (honest : v.change.honest " ++ i ++ " " ++ s ++ ".peer)" ++
+    "\n    (feature : v.change.optional " ++ l ++ ") (scope : v.change.appliesTo " ++ l ++ " " ++ s ++ ".slot)"
+  let goal := "W789.LifeAt v (tr12 b rs12) " ++ i ++ " " ++ idx admin.id ++ " " ++ s ++ ".peer " ++ s ++ ".slot " ++ l
+  verifyRows [lock,admin,reopen] args [(goal,"⟨honest, feature, scope, " ++ rowProof admin ++ "⟩")]
+
+-- Interpret the ledger handles at the explicit W1.8 example values. The
+-- prefix predicate and both count projections are evaluated on tr12 itself.
+def budgetProof (rs selected : Rows12) (reopen : R12) (blocked : Option R12) :=
+  let isBlock := blocked.isSome
+  let subject := get "Subject" (reopen.arg "subject")
+  let binding := "\n    (subjectMap : " ++ subject ++ " = G5.Sample.opq)" ++
+    "\n    (beforeMap : " ++ get "Count" (reopen.arg "before") ++ " = G5.Sample.cnt 0 2 0)"
+  let charges := tagged rs "AttemptReserved"
+  let names := charges.map fun r => "ch" ++ toString r.id
+  let inputs := String.join ((charges.zip names).map fun (r,n) =>
+    "\n    (" ++ n ++ " : " ++ get "Charge" (r.arg "charge") ++ " = G5.Sample.charge " ++
+    toString (r.arg "charge").num.pred ++ " 0 " ++ toString (r.f "epoch").num ++ ")")
+  let steps := "by\n    have shape : tr12 b rs12 = " ++ historyShape rs ++ " := rfl\n" ++
+    "    rw [shape, subjectMap, beforeMap, " ++ String.intercalate ", " names ++ "]\n    exact ⟨rfl, rfl, rfl⟩"
+  let counts := fun (i c h : Nat) =>
+    "(G5.c (G5.through (tr12 b rs12) " ++ idx i ++ ") G5.Sample.opq ⟨0⟩, " ++
+    "G5.h (G5.through (tr12 b rs12) " ++ idx i ++ ") G5.Sample.opq ⟨0⟩) = (" ++
+    toString c ++ ", " ++ toString h ++ ")"
+  let claim := "G5.Sample.allPrefixes (tr12 b rs12) G5.Sample.budget = true ∧\n  " ++
+    (if isBlock then counts 12 4 1 ++ " ∧\n  " ++ counts 13 4 1 else counts 5 2 0 ++ " ∧\n  " ++ counts 8 2 1)
+  let post := match blocked with
+    | none => []
+    | some row =>
+      [("((tr12 b rs12).rows.all fun r => if r.idx.val > " ++ toString row.stamp ++
+        " then match r.event with | .AttemptReserved .. | .EvaluationReleased .. | .FactorCompleted .. | .BudgetReopened .. => false | _ => true else true) = true","rfl")]
+  verifyRows selected (binding ++ inputs) (post ++ [("(" ++ claim ++ ")",steps)])
+
 def proof12 (g mode : String) (rs : Rows12) :=
   let legacy := rs.filterMap R12.legacy
   let inherited := fun () => (Coverage.proof11 g mode legacy)
     |>.replace "tr b rs" "tr12 b rs12"
     |>.replace "tr b' rs" "tr12 b' rs12"
   if let some evaluation := independentlyReleased rs then
-    let claim := "p.obs.independent " ++ get "Slot" (evaluation.arg "slot") ++ " " ++
-      code (evaluation.arg "run") ++ " " ++ code (evaluation.arg "key") ++ " .registration"
-    verifyRows [evaluation] (" (p : Policy) (supported : " ++ claim ++ ")") [(claim,"supported")]
+    associatedProof evaluation
   else if g == "G5block" then
-    match blockPair rs with
-    | some (expiry, blocked) =>
-      let chargeSubject := get "Charge" (expiry.arg "charge") ++ ".subject"
-      let subject := get "Subject" (blocked.arg "subject")
-      let aligned := chargeSubject ++ " = " ++ subject
-      verifyRows [expiry,blocked] (" (sameSubject : " ++ aligned ++ ")") [(aligned,"sameSubject")]
-    | none => inherited ()
+    match blockPair rs, unlockPair rs with
+    | some (expiry, blocked), some (_, _, reopen) =>
+      budgetProof rs [expiry,blocked] reopen (some blocked)
+    | _, _ => inherited ()
   else if g == "G5unlock" || g == "G7unlock" then
     match unlockPair rs with
     | some (lock, admin, reopen) =>
-      let authorized := unlockAuthorization admin
-      verifyRows [lock,admin,reopen] (" (p : Policy) (authorized : " ++ authorized ++ ")")
-        [(authorized,"authorized")]
+      if g == "G7unlock" then lifeProof lock admin reopen else policyProof rs lock admin reopen
     | none => inherited ()
   else if g == "G5cancel" && (cancellation rs).isSome then
     match unlockPair rs, cancellation rs, latePair rs g with
     | some (lock, admin, reopen), some settled, some (req, reject) =>
       let pending := ((tagged rs "EvaluationReleased").filter (fun (r : R12) => r.stamp < admin.stamp)).getLast?.toList
-      let aligned := get "Charge" (settled.arg "charge") ++ ".subject = " ++ get "Subject" (lock.arg "subject")
-      let authorized := unlockAuthorization admin
-      verifyRows (lock :: pending ++ [admin,reopen,settled,req,reject])
-        (" (p : Policy) (authorized : " ++ authorized ++ ") (sameSubject : " ++ aligned ++ ")")
-        [(authorized,"authorized"), (aligned,"sameSubject")]
+      budgetProof rs (lock :: pending ++ [admin,reopen,settled,req,reject]) reopen none
     | _, _, _ => inherited ()
   else if lateCase g then
     let earlier := if g == "G5expired" then tagged rs "ChallengeIssued" ++ tagged rs "ChallengeInvalidated"
@@ -190,7 +267,7 @@ def status12 (g : String) (rs : Rows12) : String :=
   else if g == "G5expired" && (latePair rs g).isSome then "unconditional"
   else if (g == "G5cancel" && (cancellation rs).isSome && (latePair rs g).isSome) ||
       (g == "G5other" && (independentlyReleased rs).isSome) ||
-      (g == "G5block" && (blockPair rs).isSome) ||
+      (g == "G5block" && (blockPair rs).isSome && (unlockPair rs).isSome) ||
       (["G5unlock","G7unlock"].contains g && (unlockPair rs).isSome) then "conditional"
   else if ["G5o","G5p","G5free","G5unlock","G7unlock","G5block","G5last","G5finish","G5cancel","G5other","G5expired"].contains g then
     "incomplete"
@@ -198,21 +275,24 @@ def status12 (g : String) (rs : Rows12) : String :=
 
 def assessment12 (g : String) (rs : Rows12) : String :=
   match g with
-  | "G5unlock" | "G7unlock" =>
-    if (unlockPair rs).isSome then "matching lock, applied admin unlock and one atomic reopening; authorization and record interpretation external"
+  | "G5unlock" =>
+    if (unlockPair rs).isSome then "Policy.Unlock given feature, authority, frame and occurrence-map interpretation"
+    else "matching lock or applied unlock absent"
+  | "G7unlock" =>
+    if (unlockPair rs).isSome then "W789.LifeAt given honest actor, optional feature and slot scope"
     else "matching lock or applied unlock absent"
   | "G5block" =>
-    if (blockPair rs).isSome then "atomic expiry settlement and permanent block; subject-to-charge interpretation external"
+    if (blockPair rs).isSome && (unlockPair rs).isSome then "atomic expiry and block, no later activity, G5.Sample.allPrefixes and counts given sample handle bindings"
     else "Block absent"
   | "G5other" =>
-    if (independentlyReleased rs).isSome then "independent registration evaluation; provider key independence external"
+    if (independentlyReleased rs).isSome then "G5.Associated given slot binding, installed-key classification and provider independence"
     else "IndependentEvaluation absent"
   | "G5expired" =>
     if (latePair rs g).isSome then "deadline and terminal invalidation, linked late receipt and rejection, no assertion acceptance"
     else "invalidation present, later receipt or rejection absent"
   | "G5cancel" =>
     if (latePair rs g).isSome then
-      if (cancellation rs).isSome then "matched lock and atomic unlock/reopening/cancellation, linked late receipt and rejection; authorization and scope external"
+      if (cancellation rs).isSome then "atomic cancellation and linked late pair, G5.Sample.allPrefixes and counts given sample handle bindings"
       else "applied unlock and linked late receipt and rejection; typed pending-attempt cancellation absent"
     else "later receipt or rejection absent"
   | "G5finish" =>
