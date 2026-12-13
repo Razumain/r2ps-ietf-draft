@@ -56,7 +56,7 @@ namespace Statements.W510c
 open Transport
 
 /- The response projection preserves original occurrence numbers. The two
-private checks from WB-CHECK share the receipt index and take fresh ids.
+private check results are supplied by the receiver at the receipt index.
 Bytes are distinct symbolic atoms in this projection, never compact JOSE. -/
 abbrev Flight := Nat × Nat × Nat × Nat × Mode × ResponseClass
 namespace Flight
@@ -80,7 +80,7 @@ def ticket (x : Flight) : Pending :=
 def commit (x : Flight) : Consumption :=
   ⟨⟨reply x+3⟩,⟨reply x+3⟩,⟨reply x+2⟩,⟨serial x⟩,response x,⟨100⟩⟩
 def row (n : Nat) (e : Event) : Row := ⟨⟨n⟩,⟨n⟩,e⟩
-def block (x : Flight) : List Row :=
+def withChecks (check : Occurrence → Bool × Bool) (x : Flight) : List Row :=
   let s := send x
   let r := reply x
   [row s (.ClientSend (request x) (atom 6 s) (atom 7 s)),
@@ -88,9 +88,15 @@ def block (x : Flight) : List Row :=
    row (s+3) (.RequestReceived peer.server ⟨0⟩ (atom 7 s)),
    row r (.ServerResponseSent ⟨s+3⟩ (response x) (atom 8 r) (atom 9 r)),
    row (r+2) (.ResponseReceived peer.client ⟨0⟩ (atom 9 r)),
-   ⟨⟨r+2⟩,⟨100+2*r⟩,.EnvelopeChecked ⟨r+2⟩ ⟨1⟩ (some peer) (some (mode x)) (session x) (atom 8 r) true⟩,
-   ⟨⟨r+2⟩,⟨101+2*r⟩,.SigVerified ⟨r+2⟩ peer ⟨2⟩ ⟨2⟩ (atom 5 (serial x)) true⟩,
+   ⟨⟨r+2⟩,⟨100+2*r⟩,.EnvelopeChecked ⟨r+2⟩ ⟨1⟩ (some peer) (some (mode x)) (session x) (atom 8 r) (check ⟨r+2⟩).1⟩,
+   ⟨⟨r+2⟩,⟨101+2*r⟩,.SigVerified ⟨r+2⟩ peer ⟨2⟩ ⟨2⟩ (atom 5 (serial x)) (check ⟨r+2⟩).2⟩,
    row (r+3) (.ResponseAcceptedAndConsumed ⟨r+2⟩ ⟨serial x⟩ (response x) ⟨100⟩)]
+-- Normal form for the proof of the successful branch only.
+def block := withChecks (fun _ => (true,true))
+def verified (xs : List Flight) (check : Occurrence → Bool × Bool) :=
+  ∀ x ∈ xs, check ⟨reply x + 2⟩ = (true,true)
+def observed (xs : List Flight) (check : Occurrence → Bool × Bool) : History :=
+  ⟨xs.flatMap (withChecks check)⟩
 def trace (xs : List Flight) : History := ⟨xs.flatMap block⟩
 
 -- In these schedules the client has a single outstanding request.
@@ -127,7 +133,7 @@ theorem locate {xs : List Flight} {a : Consumption} (h : LocalAnte (view xs) (tr
   have he := h.1
   change (⟨i,id,.ResponseAcceptedAndConsumed rx e r t⟩ : Row) ∈ xs.flatMap block at he
   obtain ⟨x,hx,he⟩ := List.mem_flatMap.mp he
-  simp [block,row] at he
+  simp [block,withChecks,row] at he
   obtain ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩ := he
   exact ⟨x,hx,rfl⟩
 
@@ -148,8 +154,8 @@ theorem eligible {xs : List Flight} (hw : well xs) {x : Flight} (hx : x ∈ xs) 
     exact (by decide : (⟨100⟩ : Time) < ⟨102⟩)
   · change send x + 1 < reply x + 3
     omega
-  · simp [block,row]
-  · simp [block,row,ticket]
+  · simp [block,withChecks,row]
+  · simp [block,withChecks,row,ticket]
 
 theorem localGoal {xs : List Flight} (hw : well xs) : G4a (view xs) (trace xs) := by
   intro a ha
@@ -161,12 +167,12 @@ theorem localGoal {xs : List Flight} (hw : well xs) : G4a (view xs) (trace xs) :
     ⟨atom 8 (reply x),⟨⟨reply x + 2⟩,⟨100+2*reply x⟩,Nat.le_succ _,member hx ?_⟩,x,hx,rfl,rfl⟩,
     ⟨⟨reply x + 2⟩,⟨101+2*reply x⟩,Nat.le_succ _,member hx ?_⟩,
     ⟨x,hx,rfl,Nat.le_refl _⟩,?_⟩
-  · simp [block,row,commit,response] <;> rfl
+  · simp [block,withChecks,row,commit,response] <;> rfl
   · intro p hp
     obtain ⟨y,prev,_,rfl⟩ := hp.1
     exact congrArg ticket (Option.some.inj (h.1.2.2.2.symm.trans prev))
-  · simp [block,row,commit,response] <;> rfl
-  · simp [block,row,commit,response] <;> rfl
+  · simp [block,withChecks,row,commit,response] <;> rfl
+  · simp [block,withChecks,row,commit,response] <;> rfl
   · intro b hb he
     obtain ⟨y,hy,rfl⟩ := locate hb
     rw [h.2 y hy (congrArg Entry.val he)]
@@ -180,21 +186,32 @@ theorem fullOrigin {xs : List Flight} (hw : well xs) : G4b (view xs) (trace xs) 
     Nat.lt_add_of_pos_right (by decide),⟨x,hx,rfl⟩,member hx ?_,
     ⟨⟨send x+3⟩,⟨0⟩,atom 7 (send x),h.1.1,member hx ?_⟩,?_,
     fun _ => ⟨ticket x,eligible hw hx,rfl,⟨x,hx,rfl,rfl⟩,x,hx,rfl,rfl⟩⟩
-  · simp [block,row,commit]
-  · simp [block,row,commit,response] <;> rfl
+  · simp [block,withChecks,row,commit]
+  · simp [block,withChecks,row,commit,response] <;> rfl
   · have le := h.1.1
     simp [commit]
     omega
 
 
 def complete (xs : List Flight) :=
-  G4a (view xs) (trace xs) ∧ G4b (view xs) (trace xs) true ∧
-  ∃ x, PeerAnte (view xs) (trace xs) x
+  ∀ check, verified xs check →
+    G4a (view xs) (observed xs check) ∧ G4b (view xs) (observed xs check) true ∧
+    ∃ x, PeerAnte (view xs) (observed xs check) x
 
 theorem certify {xs : List Flight} (hw : well xs) {x : Flight} (hx : x ∈ xs) :
     complete xs := by
+  intro check ok
+  have eq : observed xs check = trace xs := by
+    unfold observed trace
+    congr 1
+    rw [List.flatMap_def, List.flatMap_def]
+    congr 1
+    apply List.map_congr_left
+    intro y hy
+    simp [block,withChecks,ok y hy]
+  rw [eq]
   refine ⟨localGoal hw,fullOrigin hw,commit x,⟨member hx ?_,rfl,rfl⟩,rfl,rfl,rfl⟩
-  simp [block,row,commit]
+  simp [block,withChecks,row,commit]
 
 end Flight
 
@@ -207,21 +224,19 @@ def sinkView : View :=
     effectContract := fun _ op => op = ⟨3⟩ }
 def serviceRow (id rx : Nat) (x : Flight) :=
   row id (.ServiceAccepted ⟨rx⟩ (request x) (if mode x = .two then some ⟨1⟩ else none) ⟨100⟩)
-def sinkTrace : History :=
-  ⟨[serviceRow 42 36 (33,44,3,3,.two,.success),
-    row 48 (.Effect ⟨42⟩ ⟨3⟩ ⟨1⟩)]⟩
+-- The external durable table stores the committing occurrence for each
+-- (acceptance, operation). A failed retry emits no second commit.
+def sinkFrame (tail : List Row) (db : Occurrence → Operation → Option Occurrence) :=
+  ∀ i id a op e, Has ⟨tail⟩ i id (.Effect a op e) → db a op = some id
 
-theorem externalCommit :
-    G1effect sinkView sinkTrace ∧
-    ∃ a op i id e, ServerAnte sinkView sinkTrace a ∧ sinkView.effectContract a.id op ∧
-      Has sinkTrace i id (.Effect a.id op e) := by
-  constructor
-  · intro a op _ _ i j x y e f h g
-    simp [Has,sinkTrace,serviceRow,row] at h g
-    exact h.2.1.trans g.2.1.symm
-  · exact ⟨⟨⟨42⟩,⟨42⟩,⟨36⟩,request (33,44,3,3,.two,.success),some ⟨1⟩,⟨100⟩⟩,
-      ⟨3⟩,⟨48⟩,⟨48⟩,⟨1⟩,⟨by decide +kernel,rfl,rfl,rfl,rfl⟩,rfl,by decide +kernel⟩
-
+theorem externalCommit (v : View) (t : History)
+    (clean : ∀ i id a op e, ¬ Has t i id (.Effect a op e))
+    (tail : List Row) (db : Occurrence → Operation → Option Occurrence)
+    (frame : sinkFrame tail db) : G1effect v ⟨t.rows ++ tail⟩ := by
+  intro a op _ _ i j x y e f h g
+  have left := (List.mem_append.mp h).resolve_left (clean i x a.id op e)
+  have right := (List.mem_append.mp g).resolve_left (clean j y a.id op f)
+  exact Option.some.inj ((frame i x a.id op e left).symm.trans (frame j y a.id op f right))
 
 namespace Reject
 open W789

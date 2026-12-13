@@ -11,7 +11,7 @@ work = here.parent / ".lake/c1"
 targets = set((work / "targets").read_text().splitlines())
 comp = {r["key"]: r for r in csv.DictReader((here / "comparison.psv").open(), delimiter="|")}
 rows = list(csv.DictReader(base.open(), delimiter="|"))
-if len(rows) != 178 or len(targets) != 27:
+if len(rows) != 178 or len(targets) != 25:
     raise ValueError("inventory")
 seen = set()
 for row in rows:
@@ -33,8 +33,8 @@ for row in rows:
         evidence.append("wc-all-exchanges")
         if g == "G1effect":
             evidence.append("wc-sink-execution")
-            row["evidence_ids"] = "42"  # input to the extension, which adds 48
-            limits.append("separate idempotent sink extension at acceptance 42 with effect 48")
+            row["evidence_ids"] = "42"
+            limits.append("authenticated acceptance 42, external sinkFrame on any suffix, no exported effect occurrence")
         elif mode == "opq":
             evidence.append("wb-reverse" if g == "G1a" else "wc-opaque-origin")
             limits.append("symbolic CSK authority, scoped registration and authenticated factor contract")
@@ -45,7 +45,7 @@ for row in rows:
         limits.append("DecisionOK at service only, verifier and session admission remain external")
     elif g in ("G4a", "G4b", "G4update"):
         evidence.append("wc-all-exchanges")
-        limits.append("serial client substeps with CX verification and trusted SSK, continuous client transfer pending")
+        limits.append("request guards checked, client envelope and signature verification and trusted SSK assumed, continuous client transfer pending")
         if key.endswith("/error"):
             limits.append("protected symbolic error class only, byte encoding open")
         if g == "G4update":
@@ -58,8 +58,7 @@ for row in rows:
     elif g.startswith("G8"):
         evidence.extend(["wc-all-exchanges", "wc-lookup"])
         if g == "G8a" and mode == "one":
-            evidence.append("Paired.separation")
-            limits.append("two scoped CX addresses, authenticated route and key provisioning")
+            limits.append("missing exported lookup and key observations and an independent provisioning relation")
         elif g == "G8a":
             limits.append("session creation, credential and challenge lookups outside CX cache, two-client pending adapter missing")
         elif g == "G8b":
@@ -86,7 +85,7 @@ for row in rows:
         row["slice_status"] = "conditional"
     row["limits"] = ". ".join(limits)
     if evidence:
-        row["applicable_evidence"] += "," + ",".join(evidence)
+        row["applicable_evidence"] = ",".join(dict.fromkeys(row["applicable_evidence"].split(",") + evidence))
 if seen != targets:
     raise ValueError("unaccounted proofs")
 with Path(sys.argv[1]).open("w") as out:

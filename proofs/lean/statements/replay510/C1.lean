@@ -12,6 +12,8 @@ def flight (rs : Rows12) (consumed : R12) : Option Flight := do
   let [p] := tagged same "PendingCreated" | none
   let [r] := tagged same "RequestReceived" | none
   let [m] := tagged same "ModeChecked" | none
+  let [env] := tagged same "EnvelopeChecked" | none
+  let [sig] := tagged same "SigVerified" | none
   let [reply] := tagged same "ServerResponseSent" | none
   let [rx] := tagged same "ResponseReceived" | none
   let n := (s.arg "q").num
@@ -21,6 +23,13 @@ def flight (rs : Rows12) (consumed : R12) : Option Flight := do
     rx.id == reply.id + 2 && consumed.id == rx.id + 1 && consumed.arg "rx" == .n rx.id &&
     consumed.arg "a" == .n n && consumed.arg "entry" == .n n && consumed.arg "now" == .n 100 &&
     m.arg "rx" == .n r.id && m.arg "ok" == .b true)
+  guard (r.arg "server" == .s "server0" && r.arg "route" == .s "c0" &&
+    rx.arg "client" == .s "client0" && rx.arg "route" == .s "c0" &&
+    env.id == r.id+1 && sig.id == r.id+2 && env.arg "rx" == .n r.id &&
+    sig.arg "rx" == .n r.id && env.arg "version" == .n 1 && env.arg "peer" == .n 1 &&
+    sig.arg "peer" == .n 1 && sig.arg "key" == .n 1 && sig.arg "role" == .s "CSK" &&
+    env.arg "mode" == m.arg "actual" && env.arg "ok" == .b true && sig.arg "ok" == .b true &&
+    m.arg "version" == .n 1 && m.arg "ctx" == .s "c0" && m.arg "allowed" == m.arg "actual")
   let t ← ["PUBLIC","RESERVE","OPEN","PRIVATE","BEGIN","FINALIZE"].findIdx? (· == (match m.arg "type" with
       | .s x => x | _ => ""))
   let cl ← match consumed.f "class" with
@@ -45,7 +54,8 @@ def authRow (rs : Rows12) (paired : Bool) (r : R12) : Option Row := do
   let rx := (v "rx").num
   let same := rs.filter (·.stamp == r.stamp)
   let n := (((tagged same "ReplayRecorded").headD default).arg "nonce").num
-  let x := if n == 1 then Auth.first else if n == 2 then Auth.finish else
+  let ty := ((tagged same "ModeChecked").headD default).arg "type"
+  let x := if ty == .s "RESERVE" then Auth.first else if ty == .s "OPEN" then Auth.finish else
     if n == 5 then Auth.later else Auth.use
   let evt ← match r.tag with
     | "KE3Checked" => some (Event.KE3Checked Auth.owner ⟨(v "run").num⟩ (v "ok").flag)
@@ -73,24 +83,45 @@ def authRow (rs : Rows12) (paired : Bool) (r : R12) : Option Row := do
       | _ => none
   pure (row r.id evt)
 
-def auth (rs : Rows12) (paired : Bool) : History :=
-  ⟨rs.filterMap (authRow rs paired)⟩
+-- Validate the actual decoder, address, signer and replay inputs before
+-- using the compact symbolic request allocation. Check the interleaved
+-- public request too, including its distinct client and registration.
+def requestOK (rs : Rows12) (r : R12) : Bool := Id.run do
+  let same := rs.filter (·.stamp == r.stamp)
+  let [p] := tagged same "ReplayRecorded" | return false
+  let [m] := tagged same "ModeChecked" | return false
+  let [e] := tagged same "EnvelopeChecked" | return false
+  let [s] := tagged same "SigVerified" | return false
+  let n := (p.arg "nonce").num
+  let ty := ["","RESERVE","OPEN","PRIVATE","PUBLIC","PRIVATE"][n]?.getD ""
+  let mode := if ty == "PRIVATE" then V.s "2fa" else .s "1fa"
+  let who := if n == 4 then 2 else 1
+  let link := fun (x : R12) => x.arg "rx" == .n r.id
+  let routed := match tagged same "Dispatch", tagged same "ServiceAccepted" with
+    | [], [] => n == 1 || n == 2
+    | [d], [a] => decide (n ≥ 3) && link d && link a && d.arg "ctx" == .s "c0" &&
+        d.arg "handler" == .s ty && a.arg "q" == .n n
+    | _,_ => false
+  return ty != "" && routed && r.arg "server" == .s "server0" && r.arg "route" == .s "c0" &&
+    link p && link m && link e && link s && p.arg "ctx" == .s "c0" &&
+    p.arg "client" == .s (if n == 4 then "client1" else "client0") &&
+    m.arg "type" == .s ty && m.arg "ctx" == .s "c0" && m.arg "version" == .n 1 &&
+    m.arg "actual" == mode && m.arg "allowed" == mode && e.arg "mode" == mode &&
+    m.arg "ok" == .b true && e.arg "ok" == .b true && s.arg "ok" == .b true &&
+    e.arg "version" == .n 1 && e.arg "peer" == .n who && s.arg "peer" == .n who &&
+    s.arg "role" == .s "CSK" && s.arg "key" == .n who
 
 def scope (rs : Rows12) :=
-  rs.all fun r => r.ctx == "c0" && !["SignAccess","ExtractDevice"].contains r.tag &&
-    (r.tag != "SigVerified" || r.arg "role" == .s "CSK") &&
-    (r.tag != "ServiceAccepted" || [3,4,5].contains (r.arg "q").num)
+  (tagged rs "RequestReceived").all (requestOK rs) &&
+  rs.all fun r => r.ctx == "c0" && !["SignAccess","ExtractDevice","Effect"].contains r.tag &&
+    (r.tag != "SessionCreated" || r.arg "binding" == .n 1) &&
+    (!["KE3Checked","FactorCompleted"].contains r.tag || r.arg "subject" == .n 1) &&
+    (!["Dispatch","ModeChecked","EnvelopeChecked","SigVerified","ServiceAccepted",
+         "ReplayRecorded"].contains r.tag ||
+      (tagged rs "RequestReceived").any fun req => req.stamp == r.stamp && r.arg "rx" == .n req.id)
 
--- Independent sink extension. Observe the actual service acceptance id.
--- An external idempotent store supplies the successful commit once.
-def sink (rs : Rows12) : History :=
-  let accepted := tagged rs "ServiceAccepted"
-  let rows := accepted.map fun r => serviceRow r.id (r.arg "rx").num Auth.use
-  let jobs := accepted.filter fun r => r.arg "q" == .n 3
-  let submissions := jobs.flatMap fun r => [(r.id,1),(r.id,2)]
-  let writes := submissions.foldl (fun (db : List (Nat × Nat)) (a,e) =>
-    if (db.lookup a).isSome then db else (a,e)::db) []
-  ⟨rows ++ writes.zipIdx.map fun ((a,e),i) => row (rs.length+i+1) (.Effect ⟨a⟩ ⟨3⟩ ⟨e⟩)⟩
+def auth (rs : Rows12) (paired : Bool) : History :=
+  if scope rs then ⟨rs.filterMap (authRow rs paired)⟩ else ⟨[]⟩
 
 def failure (rs : Rows12) : Option History := do
   let [req] := tagged rs "RequestReceived" | none
