@@ -1,0 +1,537 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
+ACL2=/home/peter/receipts/w74-codex/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "simulation.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "origin" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/impl/refine/origin
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/std/typed-lists/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/w66-codex/vectors-test/books/cowles/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/aes/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/aes/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/data-structures/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/w66-codex/vectors-test/books/centaur/fty/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/sha-2/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/padding/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/ecurve/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/hmac/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/hmac/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/omaps/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/std/omaps/portcullis.lisp"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "simulation" ...)
+Rules: NIL
+Time:  1.11 seconds (prove: 0.00, print: 0.00, other: 1.11)
+"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/simulation.lisp"
+
+Summary
+Form:  ( DEFUN R-LOGGED ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION R-SIGN-ROW))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+R-LOGGED
+Goal'
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM R-ONLY-RECEIVED ...)
+Rules: ((:DEFINITION DY-SEAL)
+        (:DEFINITION DY-SIGN)
+        (:DEFINITION EQ)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION MI-CEK)
+        (:DEFINITION NOT)
+        (:DEFINITION R-REQUEST)
+        (:DEFINITION R-TOUCH)
+        (:DEFINITION SP-CAP)
+        (:DEFINITION SP-CEK)
+        (:DEFINITION SP-H2)
+        (:DEFINITION SP-HASH)
+        (:DEFINITION SP-INPUT)
+        (:DEFINITION SP-PUB)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART SP-PUB)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE DY-SP-BOX)
+        (:REWRITE NTH-0-CONS)
+        (:REWRITE NTH-ADD1))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  3255
+R-ONLY-RECEIVED
+Goal'
+Subgoal 4
+Subgoal 4'
+Subgoal 4.11
+Subgoal 4.11.4
+Subgoal 4.11.3
+Subgoal 4.11.2
+Subgoal 4.11.1
+Subgoal 4.10
+Subgoal 4.10'
+Subgoal 4.9
+Subgoal 4.8
+Subgoal 4.8'
+Subgoal 4.7
+Subgoal 4.7.2
+Subgoal 4.7.2'
+Subgoal 4.7.1
+Subgoal 4.7.1.2
+Subgoal 4.7.1.1
+Subgoal 4.6
+Subgoal 4.6'
+Subgoal 4.5
+Subgoal 4.5'
+Subgoal 4.4
+Subgoal 4.4'
+Subgoal 4.3
+Subgoal 4.3'
+Subgoal 4.2
+Subgoal 4.2.2
+Subgoal 4.2.1
+Subgoal 4.1
+Subgoal 4.1.3
+Subgoal 4.1.2
+Subgoal 4.1.1
+Subgoal 3
+Subgoal 3'
+Subgoal 3.7
+Subgoal 3.7.4
+Subgoal 3.7.3
+Subgoal 3.7.2
+Subgoal 3.7.1
+Subgoal 3.6
+Subgoal 3.5
+Subgoal 3.4
+Subgoal 3.4'
+Subgoal 3.3
+Subgoal 3.3'
+Subgoal 3.2
+Subgoal 3.2.2
+Subgoal 3.2.1
+Subgoal 3.1
+Subgoal 3.1.2
+Subgoal 3.1.1
+Subgoal 2
+Subgoal 2'
+Subgoal 2.5
+Subgoal 2.5'
+Subgoal 2.4
+Subgoal 2.3
+Subgoal 2.2
+Subgoal 2.2'
+Subgoal 2.1
+Subgoal 2.1.3
+Subgoal 2.1.3'
+Subgoal 2.1.2
+Subgoal 2.1.2'
+Subgoal 2.1.1
+Subgoal 2.1.1'
+Subgoal 1
+Subgoal 1'
+Subgoal 1.11
+Subgoal 1.11.4
+Subgoal 1.11.3
+Subgoal 1.11.2
+Subgoal 1.11.1
+Subgoal 1.10
+Subgoal 1.10'
+Subgoal 1.9
+Subgoal 1.8
+Subgoal 1.8'
+Subgoal 1.7
+Subgoal 1.7.2
+Subgoal 1.7.2'
+Subgoal 1.7.1
+Subgoal 1.7.1.2
+Subgoal 1.7.1.1
+Subgoal 1.6
+Subgoal 1.6'
+Subgoal 1.5
+Subgoal 1.5'
+Subgoal 1.4
+Subgoal 1.4'
+Subgoal 1.3
+Subgoal 1.3'
+Subgoal 1.2
+Subgoal 1.2.2
+Subgoal 1.2.1
+Subgoal 1.1
+Subgoal 1.1.3
+Subgoal 1.1.2
+Subgoal 1.1.1
+
+Summary
+Form:  ( DEFTHM R-NO-LOGIN-SEND ...)
+Rules: ((:CONGRUENCE LIST-EQUIV-IMPLIES-IFF-MEMBER-2)
+        (:DEFINITION EQ)
+        (:DEFINITION LEN)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION R-EXPIRY-VIEW)
+        (:DEFINITION R-FIDO-FINISH)
+        (:DEFINITION R-FIDO-START)
+        (:DEFINITION R-LOGIN)
+        (:DEFINITION R-OPAQUE-FINISH)
+        (:DEFINITION R-OPAQUE-START)
+        (:DEFINITION R-TASK-VIEW)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART H-GET)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART PO-I)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE APPEND-OF-CONS-ARG1)
+        (:REWRITE APPEND-OF-NIL-ARG2)
+        (:REWRITE APPEND-WHEN-NOT-CONSP-ARG1-CHEAP)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE DY-IN-APPEND)
+        (:REWRITE LIST-FIX-UNDER-LIST-EQUIV))
+Time:  0.06 seconds (prove: 0.06, print: 0.00, other: 0.00)
+Prover steps counted:  58545
+R-NO-LOGIN-SEND
+Goal'
+Subgoal 21
+Subgoal 21'
+Subgoal 20
+Subgoal 19
+Subgoal 19'
+Subgoal 18
+Subgoal 17
+Subgoal 16
+Subgoal 16'
+Subgoal 15
+Subgoal 14
+Subgoal 14'
+Subgoal 13
+Subgoal 12
+Subgoal 11
+Subgoal 10
+Subgoal 10'
+Subgoal 9
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM R-BLOCK-ORIGIN ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION R-BLOCK)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE R-NO-LOGIN-SEND)
+        (:REWRITE R-ONLY-RECEIVED)
+        (:TYPE-PRESCRIPTION R-SIGN-ROW))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  4080
+R-BLOCK-ORIGIN
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2''
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM R-SELECTION-ORIGIN ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION EQ)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION R-ALPHA)
+        (:DEFINITION R-LOGGED)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION R-ALPHA)
+        (:REWRITE DY-IN-APPEND)
+        (:TYPE-PRESCRIPTION R-LOGGED)
+        (:TYPE-PRESCRIPTION R-SIGN-ROW))
+Hint-events: ((:USE R-BLOCK-ORIGIN))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  1790
+R-SELECTION-ORIGIN
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM R-MEMBER-OF-OCC ...)
+Rules: ((:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION SP-OCCURS)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION SP-OCCURS)
+        (:REWRITE DY-REFLEXIVE)
+        (:REWRITE OA-MEMBER-SUBSET)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  399
+R-MEMBER-OF-OCC
+Goal'
+Goal''
+Goal'''
+Subgoal 2
+Subgoal 1
+Subgoal 1'
+
+Summary
+Form:  ( DEFTHM R-SEND-SOURCE ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:ELIM CAR-CDR-ELIM)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE CONS-EQUAL)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL)
+        (:TYPE-PRESCRIPTION R-ALPHA)
+        (:TYPE-PRESCRIPTION SP-OCCURS))
+Hint-events: ((:USE R-MEMBER-OF-OCC)
+              (:USE R-SELECTION-ORIGIN))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1268
+R-SEND-SOURCE
+Subgoal 28
+Subgoal 27
+Subgoal 26
+Subgoal 25
+Subgoal 24
+Subgoal 23
+Subgoal 22
+Subgoal 21
+Subgoal 20
+Subgoal 19
+Subgoal 18
+Subgoal 17
+Subgoal 16
+Subgoal 15
+Subgoal 14
+Subgoal 13
+Subgoal 12
+Subgoal 11
+Subgoal 10
+Subgoal 9
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM R-ACTUAL-MATCH ...)
+Rules: ((:DEFINITION DY-SEAL)
+        (:DEFINITION DY-SIGN)
+        (:DEFINITION MI-CEK)
+        (:DEFINITION R-LABEL)
+        (:DEFINITION R-REQUEST)
+        (:DEFINITION SP-CAP)
+        (:DEFINITION SP-CEK)
+        (:DEFINITION SP-DATA)
+        (:DEFINITION SP-EVENT-Q)
+        (:DEFINITION SP-Q)
+        (:DEFINITION TAKE)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE CONS-EQUAL)
+        (:REWRITE DY-SP-BOX)
+        (:REWRITE NTH-0-CONS)
+        (:REWRITE NTH-ADD1)
+        (:REWRITE TAKE-OF-1))
+Time:  0.05 seconds (prove: 0.05, print: 0.00, other: 0.00)
+Prover steps counted:  44029
+R-ACTUAL-MATCH
+
+Summary
+Form:  ( INCLUDE-BOOK "origin" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "origin" ...)
+Rules: NIL
+Time:  1.28 seconds (prove: 0.14, print: 0.00, other: 1.14)
+Prover steps counted:  113366
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 1.28 seconds realtime, 1.28 seconds runtime
+; (602,553,584 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 101881 Dec 13 04:22 origin.cert

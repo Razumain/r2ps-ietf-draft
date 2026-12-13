@@ -1,0 +1,664 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
+ACL2=/home/peter/receipts/w74-codex/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "../handlers/accounting.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+(acl2::ld "../../model/opa-g5o.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "ledger" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/impl/refine/ledger
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "../handlers/accounting" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/handlers/accounting.lisp"
+
+Summary
+Form:  ( INCLUDE-BOOK "../../model/opa-g5o" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/model/opa-g5o.lisp"
+
+Summary
+Form:  ( DEFUN R5-ADMIT ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+R5-ADMIT
+
+Summary
+Form:  ( DEFUN R5-UPDATE ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+R5-UPDATE
+
+Summary
+Form:  ( DEFUN R5-AUX ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+R5-AUX
+
+Summary
+Form:  ( DEFUN R5-MOVE ...)
+Rules: ((:TYPE-PRESCRIPTION PO-MOVE)
+        (:TYPE-PRESCRIPTION R5-UPDATE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+R5-MOVE
+
+Summary
+Form:  ( DEFUN R5-STATE ...)
+Rules: ((:TYPE-PRESCRIPTION PO-INIT)
+        (:TYPE-PRESCRIPTION R5-MOVE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+R5-STATE
+
+Summary
+Form:  ( DEFUN R5-PERMITS ...)
+Rules: ((:TYPE-PRESCRIPTION OA-REOPEN)
+        (:TYPE-PRESCRIPTION OA-RESERVE)
+        (:TYPE-PRESCRIPTION R5-ADMIT)
+        (:TYPE-PRESCRIPTION SP-ALLOW))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+R5-PERMITS
+
+Summary
+Form:  ( DEFUN R5-CONFORM ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+R5-CONFORM
+
+Summary
+Form:  ( DEFUN R5-VALID ...)
+Rules: ((:TYPE-PRESCRIPTION R5-CONFORM))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+R5-VALID
+
+Summary
+Form:  ( PROGN (DEFUN R5-STATE ...) ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+R5-VALID
+
+Summary
+Form:  ( DEFUN R5-ROW ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+R5-ROW
+
+Summary
+Form:  ( DEFUN R5-ALL ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+R5-ALL
+
+Summary
+Form:  ( PROGN (DEFUN R5-ROW ...) ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+R5-ALL
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM R5-G5O ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION EQ)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION OA-TRACE-P)
+        (:DEFINITION PO-C)
+        (:DEFINITION PO-H)
+        (:DEFINITION PO-I)
+        (:DEFINITION PO-MOVE)
+        (:DEFINITION PO-REOPEN)
+        (:DEFINITION PO-SHAPE)
+        (:DEFINITION PO-U)
+        (:DEFINITION R5-ADMIT)
+        (:DEFINITION R5-ALL)
+        (:DEFINITION R5-AUX)
+        (:DEFINITION R5-CONFORM)
+        (:DEFINITION R5-MOVE)
+        (:DEFINITION R5-PERMITS)
+        (:DEFINITION R5-ROW)
+        (:DEFINITION R5-STATE)
+        (:DEFINITION R5-UPDATE)
+        (:DEFINITION R5-VALID)
+        (:DEFINITION SP-ALLOW)
+        (:EXECUTABLE-COUNTERPART BOOLEANP)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART IF)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART PO-INIT)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE OA-ACTION-FACTS))
+Hint-events: ((:USE OA-G5O))
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Prover steps counted:  16807
+R5-G5O
+
+Summary
+Form:  ( DEFTHM R5-COUNTS ...)
+Rules: NIL
+Hint-events: ((:USE OA-COUNTS-AGREE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+R5-COUNTS
+
+Summary
+Form:  ( DEFUN R5-NUMBERED ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+R5-NUMBERED
+
+Summary
+Form:  ( DEFUN R5-KE1 ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+R5-KE1
+
+Summary
+Form:  ( DEFUN R5-KE2 ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+R5-KE2
+
+Summary
+Form:  ( DEFUN R5-EXTEND ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+R5-EXTEND
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+Subgoal *1/1.26
+Subgoal *1/1.25
+Subgoal *1/1.24
+Subgoal *1/1.23
+Subgoal *1/1.22
+Subgoal *1/1.21
+Subgoal *1/1.20
+Subgoal *1/1.19
+Subgoal *1/1.18
+Subgoal *1/1.17
+Subgoal *1/1.16
+Subgoal *1/1.15
+Subgoal *1/1.14
+Subgoal *1/1.13
+Subgoal *1/1.12
+Subgoal *1/1.11
+Subgoal *1/1.10
+Subgoal *1/1.9
+Subgoal *1/1.8
+Subgoal *1/1.7
+Subgoal *1/1.6
+Subgoal *1/1.5
+Subgoal *1/1.4
+Subgoal *1/1.3
+Subgoal *1/1.2
+Subgoal *1/1.1
+
+Summary
+Form:  ( DEFTHM R5-FRESH ...)
+Rules: ((:DEFINITION LEN)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NFIX)
+        (:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:DEFINITION OA-GEN)
+        (:DEFINITION OA-ID)
+        (:DEFINITION OA-KEY)
+        (:DEFINITION OA-SOURCE)
+        (:DEFINITION OA-SUBJECT)
+        (:DEFINITION OA-TICKET)
+        (:DEFINITION OA-UNUSED)
+        (:DEFINITION R5-NUMBERED)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION LEN)
+        (:REWRITE DEFAULT-CAR)
+        (:REWRITE DEFAULT-CDR)
+        (:REWRITE NTH-0-CONS)
+        (:REWRITE NTH-ADD1)
+        (:TYPE-PRESCRIPTION OA-UNUSED))
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Prover steps counted:  26426
+R5-FRESH
+Goal'
+Goal''
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM R5-RESERVATION-FRESH ...)
+Rules: ((:DEFINITION NFIX)
+        (:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:DEFINITION OA-DEVICE-REF)
+        (:DEFINITION OA-GEN)
+        (:DEFINITION OA-ID)
+        (:DEFINITION OA-KEY)
+        (:DEFINITION OA-SOURCE)
+        (:DEFINITION OA-SUBJECT)
+        (:DEFINITION OA-TICKET)
+        (:DEFINITION R5-KE1)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NFIX)
+        (:EXECUTABLE-COUNTERPART ZP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE DEFAULT-CAR)
+        (:REWRITE DEFAULT-CDR)
+        (:REWRITE NTH-0-CONS)
+        (:REWRITE NTH-ADD1)
+        (:TYPE-PRESCRIPTION OA-UNUSED)
+        (:TYPE-PRESCRIPTION R5-NUMBERED))
+Hint-events: ((:USE R5-FRESH))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  9836
+R5-RESERVATION-FRESH
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM R5-LEDGER-STEP ...)
+Rules: ((:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION OA-CHARGES)
+        (:DEFINITION OA-DEVICE-REF)
+        (:DEFINITION OA-INJECTIVE)
+        (:DEFINITION OA-LEDGER-GATE)
+        (:DEFINITION OA-LEDGER-P)
+        (:DEFINITION OA-RELEASE)
+        (:DEFINITION OA-RELEASES)
+        (:DEFINITION OA-RESERVE)
+        (:DEFINITION OA-SOURCE)
+        (:DEFINITION OA-SUCCESS)
+        (:DEFINITION OA-TICKET)
+        (:DEFINITION R5-EXTEND)
+        (:DEFINITION R5-KE1)
+        (:DEFINITION R5-KE2)
+        (:DEFINITION R5-NUMBERED)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-LINEAR NIL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE NTH-0-CONS)
+        (:REWRITE NTH-ADD1)
+        (:REWRITE OA-DIFFERENT-EVENTS)
+        (:REWRITE OA-FRESH-ABSENT)
+        (:REWRITE R5-FRESH)
+        (:TYPE-PRESCRIPTION LEN)
+        (:TYPE-PRESCRIPTION OA-CHARGES)
+        (:TYPE-PRESCRIPTION OA-LEDGER-P)
+        (:TYPE-PRESCRIPTION R5-NUMBERED)
+        (:TYPE-PRESCRIPTION SUBSETP-EQUAL))
+Hint-events: ((:USE OA-FRESH-ABSENT)
+              (:USE OA-INJECTION)
+              (:USE OA-MEMBER-SUBSET)
+              (:USE R5-RESERVATION-FRESH))
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Prover steps counted:  11605
+R5-LEDGER-STEP
+Subgoal *1/2
+Subgoal *1/1
+
+Summary
+Form:  ( DEFTHM R5-H-NATURAL ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:INDUCTION LEN)
+        (:TYPE-PRESCRIPTION OA-H))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+R5-H-NATURAL
+Goal'
+
+Summary
+Form:  ( DEFTHM R5-PROTOCOL-STEP ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION EQ)
+        (:DEFINITION MEMBER-EQ-EXEC$GUARD-CHECK)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION OA-DEVICE-REF)
+        (:DEFINITION OA-PHASE)
+        (:DEFINITION OA-PROTOCOL-P)
+        (:DEFINITION OA-REOPEN)
+        (:DEFINITION OA-RESERVE)
+        (:DEFINITION OA-SOURCE)
+        (:DEFINITION OA-SUCCESS)
+        (:DEFINITION OA-TICKET)
+        (:DEFINITION OA-TRANSITION)
+        (:DEFINITION R5-EXTEND)
+        (:DEFINITION R5-KE1)
+        (:DEFINITION R5-KE2)
+        (:DEFINITION RETURN-LAST)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART NTH)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE NTH-0-CONS)
+        (:REWRITE NTH-ADD1)
+        (:TYPE-PRESCRIPTION LEN)
+        (:TYPE-PRESCRIPTION OA-PROTOCOL-P)
+        (:TYPE-PRESCRIPTION R5-H-NATURAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  4196
+R5-PROTOCOL-STEP
+Goal'
+
+Summary
+Form:  ( DEFTHM R5-POLICY-STEP ...)
+Rules: ((:DEFINITION NFIX)
+        (:DEFINITION OA-ACTION)
+        (:DEFINITION OA-DEVICE-REF)
+        (:DEFINITION OA-GEN)
+        (:DEFINITION OA-OP)
+        (:DEFINITION OA-RELEASE)
+        (:DEFINITION OA-RESERVE)
+        (:DEFINITION OA-SUBJECT)
+        (:DEFINITION PO-C)
+        (:DEFINITION PO-H)
+        (:DEFINITION PO-I)
+        (:DEFINITION PO-MOVE)
+        (:DEFINITION PO-REOPEN)
+        (:DEFINITION PO-U)
+        (:DEFINITION R5-ADMIT)
+        (:DEFINITION R5-CONFORM)
+        (:DEFINITION R5-EXTEND)
+        (:DEFINITION R5-KE1)
+        (:DEFINITION R5-KE2)
+        (:DEFINITION R5-MOVE)
+        (:DEFINITION R5-PERMITS)
+        (:DEFINITION R5-STATE)
+        (:EXECUTABLE-COUNTERPART <)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART MEMBER-EQUAL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION R5-CONFORM))
+Time:  0.10 seconds (prove: 0.09, print: 0.00, other: 0.00)
+Prover steps counted:  78708
+R5-POLICY-STEP
+
+Summary
+Form:  ( DEFUN R5-LINKED ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:DEFUND R5-LINKED)
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM R5-INITIAL ...)
+Rules: ((:DEFINITION NOT)
+        (:DEFINITION OA-LEDGER-P)
+        (:DEFINITION OA-PROTOCOL-P)
+        (:DEFINITION OA-TRACE-P)
+        (:DEFINITION PO-C)
+        (:DEFINITION PO-H)
+        (:DEFINITION PO-I)
+        (:DEFINITION R5-CONFORM)
+        (:DEFINITION R5-LINKED)
+        (:DEFINITION R5-STATE)
+        (:DEFINITION R5-VALID)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART PO-C)
+        (:EXECUTABLE-COUNTERPART PO-H)
+        (:EXECUTABLE-COUNTERPART PO-I)
+        (:EXECUTABLE-COUNTERPART PO-INIT)
+        (:EXECUTABLE-COUNTERPART PO-U)
+        (:EXECUTABLE-COUNTERPART R5-NUMBERED)
+        (:TYPE-PRESCRIPTION R5-LINKED))
+Hint-events: ((:USE H-ACCOUNT-INITIAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  323
+R5-INITIAL
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 6071)
+Goal'
+Goal''
+Subgoal 36
+Subgoal 35
+Subgoal 34
+Subgoal 33
+Subgoal 32
+Subgoal 31
+Subgoal 30
+Subgoal 29
+Subgoal 28
+Subgoal 27
+Subgoal 26
+Subgoal 25
+Subgoal 24
+Subgoal 23
+Subgoal 22
+Subgoal 21
+Subgoal 20
+Subgoal 19
+Subgoal 18
+Subgoal 17
+Subgoal 16
+Subgoal 15
+Subgoal 14
+Subgoal 13
+Subgoal 12
+Subgoal 11
+Subgoal 10
+Subgoal 9
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM R5-PROJECTION ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION EQ)
+        (:DEFINITION FIX)
+        (:DEFINITION MEMBER-EQ-EXEC$GUARD-CHECK)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NATP)
+        (:DEFINITION NFIX)
+        (:DEFINITION NOT)
+        (:DEFINITION OA-DEVICE-REF)
+        (:DEFINITION OA-GEN)
+        (:DEFINITION OA-SUBJECT)
+        (:DEFINITION OA-TRACE-P)
+        (:DEFINITION PO-SHAPE)
+        (:DEFINITION R5-EXTEND)
+        (:DEFINITION R5-KE1)
+        (:DEFINITION R5-KE2)
+        (:DEFINITION R5-LINKED)
+        (:DEFINITION R5-VALID)
+        (:DEFINITION RETURN-LAST)
+        (:EXECUTABLE-COUNTERPART <)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART INTEGERP)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART SUBSETP-EQUAL)
+        (:FAKE-RUNE-FOR-LINEAR NIL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE COMMUTATIVITY-OF-+)
+        (:REWRITE OA-MEMBER-SUBSET)
+        (:REWRITE UNICITY-OF-0)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL)
+        (:TYPE-PRESCRIPTION OA-LEDGER-P)
+        (:TYPE-PRESCRIPTION OA-PROTOCOL-P)
+        (:TYPE-PRESCRIPTION R5-CONFORM)
+        (:TYPE-PRESCRIPTION R5-NUMBERED))
+Hint-events: ((:USE H-ACCOUNT-BOUNDED)
+              (:USE H-ACCOUNT-CHARGE-BEFORE-RELEASE)
+              (:USE H-ACCOUNT-NO-REFUND)
+              (:USE H-ACCOUNT-TRANSITION)
+              (:USE R5-LEDGER-STEP)
+              (:USE R5-POLICY-STEP)
+              (:USE R5-PROTOCOL-STEP))
+Time:  0.10 seconds (prove: 0.10, print: 0.00, other: 0.00)
+Prover steps counted:  84396
+R5-PROJECTION
+
+Summary
+Form:  ( INCLUDE-BOOK "ledger" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "ledger" ...)
+Rules: NIL
+Time:  0.31 seconds (prove: 0.25, print: 0.00, other: 0.05)
+Prover steps counted:  232297
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.31 seconds realtime, 0.31 seconds runtime
+; (114,439,888 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 9492 Dec 13 04:21 ledger.cert
