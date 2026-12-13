@@ -3,6 +3,7 @@ import Statements
 /-! W1.8 named theorems followed by statement and policy definitions. -/
 #print axioms Statements.Inventory.projections_checked
 #print axioms Statements.Inventory.distinct_keys
+#print axioms Statements.W789.Witness.bothPlacements
 #print axioms Statements.W789.Witness.at_row
 #print axioms Statements.W789.Witness.install_antecedents
 #print axioms Statements.W789.Witness.failure_antecedent
@@ -18,6 +19,8 @@ import Statements
 #print axioms Statements.W789.Witness.mismatch_antecedent
 #print axioms Statements.W789.Witness.local_creation_change
 #print axioms Statements.W789.Witness.envelope_observation
+#print axioms Statements.W789.Witness.localTransition
+#print axioms Statements.W789.Witness.earlyStage
 #print axioms Statements.G5.Q_mono_specialization
 #print axioms Statements.G5.Sample.G5o
 #print axioms Statements.G5.Sample.G5p
@@ -34,6 +37,10 @@ import Statements
 #print axioms Statements.G5.Sample.G5token
 #print axioms Statements.G5.Sample.G5expired
 #print axioms Statements.G5.Sample.local_without_request
+#print axioms Statements.G5.Sample.disclosureClasses
+#print axioms Statements.G5.Sample.sharedUncharged
+#print axioms Statements.G5.Sample.separatedDisclosure
+#print axioms Statements.G5.Sample.unchargedCut
 #print axioms Statements.G5.Sample.h_le_lifts
 #print axioms Statements.G5.Sample.G5o_antecedent
 #print axioms Statements.G5.Sample.G5p_antecedent
@@ -46,8 +53,12 @@ import Statements
 #print axioms Statements.recommended_conformance
 #print axioms Statements.Privacy.Witness.snapshotAntecedent
 #print axioms Statements.Privacy.Witness.deviceAntecedent
+#print axioms Statements.Privacy.Witness.sharedProfileInputs
+#print axioms Statements.Privacy.Witness.providerInputs
 #print axioms Statements.Privacy.Witness.snapshotEmpty
+#print axioms Statements.Privacy.Witness.snapshotNoEffectiveInput
 #print axioms Statements.Privacy.Witness.twoOutputs
+#print axioms Statements.Privacy.Witness.wrappingControl
 #print axioms Statements.Privacy.Witness.sessionAntecedents
 #print axioms Statements.Privacy.Witness.dataAndCekAntecedents
 #print axioms Statements.Privacy.Witness.laterAntecedents
@@ -59,6 +70,8 @@ import Statements
 #print axioms Statements.Privacy.Witness.bothTerminalWorlds
 #print axioms Statements.Privacy.Witness.deviceExperimentAntecedent
 #print axioms Statements.Transport.Example.pairAnte
+#print axioms Statements.Transport.Example.keyWideControl
+#print axioms Statements.Transport.Example.decisionControl
 #print axioms Statements.Transport.Example.serverAnte
 #print axioms Statements.Transport.Example.effectAnte
 #print axioms Statements.Transport.Example.publicAnte
@@ -79,6 +92,8 @@ import Statements
 #print axioms Statements.Transport.G4a
 #print axioms Statements.Transport.G4b
 #print axioms Statements.G5.accounting
+#print axioms Statements.G5.completion
+#print axioms Statements.G5.separated
 #print axioms Statements.G5.conditional
 #print axioms Statements.G5.localVerification
 #print axioms Statements.G5.windowComposition
@@ -94,3 +109,20 @@ import Statements
 #print axioms Statements.Policy.Conforms
 #print axioms Statements.Policy.Confidential
 #print axioms Statements.recommended
+#print axioms Statements.DecisionLinks
+#print axioms Statements.ManagedEvidence
+#print axioms Statements.StateChecks
+#print axioms Statements.Transport.OriginAnte
+#print axioms Statements.Transport.ServerAnte
+#print axioms Statements.Transport.AtDecision
+#print axioms Statements.Privacy.rolePremises
+#print axioms Statements.Privacy.matchingCall
+#print axioms Statements.Privacy.deviceEligible
+#print axioms Statements.Privacy.scheduled
+#print axioms Statements.G5.stops
+#print axioms Statements.G5.measured
+#print axioms Statements.G5.LocalEvidence
+#print axioms Statements.W789.BoundContinuation
+#print axioms Statements.W789.IdentifierPolicy
+#print axioms Statements.W789.InstallationEvidence
+#print axioms Statements.W789.rolesAt

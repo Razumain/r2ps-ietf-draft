@@ -1,6 +1,6 @@
 import Std
 
-/-! W1.8 statement vocabulary. Line references use b7ae03c:proofs/GOALS.md.
+/-! W1.8 statement vocabulary. Line references use e96dcb9:proofs/GOALS.md.
     Identifiers have no coercions. Ordering is available on Index and Time.
     Finite-set presentations use membership, ignoring permutations and duplicates. -/
 namespace Statements
@@ -247,7 +247,7 @@ structure ModeMap where
 def ModeMap.lookup (m : ModeMap) (ty : TypeId) : Option (Finset Mode) :=
   m.entries.lookup ty
 
--- L586
+-- L568
 structure Peer where
   «ctx» : Ctx
   «client» : Client
@@ -255,14 +255,14 @@ structure Peer where
   «reg» : Registration
   deriving Inhabited, DecidableEq, Repr
 
--- L587
+-- L569
 structure Subject where
   «peer» : Peer
   «slot» : Slot
   «generation» : Generation
   deriving Inhabited, DecidableEq, Repr
 
--- L588
+-- L570
 structure Binding where
   «subject» : Subject
   «run» : Run
@@ -274,7 +274,7 @@ structure Binding where
   «key» : KeyRef
   deriving Inhabited, DecidableEq, Repr
 
--- L589
+-- L571
 structure Request where
   «peer» : Peer
   «csk» : KeyRef
@@ -288,7 +288,7 @@ structure Request where
   «iat» : Time
   deriving Inhabited, DecidableEq, Repr
 
--- L590
+-- L572
 structure Response where
   «peer» : Peer
   «ssk» : KeyRef
@@ -301,7 +301,7 @@ structure Response where
   «iat» : Time
   deriving Inhabited, DecidableEq, Repr
 
--- L591
+-- L573
 structure Pending where
   «entry» : Entry
   «sent» : Occurrence
@@ -313,7 +313,7 @@ structure Pending where
   «expires» : Option Time
   deriving Inhabited, DecidableEq, Repr
 
--- L592
+-- L574
 structure Suite where
   «role» : KeyRole
   «alg» : Algorithm
@@ -323,7 +323,7 @@ structure Suite where
   «derivation» : Option Profile
   deriving Inhabited, DecidableEq, Repr
 
--- L593
+-- L575
 structure Charge where
   «subject» : Subject
   «interval» : Interval
@@ -335,14 +335,14 @@ structure Charge where
   «expires» : Time
   deriving Inhabited, DecidableEq, Repr
 
--- L594
+-- L576
 structure Count where
   «interval» : Interval
   «charged» : Nat
   «h» : Nat
   deriving Inhabited, DecidableEq, Repr
 
--- L595
+-- L577
 structure Target where
   «ctx» : Ctx
   «client» : Option Client
@@ -355,69 +355,75 @@ structure Target where
 
 /-- The exact W1.3 payloads. References identify observations, never array offsets. -/
 inductive Event where
-  | ConfigBound («endpoint» : Endpoint) («peer» : Peer) («version» : Version) («keys» : (Finset KeyRef)) («modes» : ModeMap) («suites» : (Finset Suite)) -- L603
-  | TrustChecked («endpoint» : Endpoint) («contract» : Contract) («target» : Target) («evidence» : Evidence) («ok» : Bool) -- L604
-  | ClientSend («q» : Request) («header» : Bytes) («wire» : Bytes) -- L605
-  | RequestReceived («server» : Server) («route» : Route) («wire» : Bytes) -- L606
-  | ServerResponseSent («request» : Occurrence) («a» : Response) («header» : Bytes) («wire» : Bytes) -- L607
-  | ResponseReceived («client» : Client) («route» : Route) («wire» : Bytes) -- L608
-  | EnvelopeChecked («rx» : Occurrence) («version» : Version) («peer» : Option Peer) («mode» : Option Mode) («session» : Option Session) («header» : Bytes) («ok» : Bool) -- L609
-  | SigVerified («rx» : Occurrence) («peer» : Peer) («role» : KeyRole) («key» : KeyRef) («signingInput» : Bytes) («ok» : Bool) -- L610
-  | SuiteChecked («rx» : Occurrence) («version» : Version) («role» : KeyRole) («actual» : Suite) («required» : Suite) («ok» : Bool) -- L611
-  | ModeChecked («rx» : Occurrence) («ctx» : Ctx) («version» : Version) («type» : TypeId) («allowed» : Option (Finset Mode)) («actual» : Mode) («ok» : Bool) -- L612
-  | ReplayRecorded («rx» : Occurrence) («ctx» : Ctx) («client» : Client) («nonce» : Nonce) («iat» : Time) («now» : Time) -- L613
-  | ServiceAccepted («rx» : Occurrence) («q» : Request) («task» : Option Task) («now» : Time) -- L614
-  | Dispatch («rx» : Occurrence) («ctx» : Ctx) («handler» : HandlerId) -- L614
-  | Rejected («rx» : Occurrence) («stage» : Stage) («reason» : Reason) -- L615
-  | Effect («accept» : Occurrence) («operation» : Operation) («effect» : EffectId) -- L616
-  | PendingCreated («p» : Pending) -- L617
-  | ResponseAcceptedAndConsumed («rx» : Occurrence) («entry» : Entry) («a» : Response) («now» : Time) -- L617
-  | RegistrationChallenge («peer» : Peer) («slot» : Slot) («run» : Run) («challenge» : Challenge) («expires» : Time) -- L623
-  | RegistrationVerified («rx» : Occurrence) («peer» : Peer) («slot» : Slot) («run» : Run) («challenge» : Challenge) («key» : KeyRef) («ok» : Bool) -- L623
-  | RunOpened («subject» : Subject) («run» : Run) («purpose» : Purpose) («task» : Task) («expires» : Time) -- L624
-  | FactorCompleted («subject» : Subject) («run» : Run) («task» : Task) («transcript» : Transcript) -- L624
-  | SessionCreated («session» : Session) («binding» : Binding) -- L625
-  | SessionEnded («session» : Session) («reason» : Reason) («now» : Time) -- L625
-  | PolicyApplied («peer» : Peer) («action» : Action) («source» : Occurrence) («accepted» : Bool) («affected» : (Finset Session)) -- L626
-  | AttemptReserved («charge» : Charge) («before» : Count) («after» : Count) -- L627
-  | EvaluationReleased («charge» : Charge) («output» : Term) -- L627
-  | IndependentEvaluation («slot» : Slot) («run» : Run) («key» : KeyRef) («source» : Source) -- L627
-  | KE3Checked («subject» : Subject) («run» : Run) («ok» : Bool) -- L628
-  | AttemptSettled («charge» : Charge) («outcome» : Outcome) («before» : Count) («after» : Count) -- L628
-  | BudgetReopened («subject» : Subject) («cause» : Reason) («before» : Count) («after» : Count) -- L629
-  | ChallengeIssued («subject» : Subject) («run» : Run) («challenge» : Challenge) («token» : Token) («expires» : Time) -- L630
-  | ChallengeInvalidated («challenge» : Challenge) («reason» : Reason) -- L630
-  | LocalUV («device» : Device) («method» : Method) («window» : Window) («attempt» : Attempt) («outcome» : Outcome) -- L631
-  | TokenAuthorized («device» : Device) («token» : Token) («scope» : Scope) («expires» : Time) -- L631
-  | AssertionIssued («subject» : Subject) («challenge» : Challenge) («credential» : KeyRef) («input» : Bytes) («up» : Bool) («uv» : Bool) -- L632
-  | AssertionAccepted («rx» : Occurrence) («subject» : Subject) («run» : Run) («challenge» : Challenge) («credential» : KeyRef) («origin» : Origin) («rp» : RpId) («up» : Bool) («uv» : Bool) -- L632
-  | OobAuthorized («slot» : Slot) («principal» : Principal) («reg» : Registration) («operation» : ChangeKind) («grant» : Grant) («expires» : Time) -- L633
-  | ChangeClosed («peer» : Peer) («slot» : Slot) («run» : Run) («operation» : ChangeKind) («outcome» : Outcome) -- L634
-  | ChangeStarted («peer» : Peer) («slot» : Slot) («run» : Run) («operation» : ChangeKind) («expected» : Option Generation) («authority» : Option Authority) -- L635
-  | GenerationChange («peer» : Peer) («slot» : Slot) («run» : Run) («operation» : ChangeKind) («old» : Option Generation) («new» : Generation) («record» : RecordId) («authority» : Authority) -- L636
-  | Lock («subject» : Subject) («lock» : LockId) («until» : Option Time) -- L642
-  | AdminUnlock («subject» : Subject) («lock» : LockId) («authorization» : Authorization) -- L642
-  | LockExpired («subject» : Subject) («lock» : LockId) («now» : Time) -- L642
-  | Block («subject» : Subject) («reason» : Reason) -- L643
-  | ClientRevoked («peer» : Peer) («authorization» : Authorization) -- L644
-  | LongTermExposure («endpoint» : Endpoint) («target» : Target) («keys» : (Finset KeyRef)) («exposed» : (Finset Term)) -- L653
-  | ExtractDevice («target» : Target) («key» : KeyRef) -- L654
-  | SignAccess («target» : Target) («key» : KeyRef) («scope» : Scope) («valid» : IntervalOfTime) -- L654
-  | UVOp («target» : Target) («device» : Device) («scope» : Scope) («result» : Outcome) -- L655
-  | DepwdOp («target» : Target) («key» : KeyRef) («inputRef» : TermRef) («result» : ResultClass) -- L655
-  | LeakFactor («target» : Target) («kind» : FactorKind) -- L656
-  | DBLeak («ctx» : Ctx) («snapshot» : (Finset Term)) -- L656
-  | ServerControl («ctx» : Ctx) («scope» : Scope) -- L656
-  | RevealSession («session» : Session) («endpoint» : Endpoint) («exposed» : (Finset Term)) -- L657
-  | OobCompromise («target» : Target) («power» : Scope) -- L657
-  | AdminCompromise («target» : Target) («role» : Role) («scope» : Scope) -- L657
-  | ClientControl («target» : Target) («scope» : Scope) -- L658
-  | TrustLoss («ctx» : Ctx) («component» : Contract) («scope» : Scope) -- L658
-  | Erase («endpoint» : Endpoint) («object» : ObjectRef) («material» : MaterialClass) («key» : Option KeyRef) -- L659
-  | TestSelected («test» : TestId) («peer» : Peer) («direction» : Direction) («mode» : Mode) («session» : Option Session) («left» : Bytes) («right» : Bytes) («observer» : Observer) («schedule» : Schedule) -- L660
-  | TestBound («test» : TestId) («send» : Occurrence) -- L660
-  | Observation («observer» : Observer) («source» : Occurrence) («value» : Term) -- L660
+  | ConfigBound («endpoint» : Endpoint) («peer» : Peer) («version» : Version) («keys» : (Finset KeyRef)) («modes» : ModeMap) («suites» : (Finset Suite)) -- L585
+  | TrustChecked («endpoint» : Endpoint) («contract» : Contract) («target» : Target) («evidence» : Evidence) («ok» : Bool) -- L586
+  | ClientSend («q» : Request) («header» : Bytes) («wire» : Bytes) -- L587
+  | RequestReceived («server» : Server) («route» : Route) («wire» : Bytes) -- L588
+  | ServerResponseSent («request» : Occurrence) («a» : Response) («header» : Bytes) («wire» : Bytes) -- L589
+  | ResponseReceived («client» : Client) («route» : Route) («wire» : Bytes) -- L590
+  | EnvelopeChecked («rx» : Occurrence) («version» : Version) («peer» : Option Peer) («mode» : Option Mode) («session» : Option Session) («header» : Bytes) («ok» : Bool) -- L591
+  | SigVerified («rx» : Occurrence) («peer» : Peer) («role» : KeyRole) («key» : KeyRef) («signingInput» : Bytes) («ok» : Bool) -- L592
+  | SuiteChecked («rx» : Occurrence) («version» : Version) («role» : KeyRole) («actual» : Suite) («required» : Suite) («ok» : Bool) -- L593
+  | ModeChecked («rx» : Occurrence) («ctx» : Ctx) («version» : Version) («type» : TypeId) («allowed» : Option (Finset Mode)) («actual» : Mode) («ok» : Bool) -- L594
+  | ReplayRecorded («rx» : Occurrence) («ctx» : Ctx) («client» : Client) («nonce» : Nonce) («iat» : Time) («now» : Time) -- L595
+  | ServiceAccepted («rx» : Occurrence) («q» : Request) («task» : Option Task) («now» : Time) -- L596
+  | Dispatch («rx» : Occurrence) («ctx» : Ctx) («handler» : HandlerId) -- L596
+  | Rejected («rx» : Occurrence) («stage» : Stage) («reason» : Reason) -- L597
+  | Effect («accept» : Occurrence) («operation» : Operation) («effect» : EffectId) -- L598
+  | PendingCreated («p» : Pending) -- L599
+  | ResponseAcceptedAndConsumed («rx» : Occurrence) («entry» : Entry) («a» : Response) («now» : Time) -- L599
+  | RegistrationChallenge («peer» : Peer) («slot» : Slot) («run» : Run) («challenge» : Challenge) («expires» : Time) -- L605
+  | RegistrationVerified («rx» : Occurrence) («peer» : Peer) («slot» : Slot) («run» : Run) («challenge» : Challenge) («key» : KeyRef) («ok» : Bool) -- L605
+  | RunOpened («subject» : Subject) («run» : Run) («purpose» : Purpose) («task» : Task) («expires» : Time) -- L606
+  | FactorCompleted («subject» : Subject) («run» : Run) («task» : Task) («transcript» : Transcript) -- L606
+  | SessionCreated («session» : Session) («binding» : Binding) -- L607
+  | SessionEnded («session» : Session) («reason» : Reason) («now» : Time) -- L607
+  | PolicyApplied («peer» : Peer) («action» : Action) («source» : Occurrence) («accepted» : Bool) («affected» : (Finset Session)) -- L608
+  | AttemptReserved («charge» : Charge) («before» : Count) («after» : Count) -- L609
+  | EvaluationReleased («charge» : Charge) («output» : Term) -- L609
+  | IndependentEvaluation («slot» : Slot) («run» : Run) («key» : KeyRef) («source» : Source) -- L609
+  | KE3Checked («subject» : Subject) («run» : Run) («ok» : Bool) -- L610
+  | AttemptSettled («charge» : Charge) («outcome» : Outcome) («before» : Count) («after» : Count) -- L610
+  | BudgetReopened («subject» : Subject) («cause» : Reason) («before» : Count) («after» : Count) -- L611
+  | ChallengeIssued («subject» : Subject) («run» : Run) («challenge» : Challenge) («token» : Token) («expires» : Time) -- L612
+  | ChallengeInvalidated («challenge» : Challenge) («reason» : Reason) -- L612
+  | LocalUV («device» : Device) («method» : Method) («window» : Window) («attempt» : Attempt) («outcome» : Outcome) -- L613
+  | TokenAuthorized («device» : Device) («token» : Token) («scope» : Scope) («expires» : Time) -- L613
+  | AssertionIssued («subject» : Subject) («challenge» : Challenge) («credential» : KeyRef) («input» : Bytes) («up» : Bool) («uv» : Bool) -- L614
+  | AssertionAccepted («rx» : Occurrence) («subject» : Subject) («run» : Run) («challenge» : Challenge) («credential» : KeyRef) («origin» : Origin) («rp» : RpId) («up» : Bool) («uv» : Bool) -- L614
+  | OobAuthorized («slot» : Slot) («principal» : Principal) («reg» : Registration) («operation» : ChangeKind) («grant» : Grant) («expires» : Time) -- L615
+  | ChangeClosed («peer» : Peer) («slot» : Slot) («run» : Run) («operation» : ChangeKind) («outcome» : Outcome) -- L616
+  | ChangeStarted («peer» : Peer) («slot» : Slot) («run» : Run) («operation» : ChangeKind) («expected» : Option Generation) («authority» : Option Authority) -- L617
+  | GenerationChange («peer» : Peer) («slot» : Slot) («run» : Run) («operation» : ChangeKind) («old» : Option Generation) («new» : Generation) («record» : RecordId) («authority» : Authority) -- L618
+  | Lock («subject» : Subject) («lock» : LockId) («until» : Option Time) -- L630
+  | AdminUnlock («subject» : Subject) («lock» : LockId) («authorization» : Authorization) -- L630
+  | LockExpired («subject» : Subject) («lock» : LockId) («now» : Time) -- L630
+  | Block («subject» : Subject) («reason» : Reason) -- L631
+  | ClientRevoked («peer» : Peer) («authorization» : Authorization) -- L632
+  | LongTermExposure («endpoint» : Endpoint) («target» : Target) («keys» : (Finset KeyRef)) («exposed» : (Finset Term)) -- L641
+  | ExtractDevice («target» : Target) («key» : KeyRef) -- L642
+  | SignAccess («target» : Target) («key» : KeyRef) («scope» : Scope) («valid» : IntervalOfTime) -- L642
+  | UVOp («target» : Target) («device» : Device) («scope» : Scope) («result» : Outcome) -- L643
+  | DepwdOp («target» : Target) («key» : KeyRef) («inputRef» : TermRef) («result» : ResultClass) -- L643
+  | LeakFactor («target» : Target) («kind» : FactorKind) -- L644
+  | DBLeak («ctx» : Ctx) («snapshot» : (Finset Term)) -- L644
+  | ServerControl («ctx» : Ctx) («scope» : Scope) -- L644
+  | RevealSession («session» : Session) («endpoint» : Endpoint) («exposed» : (Finset Term)) -- L645
+  | OobCompromise («target» : Target) («power» : Scope) -- L645
+  | AdminCompromise («target» : Target) («role» : Role) («scope» : Scope) -- L645
+  | ClientControl («target» : Target) («scope» : Scope) -- L646
+  | TrustLoss («ctx» : Ctx) («component» : Contract) («scope» : Scope) -- L646
+  | Erase («endpoint» : Endpoint) («object» : ObjectRef) («material» : MaterialClass) («key» : Option KeyRef) -- L647
+  | TestSelected («test» : TestId) («peer» : Peer) («direction» : Direction) («mode» : Mode) («session» : Option Session) («left» : Bytes) («right» : Bytes) («observer» : Observer) («schedule» : Schedule) -- L648
+  | TestBound («test» : TestId) («send» : Occurrence) -- L648
+  | Observation («observer» : Observer) («source» : Occurrence) («value» : Term) -- L648
   deriving Inhabited, DecidableEq, Repr
+
+/-- L120, L644. The exposure adapter checks actual contents and alias scope
+for a subject. None means neither class applies to that subject. -/
+inductive SnapshotClass where
+  | records | oprf | combined
+  deriving DecidableEq, Repr
 
 structure Observation (E : Type) where
   idx : Index

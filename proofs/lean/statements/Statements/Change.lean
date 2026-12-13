@@ -1,7 +1,7 @@
 import Statements.Base
 
 /-!
-W1.8. Statement signatures only, GOALS b7ae03c lines 779–813.
+W1.8. Statement signatures only, GOALS e96dcb9 lines 806–848.
 View collects the independent observations supplied for a history by a variant,
 configuration, policy and adversary. Its fields do not assert these goals.
 The history never receives extra wire arguments. See the report for the
@@ -42,17 +42,58 @@ def Life.event : Life → Event
   | .revoke p a => .ClientRevoked p a
   | .admitNew p a o ss => .PolicyApplied p a o true ss
 
+/-- L824. State placement and identifier choice are different parameters. -/
+inductive Placement where
+  | serverB | statelessA
+  deriving DecidableEq
+
+structure Continuation where
+  operation : ChangeKind
+  ctx : Ctx
+  registration : Registration
+  slot : Slot
+  run : Run
+  predecessor : Option Generation
+  proposed : ObjectRef
+  expiry : Time
+  deriving DecidableEq
+
+structure ContinuationView where
+  agreed : Peer → Placement
+  issued : Peer → Slot → Run → Option Continuation
+  presented : Occurrence → Option Continuation
+  serverState : Index → Continuation → Prop
+  authenticatedData : Occurrence → Continuation → Prop
+  authenticatedTarget : Occurrence → Continuation → Prop
+  freshPerRun : Bool
+  evaluated : Slot → Run → ObjectRef → Prop
+  independentOrCharged : Slot → Run → ObjectRef → Prop
+  installedIdentifier : Index → Slot → RecordId → ObjectRef
+  rechecked : Index → Slot → Option Generation → Prop
+  unusedBefore : Index → Continuation → Prop
+  consumedAt : Index → Continuation → Prop
+
 /-- Independent observations before and after the same atomic change.
     A cause-specific post-state isolates concurrently authorized side effects. -/
 structure CredentialView where
   honest : Index → Peer → Prop
-  installed : Index → Peer → Slot → Generation → RecordId → Prop
+  -- Store occurrence, independent of the GenerationChange occurrence.
+  writeAt : Index → Occurrence → Change → Prop
   before : Index → Slot → Credential
   after : Index → Slot → Credential
   otherCause : Index → Slot → Prop
   otherAuthorized : Index → Slot → Prop
+  continuation : ContinuationView
+  authorizedAtCommit : Index → Authority → Prop
+  wholeRun : Session → Slot → Run → Prop
+  permanentBlock : Index → Subject → Prop
+  grantBinding : Grant → Principal × Ctx × Registration
+  concludingReceipt : Occurrence → Occurrence
+  validatedBytes : Occurrence → RecordId → Bytes
+  storedBytes : Index → Slot → Bytes
+  validatedCredentialId : Occurrence → ObjectRef
+  installedCredentialId : Index → Slot → ObjectRef
   validRegistration : Index → Peer → Prop
-  blocked : Index → Subject → Prop
   seenGeneration : Index → Slot → Generation → Prop
   belongs : PriorObject → Subject → Prop
   usableAfter : Index → PriorObject → Prop
@@ -61,7 +102,6 @@ structure CredentialView where
   validated : Index → Peer → Slot → Run → ChangeKind → RecordId → Prop
   linked : Occurrence → Peer → Slot → Run → ChangeKind → Prop
   applies : Grant → Peer → Slot → ChangeKind → Prop
-  fullA3b : Peer → Prop
   principal : Peer → Principal
   grantClock : Index → Time
   serverClock : Index → Time
@@ -94,6 +134,13 @@ structure Local where
   deriving DecidableEq, Inhabited
 
 structure IsolationView where
+  -- Honest receiver, authenticated namespace and key separation through i.
+  transition : Index → Occurrence → Endpoint → Ctx → Registration → Prop
+  causeReceipt : Occurrence → Option Occurrence
+  localCause : Occurrence → Prop
+  inForce : Index → Endpoint → Ctx → Version
+  oneFAAddressBinding : Occurrence → Ctx → Prop
+  twoFAFresh : Occurrence → Prop
   trusted : Index → Endpoint → Ctx → Ctx → Prop
   localOf : Occurrence → Local
   uses : Occurrence → LookupFamily → ObjectRef → Prop
@@ -125,14 +172,25 @@ structure Selection where
   mechanism : Option Mechanism
   deriving DecidableEq, Inhabited
 
+inductive CheckStage where
+  | envelope | inner | factor | acceptance
+  deriving DecidableEq
+
 structure SuiteView where
+  -- Required roles come from the trusted stage profile, independently of checks seen.
+  stageRoles : Index → Selection → CheckStage → Finset KeyRole
+  authenticatedThrough : Index → Endpoint → Ctx → Version → Prop
+  resolvedKey : Occurrence → KeyRole → KeyRef
+  trustedKey : Index → Selection → KeyRole → KeyRef
+  partner : Occurrence → KeyRole → Option KeyRef
+  trustedPartner : Index → Selection → KeyRole → Option KeyRef
   honest : Index → Endpoint → Ctx → Prop
   applied : Index → Occurrence → Selection
   configured : Index → Selection → Prop
   required : Index → Selection → Finset KeyRole
   expected : Index → Selection → KeyRole → Option Suite
   actual : Occurrence → KeyRole → Option Suite
-  uniqueInterpretation : Occurrence → Prop
+  uniqueInterpretation : Occurrence → CheckStage → Prop
   headerType : Occurrence → KeyRole → Prop
   contentType : Occurrence → KeyRole → Prop
   identifier : Occurrence → KeyRole → Prop
@@ -165,15 +223,18 @@ def Exchanges (i : Index) (x : Change) :=
     q.peer = x.peer ∧ q.mode = x.mode ∧ q.session =
       (match x.auth with | .session s => some s | .grant _ => none)
 
+/-- L433, L820. Check the named principal even if delivery was compromised.
+Inference about the actual recipient requires full external A3b. -/
 def GrantCheck (i : Index) (x : Change) (g : Grant) :=
   v.change.applies g x.peer x.slot x.kind ∧
   ∃ j id principal expires, j < i ∧
     Has t j id (.OobAuthorized x.slot principal x.peer.reg x.kind g expires) ∧
+    v.change.grantBinding g = (principal, x.peer.ctx, x.peer.reg) ∧
     v.change.grantClock i < expires ∧
-    (v.change.fullA3b x.peer → principal = v.change.principal x.peer)
+    principal = v.change.principal x.peer
 
 def UpdateCheck (i : Index) (x : Change) (g : Generation) (s : Session) :=
-  s.ctx = x.peer.ctx ∧ v.change.live i s ∧
+  s.ctx = x.peer.ctx ∧ v.change.live i s ∧ v.change.wholeRun s x.slot x.run ∧
   ∃ j id binding, j < i ∧ Has t j id (.SessionCreated s binding) ∧
     binding.subject = ⟨x.peer, x.slot, g⟩ ∧ v.change.serverClock i < binding.expires ∧
     v.change.completeTask binding.task x.peer x.slot x.run x.record ∧
@@ -188,16 +249,50 @@ def Predecessor (i : Index) (x : Change) :=
       (∃ r, v.change.before i x.slot = some (old, r)) ∧ UpdateCheck v t i x old s
   | .recovery, some old, .grant g =>
       (∃ r, v.change.before i x.slot = some (old, r)) ∧
-      v.change.blocked i ⟨x.peer, x.slot, old⟩ ∧ GrantCheck v t i x g
+      v.change.permanentBlock i ⟨x.peer, x.slot, old⟩ ∧ GrantCheck v t i x g
   | _, _, _ => False
 
-def RegistrationCheck (i : Index) (x : Change) :=
+def RegistrationCheck (i : Index) (id : Occurrence) (x : Change) :=
   x.slot.mechanism = .fido →
     ∃ j issue k verify rx challenge deadline, j < k ∧ k ≤ i ∧
       Has t j issue (.RegistrationChallenge x.peer x.slot x.run challenge deadline) ∧
       Has t k verify (.RegistrationVerified rx x.peer x.slot x.run challenge
         (v.change.boundCredential x.record) true) ∧
-      Received t rx k ∧ v.change.serverClock k < deadline
+      rx = v.change.concludingReceipt id ∧ Received t rx k ∧ v.change.serverClock k < deadline
+
+/-- Both 18b profiles bind the same data. The version is checked against
+the live pre-state by Predecessor, in the same commit as consumption. -/
+def BoundContinuation (a : ContinuationView) (i : Index) (now : Time)
+    (rx : Occurrence) (x : Change) (c : Continuation) : Prop :=
+  a.issued x.peer x.slot x.run = some c ∧ a.presented rx = some c ∧
+  c.operation = x.kind ∧ c.ctx = x.peer.ctx ∧ c.registration = x.peer.reg ∧
+  c.slot = x.slot ∧ c.run = x.run ∧ c.predecessor = x.old ∧ now < c.expiry ∧
+  a.authenticatedTarget rx c ∧ a.rechecked i x.slot c.predecessor ∧
+  a.unusedBefore i c ∧ a.consumedAt i c ∧
+  a.installedIdentifier i x.slot x.record = c.proposed ∧
+  (match a.agreed x.peer with
+    | .serverB => a.serverState i c
+    | .statelessA => a.authenticatedData rx c)
+
+def IdentifierPolicy (a : ContinuationView) : Prop :=
+  ∀ slot run proposed, a.evaluated slot run proposed →
+    a.independentOrCharged slot run proposed ∧
+    (a.freshPerRun = true → ∀ run', a.evaluated slot run' proposed → run' = run)
+
+def InstallationEvidence (i : Index) (id : Occurrence) (x : Change) : Prop :=
+  let rx := v.change.concludingReceipt id
+  let a := v.change.continuation
+  v.change.authorizedAtCommit i x.auth ∧
+  v.change.validatedBytes rx x.record = v.change.storedBytes i x.slot ∧
+  (∃ j oid q task now, j ≤ i ∧ Has t j oid (.ServiceAccepted rx q task now) ∧
+    v.change.linked oid x.peer x.slot x.run x.kind) ∧
+  match x.slot.mechanism with
+  | .opq => ∃ c, BoundContinuation a i (v.change.serverClock i) rx x c ∧
+      a.evaluated x.slot x.run c.proposed ∧
+      ∀ j other y, Has t j other (Change.event y) →
+        a.presented (v.change.concludingReceipt other) = some c → other = id
+  | .fido => RegistrationCheck v t i id x ∧
+      v.change.validatedCredentialId rx = v.change.installedCredentialId i x.slot
 
 def FinalReply (i : Index) (x : Change) :=
   ∀ s, x.auth = .session s →
@@ -213,7 +308,7 @@ def CommitChecks (i : Index) (id : Occurrence) (x : Change) :=
   v.change.validRegistration i x.peer ∧
   (∃ j start auth, j ≤ i ∧ Has t j start (.ChangeStarted x.peer x.slot x.run x.kind x.old auth) ∧
     (auth = none ∨ auth = some x.auth)) ∧
-  Exchanges v t i x ∧ Predecessor v t i x ∧ RegistrationCheck v t i x ∧
+  InstallationEvidence v t i id x ∧ Exchanges v t i x ∧ Predecessor v t i x ∧
   v.change.validated i x.peer x.slot x.run x.kind x.record ∧
   v.change.freeBefore i x.auth ∧ v.change.spentAfter i x.auth ∧
   ¬ v.change.seenGeneration i x.slot x.new ∧
@@ -226,18 +321,26 @@ def CommitChecks (i : Index) (id : Occurrence) (x : Change) :=
   (∀ j oid y, j ≤ i → Has t j oid (Change.event y) → y.auth = x.auth → oid = id) ∧
   FinalReply v t i x
 
+def CredentialView.installed (a : CredentialView) (i : Index) (p : Peer) (s : Slot)
+    (g : Generation) (r : RecordId) :=
+  ∃ w x, a.writeAt i w x ∧ x.peer = p ∧ x.slot = s ∧ x.new = g ∧ x.record = r
+
 def InstallAt (i : Index) (p : Peer) (s : Slot) (g : Generation) (r : RecordId) :=
-  v.change.honest i p ∧ p.ctx = s.ctx ∧ p.client = s.client ∧ v.change.installed i p s g r
+  v.change.honest i p ∧ v.change.installed i p s g r
 
 def CommitAt (i : Index) (o : Occurrence) (x : Change) :=
   v.change.honest i x.peer ∧ Has t i o x.event
 
 def G7a :=
+  IdentifierPolicy v.change.continuation ∧
+  (∀ i w (x : Change), v.change.honest i x.peer → v.change.writeAt i w x →
+    (∃ id, Has t i id x.event) ∧
+    ∀ w' y, v.change.writeAt i w' y → y.slot = x.slot → w' = w ∧ y = x) ∧
   (∀ i p s g r, InstallAt v i p s g r →
-    ∃ id x, Has t i id (Change.event x) ∧ x.peer = p ∧ x.slot = s ∧ x.new = g ∧ x.record = r ∧
+    ∃ id x, Has t i id (Change.event x) ∧ p.ctx = s.ctx ∧ p.client = s.client ∧ x.peer = p ∧ x.slot = s ∧ x.new = g ∧ x.record = r ∧
       (∀ id' y, Has t i id' (Change.event y) → y.slot = s → id' = id ∧ y = x)) ∧
   (∀ i id x, CommitAt v t i id x →
-    v.change.installed i x.peer x.slot x.new x.record ∧ CommitChecks v t i id x)
+    (∃ w, v.change.writeAt i w x) ∧ CommitChecks v t i id x)
 
 def FailedAt (i : Index) (id : Occurrence) (p : Peer) (s : Slot) (r : Run)
     (k : ChangeKind) (out : Outcome) :=
@@ -277,6 +380,15 @@ def BindingAt (i : Index) (id : Occurrence) (e : Event) (l : Local) (d : Ctx) :=
 
 def G8a :=
   ∀ i id e l d, BindingAt v t i id e l d →
+    v.isolation.inForce i l.endpoint l.peer.ctx = l.version ∧
+    (match e with
+      | .ServiceAccepted _ q .. =>
+        if q.mode = .one then v.isolation.oneFAAddressBinding id l.peer.ctx
+        else v.isolation.twoFAFresh id
+      | .ResponseAcceptedAndConsumed _ _ a _ =>
+        if a.mode = .one then v.isolation.oneFAAddressBinding id l.peer.ctx
+        else v.isolation.twoFAFresh id
+      | _ => True) ∧
     boundPeer e = some l.peer ∧ decisionRx l e = l.rx ∧ Received t l.rx i ∧
     (∀ family obj, v.isolation.uses id family obj →
       v.isolation.resolved i l.endpoint l.version family obj l.peer.ctx l.peer.reg) ∧
@@ -288,8 +400,15 @@ def ScopeAt (i : Index) (id : Occurrence) (e : Event) (endpoint : Endpoint)
   c ≠ d ∧ v.isolation.trusted i endpoint c d ∧
   Has t i id e ∧ v.isolation.scopedCause id endpoint c reg
 
+/-- L145, L830–836. Local transitions need no message or acceptance.
+Retain the event-driven projection as well as independent store observations. -/
 def G8b :=
-  ∀ i id e endpoint c d reg, ScopeAt v t i id e endpoint c d reg →
+  ∀ i id endpoint c d reg, c ≠ d → v.isolation.trusted i endpoint c d →
+    (v.isolation.transition i id endpoint c reg ∨ ∃ e, ScopeAt v t i id e endpoint c d reg) →
+    v.isolation.scopedCause id endpoint c reg ∧
+    (match v.isolation.causeReceipt id with
+     | some rx => Received t rx i
+     | none => v.isolation.localCause id) ∧
     (∀ family, v.isolation.before i (v.isolation.clock i) d family =
       v.isolation.afterCause id (v.isolation.clock i) d family) ∧
     (v.isolation.revocation id → ∀ r, ¬ v.isolation.affectedRegistration id r →
@@ -300,7 +419,7 @@ def G8b :=
 /-- The successful checks considered in G9. No evidence of suite matching
     appears in this antecedent. KE3 requires an independent receipt projection. -/
 def acceptanceRx (a : SuiteView) (id : Occurrence) : Event → Option Occurrence
-  | .EnvelopeChecked rx _ _ _ _ _ true | .ServiceAccepted rx ..
+  | .EnvelopeChecked rx _ _ _ _ _ true | .SigVerified rx _ _ _ _ true | .ServiceAccepted rx ..
   | .ResponseAcceptedAndConsumed rx .. | .AssertionAccepted rx ..
   | .RegistrationVerified rx _ _ _ _ _ true => some rx
   | .KE3Checked _ _ true => some (a.ke3Receipt id)
@@ -319,13 +438,29 @@ def RoleValid (i : Index) (rx : Occurrence) (sel : Selection) (role : KeyRole) :
     (v.suite.agreement sel role → v.suite.compatible rx role ∧ v.suite.pointValid rx role)
 
 def ProfileValid (i : Index) (rx : Occurrence) (sel : Selection) :=
-  v.suite.configured i sel ∧ v.suite.uniqueInterpretation rx ∧
+  v.suite.configured i sel ∧ v.suite.uniqueInterpretation rx .acceptance ∧
     ∀ role, role ∈ v.suite.required i sel → RoleValid v i rx sel role
 
+def stage : Event → CheckStage
+  | .EnvelopeChecked .. => .envelope
+  | .SigVerified .. => .inner
+  | .ServiceAccepted .. | .ResponseAcceptedAndConsumed .. => .acceptance
+  | _ => .factor
+
+def rolesAt (a : SuiteView) (i : Index) (sel : Selection) (e : Event) :=
+  if stage e = .acceptance then a.required i sel else a.stageRoles i sel (stage e)
+
+/-- L146, L842–846. The stage is selected before checking its required
+roles. A later rejection never removes a successful stage. -/
 def G9 :=
   ∀ i id rx e sel, AcceptAt v t i id rx e sel →
-    Received t rx i ∧ ProfileValid v i rx sel ∧
-    ∀ role, role ∈ v.suite.required i sel →
+    v.suite.authenticatedThrough i sel.receiver sel.ctx sel.version →
+    Received t rx i ∧ v.suite.configured i sel ∧ v.suite.uniqueInterpretation rx (stage e) ∧
+    ∀ role, role ∈ rolesAt v.suite i sel e →
+      RoleValid v i rx sel role ∧
+      v.suite.resolvedKey rx role = v.suite.trustedKey i sel role ∧
+      (v.suite.agreement sel role → v.suite.partner rx role ≠ none ∧
+        v.suite.partner rx role = v.suite.trustedPartner i sel role) ∧
       ∃ j check suite, j ≤ i ∧ v.suite.expected i sel role = some suite ∧
         Has t j check (.SuiteChecked rx sel.version role suite suite true)
 
@@ -336,8 +471,9 @@ def InvalidAt (i : Index) (rx : Occurrence) (sel : Selection) :=
 
 def G9reject :=
   ∀ i rx sel, InvalidAt v t i rx sel →
+    v.suite.authenticatedThrough i sel.receiver sel.ctx sel.version →
     (∃ j id stage reason, j ≤ i ∧ Has t j id (.Rejected rx stage reason)) ∧
-    (∀ j oid e, Has t j oid e → acceptanceRx v.suite oid e ≠ some rx) ∧
+    (∀ j oid e, Has t j oid e → stage e = .acceptance → acceptanceRx v.suite oid e ≠ some rx) ∧
     (∀ j oid c h, ¬ Has t j oid (.Dispatch rx c h))
 
 def Goals := G7a v t ∧ G7b v t ∧ G7optional v t ∧ G8a v t ∧ G8b v t ∧ G9 v t ∧ G9reject v t
@@ -362,16 +498,50 @@ def old (k : ChangeKind) : Option Generation := if k = .first then none else som
 def target (f : Factor) (k : ChangeKind) : Change :=
   ⟨peer 0, slot f, ⟨3⟩, k, old k, ⟨1⟩, ⟨9⟩, authority k⟩
 
+def continuation (k : ChangeKind) : Continuation :=
+  ⟨k, ⟨0⟩, ⟨0⟩, slot .opq, ⟨3⟩, old k, ⟨33⟩, ⟨110⟩⟩
+
+def placement (k : ChangeKind) (p : Placement) : ContinuationView where
+  agreed _ := p
+  issued _ _ _ := some (continuation k)
+  presented _ := some (continuation k)
+  serverState _ _ := p = .serverB
+  authenticatedData _ _ := p = .statelessA
+  authenticatedTarget rx c := rx = ⟨4⟩ ∧ c = continuation k
+  freshPerRun := true
+  evaluated s r id := s = slot .opq ∧ r = ⟨3⟩ ∧ id = ⟨33⟩
+  independentOrCharged _ _ id := id = ⟨33⟩
+  installedIdentifier _ _ _ := ⟨33⟩
+  rechecked i _ g := i = ⟨7⟩ ∧ g = old k
+  unusedBefore i _ := i = ⟨7⟩
+  consumedAt i _ := i = ⟨7⟩
+
+theorem bothPlacements (k : ChangeKind) (p : Placement) :
+    BoundContinuation (placement k p) ⟨7⟩ ⟨100⟩ ⟨4⟩ (target .opq k) (continuation k) ∧
+    ¬ BoundContinuation (placement k p) ⟨7⟩ ⟨110⟩ ⟨4⟩ (target .opq k) (continuation k) ∧
+    ¬ BoundContinuation (placement k p) ⟨7⟩ ⟨100⟩ ⟨4⟩
+      {target .opq k with run := ⟨4⟩} (continuation k) := by
+  cases p <;> cases k <;> unfold BoundContinuation <;> dsimp only [placement] <;> decide +kernel
+
 def credential (f : Factor) (k : ChangeKind) (commit : Bool) : CredentialView where
   honest _ p := p = peer 0
-  installed i p s g r := commit = true ∧ i = ⟨7⟩ ∧ p = peer 0 ∧ s = slot f ∧ g = ⟨1⟩ ∧ r = ⟨9⟩
+  writeAt i w x := commit = true ∧ i = ⟨7⟩ ∧ w = ⟨20⟩ ∧ x = target f k
   before _ s := if s = slot f then (old k).map (fun g => (g, ⟨8⟩)) else none
   after _ s := if s = slot f then
     (if commit then some (⟨1⟩, ⟨9⟩) else (old k).map (fun g => (g, ⟨8⟩))) else none
   otherCause _ _ := False
   otherAuthorized _ _ := False
   validRegistration _ p := p = peer 0
-  blocked _ sub := k = .recovery ∧ sub = subject f
+  continuation := placement k .serverB
+  authorizedAtCommit i a := i = ⟨7⟩ ∧ a = authority k
+  wholeRun s sl r := s = sid 0 ∧ sl = slot f ∧ r = ⟨3⟩
+  grantBinding _ := (⟨0⟩, ⟨0⟩, ⟨0⟩)
+  concludingReceipt _ := ⟨4⟩
+  validatedBytes _ _ := ⟨[9]⟩
+  storedBytes _ _ := ⟨[9]⟩
+  validatedCredentialId _ := ⟨12⟩
+  installedCredentialId _ _ := ⟨12⟩
+  permanentBlock _ sub := k = .recovery ∧ sub = subject f
   seenGeneration _ s g := s = slot f ∧ old k = some g
   belongs _ sub := sub = subject f
   usableAfter _ _ := commit = false
@@ -381,7 +551,6 @@ def credential (f : Factor) (k : ChangeKind) (commit : Bool) : CredentialView wh
     p = peer 0 ∧ s = slot f ∧ r = ⟨3⟩ ∧ kind = k ∧ recId = ⟨9⟩
   linked id p s r kind := id = ⟨6⟩ ∧ p = peer 0 ∧ s = slot f ∧ r = ⟨3⟩ ∧ kind = k
   applies g p s kind := g = ⟨0⟩ ∧ p = peer 0 ∧ s = slot f ∧ kind = k
-  fullA3b p := p = peer 0
   principal _ := ⟨0⟩
   grantClock _ := ⟨100⟩
   serverClock _ := ⟨100⟩
@@ -405,6 +574,12 @@ def localAt (id : Occurrence) : Local :=
    ⟨if id.val = 6 ∨ id.val = 7 then 4+c else c⟩, ⟨0⟩⟩
 
 def isolation (revoked displaced : Bool) : IsolationView where
+  transition _ id ep c r := id = ⟨8⟩ ∧ ep = ⟨0⟩ ∧ c = ⟨0⟩ ∧ r = ⟨0⟩
+  causeReceipt _ := none
+  localCause id := id = ⟨8⟩
+  inForce _ _ _ := ⟨0⟩
+  oneFAAddressBinding id c := (localAt id).peer.ctx = c
+  twoFAFresh _ := True
   trusted _ _ c d := c ≠ d
   localOf := localAt
   uses id _ obj := obj = ⟨id.val % 2⟩
@@ -438,6 +613,12 @@ def envelopeRoles (s : Selection) : List KeyRole :=
   if s.mode = .one then [signer, ⟨2⟩, ⟨3⟩] else [signer, ⟨4⟩, ⟨5⟩]
 
 def suiteView (sel : Selection) (mixed bad : Bool) (roles : List KeyRole) : SuiteView where
+  stageRoles _ _ _ := ⟨roles⟩
+  authenticatedThrough _ _ _ ver := ver = sel.version
+  resolvedKey _ role := ⟨role.val⟩
+  trustedKey _ _ role := ⟨role.val⟩
+  partner _ role := some ⟨role.val + 1⟩
+  trustedPartner _ _ role := some ⟨role.val + 1⟩
   honest _ endpoint ctx := endpoint = sel.receiver ∧ ctx = sel.ctx
   applied _ _ := sel
   configured _ s := s = sel
@@ -445,7 +626,7 @@ def suiteView (sel : Selection) (mixed bad : Bool) (roles : List KeyRole) : Suit
   expected _ _ role := some (suiteFor mixed role)
   actual _ role :=
     some (if bad then { suiteFor mixed role with alg := ⟨999⟩ } else suiteFor mixed role)
-  uniqueInterpretation _ := True
+  uniqueInterpretation _ _ := True
   headerType _ _ := True
   contentType _ _ := True
   identifier _ _ := True
@@ -501,7 +682,7 @@ theorem at_row {t : History} {i : Index} {id : Occurrence} {e : Event}
 theorem install_antecedents (f : Factor) (k : ChangeKind) :
     InstallAt (view f k true) ⟨7⟩ (peer 0) (slot f) ⟨1⟩ ⟨9⟩ ∧
     CommitAt (view f k true) (sampleChange f k true) ⟨7⟩ ⟨7⟩ (target f k) := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, rfl, ?_⟩
+  refine ⟨⟨rfl, ⟨20⟩, target f k, ⟨rfl, rfl, rfl, rfl⟩, rfl, rfl, rfl, rfl⟩, rfl, ?_⟩
   exact List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _
     (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _
       (List.mem_cons_of_mem _ (List.mem_cons_self ..)))))))
@@ -518,20 +699,20 @@ theorem predecessor_check (f : Factor) (k : ChangeKind) :
     Predecessor (view f k true) (sampleChange f k true) ⟨7⟩ (target f k) := by
   cases k
   · exact ⟨by simp [view, credential, target, old], ⟨rfl, rfl, rfl, rfl⟩,
-      ⟨0⟩, ⟨0⟩, ⟨0⟩, ⟨110⟩, by decide, at_row rfl, (by decide : 100 < 110), fun _ => rfl⟩
-  · exact ⟨⟨⟨8⟩, by simp [view, credential, target, old]⟩, rfl, ⟨rfl, rfl⟩,
+      ⟨0⟩, ⟨0⟩, ⟨0⟩, ⟨110⟩, by decide, at_row rfl, rfl, (by decide : 100 < 110), rfl⟩
+  · exact ⟨⟨⟨8⟩, by simp [view, credential, target, old]⟩, rfl, ⟨rfl, rfl⟩, ⟨rfl,rfl,rfl⟩,
       ⟨1⟩, ⟨1⟩, setupBinding f, by decide, at_row rfl, rfl,
       (by decide : 100 < 105), ⟨rfl, rfl, rfl, rfl, rfl⟩,
       ⟨0⟩, ⟨0⟩, by decide, at_row rfl⟩
   · exact ⟨⟨⟨8⟩, by simp [view, credential, target, old]⟩, ⟨rfl, rfl⟩,
       ⟨rfl, rfl, rfl, rfl⟩, ⟨0⟩, ⟨0⟩, ⟨0⟩, ⟨110⟩, by decide, at_row rfl,
-      (by decide : 100 < 110), fun _ => rfl⟩
+      rfl, (by decide : 100 < 110), rfl⟩
 
 theorem registration_check (f : Factor) (k : ChangeKind) :
-    RegistrationCheck (view f k true) (sampleChange f k true) ⟨7⟩ (target f k) := by
+    RegistrationCheck (view f k true) (sampleChange f k true) ⟨7⟩ ⟨7⟩ (target f k) := by
   intro hf
   refine ⟨⟨3⟩, ⟨3⟩, ⟨5⟩, ⟨5⟩, ⟨4⟩, ⟨3⟩, ⟨110⟩, by decide, by decide,
-    ?_, ?_, ⟨⟨4⟩, by decide, .inl ⟨⟨0⟩, ⟨0⟩, ⟨[65]⟩, at_row rfl⟩⟩, ?_⟩
+    ?_, ?_, rfl, ⟨⟨4⟩, by decide, .inl ⟨⟨0⟩, ⟨0⟩, ⟨[65]⟩, at_row rfl⟩⟩, ?_⟩
   · cases f <;> first | contradiction | exact at_row rfl
   · cases f <;> first | contradiction | exact at_row rfl
   · exact (by decide : 100 < 110)
@@ -729,6 +910,23 @@ theorem envelope_observation (f : Option Factor) (mixed : Bool) (dir : Direction
       (envelopeRoles s).map (actualCheck s mixed) ++ [e])
     AcceptAt a h ⟨4⟩ ⟨4⟩ ⟨0⟩ e s := by
   cases dir <;> cases f <;> exact ⟨at_row rfl, rfl, rfl, rfl, rfl⟩
+
+theorem localTransition :
+    let a := isolation false false
+    a.transition ⟨8⟩ ⟨8⟩ ⟨0⟩ ⟨0⟩ ⟨0⟩ ∧ a.causeReceipt ⟨8⟩ = none ∧
+    a.localCause ⟨8⟩ ∧ a.trusted ⟨8⟩ ⟨0⟩ ⟨0⟩ ⟨1⟩ := by
+  dsimp only [isolation]
+  decide
+
+theorem earlyStage :
+    let s := sel none .request
+    let a := selectedView s false false (envelopeRoles s)
+    let e := Event.SigVerified ⟨0⟩ (peer 0) ⟨0⟩ ⟨0⟩ ⟨[1]⟩ true
+    let h := fixture [reqRx 0, e, .Rejected ⟨0⟩ ⟨1⟩ ⟨1⟩]
+    AcceptAt a h ⟨1⟩ ⟨1⟩ ⟨0⟩ e s ∧ stage e = .inner ∧
+    a.suite.authenticatedThrough ⟨1⟩ s.receiver s.ctx s.version ∧
+    Has h ⟨2⟩ ⟨2⟩ (.Rejected ⟨0⟩ ⟨1⟩ ⟨1⟩) :=
+  ⟨⟨at_row rfl, rfl, rfl, rfl, rfl⟩, rfl, rfl, at_row rfl⟩
 
 end Witness
 end Statements.W789

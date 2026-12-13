@@ -112,6 +112,8 @@ structure ScheduleContract where
   admittedHistory : Channel → History → Prop
   matchedCompleted : Channel → History → Cleanup → Prop
   allRequiredErasures : Channel → History → Cleanup → Prop
+  sharedRecipientKey : Channel → Bool
+  depwdSeparation : Channel → History → Prop
   senderOnlyWithRecipientProtected : Channel → History → KeyRef → Prop
   opaqueForwardProfile : Channel → History → Finset Term → Prop
   fidoAuthenticatedEphemeralProfile : Channel → History → Prop
@@ -125,7 +127,9 @@ def scheduled (rules : ScheduleContract) (x : Channel) (h : History)
   | some l =>
     cleanupOK x h l ∧ rules.matchedCompleted x h l ∧ rules.allRequiredErasures x h l ∧
     match l.branch with
-    | .senderSigning key => rules.senderOnlyWithRecipientProtected x h key
+    | .senderSigning key => rules.senderOnlyWithRecipientProtected x h key ∧
+        (x.kind.direction = .response → rules.sharedRecipientKey x = true →
+          rules.depwdSeparation x h)
     | .opaqueAKE snap => rules.opaqueForwardProfile x h snap
     | .fidoSigning => rules.fidoAuthenticatedEphemeralProfile x h
 
@@ -147,6 +151,13 @@ structure Symbolic where
   honestMatchingEstablishment : Channel → History → Prop
   eligibleFactorHistory : Channel → History → Prop
   noExplicitExport : Channel → Term → Prop
+  -- L733. Actual wrapping input, session key, export key and optional separate CEK.
+  opaqueWrap : Channel → History → Term → Term → Term → Option Term → Prop
+
+def wrapOK (used session exported : Term) (derived : Option Term) :=
+  used ≠ exported ∧ (match derived with
+    | none => used = session
+    | some cek => used = cek ∧ cek ≠ session)
 
 def sortOK (x : Channel) : SecretSort → Prop
   | .oneCek => x.mode = .one
@@ -208,6 +219,10 @@ structure Interface where
   observer : Observer
   rules : ScheduleContract
   boundedInteractive : Observer → Resources → Prop
+  -- L710. The actual view includes future visible policy consequences.
+  -- Equality is imposed only on the independent allowed disclosure function.
+  observedThrough : History → Observer → Index → List Term
+  actualOutputs : History → Observer → Index → List Term
   disclosures : History → List Term
   publicPrefix : History → Index → List Term
   permittedQuery : List Term → Resources → Scope → Prop
@@ -234,6 +249,7 @@ def trialOK (g : Interface) (b : Bool) (w : Trial) : Prop :=
   scheduled g.rules x w.history t.late ∧ g.oneSelection w.history t.id ∧
   g.allowedPair (g.publicPrefix w.history t.selection.idx) x t.left t.right ∧
   g.disclosures (g.hypothetical w t.left) = g.disclosures (g.hypothetical w t.right) ∧
+  g.observedThrough w.history x.observer x.horizon = g.actualOutputs w.history x.observer x.horizon ∧
   g.respectsInterface g.permittedQuery w ∧ g.honestWholeSendAndFollow b w
 
 def gameReady (g : PrivacyGame) : Prop :=
@@ -247,6 +263,8 @@ open Privacy
 /-- G3s including the G3f variants. For fixed V, configuration and
 contracts quantify over every admitted policy, observer and history. -/
 def G3s (s : Symbolic) (h : History) : Prop :=
+  (∀ (x : Channel) used session exported derived, x.mechanism = some .opq →
+    s.opaqueWrap x h used session exported derived → wrapOK used session exported derived) ∧
   ∀ x late kind v born, secretEligible s h x late kind v born →
     ∀ i, born ≤ i → i ≤ x.horizon →
       ¬s.derives (view (s.initial x.observer) x.observer h i) v
@@ -263,6 +281,10 @@ namespace Privacy
 
 /-- Fixed subject, alias set and passive disclosure. The prior information
 contains both the visible terms and their separately specified coverage. -/
+inductive KeyProfile where
+  | dedicatedB | sharedA
+  deriving DecidableEq
+
 structure DeviceScope where
   subject : Subject
   key : KeyRef
@@ -275,12 +297,41 @@ structure DeviceScope where
   horizon : Index
   initial : List Term
   prior : Finset TermRef
-  sharedCAK : Bool
+  useProfile : KeyProfile
+  agreementKey : KeyRef
+  agreementAliases : Finset KeyRef
+
+inductive DeviceRole where
+  | agreement | depwd
+  deriving DecidableEq
+
+/-- L624. The provider reports a call and its output separately from
+the symbolic view. No new wire event is introduced. -/
+structure DeviceCall where
+  idx : Index
+  scope : Subject
+  role : DeviceRole
+  key : KeyRef
+  input : TermRef
+  result : Term
+  source : Option Occurrence
+  deriving DecidableEq
+
+structure Separation where
+  -- B requires independent keys. A requires all four API obligations.
+  independentKeys : DeviceScope → Prop
+  protectedTypedOnly : DeviceScope → History → Prop
+  disjointScopedOneWayKDF : DeviceScope → Prop
+  completeAliasInventory : DeviceScope → History → Prop
+  independentInsiderKeys : DeviceScope → Prop
+  allCallsAuthorizedAndRecorded : DeviceScope → History → Prop
+  jointSecurity : DeviceScope → Resources → Prop
 
 /-- A method's coverage can depend on its actual result and authorization
 at call time. Repeated references and aliases are counted just once.
 The symbolic deduction relation is deliberately absent from this API. -/
 structure DeviceAPI where
+  calls : DeviceScope → History → List DeviceCall
   method : Target → KeyRef → Method
   perCall : Method → Nat
   eligible : DeviceScope → Row → Bool
@@ -306,10 +357,13 @@ def perCallOK (api : DeviceAPI) (s : DeviceScope) (r : Row) : Bool :=
 structure DeviceBound where
   api : DeviceAPI
   installedHonestThroughLeak : DeviceScope → History → Prop
-  snapshotCoversGeneration : DeviceScope → Prop
+  snapshotCoversGeneration : DeviceScope → Option SnapshotClass
   noExtractionOrEquivalentAuthority : DeviceScope → History → Prop
   noSecretReleaseOrTargetControl : DeviceScope → History → Prop
-  separatesAllAdmittedOperations : DeviceScope → Prop
+  separation : Separation
+  channelValue : DeviceScope → TermRef → Term → Prop
+  nonExportable : DeviceScope → Term → Prop
+  noOmittedInterfaces : DeviceScope → History → Prop
   effectiveInput : DeviceScope → TermRef → Term → Prop
   derives : List Term → Term → Prop
 
@@ -317,10 +371,31 @@ def disclosedAt (s : DeviceScope) (h : History) : Prop :=
   s.subject.slot.mechanism = .opq ∧ s.key ∈ s.aliases ∧ s.disclosed ≤ s.horizon ∧
   Has h s.disclosed s.disclosureId (.DBLeak s.subject.peer.ctx s.snapshot)
 
+def rolePremises (d : DeviceBound) (s : DeviceScope) (h : History) : Prop :=
+  let a := d.separation
+  s.agreementKey ∈ s.agreementAliases ∧ a.completeAliasInventory s h ∧
+  a.protectedTypedOnly s h ∧ a.allCallsAuthorizedAndRecorded s h ∧
+  match s.useProfile with
+  | .dedicatedB => s.agreementKey ∉ s.aliases ∧ s.key ∉ s.agreementAliases ∧
+      a.independentKeys s
+  | .sharedA => s.agreementKey ∈ s.aliases ∧ s.key ∈ s.agreementAliases ∧
+      a.disjointScopedOneWayKDF s ∧ a.independentInsiderKeys s ∧
+      h.rows.all (fun r => decide ((coveredCall d.api s r).length ≤ 1)) = true
+
+def matchingCall (d : DeviceBound) (s : DeviceScope) (h : History)
+    (role : DeviceRole) (input : TermRef) (v : Term) : Prop :=
+  ∃ c ∈ d.api.calls s h, c.scope = s.subject ∧ c.idx ≤ s.horizon ∧
+    c.role = role ∧ c.result = v ∧
+    match role with
+    | .agreement => c.input = input ∧ c.key ∈ s.agreementAliases
+    | .depwd => c.key ∈ s.aliases ∧ ∃ id target result,
+        c.source = some id ∧ Has h c.idx id (.DepwdOp target c.key c.input result) ∧
+        input ∈ coveredCall d.api s ⟨c.idx,id,.DepwdOp target c.key c.input result⟩
+
 def deviceEligible (d : DeviceBound) (s : DeviceScope) (h : History) : Prop :=
-  disclosedAt s h ∧ d.installedHonestThroughLeak s h ∧ d.snapshotCoversGeneration s ∧
+  disclosedAt s h ∧ d.installedHonestThroughLeak s h ∧ d.snapshotCoversGeneration s = some .combined ∧
   d.noExtractionOrEquivalentAuthority s h ∧ d.noSecretReleaseOrTargetControl s h ∧
-  (s.sharedCAK = true → d.separatesAllAdmittedOperations s) ∧
+  d.noOmittedInterfaces s h ∧ rolePremises d s h ∧
   h.rows.all (perCallOK d.api s) = true
 
 structure DeviceTrial where
@@ -347,6 +422,7 @@ def outside (g : DeviceGame) (w : DeviceTrial) : Prop :=
 def deviceReady (g : DeviceGame) : Prop :=
   g.boundedInteractive g.target.observer g.resources ∧
   g.deviceAndCrossUse g.target g.resources ∧
+  (g.target.useProfile = .sharedA → g.contract.separation.jointSecurity g.target g.resources) ∧
   ∀ w, g.experiment.support w → deviceEligible g.contract g.target w.history
 
 end Privacy
@@ -355,8 +431,11 @@ end Privacy
 An effective input reference alone never supplies the corresponding term. -/
 def G6a (d : DeviceBound) (h : History) : Prop :=
   ∀ s, deviceEligible d s h →
-    ∀ ref v, d.effectiveInput s ref v →
-      d.derives (view s.initial s.observer h s.horizon) v → ref ∈ coverage d.api s h
+    let known := d.derives (view s.initial s.observer h s.horizon)
+    (∀ ref v, d.effectiveInput s ref v → known v →
+      ref ∈ coverage d.api s h ∧ (ref ∈ s.prior ∨ matchingCall d s h .depwd ref v)) ∧
+    (∀ input v, d.channelValue s input v → known v → matchingCall d s h .agreement input v) ∧
+    (∀ v, d.nonExportable s v → ¬ known v)
 
 /-- G6b. Losses apply to the entire experiment, without filtering on its output. -/
 def G6b (g : DeviceGame) : Prop :=
@@ -367,7 +446,7 @@ def G6b (g : DeviceGame) : Prop :=
 
 namespace Privacy.Witness
 
-/-! Typed fixtures for W1.7 L851–859 and L879–880. The values below
+/-! Typed fixtures for W1.7 L1280–1288 and L1308–1309. The values below
 are records at the statement boundary, with symbolic wire and key labels.
 W5.10 must obtain them by independently executing the model. -/
 def peer : Peer := ⟨⟨0⟩, ⟨0⟩, ⟨0⟩, ⟨0⟩⟩
@@ -391,9 +470,21 @@ def deviceTrace := fixture [active, before, .Observation obs ⟨1⟩ ⟨120⟩, 
 def scope (withInterface : Bool) : DeviceScope :=
   ⟨subject .opq, ⟨50⟩, ⟨[⟨50⟩, ⟨51⟩]⟩, ⟨1⟩, obs, snap,
     ⟨if withInterface then 3 else 1⟩, ⟨if withInterface then 3 else 1⟩,
-    ⟨if withInterface then 7 else 3⟩, [], ⟨[]⟩, false⟩
+    ⟨if withInterface then 7 else 3⟩, [], ⟨[]⟩, .dedicatedB, ⟨52⟩, ⟨[⟨52⟩]⟩⟩
+
+def sharedScope (withInterface : Bool) : DeviceScope :=
+  {scope withInterface with
+    useProfile := .sharedA
+    agreementKey := ⟨50⟩
+    agreementAliases := ⟨[⟨50⟩, ⟨51⟩]⟩}
+
+def provider (s : DeviceScope) : List DeviceCall :=
+  [⟨⟨1⟩, subject .opq, .depwd, ⟨51⟩, ⟨20⟩, ⟨120⟩, some ⟨1⟩⟩,
+   ⟨⟨5⟩, subject .opq, .agreement, s.agreementKey, ⟨42⟩, ⟨142⟩, none⟩,
+   ⟨⟨6⟩, subject .opq, .depwd, ⟨50⟩, ⟨21⟩, ⟨121⟩, some ⟨6⟩⟩]
 
 def api : DeviceAPI where
+  calls := fun s h => if h = deviceTrace then provider s else []
   method := fun _ _ => ⟨0⟩
   perCall := fun _ => 1
   eligible := fun s r => s.observer == obs && (r.id == ⟨1⟩ || r.id == ⟨6⟩)
@@ -410,29 +501,71 @@ def device : DeviceBound where
   api := api
   installedHonestThroughLeak := fun s h =>
     s.subject = subject .opq ∧ Has h ⟨0⟩ ⟨0⟩ active ∧ (⟨0⟩ : Index) < s.disclosed
-  snapshotCoversGeneration := fun s => s.snapshot = snap
+  snapshotCoversGeneration := fun s => if s.snapshot = snap then some .combined else none
   noExtractionOrEquivalentAuthority := fun _ h => h.rows.all (fun r =>
     match r.event with
     | .ExtractDevice .. => false
     | _ => true) = true
   noSecretReleaseOrTargetControl := fun _ h => noControl h = true
-  separatesAllAdmittedOperations := fun _ => False
+  noOmittedInterfaces := fun _ h => h = snapshotTrace ∨ h = deviceTrace
+  channelValue := fun _ ref v => ref = ⟨42⟩ ∧ v = ⟨142⟩
+  nonExportable := fun _ v => v.val ≥ 200
+  -- Abstract provider hypotheses for the two fixtures, without a joint reduction.
+  separation := {
+    independentKeys := fun s => s.agreementKey = ⟨52⟩
+    protectedTypedOnly := fun _ h => noControl h = true
+    disjointScopedOneWayKDF := fun s => s.profile = ⟨1⟩
+    completeAliasInventory := fun s _ => s.aliases = ⟨[⟨50⟩,⟨51⟩]⟩
+    independentInsiderKeys := fun s => s.subject = subject .opq
+    allCallsAuthorizedAndRecorded := fun _ h => h = snapshotTrace ∨ h = deviceTrace
+    jointSecurity := fun _ _ => False }
   effectiveInput := fun _ r v => v.val = r.val + 100
   derives := fun xs v => v ∈ xs
 
 theorem snapshotAntecedent : deviceEligible device (scope false) snapshotTrace := by
-  unfold deviceEligible disclosedAt
-  dsimp only [device]
+  unfold deviceEligible disclosedAt rolePremises
+  dsimp only [device, scope]
   decide +kernel
 
 theorem deviceAntecedent : deviceEligible device (scope true) deviceTrace := by
-  unfold deviceEligible disclosedAt
-  dsimp only [device]
+  unfold deviceEligible disclosedAt rolePremises
+  dsimp only [device, scope]
   decide +kernel
+
+theorem sharedProfileInputs :
+    deviceEligible device (sharedScope false) snapshotTrace ∧
+    deviceEligible device (sharedScope true) deviceTrace := by
+  unfold deviceEligible disclosedAt rolePremises
+  dsimp only [device, sharedScope, scope]
+  decide +kernel
+
+theorem providerInputs (shared : Bool) :
+    let s := if shared then sharedScope true else scope true
+    matchingCall device s deviceTrace .agreement ⟨42⟩ ⟨142⟩ ∧
+    matchingCall device s deviceTrace .depwd ⟨20⟩ ⟨120⟩ ∧
+    matchingCall device s deviceTrace .depwd ⟨21⟩ ⟨121⟩ := by
+  let s := if shared then sharedScope true else scope true
+  refine ⟨⟨⟨⟨5⟩, subject .opq, .agreement, s.agreementKey, ⟨42⟩, ⟨142⟩, none⟩, ?_,
+    ?_, ?_, rfl, rfl, rfl, ?_⟩,
+    ⟨⟨⟨1⟩, subject .opq, .depwd, ⟨51⟩, ⟨20⟩, ⟨120⟩, some ⟨1⟩⟩, ?_,
+      ?_, ?_, rfl, rfl, ?_, ⟨1⟩, target, ⟨1⟩, rfl, ?_, ?_⟩,
+    ⟨⟨⟨6⟩, subject .opq, .depwd, ⟨50⟩, ⟨21⟩, ⟨121⟩, some ⟨6⟩⟩, ?_,
+      ?_, ?_, rfl, rfl, ?_, ⟨6⟩, target, ⟨1⟩, rfl, ?_, ?_⟩⟩
+  all_goals try dsimp only [s]
+  all_goals cases shared <;> decide +kernel
 
 theorem snapshotEmpty :
     coverage api (scope false) snapshotTrace = [] ∧
     view [] obs snapshotTrace ⟨3⟩ = [⟨70⟩, ⟨71⟩] := by decide +kernel
+
+theorem snapshotNoEffectiveInput (ref : TermRef) (v : Term) :
+    device.effectiveInput (scope false) ref v →
+    ¬ device.derives (view [] obs snapshotTrace ⟨3⟩) v := by
+  change v.val = ref.val + 100 → v ∉ view [] obs snapshotTrace ⟨3⟩
+  rw [snapshotEmpty.2]
+  intro hv hm
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hm
+  rcases hm with rfl | rfl <;> simp only at hv <;> omega
 
 theorem twoOutputs :
     Has deviceTrace ⟨1⟩ ⟨1⟩ before ∧ Has deviceTrace ⟨6⟩ ⟨6⟩ after ∧
@@ -541,6 +674,8 @@ def rules : ScheduleContract where
     | _ => false) = true
   allRequiredErasures := fun _ h l => l.object = ⟨8⟩ ∧ l.material = ⟨2⟩ ∧
     h.rows.any (fun r => r.id == l.serverObs) = true
+  sharedRecipientKey := fun _ => false
+  depwdSeparation := fun _ _ => False
   senderOnlyWithRecipientProtected := fun _ h key => h.rows.all (fun r =>
     match r.event with
     | .LongTermExposure _ _ ks _ => !(ks.items.contains key)
@@ -565,6 +700,16 @@ def symbolic : Symbolic where
   honestMatchingEstablishment := fun x h => authenticated x h = true
   eligibleFactorHistory := fun _ h => noControl h = true
   noExplicitExport := fun x _ => !(x.recipients.isEmpty) = true
+  opaqueWrap := fun x h used session exported derived =>
+    authenticated x h = true ∧ used = secret .derivedCek ∧ session = secret .established ∧
+    exported = ⟨15⟩ ∧ derived = some (secret .derivedCek)
+
+theorem wrappingControl :
+    wrapOK (secret .derivedCek) (secret .established) ⟨15⟩ (some (secret .derivedCek)) ∧
+    ¬ wrapOK ⟨15⟩ (secret .established) ⟨15⟩ (some ⟨15⟩) := by
+  unfold wrapOK
+  dsimp only
+  decide
 
 def transportAxis : List Transport := [.one, .opaque, .platform, .managed]
 def messageAxis : List Class := [.request, .response .success]
@@ -742,6 +887,8 @@ def setup (t : Transport) (k : Class) (ending : Ending) : Interface where
   observer := obs
   rules := rules
   boundedInteractive := fun o r => o = obs ∧ r.queries = [2]
+  observedThrough := fun h o i => view [] o h i
+  actualOutputs := fun h o i => view [] o h i
   disclosures := disclosure
   publicPrefix := fun h i => view [] obs h i
   permittedQuery := fun _ r s => s.val ≤ r.users
@@ -823,7 +970,7 @@ noncomputable def deviceGame : DeviceGame where
   target := scope true
   resources := ⟨128, 100, 2, 2, 10, [3,3], 40, [2]⟩
   boundedInteractive := fun o r => o = obs ∧ r.queries = [2]
-  deviceAndCrossUse := fun s r => s.profile = ⟨1⟩ ∧ s.sharedCAK = false ∧
+  deviceAndCrossUse := fun s r => s.profile = ⟨1⟩ ∧ s.useProfile = .dedicatedB ∧
     r.securityParameter = 128 ∧ s.key ∈ s.aliases
   experiment := point authorizedTrial
   le := (· ≤ ·)
@@ -835,7 +982,7 @@ theorem deviceExperimentAntecedent :
     deviceReady deviceGame ∧ deviceGame.experiment.support authorizedTrial ∧
     device.effectiveInput (scope true) ⟨20⟩ ⟨120⟩ ∧
     (⟨20⟩ : TermRef) ∈ coverage api (scope true) authorizedTrial.history := by
-  refine ⟨⟨⟨rfl, rfl⟩, ⟨rfl, rfl, rfl, ?_⟩, ?_⟩, rfl, rfl, ?_⟩
+  refine ⟨⟨⟨rfl, rfl⟩, ⟨rfl, rfl, rfl, ?_⟩, (by intro h; contradiction), ?_⟩, rfl, rfl, ?_⟩
   · change (⟨50⟩ : KeyRef) ∈ (scope true).aliases
     decide +kernel
   · intro w hw

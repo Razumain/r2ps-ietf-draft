@@ -32,7 +32,18 @@ def view (q : Request) : View where
   serverOK _ server := server = peer.server
   clientOK _ client := client = peer.client
   trusted _ p := p = peer
-  independentSigning _ _ _ _ := False
+  serverContracts _ _ := True
+  trustedSigningPath _ p key := p = peer ∧ key = ⟨1⟩
+  equivalentKey k a := k == ⟨1⟩ && a == ⟨91⟩
+  initiallyExposed _ := false
+  duplicateFreeAtEveryDepth _ := True
+  revalidated _ _ ver := ver = ⟨0⟩
+  modeMapTrusted _ _ := True
+  authenticatedHeader _ hdr := hdr = bytes 7
+  owner _ _ := peer
+  ownerCSK _ _ := ⟨1⟩
+  distinctCredential _ k := k ≠ ⟨1⟩
+  atomicChallenge _ := True
   honestSend _ := True
   honestReply _ := True
   sskProtected _ p k := p = peer ∧ k = ⟨2⟩
@@ -105,6 +116,20 @@ theorem pairAnte (m : Mechanism) :
     Has (pair m) ⟨6⟩ ⟨6⟩ (.ClientSend (req .two 1) (bytes 7) (bytes 31)) ∧
     Has (pair m) ⟨10⟩ ⟨10⟩ (.ClientSend (req .two 2) (bytes 7) (bytes 32)) := by
   cases m <;> unfold OriginAnte ServerAnte <;> simp only [serverView, view] <;> decide
+
+theorem keyWideControl :
+    let v := view (req .two 1)
+    let e := Event.SignAccess default ⟨91⟩ ⟨8⟩ ⟨2⟩
+    keyProtected v (fixture [e]) ⟨0⟩ ⟨1⟩ = false ∧
+    keyProtected v (fixture [.ExtractDevice default ⟨1⟩]) ⟨0⟩ ⟨1⟩ = false ∧
+    keyProtected v (fixture [.RequestReceived peer.server default (bytes 33), e]) ⟨0⟩ ⟨1⟩ = true ∧
+    keyProtected v (fixture [e]) ⟨1⟩ ⟨3⟩ = true := by decide +kernel
+
+theorem decisionControl :
+    let v := { view (req .two 1) with
+      config := fun i _ => if i.val = 12 then ⟨0⟩ else ⟨1⟩ }
+    AtDecision v ⟨12⟩ ⟨7⟩ peer.ctx ∧ ¬ AtDecision v ⟨13⟩ ⟨7⟩ peer.ctx := by
+  simp [AtDecision, view]
 
 def single (m : Mechanism) : History := fixture
   (beginRun m ++ [.ClientSend (req .two 1) (bytes 7) (bytes 31)] ++ receive 7 1)
