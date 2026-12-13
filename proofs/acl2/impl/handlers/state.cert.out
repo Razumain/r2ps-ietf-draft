@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers
+/home/peter/r2ps-ietf-draft/proofs/acl2/impl/handlers
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
-ACL2=/home/peter/receipts/w73-codex/measure
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -63,7 +63,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -72,7 +72,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -88,7 +88,7 @@ NIL
 ACL2 !> T
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -97,7 +97,7 @@ ACL2 !>>Bye.
  :EOF
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -106,14 +106,14 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
- "/home/peter/receipts/w66-codex/vectors-test/books/std/typed-lists/portcullis.lisp"
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+ "/home/peter/acl2/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
- "/home/peter/receipts/w66-codex/vectors-test/books/cowles/portcullis.lisp"
+ "/home/peter/acl2/books/cowles/portcullis.lisp"
 ACL2 !>>Bye.
  :EOF
 ACL2 !> :CONTINUE
@@ -122,13 +122,13 @@ Summary
 Form:  ( INCLUDE-BOOK "base" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-"/home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/base.lisp"
+"/home/peter/r2ps-ietf-draft/proofs/acl2/impl/handlers/base.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/unsigned-byte-listp" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
-"/home/peter/receipts/w66-codex/vectors-test/books/std/typed-lists/unsigned-byte-listp.lisp"
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+"/home/peter/acl2/books/std/typed-lists/unsigned-byte-listp.lisp"
 
 Summary
 Form:  ( DEFUN H-FIELD-MAP-P ...)
@@ -184,7 +184,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:REWRITE H-PUT-TYPE)
         (:TYPE-PRESCRIPTION ALISTP)
         (:TYPE-PRESCRIPTION H-STATE-P))
-Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  13698
 H-STATE-PUT
 Goal'
@@ -448,7 +448,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:REWRITE COMMUTATIVITY-OF-+)
         (:REWRITE H-GET-PUT)
         (:REWRITE UNICITY-OF-0))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  13714
 H-DUPLICATE-IN-WINDOW
 
@@ -457,10 +457,10 @@ H-DUPLICATE-IN-WINDOW
 Summary
 Form:  (CERTIFY-BOOK "state" ...)
 Rules: NIL
-Time:  0.08 seconds (prove: 0.03, print: 0.00, other: 0.05)
+Time:  0.09 seconds (prove: 0.03, print: 0.00, other: 0.06)
 Prover steps counted:  30500
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.08 seconds realtime, 0.08 seconds runtime
-; (38,436,976 bytes allocated).
+; 0.09 seconds realtime, 0.09 seconds runtime
+; (37,919,008 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 10308 Dec 13 03:49 state.cert
+-rw-rw-r-- 1 peter peter 10277 Dec 13 10:06 state.cert

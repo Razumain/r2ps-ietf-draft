@@ -92,7 +92,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
-Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
+Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
  "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !>
 Summary
@@ -220,13 +220,13 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "ecdsa-math" ...)
 Rules: NIL
-Time:  0.57 seconds (prove: 0.00, print: 0.00, other: 0.57)
+Time:  0.53 seconds (prove: 0.00, print: 0.00, other: 0.53)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdsa-math.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/sha-384" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.08 seconds (prove: 0.00, print: 0.00, other: 0.08)
 "/home/peter/acl2/books/kestrel/crypto/sha-2/sha-384.lisp"
 
 Summary
@@ -323,10 +323,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "ecdsa-verify" ...)
 Rules: NIL
-Time:  0.62 seconds (prove: 0.00, print: 0.00, other: 0.61)
+Time:  0.63 seconds (prove: 0.00, print: 0.00, other: 0.63)
 Prover steps counted:  1051
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.62 seconds realtime, 0.62 seconds runtime
-; (308,694,048 bytes allocated).
+; 0.63 seconds realtime, 0.63 seconds runtime
+; (308,853,232 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 58070 Dec 12 08:29 ecdsa-verify.cert
+-rw-rw-r-- 1 peter peter 58070 Dec 13 10:06 ecdsa-verify.cert

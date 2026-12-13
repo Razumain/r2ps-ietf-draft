@@ -190,6 +190,6 @@ Rules: NIL
 Time:  0.14 seconds (prove: 0.00, print: 0.00, other: 0.14)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.14 seconds realtime, 0.14 seconds runtime
-; (86,849,376 bytes allocated).
+; (86,849,408 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 33980 Dec 12 08:28 gcm-cavp-decrypt-tests.cert
+-rw-rw-r-- 1 peter peter 33980 Dec 13 10:06 gcm-cavp-decrypt-tests.cert

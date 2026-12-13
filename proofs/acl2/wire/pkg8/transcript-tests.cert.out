@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/r2ps-wt-night2/proofs/acl2/wire/pkg8
+/home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg8
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/night2-dev/books
-ACL2=/home/peter/receipts/night2-dev/measure
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -41,7 +41,7 @@ Temp lisp file:
                                                  (exit 43))))
 --- End temp lisp file ---
 
-TARGET: transcript-tests
+TARGET: proofs/acl2/wire/pkg8/transcript-tests
 STEP: certify
 Start of output:
 
@@ -63,7 +63,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -72,7 +72,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -88,7 +88,7 @@ NIL
 ACL2 !> T
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -98,36 +98,36 @@ Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
 Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
- "/home/peter/receipts/night2-dev/books/std/portcullis.lisp"
+ "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
- "/home/peter/receipts/night2-dev/books/cowles/portcullis.lisp"
+ "/home/peter/acl2/books/cowles/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
 Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
- "/home/peter/receipts/night2-dev/books/data-structures/portcullis.lisp"
+ "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
- "/home/peter/receipts/night2-dev/books/kestrel/crypto/sha-2/portcullis.lisp"
+ "/home/peter/acl2/books/kestrel/crypto/sha-2/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
- "/home/peter/receipts/night2-dev/books/kestrel/crypto/padding/portcullis.lisp"
+ "/home/peter/acl2/books/kestrel/crypto/padding/portcullis.lisp"
 ACL2 !>>Bye.
  :EOF
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -166,14 +166,14 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "transcripts" ...)
 Rules: NIL
-Time:  0.06 seconds (prove: 0.00, print: 0.00, other: 0.06)
-"/home/peter/r2ps-wt-night2/proofs/acl2/wire/pkg8/transcripts.lisp"
+Time:  0.07 seconds (prove: 0.00, print: 0.00, other: 0.07)
+"/home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg8/transcripts.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "fido-framing" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-"/home/peter/r2ps-wt-night2/proofs/acl2/wire/pkg8/fido-framing.lisp"
+"/home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg8/fido-framing.lisp"
 
 Summary
 Form:  ( DEFCONST *R2PS-TRANSCRIPT-RFC7518* ...)
@@ -239,10 +239,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "transcript-tests" ...)
 Rules: NIL
-Time:  0.07 seconds (prove: 0.00, print: 0.00, other: 0.07)
+Time:  0.08 seconds (prove: 0.00, print: 0.00, other: 0.08)
 Prover steps counted:  37
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.07 seconds realtime, 0.07 seconds runtime
-; (55,596,144 bytes allocated).
+; 0.08 seconds realtime, 0.08 seconds runtime
+; (54,178,128 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 27388 Dec 13 01:09 transcript-tests.cert
+-rw-rw-r-- 1 peter peter 27385 Dec 13 10:06 transcript-tests.cert

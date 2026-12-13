@@ -124,7 +124,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -204,6 +204,6 @@ Rules: NIL
 Time:  0.08 seconds (prove: 0.00, print: 0.00, other: 0.08)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.08 seconds realtime, 0.08 seconds runtime
-; (74,840,800 bytes allocated).
+; (74,840,624 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 27066 Dec 12 08:28 rfc9380-xmd-vectors.cert
+-rw-rw-r-- 1 peter peter 27066 Dec 13 10:06 rfc9380-xmd-vectors.cert

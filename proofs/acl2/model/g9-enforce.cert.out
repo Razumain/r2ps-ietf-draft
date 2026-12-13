@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/wg9-dev/final.yIfB38qq/stage/proofs/acl2/model
+/home/peter/r2ps-ietf-draft/proofs/acl2/model
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/night2-dev/books
-ACL2=/home/peter/receipts/wg9-dev/final.yIfB38qq/measure
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -63,7 +63,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -72,7 +72,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -88,7 +88,7 @@ NIL
 ACL2 !> T
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -97,7 +97,7 @@ ACL2 !>>Bye.
  :EOF
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -107,43 +107,43 @@ Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
 Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
- "/home/peter/receipts/night2-dev/books/std/portcullis.lisp"
+ "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
- "/home/peter/receipts/night2-dev/books/cowles/portcullis.lisp"
+ "/home/peter/acl2/books/cowles/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
 Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
- "/home/peter/receipts/night2-dev/books/data-structures/portcullis.lisp"
+ "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
- "/home/peter/receipts/night2-dev/books/centaur/fty/portcullis.lisp"
+ "/home/peter/acl2/books/centaur/fty/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
- "/home/peter/receipts/night2-dev/books/kestrel/crypto/sha-2/portcullis.lisp"
+ "/home/peter/acl2/books/kestrel/crypto/sha-2/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
- "/home/peter/receipts/night2-dev/books/kestrel/crypto/padding/portcullis.lisp"
+ "/home/peter/acl2/books/kestrel/crypto/padding/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
- "/home/peter/receipts/night2-dev/books/std/typed-lists/portcullis.lisp"
+ "/home/peter/acl2/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>Bye.
  :EOF
 ACL2 !> :CONTINUE
@@ -152,13 +152,13 @@ Summary
 Form:  ( INCLUDE-BOOK "g9-profile" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-"/home/peter/receipts/wg9-dev/final.yIfB38qq/stage/proofs/acl2/model/g9-profile.lisp"
+"/home/peter/r2ps-ietf-draft/proofs/acl2/model/g9-profile.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "g9-wire" ...)
 Rules: NIL
-Time:  0.24 seconds (prove: 0.00, print: 0.00, other: 0.24)
-"/home/peter/receipts/wg9-dev/final.yIfB38qq/stage/proofs/acl2/model/g9-wire.lisp"
+Time:  0.31 seconds (prove: 0.00, print: 0.00, other: 0.31)
+"/home/peter/r2ps-ietf-draft/proofs/acl2/model/g9-wire.lisp"
 
 Summary
 Form:  ( DEFUN G9-SCAN ...)
@@ -398,7 +398,7 @@ Rules: ((:DEFINITION ATOM)
         (:TYPE-PRESCRIPTION G9-INNER-OK)
         (:TYPE-PRESCRIPTION G9-SCAN)
         (:TYPE-PRESCRIPTION MEMBER-EQUAL))
-Time:  0.12 seconds (prove: 0.12, print: 0.00, other: 0.00)
+Time:  0.14 seconds (prove: 0.14, print: 0.00, other: 0.00)
 Prover steps counted:  116124
 G9-STAGE-SCAN
 Goal'
@@ -471,7 +471,7 @@ Rules: ((:DEFINITION ATOM)
         (:TYPE-PRESCRIPTION G9-INNER-OK)
         (:TYPE-PRESCRIPTION G9-SCAN)
         (:TYPE-PRESCRIPTION LEN))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  3006
 G9-CONSUMED-ALL
 Goal'
@@ -553,10 +553,10 @@ G9-REJECT-ANY-MISMATCH
 Summary
 Form:  (CERTIFY-BOOK "g9-enforce" ...)
 Rules: NIL
-Time:  0.39 seconds (prove: 0.14, print: 0.00, other: 0.26)
+Time:  0.48 seconds (prove: 0.15, print: 0.00, other: 0.33)
 Prover steps counted:  123248
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.39 seconds realtime, 0.39 seconds runtime
-; (225,849,440 bytes allocated).
+; 0.48 seconds realtime, 0.48 seconds runtime
+; (222,382,304 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 42252 Dec 13 02:33 g9-enforce.cert
+-rw-rw-r-- 1 peter peter 41939 Dec 13 10:06 g9-enforce.cert

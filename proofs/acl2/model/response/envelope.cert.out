@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/response
+/home/peter/r2ps-ietf-draft/proofs/acl2/model/response
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
-ACL2=/home/peter/receipts/mi-dev/final.iM7R3wqD/measure
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -62,7 +62,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -71,7 +71,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -87,7 +87,7 @@ NIL
 ACL2 !> T
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -100,7 +100,7 @@ Summary
 Form:  ( INCLUDE-BOOK "../../spike/channel" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/spike/channel.lisp"
+"/home/peter/r2ps-ietf-draft/proofs/acl2/spike/channel.lisp"
 
 Summary
 Form:  ( DEFUN RA-FIELD ...)
@@ -406,7 +406,7 @@ Rules: ((:DEFINITION HIDE)
         (:REWRITE NTH-ADD1)
         (:TYPE-PRESCRIPTION RA-PROFILE)
         (:TYPE-PRESCRIPTION RA-WIRE-PEER))
-Time:  0.04 seconds (prove: 0.04, print: 0.00, other: 0.00)
+Time:  0.05 seconds (prove: 0.05, print: 0.00, other: 0.00)
 Prover steps counted:  70512
 RA-OPEN-EVIDENCE
 Subgoal 5
@@ -453,7 +453,7 @@ Rules: ((:DEFINITION NATP)
         (:REWRITE CONS-EQUAL))
 Hint-events: ((:USE RA-HEADER-DETERMINES-MODE-AND-SESSION)
               (:USE RA-REBUILD))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
 Prover steps counted:  7866
 RA-SIGNED-BINDING
 Goal'
@@ -570,7 +570,7 @@ Rules: ((:DEFINITION HIDE)
         (:REWRITE NTH-0-CONS)
         (:REWRITE NTH-ADD1))
 Hint-events: ((:USE RA-PEER-REBUILD))
-Time:  0.33 seconds (prove: 0.33, print: 0.00, other: 0.00)
+Time:  0.35 seconds (prove: 0.35, print: 0.00, other: 0.00)
 Prover steps counted:  135630
 RA-SIGNED-ROUTING
 
@@ -584,10 +584,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "envelope" ...)
 Rules: NIL
-Time:  0.42 seconds (prove: 0.40, print: 0.00, other: 0.02)
+Time:  0.47 seconds (prove: 0.44, print: 0.00, other: 0.03)
 Prover steps counted:  238076
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.43 seconds realtime, 0.43 seconds runtime
-; (110,840,896 bytes allocated).
+; 0.47 seconds realtime, 0.47 seconds runtime
+; (110,827,088 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 7648 Dec 13 02:52 envelope.cert
+-rw-rw-r-- 1 peter peter 7605 Dec 13 10:06 envelope.cert

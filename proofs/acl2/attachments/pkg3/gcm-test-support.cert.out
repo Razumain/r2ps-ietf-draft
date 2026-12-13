@@ -103,7 +103,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -157,7 +157,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "gcm-guards" ...)
 Rules: NIL
-Time:  0.08 seconds (prove: 0.00, print: 0.00, other: 0.08)
+Time:  0.10 seconds (prove: 0.00, print: 0.00, other: 0.10)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg3/gcm-guards.lisp"
 
 Summary
@@ -177,9 +177,9 @@ CHECK-GCM-VECTOR
 Summary
 Form:  (CERTIFY-BOOK "gcm-test-support" ...)
 Rules: NIL
-Time:  0.10 seconds (prove: 0.00, print: 0.00, other: 0.10)
+Time:  0.12 seconds (prove: 0.00, print: 0.00, other: 0.12)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.10 seconds realtime, 0.10 seconds runtime
-; (68,633,184 bytes allocated).
+; 0.12 seconds realtime, 0.12 seconds runtime
+; (68,634,160 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 35315 Dec 12 08:28 gcm-test-support.cert
+-rw-rw-r-- 1 peter peter 35315 Dec 13 10:06 gcm-test-support.cert

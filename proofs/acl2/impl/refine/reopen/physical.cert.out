@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w74c-codex/final/stage/proofs/acl2/impl/refine/reopen
+/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/reopen
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
-ACL2=/home/peter/receipts/w74c-codex/measure
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -64,7 +64,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -73,7 +73,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -89,7 +89,7 @@ NIL
 ACL2 !> T
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -99,72 +99,72 @@ Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
 Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
- "/home/peter/receipts/w66-codex/vectors-test/books/std/typed-lists/portcullis.lisp"
+ "/home/peter/acl2/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
- "/home/peter/receipts/w66-codex/vectors-test/books/cowles/portcullis.lisp"
+ "/home/peter/acl2/books/cowles/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/aes/portcullis" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
- "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/aes/portcullis.lisp"
+ "/home/peter/acl2/books/kestrel/crypto/aes/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
 Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
- "/home/peter/receipts/w66-codex/vectors-test/books/data-structures/portcullis.lisp"
+ "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
- "/home/peter/receipts/w66-codex/vectors-test/books/centaur/fty/portcullis.lisp"
+ "/home/peter/acl2/books/centaur/fty/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
- "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/sha-2/portcullis.lisp"
+ "/home/peter/acl2/books/kestrel/crypto/sha-2/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
- "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/padding/portcullis.lisp"
+ "/home/peter/acl2/books/kestrel/crypto/padding/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
 Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
- "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/ecurve/portcullis.lisp"
+ "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/hmac/portcullis" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
- "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/hmac/portcullis.lisp"
+ "/home/peter/acl2/books/kestrel/crypto/hmac/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/portcullis" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
- "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/portcullis.lisp"
+ "/home/peter/acl2/books/kestrel/crypto/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/omaps/portcullis" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
- "/home/peter/receipts/w66-codex/vectors-test/books/std/omaps/portcullis.lisp"
+ "/home/peter/acl2/books/std/omaps/portcullis.lisp"
 ACL2 !>>Bye.
  :EOF
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -272,7 +272,7 @@ ACL2 !>>Bye.
  :EOF
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -383,20 +383,20 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "start" ...)
 Rules: NIL
-Time:  1.20 seconds (prove: 0.00, print: 0.00, other: 1.20)
-"/home/peter/receipts/w74c-codex/final/stage/proofs/acl2/impl/refine/reopen/start.lisp"
+Time:  1.14 seconds (prove: 0.00, print: 0.00, other: 1.14)
+"/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/reopen/start.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "settle" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-"/home/peter/receipts/w74c-codex/final/stage/proofs/acl2/impl/refine/reopen/settle.lisp"
+"/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/reopen/settle.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "expiry" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-"/home/peter/receipts/w74c-codex/final/stage/proofs/acl2/impl/refine/reopen/expiry.lisp"
+"/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/reopen/expiry.lisp"
 Subgoal 7
 Subgoal 6
 Subgoal 6'
@@ -1450,7 +1450,7 @@ Rules: ((:COMPOUND-RECOGNIZER BOOLEANP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION STR::TRUE-LISTP-OF-EXPLODE))
 Hint-events: ((:USE R-REAL-PROJECTIONS)
               (:USE RE-EARLY))
-Time:  5.17 seconds (prove: 5.17, print: 0.00, other: 0.00)
+Time:  5.32 seconds (prove: 5.31, print: 0.02, other: 0.00)
 Prover steps counted:  2413235
 WC-EARLY
 Goal'
@@ -1504,7 +1504,7 @@ Rules: ((:DEFINITION EQ)
         (:TYPE-PRESCRIPTION H-FINAL)
         (:TYPE-PRESCRIPTION UL-LAPSE)
         (:TYPE-PRESCRIPTION WC-SCOPE))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1074
 WC-RX-CLASS
 Subgoal 4
@@ -1796,7 +1796,7 @@ Rules: ((:CONGRUENCE IFF-IMPLIES-EQUAL-NOT)
 Hint-events: ((:USE WC-ACTUAL-ROW)
               (:USE WC-RX-CLASS)
               (:USE WC-UNLOCK))
-Time:  0.17 seconds (prove: 0.17, print: 0.00, other: 0.00)
+Time:  0.18 seconds (prove: 0.17, print: 0.00, other: 0.00)
 Prover steps counted:  141148
 WC-PHYSICAL-STEP
 
@@ -1810,10 +1810,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "physical" ...)
 Rules: NIL
-Time:  6.63 seconds (prove: 5.40, print: 0.01, other: 1.22)
+Time:  6.72 seconds (prove: 5.55, print: 0.02, other: 1.16)
 Prover steps counted:  2607837
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 6.63 seconds realtime, 6.63 seconds runtime
-; (2,263,689,360 bytes allocated).
+; 6.72 seconds realtime, 6.72 seconds runtime
+; (2,235,725,792 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 109558 Dec 13 05:14 physical.cert
+-rw-rw-r-- 1 peter peter 106416 Dec 13 10:07 physical.cert

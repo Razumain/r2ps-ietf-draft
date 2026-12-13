@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w49-dev/final.dXS3CA7j/stage/proofs/acl2/model
+/home/peter/r2ps-ietf-draft/proofs/acl2/model
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/night2-dev/books
-ACL2=/home/peter/receipts/w49-dev/final.dXS3CA7j/measure
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -61,7 +61,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -70,7 +70,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -282,10 +282,10 @@ OA-INJECTION-COUNT
 Summary
 Form:  (CERTIFY-BOOK "opa-cardinality" ...)
 Rules: NIL
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.02 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  9837
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.01 seconds realtime, 0.01 seconds runtime
-; (10,033,200 bytes allocated).
+; 0.01 seconds realtime, 0.02 seconds runtime
+; (10,026,864 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 1582 Dec 13 01:53 opa-cardinality.cert
+-rw-rw-r-- 1 peter peter 1560 Dec 13 10:06 opa-cardinality.cert

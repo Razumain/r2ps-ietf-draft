@@ -1,5 +1,5 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/r2ps-wt-policy/proofs/acl2/policy/pkg9
+/home/peter/r2ps-ietf-draft/proofs/acl2/policy/pkg9
 HOST: 9950-proof
 
 Environment variables:
@@ -792,7 +792,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:REWRITE UNICITY-OF-0)
         (:REWRITE UNICITY-OF-1)
         (:TYPE-PRESCRIPTION NK-N-TYPE))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  3947
 NK-PRESERVES
 Goal'
@@ -1184,10 +1184,10 @@ PO-FIXED-EXPERIMENT
 Summary
 Form:  (CERTIFY-BOOK "opaque" ...)
 Rules: NIL
-Time:  0.24 seconds (prove: 0.18, print: 0.00, other: 0.06)
+Time:  0.26 seconds (prove: 0.18, print: 0.00, other: 0.07)
 Prover steps counted:  66990
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.24 seconds realtime, 0.24 seconds runtime
-; (94,872,768 bytes allocated).
+; 0.26 seconds realtime, 0.26 seconds runtime
+; (94,904,384 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 16325 Dec 13 01:13 opaque.cert
+-rw-rw-r-- 1 peter peter 16326 Dec 13 10:06 opaque.cert

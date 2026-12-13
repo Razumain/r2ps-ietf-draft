@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/compromise
+/home/peter/r2ps-ietf-draft/proofs/acl2/model/compromise
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
-ACL2=/home/peter/receipts/mi-dev/final.iM7R3wqD/measure
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -62,7 +62,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -71,7 +71,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -87,7 +87,7 @@ NIL
 ACL2 !> T
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -100,7 +100,7 @@ Summary
 Form:  ( INCLUDE-BOOK "forward" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
-"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/compromise/forward.lisp"
+"/home/peter/r2ps-ietf-draft/proofs/acl2/model/compromise/forward.lisp"
 
 Summary
 Form:  ( DEFUN CP-FULL-DISCLOSURE ...)
@@ -394,10 +394,10 @@ CP-G3F-EXPOSED
 Summary
 Form:  (CERTIFY-BOOK "exposure" ...)
 Rules: NIL
-Time:  0.08 seconds (prove: 0.06, print: 0.00, other: 0.02)
+Time:  0.09 seconds (prove: 0.06, print: 0.00, other: 0.02)
 Prover steps counted:  76849
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.08 seconds realtime, 0.08 seconds runtime
-; (40,820,096 bytes allocated).
+; 0.09 seconds realtime, 0.09 seconds runtime
+; (40,429,088 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 5103 Dec 13 02:53 exposure.cert
+-rw-rw-r-- 1 peter peter 4756 Dec 13 10:06 exposure.cert

@@ -97,7 +97,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
-Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
+Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
  "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -187,7 +187,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../group/affine-addition" ...)
 Rules: NIL
-Time:  0.50 seconds (prove: 0.00, print: 0.00, other: 0.50)
+Time:  0.54 seconds (prove: 0.00, print: 0.00, other: 0.54)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/affine-addition.lisp"
 
 Summary
@@ -437,7 +437,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION PFIELD::FEP)
         (:TYPE-PRESCRIPTION PFIELD::NATP-OF-ADD)
         (:TYPE-PRESCRIPTION PFIELD::NATP-OF-MUL))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  1489
 (:DEFTHMD R2PS-SW-LINE-QUOTIENT-DIFFERENCE)
 Goal'
@@ -539,10 +539,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "line-intersection" ...)
 Rules: NIL
-Time:  0.57 seconds (prove: 0.04, print: 0.00, other: 0.53)
+Time:  0.67 seconds (prove: 0.04, print: 0.00, other: 0.63)
 Prover steps counted:  8582
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.57 seconds realtime, 0.57 seconds runtime
-; (310,654,400 bytes allocated).
+; 0.67 seconds realtime, 0.67 seconds runtime
+; (310,787,584 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 53798 Dec 12 08:28 line-intersection.cert
+-rw-rw-r-- 1 peter peter 53798 Dec 13 10:06 line-intersection.cert

@@ -1,0 +1,8 @@
+e3d238fc28fbf6b9d4e5a3d5a6ec0b50f80e48b747b1716f2ea0978ae03afbb8  unicode/utf8-decode.lisp
+27593b0756609bf98510fea0850ffda7cf1b293528b19b82cd7d339f2c329848  unicode/utf8-decode.cert
+7aa428f65233f3b1b9de980f1d6da6e526a5f4f72c549f8815f0646b8b970d0a  kestrel/json-parser/parse-json.lisp
+77aed66d5f33a82a4006d2dc0a91dd81f2db7b2b584d29fda92e6ed608e8d6b1  kestrel/json-parser/parse-json.cert
+f3b3839daaf673ee998831c2de18f2bbcd48d7e2241b9b6a03bdcbe3194dfed1  kestrel/strings-light/split-chars-repeatedly.lisp
+30fbeb8a9db866aecaa4abed68768e2e8a4bb3489fa7ecfda68d2bdc278c9634  kestrel/strings-light/split-chars-repeatedly.cert
+774c37259c19633709f0adf3e6f2d8e1ff52a9d1ab8f1a900b309bc9a02bbe04  kestrel/crypto/primes/nist-p-256-base-prime.lisp
+951eb165b2907e894db37370b7e305427e8a3c183244b12387cdcd836f5eccc2  kestrel/crypto/primes/nist-p-256-base-prime.cert

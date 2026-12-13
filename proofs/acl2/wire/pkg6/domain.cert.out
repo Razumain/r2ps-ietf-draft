@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/r2ps-wt-night2/proofs/acl2/wire/pkg6
+/home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg6
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/night2-dev/books
-ACL2=/home/peter/receipts/night2-dev/measure
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -42,7 +42,7 @@ Temp lisp file:
                                                  (exit 43))))
 --- End temp lisp file ---
 
-TARGET: domain
+TARGET: proofs/acl2/wire/pkg6/domain
 STEP: certify
 Start of output:
 
@@ -64,7 +64,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -73,7 +73,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -89,7 +89,7 @@ NIL
 ACL2 !> T
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -99,36 +99,36 @@ Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
 Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
- "/home/peter/receipts/night2-dev/books/std/typed-lists/portcullis.lisp"
+ "/home/peter/acl2/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
- "/home/peter/receipts/night2-dev/books/cowles/portcullis.lisp"
+ "/home/peter/acl2/books/cowles/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "centaur/bitops/portcullis" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
- "/home/peter/receipts/night2-dev/books/centaur/bitops/portcullis.lisp"
+ "/home/peter/acl2/books/centaur/bitops/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
 Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
- "/home/peter/receipts/night2-dev/books/data-structures/portcullis.lisp"
+ "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
- "/home/peter/receipts/night2-dev/books/centaur/fty/portcullis.lisp"
+ "/home/peter/acl2/books/centaur/fty/portcullis.lisp"
 ACL2 !>>Bye.
  :EOF
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -137,7 +137,7 @@ ACL2 !>>Bye.
  :EOF
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -177,19 +177,19 @@ Summary
 Form:  ( INCLUDE-BOOK "utf8" ...)
 Rules: NIL
 Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
-"/home/peter/r2ps-wt-night2/proofs/acl2/wire/pkg6/utf8.lisp"
+"/home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg6/utf8.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "decimal" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-"/home/peter/r2ps-wt-night2/proofs/acl2/wire/pkg6/decimal.lisp"
+"/home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg6/decimal.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/json-parser/parse-json" ...)
 Rules: NIL
 Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
-"/home/peter/receipts/night2-dev/books/kestrel/json-parser/parse-json.lisp"
+"/home/peter/acl2/books/kestrel/json-parser/parse-json.lisp"
 Subgoal 3
 Subgoal 3'
 Subgoal 2
@@ -223,7 +223,7 @@ Rules: ((:DEFINITION ACL2-COUNT)
         (:TYPE-PRESCRIPTION ACL2-COUNT)
         (:TYPE-PRESCRIPTION MEMBER-EQUAL)
         (:TYPE-PRESCRIPTION R2PS-JSON-NUMBERP))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  2906
 R2PS-JSON-TREE-P
 
@@ -403,6 +403,6 @@ Time:  0.09 seconds (prove: 0.02, print: 0.00, other: 0.07)
 Prover steps counted:  16175
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.09 seconds realtime, 0.09 seconds runtime
-; (55,640,992 bytes allocated).
+; (54,715,712 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 24979 Dec 13 01:09 domain.cert
+-rw-rw-r-- 1 peter peter 24978 Dec 13 10:06 domain.cert

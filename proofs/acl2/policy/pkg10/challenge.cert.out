@@ -1,5 +1,5 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/r2ps-wt-policy/proofs/acl2/policy/pkg10
+/home/peter/r2ps-ietf-draft/proofs/acl2/policy/pkg10
 HOST: 9950-proof
 
 Environment variables:
@@ -436,10 +436,10 @@ PF-SEL-TERMINAL
 Summary
 Form:  (CERTIFY-BOOK "challenge" ...)
 Rules: NIL
-Time:  0.07 seconds (prove: 0.05, print: 0.00, other: 0.02)
+Time:  0.08 seconds (prove: 0.05, print: 0.00, other: 0.03)
 Prover steps counted:  45150
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.07 seconds realtime, 0.07 seconds runtime
-; (36,257,968 bytes allocated).
+; 0.08 seconds realtime, 0.08 seconds runtime
+; (36,259,744 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 5048 Dec 13 01:13 challenge.cert
+-rw-rw-r-- 1 peter peter 5049 Dec 13 10:06 challenge.cert

@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model
+/home/peter/r2ps-ietf-draft/proofs/acl2/model
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
-ACL2=/home/peter/receipts/mi-dev/final.iM7R3wqD/measure
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -66,7 +66,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -75,7 +75,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -91,7 +91,7 @@ NIL
 ACL2 !> T
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -100,7 +100,7 @@ ACL2 !>>Bye.
  :EOF
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -109,7 +109,7 @@ ACL2 !>>Bye.
  :EOF
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -118,7 +118,7 @@ ACL2 !>>Bye.
  :EOF
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -127,49 +127,49 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
- "/home/peter/receipts/mi-dev/books/std/portcullis.lisp"
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+ "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
- "/home/peter/receipts/mi-dev/books/cowles/portcullis.lisp"
+ "/home/peter/acl2/books/cowles/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
- "/home/peter/receipts/mi-dev/books/data-structures/portcullis.lisp"
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+ "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
- "/home/peter/receipts/mi-dev/books/centaur/fty/portcullis.lisp"
+ "/home/peter/acl2/books/centaur/fty/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
- "/home/peter/receipts/mi-dev/books/kestrel/crypto/sha-2/portcullis.lisp"
+ "/home/peter/acl2/books/kestrel/crypto/sha-2/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
- "/home/peter/receipts/mi-dev/books/kestrel/crypto/padding/portcullis.lisp"
+ "/home/peter/acl2/books/kestrel/crypto/padding/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
- "/home/peter/receipts/mi-dev/books/std/typed-lists/portcullis.lisp"
+ "/home/peter/acl2/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>Bye.
  :EOF
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -245,31 +245,31 @@ Summary
 Form:  ( INCLUDE-BOOK "mi-window" ...)
 Rules: NIL
 Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
-"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/mi-window.lisp"
+"/home/peter/r2ps-ietf-draft/proofs/acl2/model/mi-window.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "mi-keys" ...)
 Rules: NIL
 Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
-"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/mi-keys.lisp"
+"/home/peter/r2ps-ietf-draft/proofs/acl2/model/mi-keys.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "mi-replies" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/mi-replies.lisp"
+"/home/peter/r2ps-ietf-draft/proofs/acl2/model/mi-replies.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "mi-observations" ...)
 Rules: NIL
-Time:  0.31 seconds (prove: 0.00, print: 0.00, other: 0.31)
-"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/mi-observations.lisp"
+Time:  0.43 seconds (prove: 0.00, print: 0.00, other: 0.43)
+"/home/peter/r2ps-ietf-draft/proofs/acl2/model/mi-observations.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "compromise/witness" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
-"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/compromise/witness.lisp"
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+"/home/peter/r2ps-ietf-draft/proofs/acl2/model/compromise/witness.lisp"
 
 Summary
 Form:  ( DEFTHM MI-OBSERVATION-EXAMPLE ...)
@@ -309,10 +309,10 @@ MI-OBSERVATION-EXAMPLE
 Summary
 Form:  (CERTIFY-BOOK "mi-witness" ...)
 Rules: NIL
-Time:  0.37 seconds (prove: 0.00, print: 0.00, other: 0.37)
+Time:  0.52 seconds (prove: 0.00, print: 0.00, other: 0.52)
 Prover steps counted:  150
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.37 seconds realtime, 0.37 seconds runtime
-; (221,665,280 bytes allocated).
+; 0.52 seconds realtime, 0.52 seconds runtime
+; (216,004,464 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 61448 Dec 13 02:53 mi-witness.cert
+-rw-rw-r-- 1 peter peter 59157 Dec 13 10:06 mi-witness.cert

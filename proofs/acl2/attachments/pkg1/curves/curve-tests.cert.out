@@ -145,7 +145,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "sec1-uncompressed" ...)
 Rules: NIL
-Time:  0.48 seconds (prove: 0.00, print: 0.00, other: 0.48)
+Time:  0.51 seconds (prove: 0.00, print: 0.00, other: 0.51)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/curves/sec1-uncompressed.lisp"
 
 Summary
@@ -192,9 +192,9 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "curve-tests" ...)
 Rules: NIL
-Time:  1.27 seconds (prove: 0.00, print: 0.00, other: 1.27)
+Time:  1.28 seconds (prove: 0.00, print: 0.00, other: 1.28)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.27 seconds realtime, 1.27 seconds runtime
-; (1,682,771,120 bytes allocated).
+; 1.28 seconds realtime, 1.28 seconds runtime
+; (1,682,860,592 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 51274 Dec 12 08:28 curve-tests.cert
+-rw-rw-r-- 1 peter peter 51274 Dec 13 10:06 curve-tests.cert

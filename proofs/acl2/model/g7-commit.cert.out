@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w42-dev/final.590yrkWL/stage/proofs/acl2/model
+/home/peter/r2ps-ietf-draft/proofs/acl2/model
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/night2-dev/books
-ACL2=/home/peter/receipts/w42-dev/final.590yrkWL/measure
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -62,7 +62,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -71,7 +71,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -87,7 +87,7 @@ NIL
 ACL2 !> T
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -100,7 +100,7 @@ Summary
 Form:  ( INCLUDE-BOOK "g7-transition" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
-"/home/peter/receipts/w42-dev/final.590yrkWL/stage/proofs/acl2/model/g7-transition.lisp"
+"/home/peter/r2ps-ietf-draft/proofs/acl2/model/g7-transition.lisp"
 Goal'
 Subgoal 36
 Subgoal 36'
@@ -883,7 +883,7 @@ Rules: ((:DEFINITION EQ)
         (:TYPE-PRESCRIPTION G7-SLOTP)
         (:TYPE-PRESCRIPTION G7-VALID-GRANT)
         (:TYPE-PRESCRIPTION G7-VALID-TASK))
-Time:  0.83 seconds (prove: 0.83, print: 0.00, other: 0.00)
+Time:  0.93 seconds (prove: 0.93, print: 0.00, other: 0.00)
 Prover steps counted:  572342
 G7-PRECONDITIONS
 Goal'
@@ -964,7 +964,7 @@ Rules: ((:DEFINITION EQ)
         (:TYPE-PRESCRIPTION G7-AUTHORIZED)
         (:TYPE-PRESCRIPTION G7-CURRENT))
 Hint-events: ((:USE G7-AUTHORIZED-SHAPE))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  591
 G7-COMMIT-STATE
 Goal'
@@ -2174,7 +2174,7 @@ Rules: ((:DEFINITION EQ)
         (:TYPE-PRESCRIPTION G7-STEP))
 Hint-events: ((:USE G7-COMMIT-STATE)
               (:USE G7-PRECONDITIONS))
-Time:  1.95 seconds (prove: 1.94, print: 0.00, other: 0.00)
+Time:  2.18 seconds (prove: 2.17, print: 0.00, other: 0.00)
 Prover steps counted:  1407479
 G7-INSTALL-IFF-NOTICE
 Goal'
@@ -2209,10 +2209,10 @@ G7-INVALIDATION
 Summary
 Form:  (CERTIFY-BOOK "g7-commit" ...)
 Rules: NIL
-Time:  2.81 seconds (prove: 2.79, print: 0.00, other: 0.01)
+Time:  3.15 seconds (prove: 3.13, print: 0.01, other: 0.01)
 Prover steps counted:  1990773
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 2.81 seconds realtime, 2.81 seconds runtime
-; (1,215,183,200 bytes allocated).
+; 3.15 seconds realtime, 3.15 seconds runtime
+; (1,214,988,016 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 4461 Dec 13 02:16 g7-commit.cert
+-rw-rw-r-- 1 peter peter 4329 Dec 13 10:06 g7-commit.cert

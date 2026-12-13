@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine
+/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
-ACL2=/home/peter/receipts/w74b-codex/measure
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -62,7 +62,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -71,7 +71,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -87,7 +87,7 @@ NIL
 ACL2 !> T
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -100,7 +100,7 @@ Summary
 Form:  ( INCLUDE-BOOK "../../model/g7-commit" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
-"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/model/g7-commit.lisp"
+"/home/peter/r2ps-ietf-draft/proofs/acl2/model/g7-commit.lisp"
 
 Summary
 Form:  ( DEFUN R7-RECORD ...)
@@ -293,7 +293,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
 Hint-events: ((:USE G7-COMMIT-STATE)
               (:USE G7-INSTALL-IFF-NOTICE)
               (:USE R7-AUTHORIZED))
-Time:  0.05 seconds (prove: 0.05, print: 0.00, other: 0.00)
+Time:  0.06 seconds (prove: 0.06, print: 0.00, other: 0.00)
 Prover steps counted:  89863
 R7-MODEL-WRITE
 
@@ -302,10 +302,10 @@ R7-MODEL-WRITE
 Summary
 Form:  (CERTIFY-BOOK "install" ...)
 Rules: NIL
-Time:  0.08 seconds (prove: 0.06, print: 0.00, other: 0.02)
+Time:  0.09 seconds (prove: 0.06, print: 0.00, other: 0.02)
 Prover steps counted:  100264
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.08 seconds realtime, 0.08 seconds runtime
-; (35,276,032 bytes allocated).
+; 0.09 seconds realtime, 0.09 seconds runtime
+; (35,149,264 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 5182 Dec 13 04:48 install.cert
+-rw-rw-r-- 1 peter peter 5082 Dec 13 10:06 install.cert

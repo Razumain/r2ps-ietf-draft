@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/response
+/home/peter/r2ps-ietf-draft/proofs/acl2/model/response
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
-ACL2=/home/peter/receipts/mi-dev/final.iM7R3wqD/measure
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -62,7 +62,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -71,7 +71,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -87,7 +87,7 @@ NIL
 ACL2 !> T
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -100,7 +100,7 @@ Summary
 Form:  ( INCLUDE-BOOK "origin" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
-"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/response/origin.lisp"
+"/home/peter/r2ps-ietf-draft/proofs/acl2/model/response/origin.lisp"
 
 Summary
 Form:  ( IN-THEORY (DISABLE ...))
@@ -244,6 +244,6 @@ Time:  0.03 seconds (prove: 0.02, print: 0.00, other: 0.01)
 Prover steps counted:  15806
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.03 seconds realtime, 0.03 seconds runtime
-; (16,605,424 bytes allocated).
+; (16,368,368 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 4065 Dec 13 02:53 injective.cert
+-rw-rw-r-- 1 peter peter 3832 Dec 13 10:06 injective.cert

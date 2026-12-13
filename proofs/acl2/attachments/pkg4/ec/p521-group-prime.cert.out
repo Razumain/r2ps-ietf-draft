@@ -134,7 +134,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/number-theory/defprime" ...)
 Rules: NIL
-Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
+Time:  0.08 seconds (prove: 0.00, print: 0.00, other: 0.08)
 "/home/peter/acl2/books/kestrel/number-theory/defprime.lisp"
 
 Summary
@@ -240,10 +240,10 @@ T
 Summary
 Form:  (CERTIFY-BOOK "p521-group-prime" ...)
 Rules: NIL
-Time:  0.08 seconds (prove: 0.01, print: 0.00, other: 0.07)
+Time:  0.10 seconds (prove: 0.01, print: 0.00, other: 0.10)
 Prover steps counted:  230
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.08 seconds realtime, 0.08 seconds runtime
-; (60,365,136 bytes allocated).
+; 0.10 seconds realtime, 0.10 seconds runtime
+; (60,332,448 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 30020 Dec 12 08:28 p521-group-prime.cert
+-rw-rw-r-- 1 peter peter 30020 Dec 13 10:06 p521-group-prime.cert

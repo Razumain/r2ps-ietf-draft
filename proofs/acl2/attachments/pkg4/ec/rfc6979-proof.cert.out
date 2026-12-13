@@ -283,7 +283,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "ecdsa" ...)
 Rules: NIL
-Time:  0.62 seconds (prove: 0.00, print: 0.00, other: 0.62)
+Time:  0.77 seconds (prove: 0.00, print: 0.00, other: 0.77)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdsa.lisp"
 
 Summary
@@ -295,7 +295,7 @@ Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/arithmetic-light/mod" ...)
 Rules: NIL
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 "/home/peter/acl2/books/kestrel/arithmetic-light/mod.lisp"
 Goal'
 
@@ -460,10 +460,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "rfc6979-proof" ...)
 Rules: NIL
-Time:  0.69 seconds (prove: 0.03, print: 0.00, other: 0.66)
+Time:  0.83 seconds (prove: 0.03, print: 0.00, other: 0.80)
 Prover steps counted:  7753
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.69 seconds realtime, 0.69 seconds runtime
-; (329,688,000 bytes allocated).
+; 0.83 seconds realtime, 0.83 seconds runtime
+; (329,754,240 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 60353 Dec 12 08:29 rfc6979-proof.cert
+-rw-rw-r-- 1 peter peter 60353 Dec 13 10:06 rfc6979-proof.cert

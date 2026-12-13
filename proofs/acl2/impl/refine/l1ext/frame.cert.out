@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/l1ext
+/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/l1ext
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
-ACL2=/home/peter/receipts/w74b-codex/measure
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -63,7 +63,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -72,7 +72,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -88,7 +88,7 @@ NIL
 ACL2 !> T
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -98,48 +98,48 @@ Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
 Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
- "/home/peter/receipts/w66-codex/vectors-test/books/std/portcullis.lisp"
+ "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
- "/home/peter/receipts/w66-codex/vectors-test/books/cowles/portcullis.lisp"
+ "/home/peter/acl2/books/cowles/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
 Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
- "/home/peter/receipts/w66-codex/vectors-test/books/data-structures/portcullis.lisp"
+ "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
- "/home/peter/receipts/w66-codex/vectors-test/books/centaur/fty/portcullis.lisp"
+ "/home/peter/acl2/books/centaur/fty/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
- "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/sha-2/portcullis.lisp"
+ "/home/peter/acl2/books/kestrel/crypto/sha-2/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
- "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/padding/portcullis.lisp"
+ "/home/peter/acl2/books/kestrel/crypto/padding/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
- "/home/peter/receipts/w66-codex/vectors-test/books/std/typed-lists/portcullis.lisp"
+ "/home/peter/acl2/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>Bye.
  :EOF
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -151,14 +151,14 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "conservative" ...)
 Rules: NIL
-Time:  0.34 seconds (prove: 0.00, print: 0.00, other: 0.34)
-"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/l1ext/conservative.lisp"
+Time:  0.39 seconds (prove: 0.00, print: 0.00, other: 0.39)
+"/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/l1ext/conservative.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "../reply-model" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/reply-model.lisp"
+"/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/reply-model.lisp"
 
 Summary
 Form:  ( IN-THEORY (DISABLE ...))
@@ -243,7 +243,7 @@ Rules: ((:DEFINITION MI-CEK)
         (:REWRITE NTH-0-CONS)
         (:REWRITE NTH-ADD1)
         (:TYPE-PRESCRIPTION RA-SEAL))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  3828
 RX-FRAME-WIRE
 Goal'
@@ -303,7 +303,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION RX-REQUEST-P)
         (:TYPE-PRESCRIPTION RX-SCHEMA-BOOLEAN))
 Hint-events: ((:USE RX-FRAME-OPEN))
-Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Time:  0.03 seconds (prove: 0.03, print: 0.00, other: 0.00)
 Prover steps counted:  15301
 RX-FRAME-VALID
 Goal'
@@ -330,7 +330,7 @@ Rules: ((:DEFINITION LEN)
         (:REWRITE CAR-CONS)
         (:REWRITE CDR-CONS)
         (:REWRITE RX-FRAME-WIRE))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  1752
 RX-FRAME-ORIGIN
 Goal'
@@ -396,7 +396,7 @@ Hint-events: ((:USE RX-FRAME-ORIGIN)
               (:USE RX-FRAME-VALID)
               (:USE RX-G4A)
               (:USE RX-G4B-ORIGIN))
-Time:  0.03 seconds (prove: 0.03, print: 0.00, other: 0.00)
+Time:  0.04 seconds (prove: 0.04, print: 0.00, other: 0.00)
 Prover steps counted:  21938
 RX-FRAME-RESULTS
 Subgoal 2
@@ -418,7 +418,7 @@ Rules: ((:DEFINITION R4-PREFIX)
         (:FAKE-RUNE-FOR-TYPE-SET NIL)
         (:REWRITE CAR-CONS)
         (:REWRITE CDR-CONS))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  1745
 RX-FRAME-HISTORY
 Goal'
@@ -519,10 +519,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "frame" ...)
 Rules: NIL
-Time:  0.46 seconds (prove: 0.11, print: 0.00, other: 0.35)
+Time:  0.54 seconds (prove: 0.13, print: 0.00, other: 0.40)
 Prover steps counted:  92761
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.47 seconds realtime, 0.46 seconds runtime
-; (271,912,704 bytes allocated).
+; 0.54 seconds realtime, 0.54 seconds runtime
+; (262,543,168 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 49937 Dec 13 04:48 frame.cert
+-rw-rw-r-- 1 peter peter 48764 Dec 13 10:07 frame.cert

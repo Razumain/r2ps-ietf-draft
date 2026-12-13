@@ -756,10 +756,10 @@ Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Summary
 Form:  (CERTIFY-BOOK "expand-message-xmd" ...)
 Rules: NIL
-Time:  0.19 seconds (prove: 0.10, print: 0.00, other: 0.10)
+Time:  0.20 seconds (prove: 0.10, print: 0.00, other: 0.10)
 Prover steps counted:  88513
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.19 seconds realtime, 0.19 seconds runtime
-; (98,340,736 bytes allocated).
+; 0.20 seconds realtime, 0.20 seconds runtime
+; (98,299,184 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 31713 Dec 12 08:28 expand-message-xmd.cert
+-rw-rw-r-- 1 peter peter 31713 Dec 13 10:06 expand-message-xmd.cert

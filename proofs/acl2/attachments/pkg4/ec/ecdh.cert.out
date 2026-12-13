@@ -161,7 +161,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "ec-key" ...)
 Rules: NIL
-Time:  0.49 seconds (prove: 0.00, print: 0.00, other: 0.49)
+Time:  0.50 seconds (prove: 0.00, print: 0.00, other: 0.50)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ec-key.lisp"
 Subgoal 2
 Subgoal 1
@@ -230,10 +230,10 @@ R2PS-ECDH-LENGTH-WHEN-SUCCESSFUL
 Summary
 Form:  (CERTIFY-BOOK "ecdh" ...)
 Rules: NIL
-Time:  0.50 seconds (prove: 0.00, print: 0.00, other: 0.50)
+Time:  0.52 seconds (prove: 0.01, print: 0.00, other: 0.51)
 Prover steps counted:  1107
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.50 seconds realtime, 0.51 seconds runtime
-; (285,332,544 bytes allocated).
+; 0.52 seconds realtime, 0.52 seconds runtime
+; (285,335,792 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 50566 Dec 12 08:28 ecdh.cert
+-rw-rw-r-- 1 peter peter 50566 Dec 13 10:06 ecdh.cert

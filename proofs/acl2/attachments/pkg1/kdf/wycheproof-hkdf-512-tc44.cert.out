@@ -113,7 +113,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
 Rules: NIL
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
  "/home/peter/acl2/books/kestrel/crypto/sha-2/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -173,7 +173,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "hkdf" ...)
 Rules: NIL
-Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
+Time:  0.06 seconds (prove: 0.00, print: 0.00, other: 0.06)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg1/kdf/hkdf.lisp"
 
 Summary
@@ -191,6 +191,6 @@ Rules: NIL
 Time:  0.35 seconds (prove: 0.00, print: 0.00, other: 0.35)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.35 seconds realtime, 0.35 seconds runtime
-; (581,056,448 bytes allocated).
+; (581,011,376 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 28496 Dec 12 08:28 wycheproof-hkdf-512-tc44.cert
+-rw-rw-r-- 1 peter peter 28496 Dec 13 10:06 wycheproof-hkdf-512-tc44.cert

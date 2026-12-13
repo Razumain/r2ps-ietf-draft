@@ -593,10 +593,10 @@ Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
 Summary
 Form:  (CERTIFY-BOOK "gcm-core" ...)
 Rules: NIL
-Time:  0.17 seconds (prove: 0.00, print: 0.00, other: 0.17)
+Time:  0.17 seconds (prove: 0.00, print: 0.00, other: 0.16)
 Prover steps counted:  665
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.17 seconds realtime, 0.17 seconds runtime
-; (111,230,592 bytes allocated).
+; (111,189,408 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 38902 Dec 12 08:28 gcm-core.cert
+-rw-rw-r-- 1 peter peter 38902 Dec 13 10:06 gcm-core.cert

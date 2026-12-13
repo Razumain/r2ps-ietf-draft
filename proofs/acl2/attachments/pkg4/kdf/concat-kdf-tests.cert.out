@@ -206,10 +206,10 @@ R2PS-JOSE-CONCAT-KDF-REJECTION-VECTORS
 Summary
 Form:  (CERTIFY-BOOK "concat-kdf-tests" ...)
 Rules: NIL
-Time:  0.08 seconds (prove: 0.00, print: 0.00, other: 0.07)
+Time:  0.08 seconds (prove: 0.00, print: 0.00, other: 0.08)
 Prover steps counted:  76
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.08 seconds realtime, 0.07 seconds runtime
-; (50,684,608 bytes allocated).
+; 0.08 seconds realtime, 0.08 seconds runtime
+; (50,684,160 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 28256 Dec 12 08:28 concat-kdf-tests.cert
+-rw-rw-r-- 1 peter peter 28256 Dec 13 10:06 concat-kdf-tests.cert

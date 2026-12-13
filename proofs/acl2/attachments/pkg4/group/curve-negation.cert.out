@@ -187,7 +187,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "affine-addition" ...)
 Rules: NIL
-Time:  0.50 seconds (prove: 0.00, print: 0.00, other: 0.50)
+Time:  0.54 seconds (prove: 0.00, print: 0.00, other: 0.53)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/affine-addition.lisp"
 
 Summary
@@ -406,10 +406,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "curve-negation" ...)
 Rules: NIL
-Time:  0.55 seconds (prove: 0.03, print: 0.00, other: 0.52)
+Time:  0.66 seconds (prove: 0.03, print: 0.00, other: 0.62)
 Prover steps counted:  9111
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.55 seconds realtime, 0.55 seconds runtime
-; (300,127,760 bytes allocated).
+; 0.66 seconds realtime, 0.66 seconds runtime
+; (300,271,328 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 50858 Dec 12 08:28 curve-negation.cert
+-rw-rw-r-- 1 peter peter 50858 Dec 13 10:06 curve-negation.cert

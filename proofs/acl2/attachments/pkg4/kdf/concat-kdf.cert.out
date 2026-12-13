@@ -437,10 +437,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "concat-kdf" ...)
 Rules: NIL
-Time:  0.10 seconds (prove: 0.01, print: 0.00, other: 0.09)
+Time:  0.11 seconds (prove: 0.02, print: 0.00, other: 0.09)
 Prover steps counted:  5012
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.10 seconds realtime, 0.10 seconds runtime
-; (62,906,320 bytes allocated).
+; 0.11 seconds realtime, 0.11 seconds runtime
+; (62,872,592 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 29153 Dec 12 08:28 concat-kdf.cert
+-rw-rw-r-- 1 peter peter 29153 Dec 13 10:06 concat-kdf.cert

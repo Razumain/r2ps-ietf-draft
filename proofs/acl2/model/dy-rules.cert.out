@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/wg9-dev/final.yIfB38qq/stage/proofs/acl2/model
+/home/peter/r2ps-ietf-draft/proofs/acl2/model
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/night2-dev/books
-ACL2=/home/peter/receipts/wg9-dev/final.yIfB38qq/measure
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -62,7 +62,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -71,7 +71,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -87,7 +87,7 @@ NIL
 ACL2 !> T
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -100,7 +100,7 @@ Summary
 Form:  ( INCLUDE-BOOK "dy-legacy" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
-"/home/peter/receipts/wg9-dev/final.yIfB38qq/stage/proofs/acl2/model/dy-legacy.lisp"
+"/home/peter/r2ps-ietf-draft/proofs/acl2/model/dy-legacy.lisp"
 
 Summary
 Form:  ( DEFUN DY-AGREE ...)
@@ -414,6 +414,6 @@ Time:  0.06 seconds (prove: 0.04, print: 0.00, other: 0.02)
 Prover steps counted:  52531
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.06 seconds realtime, 0.06 seconds runtime
-; (28,585,792 bytes allocated).
+; (28,411,088 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 5571 Dec 13 02:33 dy-rules.cert
+-rw-rw-r-- 1 peter peter 5346 Dec 13 10:06 dy-rules.cert

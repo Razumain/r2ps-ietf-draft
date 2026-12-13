@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/wg9-dev/final.yIfB38qq/stage/proofs/acl2/model
+/home/peter/r2ps-ietf-draft/proofs/acl2/model
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/night2-dev/books
-ACL2=/home/peter/receipts/wg9-dev/final.yIfB38qq/measure
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -62,7 +62,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -71,7 +71,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -87,7 +87,7 @@ NIL
 ACL2 !> T
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -100,7 +100,7 @@ Summary
 Form:  ( INCLUDE-BOOK "dy-analysis" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-"/home/peter/receipts/wg9-dev/final.yIfB38qq/stage/proofs/acl2/model/dy-analysis.lisp"
+"/home/peter/r2ps-ietf-draft/proofs/acl2/model/dy-analysis.lisp"
 
 Summary
 Form:  ( DEFUN DY-POOL ...)
@@ -495,7 +495,7 @@ Rules: NIL
 Time:  0.04 seconds (prove: 0.03, print: 0.00, other: 0.01)
 Prover steps counted:  38826
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.04 seconds realtime, 0.04 seconds runtime
-; (20,097,264 bytes allocated).
+; 0.05 seconds realtime, 0.04 seconds runtime
+; (19,963,888 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 3760 Dec 13 02:33 dy-bound.cert
+-rw-rw-r-- 1 peter peter 3622 Dec 13 10:06 dy-bound.cert

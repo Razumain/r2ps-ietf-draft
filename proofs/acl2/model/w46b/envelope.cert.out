@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w46b-dev/final.jbd09TcX/stage/proofs/acl2/model/w46b
+/home/peter/r2ps-ietf-draft/proofs/acl2/model/w46b
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
-ACL2=/home/peter/receipts/w46b-dev/final.jbd09TcX/measure
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -63,7 +63,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -72,7 +72,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -88,7 +88,7 @@ NIL
 ACL2 !> T
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -97,7 +97,7 @@ ACL2 !>>Bye.
  :EOF
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -110,13 +110,13 @@ Summary
 Form:  ( INCLUDE-BOOK "../../spike/channel" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-"/home/peter/receipts/w46b-dev/final.jbd09TcX/stage/proofs/acl2/spike/channel.lisp"
+"/home/peter/r2ps-ietf-draft/proofs/acl2/spike/channel.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "authority" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-"/home/peter/receipts/w46b-dev/final.jbd09TcX/stage/proofs/acl2/model/w46b/authority.lisp"
+"/home/peter/r2ps-ietf-draft/proofs/acl2/model/w46b/authority.lisp"
 
 Summary
 Form:  ( IN-THEORY (DISABLE ...))
@@ -600,7 +600,7 @@ Rules: ((:DEFINITION HIDE)
         (:REWRITE NTH-0-CONS)
         (:REWRITE NTH-ADD1))
 Hint-events: ((:USE RB-PEER-REBUILD))
-Time:  0.37 seconds (prove: 0.37, print: 0.00, other: 0.00)
+Time:  0.38 seconds (prove: 0.38, print: 0.00, other: 0.00)
 Prover steps counted:  146467
 RB-SIGNED-ROUTING
 
@@ -614,10 +614,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "envelope" ...)
 Rules: NIL
-Time:  0.47 seconds (prove: 0.45, print: 0.00, other: 0.02)
+Time:  0.49 seconds (prove: 0.46, print: 0.00, other: 0.03)
 Prover steps counted:  250723
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.47 seconds realtime, 0.47 seconds runtime
-; (121,649,104 bytes allocated).
+; 0.49 seconds realtime, 0.49 seconds runtime
+; (121,512,176 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 7866 Dec 13 03:26 envelope.cert
+-rw-rw-r-- 1 peter peter 7796 Dec 13 10:06 envelope.cert

@@ -124,7 +124,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -151,7 +151,7 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  ( INCLUDE-BOOK "hash-to-field" ...)
 Rules: NIL
-Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
+Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg5/hash-to-field.lisp"
 
 Summary
@@ -184,6 +184,6 @@ Rules: NIL
 Time:  0.07 seconds (prove: 0.00, print: 0.00, other: 0.07)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.07 seconds realtime, 0.07 seconds runtime
-; (71,730,128 bytes allocated).
+; (71,728,960 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 28744 Dec 12 08:28 rfc9380-field-vectors.cert
+-rw-rw-r-- 1 peter peter 28744 Dec 13 10:06 rfc9380-field-vectors.cert

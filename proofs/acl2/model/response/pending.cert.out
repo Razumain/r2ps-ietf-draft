@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/g4-codex/final/stage/proofs/acl2/model/response
+/home/peter/r2ps-ietf-draft/proofs/acl2/model/response
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/night2-dev/books
-ACL2=/home/peter/receipts/g4-codex/measure
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -61,7 +61,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -70,7 +70,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -359,10 +359,10 @@ RA-NEVER-RECONSUME
 Summary
 Form:  (CERTIFY-BOOK "pending" ...)
 Rules: NIL
-Time:  0.05 seconds (prove: 0.03, print: 0.00, other: 0.02)
+Time:  0.06 seconds (prove: 0.03, print: 0.00, other: 0.03)
 Prover steps counted:  34165
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.05 seconds realtime, 0.05 seconds runtime
-; (25,555,008 bytes allocated).
+; 0.06 seconds realtime, 0.06 seconds runtime
+; (25,555,856 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 5101 Dec 13 02:25 pending.cert
+-rw-rw-r-- 1 peter peter 5087 Dec 13 10:06 pending.cert

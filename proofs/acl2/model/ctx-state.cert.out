@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w43-dev/final.tbM2Fz4w/stage/proofs/acl2/model
+/home/peter/r2ps-ietf-draft/proofs/acl2/model
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/night2-dev/books
-ACL2=/home/peter/receipts/w43-dev/final.tbM2Fz4w/measure
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -61,7 +61,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -70,7 +70,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -212,7 +212,7 @@ Rules: NIL
 Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Prover steps counted:  3672
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.01 seconds realtime, 0.02 seconds runtime
-; (10,829,104 bytes allocated).
+; 0.02 seconds realtime, 0.02 seconds runtime
+; (10,770,832 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 2344 Dec 13 02:03 ctx-state.cert
+-rw-rw-r-- 1 peter peter 2321 Dec 13 10:06 ctx-state.cert

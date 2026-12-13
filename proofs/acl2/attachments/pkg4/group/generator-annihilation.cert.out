@@ -141,7 +141,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../ec/ec-key" ...)
 Rules: NIL
-Time:  0.47 seconds (prove: 0.00, print: 0.00, other: 0.47)
+Time:  0.52 seconds (prove: 0.00, print: 0.00, other: 0.52)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ec-key.lisp"
 
 Summary
@@ -150,7 +150,7 @@ Rules: ((:EXECUTABLE-COUNTERPART EQUAL)
         (:EXECUTABLE-COUNTERPART R2PS-EC-GENERATOR)
         (:EXECUTABLE-COUNTERPART R2PS-EC-MUL)
         (:EXECUTABLE-COUNTERPART R2PS-EC-ORDER))
-Time:  0.12 seconds (prove: 0.12, print: 0.00, other: 0.00)
+Time:  0.16 seconds (prove: 0.16, print: 0.00, other: 0.00)
 Prover steps counted:  8
 R2PS-P384-GENERATOR-ANNIHILATED-BY-N
 
@@ -160,7 +160,7 @@ Rules: ((:EXECUTABLE-COUNTERPART EQUAL)
         (:EXECUTABLE-COUNTERPART R2PS-EC-GENERATOR)
         (:EXECUTABLE-COUNTERPART R2PS-EC-MUL)
         (:EXECUTABLE-COUNTERPART R2PS-EC-ORDER))
-Time:  0.33 seconds (prove: 0.33, print: 0.00, other: 0.00)
+Time:  0.32 seconds (prove: 0.32, print: 0.00, other: 0.00)
 Prover steps counted:  8
 R2PS-P521-GENERATOR-ANNIHILATED-BY-N
 Goal'
@@ -176,7 +176,7 @@ Rules: ((:DEFINITION R2PS-EC-CURVE-P)
         (:EXECUTABLE-COUNTERPART R2PS-EC-ORDER))
 Hint-events: ((:USE R2PS-P384-GENERATOR-ANNIHILATED-BY-N)
               (:USE R2PS-P521-GENERATOR-ANNIHILATED-BY-N))
-Time:  0.91 seconds (prove: 0.91, print: 0.00, other: 0.00)
+Time:  0.80 seconds (prove: 0.80, print: 0.00, other: 0.00)
 Prover steps counted:  65
 R2PS-EC-GENERATOR-ANNIHILATED-BY-ORDER
 
@@ -185,10 +185,10 @@ R2PS-EC-GENERATOR-ANNIHILATED-BY-ORDER
 Summary
 Form:  (CERTIFY-BOOK "generator-annihilation" ...)
 Rules: NIL
-Time:  1.84 seconds (prove: 1.36, print: 0.00, other: 0.48)
+Time:  1.81 seconds (prove: 1.28, print: 0.00, other: 0.53)
 Prover steps counted:  81
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.84 seconds realtime, 1.84 seconds runtime
-; (2,716,489,136 bytes allocated).
+; 1.81 seconds realtime, 1.82 seconds runtime
+; (2,716,525,712 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 50231 Dec 12 08:28 generator-annihilation.cert
+-rw-rw-r-- 1 peter peter 50231 Dec 13 10:06 generator-annihilation.cert

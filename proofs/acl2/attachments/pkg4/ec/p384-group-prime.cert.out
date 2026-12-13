@@ -90,7 +90,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
-Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
+Time:  0.06 seconds (prove: 0.00, print: 0.00, other: 0.06)
  "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !>
 Summary
@@ -125,7 +125,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>Bye.
  :EOF
@@ -134,7 +134,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/number-theory/defprime" ...)
 Rules: NIL
-Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
+Time:  0.06 seconds (prove: 0.00, print: 0.00, other: 0.06)
 "/home/peter/acl2/books/kestrel/number-theory/defprime.lisp"
 
 Summary
@@ -187,7 +187,7 @@ Rules: ((:DEFINITION NOT)
         (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
         (:TYPE-PRESCRIPTION DM::PRIMEP))
 Hint-events: ((:USE DM::CERTIFICATION-THEOREM))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  18
 PRIMEP-OF-P384-GROUP-PRIME-CONSTANT
 Goal'
@@ -225,13 +225,13 @@ PRIMES::DEFPRIME-TABLE
 Summary
 Form:  ( ENCAPSULATE NIL (LOCAL ...) ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.02 seconds (prove: 0.01, print: 0.00, other: 0.01)
 Prover steps counted:  230
 
 Summary
 Form:  ( MAKE-EVENT (PRIMES::DEFPRIME-FN ...))
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.02 seconds (prove: 0.01, print: 0.00, other: 0.01)
 Prover steps counted:  230
 T
 
@@ -240,10 +240,10 @@ T
 Summary
 Form:  (CERTIFY-BOOK "p384-group-prime" ...)
 Rules: NIL
-Time:  0.08 seconds (prove: 0.00, print: 0.00, other: 0.07)
+Time:  0.10 seconds (prove: 0.01, print: 0.00, other: 0.09)
 Prover steps counted:  230
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.08 seconds realtime, 0.08 seconds runtime
-; (53,819,712 bytes allocated).
+; 0.09 seconds realtime, 0.10 seconds runtime
+; (53,788,064 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 29225 Dec 12 08:28 p384-group-prime.cert
+-rw-rw-r-- 1 peter peter 29225 Dec 13 10:06 p384-group-prime.cert

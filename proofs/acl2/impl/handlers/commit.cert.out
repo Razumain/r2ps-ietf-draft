@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers
+/home/peter/r2ps-ietf-draft/proofs/acl2/impl/handlers
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
-ACL2=/home/peter/receipts/w73-codex/measure
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -63,7 +63,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -72,7 +72,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -88,7 +88,7 @@ NIL
 ACL2 !> T
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -98,18 +98,18 @@ Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
 Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
- "/home/peter/receipts/w66-codex/vectors-test/books/std/typed-lists/portcullis.lisp"
+ "/home/peter/acl2/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
- "/home/peter/receipts/w66-codex/vectors-test/books/cowles/portcullis.lisp"
+ "/home/peter/acl2/books/cowles/portcullis.lisp"
 ACL2 !>>Bye.
  :EOF
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -121,14 +121,14 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "state" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
-"/home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/state.lisp"
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+"/home/peter/r2ps-ietf-draft/proofs/acl2/impl/handlers/state.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "accounting" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
-"/home/peter/receipts/w73-codex/final/stage/proofs/acl2/impl/handlers/accounting.lisp"
+"/home/peter/r2ps-ietf-draft/proofs/acl2/impl/handlers/accounting.lisp"
 
 Summary
 Form:  ( DEFUN H-INIT ...)
@@ -706,10 +706,10 @@ H-NONINSTALLATION
 Summary
 Form:  (CERTIFY-BOOK "commit" ...)
 Rules: NIL
-Time:  0.10 seconds (prove: 0.04, print: 0.00, other: 0.06)
+Time:  0.09 seconds (prove: 0.03, print: 0.00, other: 0.05)
 Prover steps counted:  73932
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.10 seconds realtime, 0.10 seconds runtime
-; (52,487,888 bytes allocated).
+; 0.09 seconds realtime, 0.09 seconds runtime
+; (51,823,232 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 13412 Dec 13 03:49 commit.cert
+-rw-rw-r-- 1 peter peter 13290 Dec 13 10:06 commit.cert

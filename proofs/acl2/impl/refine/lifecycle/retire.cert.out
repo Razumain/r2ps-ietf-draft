@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/lifecycle
+/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/lifecycle
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
-ACL2=/home/peter/receipts/w74b-codex/measure
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -62,7 +62,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -71,7 +71,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -87,7 +87,7 @@ NIL
 ACL2 !> T
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -97,67 +97,67 @@ Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
 Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
- "/home/peter/receipts/w66-codex/vectors-test/books/std/typed-lists/portcullis.lisp"
+ "/home/peter/acl2/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
- "/home/peter/receipts/w66-codex/vectors-test/books/cowles/portcullis.lisp"
+ "/home/peter/acl2/books/cowles/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/aes/portcullis" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
- "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/aes/portcullis.lisp"
+ "/home/peter/acl2/books/kestrel/crypto/aes/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
 Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
- "/home/peter/receipts/w66-codex/vectors-test/books/data-structures/portcullis.lisp"
+ "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
- "/home/peter/receipts/w66-codex/vectors-test/books/centaur/fty/portcullis.lisp"
+ "/home/peter/acl2/books/centaur/fty/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
- "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/sha-2/portcullis.lisp"
+ "/home/peter/acl2/books/kestrel/crypto/sha-2/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
- "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/padding/portcullis.lisp"
+ "/home/peter/acl2/books/kestrel/crypto/padding/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
 Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
- "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/ecurve/portcullis.lisp"
+ "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/hmac/portcullis" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
- "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/hmac/portcullis.lisp"
+ "/home/peter/acl2/books/kestrel/crypto/hmac/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/portcullis" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
- "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/portcullis.lisp"
+ "/home/peter/acl2/books/kestrel/crypto/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/omaps/portcullis" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
- "/home/peter/receipts/w66-codex/vectors-test/books/std/omaps/portcullis.lisp"
+ "/home/peter/acl2/books/std/omaps/portcullis.lisp"
 ACL2 !>>Bye.
  :EOF
 ACL2 !> :CONTINUE
@@ -165,8 +165,8 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../rows" ...)
 Rules: NIL
-Time:  0.98 seconds (prove: 0.00, print: 0.00, other: 0.98)
-"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/rows.lisp"
+Time:  0.95 seconds (prove: 0.00, print: 0.00, other: 0.95)
+"/home/peter/r2ps-ietf-draft/proofs/acl2/impl/refine/rows.lisp"
 Subgoal *1/3
 Subgoal *1/3'
 Subgoal *1/3''
@@ -229,7 +229,7 @@ Rules: ((:DEFINITION ALISTP)
         (:TYPE-PRESCRIPTION H-DROP)
         (:TYPE-PRESCRIPTION NO-DUPLICATESP-EQUAL)
         (:TYPE-PRESCRIPTION STRIP-CARS))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  2108
 URET-DROP-KEEPS-UNIQUE
 Goal'
@@ -728,7 +728,7 @@ Rules: ((:CONGRUENCE STR::CHARLISTEQV-IMPLIES-CHARLISTEQV-APPEND-2)
         (:TYPE-PRESCRIPTION STRING-APPEND-LST)
         (:TYPE-PRESCRIPTION TRUE-LISTP-APPEND)
         (:TYPE-PRESCRIPTION STR::TRUE-LISTP-OF-EXPLODE))
-Time:  0.02 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
 Prover steps counted:  18388
 URET-ADMISSION
 Subgoal 4
@@ -1134,7 +1134,7 @@ Hint-events: ((:USE R-REAL-COMMIT)
               (:USE URET-COMMIT)
               (:USE URET-ENTERED)
               (:USE URET-SELECTED))
-Time:  0.21 seconds (prove: 0.21, print: 0.00, other: 0.00)
+Time:  0.22 seconds (prove: 0.22, print: 0.00, other: 0.00)
 Prover steps counted:  83461
 URET-SIGN-SPENT
 Goal'
@@ -1154,7 +1154,7 @@ Rules: ((:DEFINITION EQ)
         (:REWRITE STR::COERCE-TO-LIST-REMOVAL)
         (:TYPE-PRESCRIPTION H-T-MAP-P)
         (:TYPE-PRESCRIPTION P384-VALID-POINT-P))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1093
 URET-MISSING
 Goal'
@@ -1252,7 +1252,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION H-T-OUTER-ERROR)
         (:TYPE-PRESCRIPTION H-T-SELECTION-ERROR))
 Hint-events: ((:USE URET-EARLY))
-Time:  0.06 seconds (prove: 0.06, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  7016
 URET-UNSPENT-EXPIRED
 Goal'
@@ -1289,7 +1289,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION H-STATE-P))
 Hint-events: ((:USE URET-SIGN-SPENT)
               (:USE URET-UNSPENT-EXPIRED))
-Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Time:  0.03 seconds (prove: 0.03, print: 0.00, other: 0.00)
 Prover steps counted:  15077
 URET-SIGN-EXPIRED
 Goal'
@@ -1347,7 +1347,7 @@ Rules: ((:DEFINITION H-CURRENT-ID)
         (:REWRITE H-GET-PUT)
         (:REWRITE URET-SESSIONS-MAP)
         (:TYPE-PRESCRIPTION H-STATE-P))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  5232
 URET-FINISH-EMPTY
 Subgoal 2
@@ -1441,10 +1441,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "retire" ...)
 Rules: NIL
-Time:  1.72 seconds (prove: 0.71, print: 0.00, other: 1.00)
+Time:  1.67 seconds (prove: 0.66, print: 0.01, other: 1.01)
 Prover steps counted:  479798
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.72 seconds realtime, 1.71 seconds runtime
-; (687,372,432 bytes allocated).
+; 1.67 seconds realtime, 1.67 seconds runtime
+; (665,930,560 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 98676 Dec 13 04:48 retire.cert
+-rw-rw-r-- 1 peter peter 96992 Dec 13 10:07 retire.cert

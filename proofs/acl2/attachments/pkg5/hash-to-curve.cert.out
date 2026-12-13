@@ -97,7 +97,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
-Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
+Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
  "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -109,7 +109,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -193,13 +193,13 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "swu-curves" ...)
 Rules: NIL
-Time:  0.49 seconds (prove: 0.00, print: 0.00, other: 0.49)
+Time:  0.51 seconds (prove: 0.00, print: 0.00, other: 0.51)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg5/swu-curves.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "hash-to-field" ...)
 Rules: NIL
-Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
+Time:  0.13 seconds (prove: 0.00, print: 0.00, other: 0.13)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg5/hash-to-field.lisp"
 
 Summary
@@ -409,10 +409,10 @@ P521-DE-PWD-HASH-TO-CURVE-SUCCESS-IS-FINITE
 Summary
 Form:  (CERTIFY-BOOK "hash-to-curve" ...)
 Rules: NIL
-Time:  0.58 seconds (prove: 0.02, print: 0.00, other: 0.56)
+Time:  0.68 seconds (prove: 0.02, print: 0.00, other: 0.66)
 Prover steps counted:  6526
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.58 seconds realtime, 0.58 seconds runtime
-; (321,165,584 bytes allocated).
+; 0.68 seconds realtime, 0.68 seconds runtime
+; (321,306,784 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 60154 Dec 12 08:28 hash-to-curve.cert
+-rw-rw-r-- 1 peter peter 60154 Dec 13 10:06 hash-to-curve.cert

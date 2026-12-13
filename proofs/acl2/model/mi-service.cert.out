@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model
+/home/peter/r2ps-ietf-draft/proofs/acl2/model
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
-ACL2=/home/peter/receipts/mi-dev/final.iM7R3wqD/measure
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -63,7 +63,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -72,7 +72,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -88,7 +88,7 @@ NIL
 ACL2 !> T
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -97,7 +97,7 @@ ACL2 !>>Bye.
  :EOF
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -110,13 +110,13 @@ Summary
 Form:  ( INCLUDE-BOOK "dy-spike" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
-"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/dy-spike.lisp"
+"/home/peter/r2ps-ietf-draft/proofs/acl2/model/dy-spike.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "fido/server" ...)
 Rules: NIL
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
-"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/fido/server.lisp"
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+"/home/peter/r2ps-ietf-draft/proofs/acl2/model/fido/server.lisp"
 Goal'
 Goal''
 
@@ -252,10 +252,10 @@ MI-FI-ORIGIN
 Summary
 Form:  (CERTIFY-BOOK "mi-service" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.01, print: 0.00, other: 0.03)
+Time:  0.05 seconds (prove: 0.01, print: 0.00, other: 0.04)
 Prover steps counted:  5296
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.03 seconds realtime, 0.03 seconds runtime
-; (21,582,080 bytes allocated).
+; 0.05 seconds realtime, 0.05 seconds runtime
+; (20,886,608 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 6389 Dec 13 02:53 mi-service.cert
+-rw-rw-r-- 1 peter peter 5756 Dec 13 10:06 mi-service.cert

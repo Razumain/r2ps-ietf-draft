@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w17-dev/final.FDVO1t8w/stage/proofs/acl2/model/w17
+/home/peter/r2ps-ietf-draft/proofs/acl2/model/w17
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
-ACL2=/home/peter/receipts/w17-dev/final.FDVO1t8w/measure
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -63,7 +63,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -72,7 +72,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -88,7 +88,7 @@ NIL
 ACL2 !> T
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -97,7 +97,7 @@ ACL2 !>>Bye.
  :EOF
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -110,13 +110,13 @@ Summary
 Form:  ( INCLUDE-BOOK "account" ...)
 Rules: NIL
 Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
-"/home/peter/receipts/w17-dev/final.FDVO1t8w/stage/proofs/acl2/model/w17/account.lisp"
+"/home/peter/r2ps-ietf-draft/proofs/acl2/model/w17/account.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "../response/witness" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
-"/home/peter/receipts/w17-dev/final.FDVO1t8w/stage/proofs/acl2/model/response/witness.lisp"
+"/home/peter/r2ps-ietf-draft/proofs/acl2/model/response/witness.lisp"
 
 Summary
 Form:  ( DEFCONST *W17-PEER* ...)
@@ -214,10 +214,10 @@ W17-FIRST-REPLY-PROJECTION
 Summary
 Form:  (CERTIFY-BOOK "reply" ...)
 Rules: NIL
-Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
+Time:  0.07 seconds (prove: 0.00, print: 0.00, other: 0.07)
 Prover steps counted:  62
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.05 seconds realtime, 0.05 seconds runtime
-; (35,780,656 bytes allocated).
+; 0.07 seconds realtime, 0.07 seconds runtime
+; (35,033,600 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 11555 Dec 13 03:10 reply.cert
+-rw-rw-r-- 1 peter peter 10855 Dec 13 10:06 reply.cert

@@ -1,0 +1,911 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/r2ps-ietf-draft/proofs/acl2/model/g7gen
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "commit.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "origin" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/model/g7gen/origin
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/acl2/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "commit" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+"/home/peter/r2ps-ietf-draft/proofs/acl2/model/g7gen/commit.lisp"
+
+Summary
+Form:  ( DEFUN GG-HELD ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+GG-HELD
+
+Summary
+Form:  ( DEFUN GG-ISSUED ...)
+Rules: ((:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+GG-ISSUED
+
+Summary
+Form:  ( DEFUN GG-EARLIER ...)
+Rules: ((:TYPE-PRESCRIPTION GG-ISSUED))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+GG-EARLIER
+
+Summary
+Form:  ( DEFTHM GG-HELD-NIL ...)
+Rules: ((:DEFINITION GG-HELD)
+        (:DEFINITION MEMBER-EQUAL)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART G7-AT)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  44
+GG-HELD-NIL
+Subgoal *1/4
+Subgoal *1/4'
+Subgoal *1/3
+Subgoal *1/3'
+Subgoal *1/3''
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM GG-REMOVED-SUBSET ...)
+Rules: ((:DEFINITION ENDP)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NOT)
+        (:DEFINITION REMOVE-EQUAL)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION MEMBER-EQUAL)
+        (:INDUCTION REMOVE-EQUAL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL)
+        (:TYPE-PRESCRIPTION REMOVE-EQUAL))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  857
+GG-REMOVED-SUBSET
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 5905)
+Goal'
+Subgoal 21
+Subgoal 21'
+Subgoal 21''
+Subgoal 21.16
+Subgoal 21.16'
+Subgoal 21.15
+Subgoal 21.15'
+Subgoal 21.14
+Subgoal 21.14'
+Subgoal 21.13
+Subgoal 21.13'
+Subgoal 21.12
+Subgoal 21.11
+Subgoal 21.11'
+Subgoal 21.10
+Subgoal 21.10'
+Subgoal 21.9
+Subgoal 21.9'
+Subgoal 21.8
+Subgoal 21.8'
+Subgoal 21.7
+Subgoal 21.6
+Subgoal 21.6'
+Subgoal 21.5
+Subgoal 21.4
+Subgoal 21.3
+Subgoal 21.3'
+Subgoal 21.2
+Subgoal 21.1
+Subgoal 20
+Subgoal 20'
+Subgoal 20''
+Subgoal 20.18
+Subgoal 20.17
+Subgoal 20.17'
+Subgoal 20.16
+Subgoal 20.16'
+Subgoal 20.15
+Subgoal 20.15'
+Subgoal 20.14
+Subgoal 20.14'
+Subgoal 20.13
+Subgoal 20.13'
+Subgoal 20.12
+Subgoal 20.12'
+Subgoal 20.11
+Subgoal 20.11'
+Subgoal 20.10
+Subgoal 20.9
+Subgoal 20.9'
+Subgoal 20.8
+Subgoal 20.8'
+Subgoal 20.7
+Subgoal 20.6
+Subgoal 20.5
+Subgoal 20.5'
+Subgoal 20.4
+Subgoal 20.3
+Subgoal 20.3'
+Subgoal 20.2
+Subgoal 20.1
+Subgoal 19
+Subgoal 19'
+Subgoal 19''
+Subgoal 19.17
+Subgoal 19.17'
+Subgoal 19.16
+Subgoal 19.16'
+Subgoal 19.15
+Subgoal 19.15'
+Subgoal 19.14
+Subgoal 19.14'
+Subgoal 19.13
+Subgoal 19.12
+Subgoal 19.12'
+Subgoal 19.11
+Subgoal 19.11'
+Subgoal 19.10
+Subgoal 19.10'
+Subgoal 19.9
+Subgoal 19.9'
+Subgoal 19.8
+Subgoal 19.7
+Subgoal 19.7'
+Subgoal 19.6
+Subgoal 19.6'
+Subgoal 19.5
+Subgoal 19.4
+Subgoal 19.3
+Subgoal 19.3'
+Subgoal 19.2
+Subgoal 19.1
+Subgoal 18
+Subgoal 18'
+Subgoal 18''
+Subgoal 18.17
+Subgoal 18.16
+Subgoal 18.15
+Subgoal 18.14
+Subgoal 18.13
+Subgoal 18.12
+Subgoal 18.11
+Subgoal 18.10
+Subgoal 18.9
+Subgoal 18.8
+Subgoal 18.7
+Subgoal 18.6
+Subgoal 18.5
+Subgoal 18.4
+Subgoal 18.3
+Subgoal 18.2
+Subgoal 18.1
+Subgoal 17
+Subgoal 17'
+Subgoal 17''
+Subgoal 17.18
+Subgoal 17.17
+Subgoal 17.16
+Subgoal 17.15
+Subgoal 17.14
+Subgoal 17.13
+Subgoal 17.12
+Subgoal 17.11
+Subgoal 17.10
+Subgoal 17.9
+Subgoal 17.8
+Subgoal 17.7
+Subgoal 17.6
+Subgoal 17.5
+Subgoal 17.4
+Subgoal 17.3
+Subgoal 17.2
+Subgoal 17.1
+Subgoal 16
+Subgoal 16'
+Subgoal 16''
+Subgoal 16.18
+Subgoal 16.17
+Subgoal 16.16
+Subgoal 16.15
+Subgoal 16.14
+Subgoal 16.13
+Subgoal 16.12
+Subgoal 16.11
+Subgoal 16.10
+Subgoal 16.9
+Subgoal 16.8
+Subgoal 16.7
+Subgoal 16.6
+Subgoal 16.5
+Subgoal 16.4
+Subgoal 16.3
+Subgoal 16.2
+Subgoal 16.1
+Subgoal 15
+Subgoal 15'
+Subgoal 15''
+Subgoal 14
+Subgoal 14'
+Subgoal 14.33
+Subgoal 14.32
+Subgoal 14.32'
+Subgoal 14.31
+Subgoal 14.31'
+Subgoal 14.30
+Subgoal 14.30'
+Subgoal 14.29
+Subgoal 14.29'
+Subgoal 14.29.2
+Subgoal 14.29.1
+Subgoal 14.28
+Subgoal 14.28'
+Subgoal 14.27
+Subgoal 14.27'
+Subgoal 14.26
+Subgoal 14.25
+Subgoal 14.24
+Subgoal 14.24'
+Subgoal 14.23
+Subgoal 14.22
+Subgoal 14.22'
+Subgoal 14.21
+Subgoal 14.21'
+Subgoal 14.20
+Subgoal 14.20'
+Subgoal 14.19
+Subgoal 14.19'
+Subgoal 14.18
+Subgoal 14.18'
+Subgoal 14.17
+Subgoal 14.17'
+Subgoal 14.16
+Subgoal 14.16'
+Subgoal 14.15
+Subgoal 14.14
+Subgoal 14.14'
+Subgoal 14.13
+Subgoal 14.13'
+Subgoal 14.12
+Subgoal 14.11
+Subgoal 14.10
+Subgoal 14.10'
+Subgoal 14.9
+Subgoal 14.9'
+Subgoal 14.8
+Subgoal 14.7
+Subgoal 14.6
+Subgoal 14.6'
+Subgoal 14.5
+Subgoal 14.4
+Subgoal 14.3
+Subgoal 14.3'
+Subgoal 14.2
+Subgoal 14.1
+Subgoal 13
+Subgoal 13'
+Subgoal 13.35
+Subgoal 13.34
+Subgoal 13.34'
+Subgoal 13.33
+Subgoal 13.33'
+Subgoal 13.32
+Subgoal 13.31
+Subgoal 13.31'
+Subgoal 13.30
+Subgoal 13.30'
+Subgoal 13.29
+Subgoal 13.29'
+Subgoal 13.29.2
+Subgoal 13.29.1
+Subgoal 13.28
+Subgoal 13.28'
+Subgoal 13.27
+Subgoal 13.27'
+Subgoal 13.26
+Subgoal 13.26'
+Subgoal 13.25
+Subgoal 13.24
+Subgoal 13.24'
+Subgoal 13.23
+Subgoal 13.23'
+Subgoal 13.22
+Subgoal 13.22'
+Subgoal 13.21
+Subgoal 13.21'
+Subgoal 13.20
+Subgoal 13.20'
+Subgoal 13.19
+Subgoal 13.19'
+Subgoal 13.18
+Subgoal 13.18'
+Subgoal 13.17
+Subgoal 13.16
+Subgoal 13.15
+Subgoal 13.15'
+Subgoal 13.14
+Subgoal 13.13
+Subgoal 13.12
+Subgoal 13.12'
+Subgoal 13.11
+Subgoal 13.11'
+Subgoal 13.10
+Subgoal 13.9
+Subgoal 13.8
+Subgoal 13.8'
+Subgoal 13.7
+Subgoal 13.6
+Subgoal 13.6'
+Subgoal 13.5
+Subgoal 13.4
+Subgoal 13.3
+Subgoal 13.3'
+Subgoal 13.2
+Subgoal 13.1
+Subgoal 12
+Subgoal 12'
+Subgoal 12.34
+Subgoal 12.34'
+Subgoal 12.33
+Subgoal 12.32
+Subgoal 12.32'
+Subgoal 12.31
+Subgoal 12.31'
+Subgoal 12.30
+Subgoal 12.29
+Subgoal 12.29'
+Subgoal 12.28
+Subgoal 12.27
+Subgoal 12.27'
+Subgoal 12.26
+Subgoal 12.26'
+Subgoal 12.25
+Subgoal 12.25'
+Subgoal 12.24
+Subgoal 12.24'
+Subgoal 12.23
+Subgoal 12.23'
+Subgoal 12.22
+Subgoal 12.22'
+Subgoal 12.21
+Subgoal 12.20
+Subgoal 12.20'
+Subgoal 12.19
+Subgoal 12.19'
+Subgoal 12.18
+Subgoal 12.17
+Subgoal 12.16
+Subgoal 12.16'
+Subgoal 12.15
+Subgoal 12.15'
+Subgoal 12.15.2
+Subgoal 12.15.1
+Subgoal 12.14
+Subgoal 12.14'
+Subgoal 12.13
+Subgoal 12.13'
+Subgoal 12.12
+Subgoal 12.12'
+Subgoal 12.11
+Subgoal 12.10
+Subgoal 12.9
+Subgoal 12.9'
+Subgoal 12.8
+Subgoal 12.7
+Subgoal 12.7'
+Subgoal 12.6
+Subgoal 12.6'
+Subgoal 12.5
+Subgoal 12.4
+Subgoal 12.3
+Subgoal 12.3'
+Subgoal 12.2
+Subgoal 12.1
+Subgoal 11
+Subgoal 11'
+Subgoal 11.32
+Subgoal 11.31
+Subgoal 11.30
+Subgoal 11.29
+Subgoal 11.28
+Subgoal 11.27
+Subgoal 11.26
+Subgoal 11.25
+Subgoal 11.24
+Subgoal 11.23
+Subgoal 11.22
+Subgoal 11.21
+Subgoal 11.20
+Subgoal 11.19
+Subgoal 11.18
+Subgoal 11.17
+Subgoal 11.16
+Subgoal 11.15
+Subgoal 11.14
+Subgoal 11.13
+Subgoal 11.12
+Subgoal 11.11
+Subgoal 11.10
+Subgoal 11.9
+Subgoal 11.9'
+Subgoal 11.9''
+Subgoal 11.8
+Subgoal 11.8'
+Subgoal 11.7
+Subgoal 11.6
+Subgoal 11.5
+Subgoal 11.4
+Subgoal 11.3
+Subgoal 11.2
+Subgoal 11.1
+Subgoal 10
+Subgoal 10'
+Subgoal 10.35
+Subgoal 10.34
+Subgoal 10.33
+Subgoal 10.32
+Subgoal 10.31
+Subgoal 10.30
+Subgoal 10.29
+Subgoal 10.29'
+Subgoal 10.29''
+Subgoal 10.28
+Subgoal 10.28'
+Subgoal 10.27
+Subgoal 10.26
+Subgoal 10.25
+Subgoal 10.24
+Subgoal 10.23
+Subgoal 10.22
+Subgoal 10.21
+Subgoal 10.20
+Subgoal 10.19
+Subgoal 10.18
+Subgoal 10.17
+Subgoal 10.16
+Subgoal 10.15
+Subgoal 10.14
+Subgoal 10.13
+Subgoal 10.12
+Subgoal 10.11
+Subgoal 10.10
+Subgoal 10.9
+Subgoal 10.8
+Subgoal 10.7
+Subgoal 10.6
+Subgoal 10.5
+Subgoal 10.4
+Subgoal 10.3
+Subgoal 10.2
+Subgoal 10.1
+Subgoal 9
+Subgoal 9'
+Subgoal 9.33
+Subgoal 9.32
+Subgoal 9.31
+Subgoal 9.30
+Subgoal 9.29
+Subgoal 9.28
+Subgoal 9.27
+Subgoal 9.26
+Subgoal 9.25
+Subgoal 9.24
+Subgoal 9.23
+Subgoal 9.22
+Subgoal 9.21
+Subgoal 9.20
+Subgoal 9.19
+Subgoal 9.18
+Subgoal 9.17
+Subgoal 9.16
+Subgoal 9.15
+Subgoal 9.14
+Subgoal 9.14'
+Subgoal 9.14''
+Subgoal 9.13
+Subgoal 9.13'
+Subgoal 9.12
+Subgoal 9.11
+Subgoal 9.10
+Subgoal 9.9
+Subgoal 9.8
+Subgoal 9.7
+Subgoal 9.6
+Subgoal 9.5
+Subgoal 9.4
+Subgoal 9.3
+Subgoal 9.2
+Subgoal 9.1
+Subgoal 8
+Subgoal 8'
+Subgoal 7
+Subgoal 7'
+Subgoal 7.16
+Subgoal 7.16'
+Subgoal 7.15
+Subgoal 7.15'
+Subgoal 7.14
+Subgoal 7.14'
+Subgoal 7.13
+Subgoal 7.13'
+Subgoal 7.12
+Subgoal 7.11
+Subgoal 7.11'
+Subgoal 7.10
+Subgoal 7.10'
+Subgoal 7.9
+Subgoal 7.9'
+Subgoal 7.8
+Subgoal 7.8'
+Subgoal 7.7
+Subgoal 7.6
+Subgoal 7.6'
+Subgoal 7.5
+Subgoal 7.4
+Subgoal 7.3
+Subgoal 7.3'
+Subgoal 7.2
+Subgoal 7.1
+Subgoal 6
+Subgoal 6'
+Subgoal 6.18
+Subgoal 6.17
+Subgoal 6.17'
+Subgoal 6.16
+Subgoal 6.16'
+Subgoal 6.15
+Subgoal 6.15'
+Subgoal 6.14
+Subgoal 6.14'
+Subgoal 6.13
+Subgoal 6.13'
+Subgoal 6.12
+Subgoal 6.12'
+Subgoal 6.11
+Subgoal 6.11'
+Subgoal 6.10
+Subgoal 6.9
+Subgoal 6.9'
+Subgoal 6.8
+Subgoal 6.8'
+Subgoal 6.7
+Subgoal 6.6
+Subgoal 6.5
+Subgoal 6.5'
+Subgoal 6.4
+Subgoal 6.3
+Subgoal 6.3'
+Subgoal 6.2
+Subgoal 6.1
+Subgoal 5
+Subgoal 5'
+Subgoal 5.17
+Subgoal 5.17'
+Subgoal 5.16
+Subgoal 5.16'
+Subgoal 5.15
+Subgoal 5.15'
+Subgoal 5.14
+Subgoal 5.14'
+Subgoal 5.13
+Subgoal 5.12
+Subgoal 5.12'
+Subgoal 5.11
+Subgoal 5.11'
+Subgoal 5.10
+Subgoal 5.10'
+Subgoal 5.9
+Subgoal 5.9'
+Subgoal 5.8
+Subgoal 5.7
+Subgoal 5.7'
+Subgoal 5.6
+Subgoal 5.6'
+Subgoal 5.5
+Subgoal 5.4
+Subgoal 5.3
+Subgoal 5.3'
+Subgoal 5.2
+Subgoal 5.1
+Subgoal 4
+Subgoal 4'
+Subgoal 4.17
+Subgoal 4.16
+Subgoal 4.15
+Subgoal 4.14
+Subgoal 4.13
+Subgoal 4.12
+Subgoal 4.11
+Subgoal 4.10
+Subgoal 4.9
+Subgoal 4.8
+Subgoal 4.7
+Subgoal 4.6
+Subgoal 4.5
+Subgoal 4.4
+Subgoal 4.3
+Subgoal 4.2
+Subgoal 4.1
+Subgoal 3
+Subgoal 3'
+Subgoal 3.18
+Subgoal 3.17
+Subgoal 3.16
+Subgoal 3.15
+Subgoal 3.14
+Subgoal 3.13
+Subgoal 3.12
+Subgoal 3.11
+Subgoal 3.10
+Subgoal 3.9
+Subgoal 3.8
+Subgoal 3.7
+Subgoal 3.6
+Subgoal 3.5
+Subgoal 3.4
+Subgoal 3.3
+Subgoal 3.2
+Subgoal 3.1
+Subgoal 2
+Subgoal 2'
+Subgoal 2.18
+Subgoal 2.17
+Subgoal 2.16
+Subgoal 2.15
+Subgoal 2.14
+Subgoal 2.13
+Subgoal 2.12
+Subgoal 2.11
+Subgoal 2.10
+Subgoal 2.9
+Subgoal 2.8
+Subgoal 2.7
+Subgoal 2.6
+Subgoal 2.5
+Subgoal 2.4
+Subgoal 2.3
+Subgoal 2.2
+Subgoal 2.1
+Subgoal 1
+Subgoal 1'
+
+Summary
+Form:  ( DEFTHM GG-PROGRESS-SOURCE ...)
+Rules: ((:DEFINITION G7-BLOCKED)
+        (:DEFINITION G7-RUN)
+        (:DEFINITION G7-WORK)
+        (:DEFINITION GG-CLEAR-ATTEMPT)
+        (:DEFINITION GG-CLOSE-ATTEMPT)
+        (:DEFINITION GG-END-WORK)
+        (:DEFINITION GG-FROZEN)
+        (:DEFINITION GG-HELD)
+        (:DEFINITION GG-ISSUED)
+        (:DEFINITION GG-OPEN)
+        (:DEFINITION GG-PROGRESS)
+        (:DEFINITION GG-RESERVE)
+        (:DEFINITION GG-START-WORK)
+        (:DEFINITION GG-UNLOCK)
+        (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NATP)
+        (:DEFINITION NOT)
+        (:DEFINITION POSP)
+        (:EXECUTABLE-COUNTERPART <)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART G7-AT)
+        (:EXECUTABLE-COUNTERPART G7-OFFER)
+        (:FAKE-RUNE-FOR-LINEAR-EQUALITIES NIL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE G7-READ-PUT)
+        (:REWRITE GG-REMOVED-SUBSET)
+        (:TYPE-PRESCRIPTION G7-CURRENT)
+        (:TYPE-PRESCRIPTION G7-G)
+        (:TYPE-PRESCRIPTION G7-OPAQUE)
+        (:TYPE-PRESCRIPTION MEMBER-EQUAL))
+Time:  0.09 seconds (prove: 0.09, print: 0.00, other: 0.00)
+Prover steps counted:  166939
+GG-PROGRESS-SOURCE
+Goal'
+Goal''
+Subgoal 4
+Subgoal 3
+Subgoal 2
+Subgoal 1
+
+Summary
+Form:  ( DEFTHM GG-STEP-SOURCE ...)
+Rules: ((:DEFINITION G7-SPENT)
+        (:DEFINITION G7-STATE)
+        (:DEFINITION G7-WORK)
+        (:DEFINITION GG-STEP)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART NTH)
+        (:REWRITE GG-HELD-NIL)
+        (:REWRITE NTH-0-CONS)
+        (:REWRITE NTH-ADD1))
+Hint-events: ((:USE GG-PROGRESS-SOURCE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  1208
+GG-STEP-SOURCE
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 5903)
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2''
+Subgoal *1/1
+Subgoal *1/1'
+
+Summary
+Form:  ( DEFTHM GG-SOURCE ...)
+Rules: ((:DEFINITION ATOM)
+        (:DEFINITION GG-EARLIER)
+        (:DEFINITION GG-EXEC)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:INDUCTION GG-EXEC)
+        (:TYPE-PRESCRIPTION GG-EARLIER)
+        (:TYPE-PRESCRIPTION GG-ISSUED))
+Hint-events: ((:USE GG-STEP-SOURCE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  865
+GG-SOURCE
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM GG-HISTORY-SOURCE ...)
+Rules: ((:DEFINITION G7-WORK)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART G7-EMPTY)
+        (:EXECUTABLE-COUNTERPART G7-WORK)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:REWRITE GG-HELD-NIL))
+Hint-events: ((:USE GG-SOURCE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  80
+GG-HISTORY-SOURCE
+Goal'
+Goal''
+
+Summary
+Form:  ( DEFTHM GG-BOTH-ROUNDS ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION G7-AUTHORIZED)
+        (:DEFINITION G7-HAS-ROUND)
+        (:DEFINITION G7-SPENT)
+        (:DEFINITION G7-TASK)
+        (:DEFINITION G7-UNTIL)
+        (:DEFINITION G7-VALID-TASK)
+        (:DEFINITION GG-AUTHORIZED)
+        (:DEFINITION GG-HELD)
+        (:DEFINITION NOT)
+        (:EXECUTABLE-COUNTERPART CONS)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART G7-EMPTY)
+        (:EXECUTABLE-COUNTERPART G7-TOKEN)
+        (:TYPE-PRESCRIPTION GG-EARLIER))
+Hint-events: ((:USE GG-HISTORY-SOURCE))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  3477
+GG-BOTH-ROUNDS
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "origin" ...)
+Rules: NIL
+Time:  0.13 seconds (prove: 0.10, print: 0.00, other: 0.03)
+Prover steps counted:  173470
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 0.13 seconds realtime, 0.13 seconds runtime
+; (51,447,232 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 4269 Dec 13 10:06 origin.cert

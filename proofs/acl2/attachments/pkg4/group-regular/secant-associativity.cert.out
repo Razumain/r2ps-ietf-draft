@@ -97,7 +97,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
-Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
+Time:  0.06 seconds (prove: 0.00, print: 0.00, other: 0.06)
  "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -187,7 +187,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "secant-slopes" ...)
 Rules: NIL
-Time:  0.61 seconds (prove: 0.00, print: 0.00, other: 0.60)
+Time:  0.62 seconds (prove: 0.00, print: 0.00, other: 0.62)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group-regular/secant-slopes.lisp"
 
 Summary
@@ -306,7 +306,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION DM::PRIMEP))
 Hint-events: ((:USE R2PS-SW-COMPOSE-LINE-SUMS-SAME-FROM-SLOPE-PRODUCTS)
               (:USE R2PS-SW-SECANT-SLOPE-PRODUCT))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.11 seconds (prove: 0.11, print: 0.00, other: 0.00)
 Prover steps counted:  3782
 (:DEFTHMD R2PS-SW-COMPOSE-LINE-SUMS-SAME-FOR-SECANTS)
 Goal'
@@ -399,7 +399,7 @@ Hint-events: ((:USE R2PS-SW-GROUP-ADD-WHEN-SECANT)
               (:USE R2PS-SW-SECANT-INTERCEPT-SYMMETRIC)
               (:USE R2PS-SW-SECANT-SLOPE-SYMMETRIC)
               (:USE R2PS-SW-THIRD-X-SYMMETRIC))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1902
 (:DEFTHMD R2PS-SW-GROUP-ADD-WHEN-SECANT-SWAPPED)
 
@@ -499,7 +499,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:REWRITE PFIELD::ADD-COMMUTATIVE-2)
         (:REWRITE PFIELD::FEP-HOLDS)
         (:TYPE-PRESCRIPTION PFIELD::FEP))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  699
 (:DEFTHMD R2PS-SW-AFFINE-MEMBER-COORDINATES)
 Goal'
@@ -576,10 +576,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "secant-associativity" ...)
 Rules: NIL
-Time:  0.82 seconds (prove: 0.18, print: 0.00, other: 0.64)
+Time:  0.93 seconds (prove: 0.28, print: 0.00, other: 0.64)
 Prover steps counted:  74724
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.82 seconds realtime, 0.82 seconds runtime
-; (368,527,488 bytes allocated).
+; 0.93 seconds realtime, 0.93 seconds runtime
+; (368,513,440 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 52816 Dec 12 08:29 secant-associativity.cert
+-rw-rw-r-- 1 peter peter 52816 Dec 13 10:06 secant-associativity.cert

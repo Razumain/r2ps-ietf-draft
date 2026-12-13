@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model
+/home/peter/r2ps-ietf-draft/proofs/acl2/model
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
-ACL2=/home/peter/receipts/mi-dev/final.iM7R3wqD/measure
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -64,7 +64,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -73,7 +73,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -89,7 +89,7 @@ NIL
 ACL2 !> T
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -98,7 +98,7 @@ ACL2 !>>Bye.
  :EOF
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -107,7 +107,7 @@ ACL2 !>>Bye.
  :EOF
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -119,20 +119,20 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "mi-secrecy" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
-"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/mi-secrecy.lisp"
+Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
+"/home/peter/r2ps-ietf-draft/proofs/acl2/model/mi-secrecy.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "mi-forward" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/mi-forward.lisp"
+"/home/peter/r2ps-ietf-draft/proofs/acl2/model/mi-forward.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "../spike/goals" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/spike/goals.lisp"
+"/home/peter/r2ps-ietf-draft/proofs/acl2/spike/goals.lisp"
 Subgoal 2
 Subgoal 1
 
@@ -313,7 +313,7 @@ Hint-events: ((:USE CP-EXTENDED-DECISION)
               (:USE CP-MATCHED-INTACT)
               (:USE MI-CEK-CHECK)
               (:USE MI-LATE-EXACT))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  2683
 MI-LATE-CEK
 
@@ -322,10 +322,10 @@ MI-LATE-CEK
 Summary
 Form:  (CERTIFY-BOOK "mi-keys" ...)
 Rules: NIL
-Time:  0.06 seconds (prove: 0.02, print: 0.00, other: 0.04)
+Time:  0.08 seconds (prove: 0.02, print: 0.00, other: 0.05)
 Prover steps counted:  12161
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.06 seconds realtime, 0.06 seconds runtime
-; (37,337,024 bytes allocated).
+; 0.08 seconds realtime, 0.08 seconds runtime
+; (36,081,104 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 10557 Dec 13 02:53 mi-keys.cert
+-rw-rw-r-- 1 peter peter 9452 Dec 13 10:06 mi-keys.cert

@@ -456,7 +456,7 @@ Hint-events: ((:USE R2PS-SW-ADD-CANCEL-RIGHT)
               (:USE R2PS-SW-ASSOCIATIVE-WHEN-RIGHT-INNER-VERTICAL)
               (:USE R2PS-SW-OUTER-VERTICAL-LEFT)
               (:USE R2PS-SW-OUTER-VERTICAL-RIGHT))
-Time:  0.27 seconds (prove: 0.27, print: 0.00, other: 0.00)
+Time:  0.34 seconds (prove: 0.34, print: 0.00, other: 0.00)
 Prover steps counted:  367449
 (:DEFTHMD R2PS-SW-ASSOCIATIVE-WHEN-ANY-SUM-VERTICAL)
 Goal'
@@ -474,7 +474,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION DM::PRIMEP))
 Hint-events: ((:USE R2PS-SW-ADD-CANCEL-RIGHT)
               (:USE R2PS-SW-ASSOCIATIVE-WHEN-EQUAL-ENDPOINT-X))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1529
 (:DEFTHMD R2PS-SW-ASSOCIATIVE-WHEN-MATCHING-ENDPOINTS)
 Goal'
@@ -500,7 +500,7 @@ Hint-events: ((:USE R2PS-SW-ADD-ASSOCIATIVE-PAIRWISE-DISTINCT-FINITE)
               (:USE R2PS-SW-ASSOCIATIVE-WHEN-MATCHING-ENDPOINTS)
               (:USE R2PS-SW-ASSOCIATIVE-WITH-INFINITY-INPUT)
               (:USE R2PS-SW-SAME-X-NONVERTICAL-IS-IDENTICAL))
-Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  3004
 (:DEFTHMD R2PS-SW-ADD-ASSOCIATIVE-AWAY-FROM-ADJACENT-COINCIDENCES)
 Goal'
@@ -567,7 +567,7 @@ Hint-events: ((:USE R2PS-SW-ADD-ASSOCIATIVE-INNER-LEFT-TANGENT-FINITE)
               (:USE R2PS-SW-ASSOCIATIVE-WHEN-ANY-SUM-VERTICAL)
               (:USE R2PS-SW-ASSOCIATIVE-WHEN-MATCHING-ENDPOINTS)
               (:USE R2PS-SW-ASSOCIATIVE-WITH-INFINITY-INPUT))
-Time:  0.03 seconds (prove: 0.03, print: 0.00, other: 0.00)
+Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
 Prover steps counted:  16723
 (:DEFTHMD R2PS-SW-ADD-ASSOCIATIVE-WHEN-ADJACENT-COINCIDENCES)
 Goal'
@@ -602,7 +602,7 @@ Rules: ((:DEFINITION NOT)
 Hint-events: ((:USE R2PS-P384-DISCRIMINANT-NONZERO)
               (:USE R2PS-P521-DISCRIMINANT-NONZERO)
               (:USE R2PS-SW-ADD-ASSOCIATIVE))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  3247
 (:DEFTHMD R2PS-EC-ADD-ASSOCIATIVE)
 
@@ -644,10 +644,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "associativity" ...)
 Rules: NIL
-Time:  0.98 seconds (prove: 0.34, print: 0.00, other: 0.64)
+Time:  1.03 seconds (prove: 0.40, print: 0.00, other: 0.63)
 Prover steps counted:  393206
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.98 seconds realtime, 0.98 seconds runtime
-; (455,585,392 bytes allocated).
+; 1.03 seconds realtime, 1.03 seconds runtime
+; (455,591,920 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 54652 Dec 12 08:29 associativity.cert
+-rw-rw-r-- 1 peter peter 54652 Dec 13 10:06 associativity.cert

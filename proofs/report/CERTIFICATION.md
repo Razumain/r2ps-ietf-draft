@@ -104,3 +104,13 @@ Branch `codex/night-2`, source `9317041`. All 13 new ACL2 books passed on 9950 w
 | wire/pkg8 | 3 | 8 | W6.5, DE-PWD, Concat KDF, conditional FIDO2 framing and boundary witnesses |
 
 The draft leaves the FIDO2 transcript boundaries underspecified. The byte-level counterexample makes no claim of signature validity. See [the report](certification/2026-12-13-night-2-codex.md) for assumptions, proposed fixes, fixtures and timings. Evidence is in `acl2/receipts/9317041-9950-night2-pkg{6,7,8}.log` and the appended section of `acl2/MANIFEST.sha256`. Certificates are provisional at the worktree and private books paths. Entry 5.2 remains the last final-path batch until merge approval and recertification.
+
+### 5.4 Final-path certification of the integrated line (2026-12-13)
+
+Approved by Peter on 2026-12-13 (decisions A2 and A3, `report/decisions/2026-12-13-peter-review.md`). Source commit `ed9b56d` on `formal-proof`, which fast-forwards to `codex/provisional-final` (`fdbc5e2`) and merges W3.1, W8.1, W3.3 and W8.9. All generated ACL2 artifacts were deleted before the run, so every book certified at `/home/peter/r2ps-ietf-draft`.
+
+- **ACL2.** 517 of 517 books, exit 0, no missing certificate, 121 s wall with `cert.pl -j 16`, slowest book 28.80 s (`acl2/impl/refine/l1ext/tests`), none over 60 s. No `skip-proofs`, `defaxiom` or `defttag` in any book. Source and certificate digests for every book are in `acl2/MANIFEST.sha256` (1,034 lines). Under the owner's rule, a matching SHA-256 digest identifies this certification.
+- **Shared Community Books.** Peter authorized certifying `unicode/utf8-decode`, `kestrel/json-parser/parse-json`, `kestrel/strings-light/split-chars-repeatedly` and `kestrel/crypto/primes/nist-p-256-base-prime` in `/home/peter/acl2/books`. 24 books built including dependencies, exit 0. Digests are in the receipt folder.
+- **Lean.** `lean/computational` (4.36.0): build and 37 axiom-audited theorems, `audit.py` passed. `lean/spike-dylean` (4.37.0-rc1): build and 98 audited declarations. `lean/statements` (4.36.0): build and 93 audited declarations. All use only subsets of `propext`, `Classical.choice` and `Quot.sound`. No `sorry`.
+- **Receipts.** `report/certification/receipts-2026-12-13-final-path/`. Host logs under `/home/peter/receipts/final-path-2026-12-13/`.
+- **Scope.** This entry certifies the books and Lean projects. It does not settle W1.9, W2.6 or any protocol amendment. The results remain the conditional transfers described in the provisional final report.

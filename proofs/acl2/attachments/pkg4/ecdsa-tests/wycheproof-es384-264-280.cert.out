@@ -97,7 +97,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
-Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
+Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
  "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -115,7 +115,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -181,7 +181,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../ec/ecdsa-verify" ...)
 Rules: NIL
-Time:  0.56 seconds (prove: 0.00, print: 0.00, other: 0.56)
+Time:  0.77 seconds (prove: 0.00, print: 0.00, other: 0.77)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdsa-verify.lisp"
 
 Summary
@@ -212,9 +212,9 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "wycheproof-es384-264-280" ...)
 Rules: NIL
-Time:  3.85 seconds (prove: 0.00, print: 0.00, other: 3.85)
+Time:  4.17 seconds (prove: 0.00, print: 0.00, other: 4.17)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 3.85 seconds realtime, 3.85 seconds runtime
-; (6,498,941,344 bytes allocated).
+; 4.17 seconds realtime, 4.17 seconds runtime
+; (6,498,787,040 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 57217 Dec 12 08:29 wycheproof-es384-264-280.cert
+-rw-rw-r-- 1 peter peter 57217 Dec 13 10:06 wycheproof-es384-264-280.cert

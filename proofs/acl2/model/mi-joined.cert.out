@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model
+/home/peter/r2ps-ietf-draft/proofs/acl2/model
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
-ACL2=/home/peter/receipts/mi-dev/final.iM7R3wqD/measure
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -63,7 +63,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -72,7 +72,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -88,7 +88,7 @@ NIL
 ACL2 !> T
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -97,7 +97,7 @@ ACL2 !>>Bye.
  :EOF
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -110,13 +110,13 @@ Summary
 Form:  ( INCLUDE-BOOK "mi-public" ...)
 Rules: NIL
 Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
-"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/mi-public.lisp"
+"/home/peter/r2ps-ietf-draft/proofs/acl2/model/mi-public.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "mi-service" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/mi-service.lisp"
+"/home/peter/r2ps-ietf-draft/proofs/acl2/model/mi-service.lisp"
 
 Summary
 Form:  ( DEFUN MI-JOIN ...)
@@ -332,7 +332,7 @@ Rules: ((:DEFINITION ATOM)
         (:REWRITE DY-SP-RESPONSE)
         (:REWRITE MI-ONLY-PUBLISHED)
         (:REWRITE SP-MEMBER-APPEND))
-Time:  0.06 seconds (prove: 0.06, print: 0.00, other: 0.00)
+Time:  0.07 seconds (prove: 0.07, print: 0.00, other: 0.00)
 Prover steps counted:  153664
 MI-RESERVED
 Goal'
@@ -613,10 +613,10 @@ MI-JOIN-PRESERVES
 Summary
 Form:  (CERTIFY-BOOK "mi-joined" ...)
 Rules: NIL
-Time:  0.13 seconds (prove: 0.09, print: 0.00, other: 0.04)
+Time:  0.14 seconds (prove: 0.09, print: 0.00, other: 0.04)
 Prover steps counted:  174696
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.13 seconds realtime, 0.13 seconds runtime
-; (52,813,376 bytes allocated).
+; 0.14 seconds realtime, 0.14 seconds runtime
+; (51,768,624 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 9468 Dec 13 02:53 mi-joined.cert
+-rw-rw-r-- 1 peter peter 8557 Dec 13 10:06 mi-joined.cert

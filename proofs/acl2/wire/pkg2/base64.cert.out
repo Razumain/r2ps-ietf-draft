@@ -123,7 +123,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "std/strings/base64" ...)
 Rules: NIL
-Time:  0.18 seconds (prove: 0.00, print: 0.00, other: 0.18)
+Time:  0.16 seconds (prove: 0.00, print: 0.00, other: 0.16)
 "/home/peter/acl2/books/std/strings/base64.lisp"
 
 Summary
@@ -191,10 +191,10 @@ R2PS-BASE64-ACCEPTED-IS-CANONICAL
 Summary
 Form:  (CERTIFY-BOOK "base64" ...)
 Rules: NIL
-Time:  0.20 seconds (prove: 0.00, print: 0.00, other: 0.19)
+Time:  0.17 seconds (prove: 0.00, print: 0.00, other: 0.16)
 Prover steps counted:  1045
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.20 seconds realtime, 0.20 seconds runtime
-; (96,571,744 bytes allocated).
+; 0.17 seconds realtime, 0.17 seconds runtime
+; (96,568,384 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 15756 Dec 12 08:29 base64.cert
+-rw-rw-r-- 1 peter peter 15756 Dec 13 10:06 base64.cert

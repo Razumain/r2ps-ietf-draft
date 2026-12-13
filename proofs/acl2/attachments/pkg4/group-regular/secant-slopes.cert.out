@@ -187,7 +187,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "coordinate-kernel" ...)
 Rules: NIL
-Time:  0.57 seconds (prove: 0.00, print: 0.00, other: 0.56)
+Time:  0.54 seconds (prove: 0.00, print: 0.00, other: 0.54)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group-regular/coordinate-kernel.lisp"
 
 Summary
@@ -439,7 +439,7 @@ Hint-events: ((:USE R2PS-SW-CANCEL-TWO-CHORD-FACTORS)
               (:USE R2PS-SW-CHORD-PRODUCTS)
               (:USE R2PS-SW-SLOPE-DIFFERENCE-AT-THIRD-POINT)
               (:USE R2PS-SW-SLOPE-SUM-AT-THIRD-POINT))
-Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Time:  0.11 seconds (prove: 0.11, print: 0.00, other: 0.00)
 Prover steps counted:  10765
 (:DEFTHMD R2PS-SW-SECANT-SLOPE-PRODUCT)
 
@@ -453,10 +453,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "secant-slopes" ...)
 Rules: NIL
-Time:  0.64 seconds (prove: 0.05, print: 0.00, other: 0.59)
+Time:  0.69 seconds (prove: 0.13, print: 0.00, other: 0.56)
 Prover steps counted:  15615
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.64 seconds realtime, 0.64 seconds runtime
-; (315,176,688 bytes allocated).
+; 0.69 seconds realtime, 0.69 seconds runtime
+; (315,186,800 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 53904 Dec 12 08:29 secant-slopes.cert
+-rw-rw-r-- 1 peter peter 53904 Dec 13 10:06 secant-slopes.cert

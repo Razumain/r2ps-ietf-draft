@@ -134,7 +134,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -173,7 +173,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "ecdsa-group-proof" ...)
 Rules: NIL
-Time:  0.65 seconds (prove: 0.00, print: 0.00, other: 0.65)
+Time:  0.84 seconds (prove: 0.00, print: 0.00, other: 0.83)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/ec/ecdsa-group-proof.lisp"
 Goal'
 
@@ -239,7 +239,7 @@ Rules: ((:COMPOUND-RECOGNIZER POSP-COMPOUND-RECOGNIZER)
         (:FAKE-RUNE-FOR-TYPE-SET NIL)
         (:TYPE-PRESCRIPTION R2PS-ECDSA-RAW-DECODE))
 Hint-events: ((:USE R2PS-ECDSA-RAW-DECODE-OF-ENCODE))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  1225
 R2PS-ECDSA-RAW-DECODE-OF-ENCODE-WHEN-SUCCESSFUL
 Goal'
@@ -296,10 +296,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "ecdsa-direct" ...)
 Rules: NIL
-Time:  0.68 seconds (prove: 0.01, print: 0.00, other: 0.67)
+Time:  0.88 seconds (prove: 0.02, print: 0.00, other: 0.86)
 Prover steps counted:  3047
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.68 seconds realtime, 0.68 seconds runtime
-; (323,757,376 bytes allocated).
+; 0.88 seconds realtime, 0.88 seconds runtime
+; (323,841,616 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 60774 Dec 12 08:29 ecdsa-direct.cert
+-rw-rw-r-- 1 peter peter 60774 Dec 13 10:06 ecdsa-direct.cert

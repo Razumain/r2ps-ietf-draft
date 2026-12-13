@@ -314,10 +314,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "lp-fields" ...)
 Rules: NIL
-Time:  0.07 seconds (prove: 0.01, print: 0.00, other: 0.06)
+Time:  0.08 seconds (prove: 0.01, print: 0.00, other: 0.07)
 Prover steps counted:  3217
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.07 seconds realtime, 0.07 seconds runtime
-; (46,764,976 bytes allocated).
+; 0.08 seconds realtime, 0.08 seconds runtime
+; (46,764,928 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 23710 Dec 12 08:28 lp-fields.cert
+-rw-rw-r-- 1 peter peter 23710 Dec 13 10:06 lp-fields.cert

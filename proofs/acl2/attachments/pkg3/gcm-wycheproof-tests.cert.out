@@ -245,6 +245,6 @@ Rules: NIL
 Time:  0.32 seconds (prove: 0.00, print: 0.00, other: 0.32)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.32 seconds realtime, 0.32 seconds runtime
-; (192,538,064 bytes allocated).
+; (192,537,856 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 33974 Dec 12 08:28 gcm-wycheproof-tests.cert
+-rw-rw-r-- 1 peter peter 33974 Dec 13 10:06 gcm-wycheproof-tests.cert

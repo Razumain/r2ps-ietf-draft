@@ -97,7 +97,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
 Rules: NIL
-Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
+Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
  "/home/peter/acl2/books/kestrel/crypto/ecurve/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -187,7 +187,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "tangent-addition" ...)
 Rules: NIL
-Time:  0.51 seconds (prove: 0.00, print: 0.00, other: 0.51)
+Time:  0.56 seconds (prove: 0.00, print: 0.00, other: 0.56)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg4/group/tangent-addition.lisp"
 
 Summary
@@ -449,10 +449,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "chord-reversal" ...)
 Rules: NIL
-Time:  0.55 seconds (prove: 0.02, print: 0.00, other: 0.53)
+Time:  0.69 seconds (prove: 0.02, print: 0.00, other: 0.67)
 Prover steps counted:  3407
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.55 seconds realtime, 0.55 seconds runtime
-; (299,770,144 bytes allocated).
+; 0.69 seconds realtime, 0.69 seconds runtime
+; (299,867,376 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 51793 Dec 12 08:29 chord-reversal.cert
+-rw-rw-r-- 1 peter peter 51793 Dec 13 10:06 chord-reversal.cert

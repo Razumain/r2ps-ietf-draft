@@ -129,7 +129,7 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "gcm-test-support" ...)
 Rules: NIL
-Time:  0.09 seconds (prove: 0.00, print: 0.00, other: 0.09)
+Time:  0.10 seconds (prove: 0.00, print: 0.00, other: 0.10)
 "/home/peter/r2ps-ietf-draft/proofs/acl2/attachments/pkg3/gcm-test-support.lisp"
 :PASSED
 :PASSED
@@ -167,6 +167,6 @@ Rules: NIL
 Time:  0.14 seconds (prove: 0.00, print: 0.00, other: 0.14)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.14 seconds realtime, 0.14 seconds runtime
-; (89,960,192 bytes allocated).
+; (89,960,176 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 33979 Dec 12 08:28 gcm-cavp-encrypt-tests.cert
+-rw-rw-r-- 1 peter peter 33979 Dec 13 10:06 gcm-cavp-encrypt-tests.cert

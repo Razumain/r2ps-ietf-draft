@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w59-dev/final.vRmPSGwa/stage/proofs/acl2/model/w59
+/home/peter/r2ps-ietf-draft/proofs/acl2/model/w59
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
-ACL2=/home/peter/receipts/w59-dev/final.vRmPSGwa/measure
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -62,7 +62,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -71,7 +71,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -87,7 +87,7 @@ NIL
 ACL2 !> T
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -97,31 +97,31 @@ Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
 Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
- "/home/peter/receipts/mi-dev/books/std/portcullis.lisp"
+ "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
- "/home/peter/receipts/mi-dev/books/cowles/portcullis.lisp"
+ "/home/peter/acl2/books/cowles/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
 Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
- "/home/peter/receipts/mi-dev/books/data-structures/portcullis.lisp"
+ "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
- "/home/peter/receipts/mi-dev/books/centaur/fty/portcullis.lisp"
+ "/home/peter/acl2/books/centaur/fty/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
- "/home/peter/receipts/mi-dev/books/std/typed-lists/portcullis.lisp"
+ "/home/peter/acl2/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>Bye.
  :EOF
 ACL2 !> :CONTINUE
@@ -129,8 +129,8 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "parse" ...)
 Rules: NIL
-Time:  0.20 seconds (prove: 0.00, print: 0.00, other: 0.20)
-"/home/peter/receipts/w59-dev/final.vRmPSGwa/stage/proofs/acl2/model/w59/parse.lisp"
+Time:  0.21 seconds (prove: 0.00, print: 0.00, other: 0.21)
+"/home/peter/r2ps-ietf-draft/proofs/acl2/model/w59/parse.lisp"
 
 Summary
 Form:  ( DEFUN TX-FACTOR-OK ...)
@@ -301,7 +301,7 @@ Rules: ((:DEFINITION ACL2-COUNT)
         (:REWRITE DISTRIBUTIVITY-OF-MINUS-OVER-+)
         (:REWRITE FOLD-CONSTS-IN-+)
         (:TYPE-PRESCRIPTION ACL2-COUNT))
-Time:  0.24 seconds (prove: 0.24, print: 0.00, other: 0.00)
+Time:  0.25 seconds (prove: 0.25, print: 0.00, other: 0.00)
 Prover steps counted:  128310
 TX-PRIVATE-CHECK
 
@@ -316,10 +316,10 @@ TX-FLOW-CHECK
 Summary
 Form:  (CERTIFY-BOOK "replay" ...)
 Rules: NIL
-Time:  0.47 seconds (prove: 0.24, print: 0.00, other: 0.24)
+Time:  0.50 seconds (prove: 0.25, print: 0.00, other: 0.25)
 Prover steps counted:  128310
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.47 seconds realtime, 0.48 seconds runtime
-; (193,369,440 bytes allocated).
+; 0.50 seconds realtime, 0.50 seconds runtime
+; (191,572,544 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 40950 Dec 13 03:49 replay.cert
+-rw-rw-r-- 1 peter peter 40657 Dec 13 10:06 replay.cert

@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/model/compromise
+/home/peter/r2ps-ietf-draft/proofs/acl2/model/compromise
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
-ACL2=/home/peter/receipts/mi-dev/final.iM7R3wqD/measure
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -62,7 +62,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -71,7 +71,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -87,7 +87,7 @@ NIL
 ACL2 !> T
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -100,7 +100,7 @@ Summary
 Form:  ( INCLUDE-BOOK "../../spike/observations" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-"/home/peter/receipts/mi-dev/final.iM7R3wqD/stage/proofs/acl2/spike/observations.lisp"
+"/home/peter/r2ps-ietf-draft/proofs/acl2/spike/observations.lisp"
 
 Summary
 Form:  ( DEFUN CP-SCOPE ...)
@@ -968,7 +968,7 @@ Rules: ((:DEFINITION ATOM)
         (:REWRITE NTH-ADD1)
         (:REWRITE SP-MEMBER-APPEND)
         (:TYPE-PRESCRIPTION MEMBER-EQUAL))
-Time:  0.19 seconds (prove: 0.18, print: 0.00, other: 0.00)
+Time:  0.20 seconds (prove: 0.19, print: 0.00, other: 0.00)
 Prover steps counted:  341382
 CP-DISCLOSES-SNAPSHOT
 
@@ -977,10 +977,10 @@ CP-DISCLOSES-SNAPSHOT
 Summary
 Form:  (CERTIFY-BOOK "interface" ...)
 Rules: NIL
-Time:  0.22 seconds (prove: 0.19, print: 0.00, other: 0.03)
+Time:  0.23 seconds (prove: 0.19, print: 0.00, other: 0.03)
 Prover steps counted:  343396
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.22 seconds realtime, 0.22 seconds runtime
-; (87,958,112 bytes allocated).
+; 0.23 seconds realtime, 0.23 seconds runtime
+; (87,900,752 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 6657 Dec 13 02:52 interface.cert
+-rw-rw-r-- 1 peter peter 6570 Dec 13 10:06 interface.cert

@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w66-codex/final/stage/proofs/acl2/wire/pkg11
+/home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg11
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/night2-dev/books
-ACL2=/home/peter/receipts/w66-codex/measure
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -64,7 +64,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -73,7 +73,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -89,7 +89,7 @@ NIL
 ACL2 !> T
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -99,30 +99,30 @@ Summary
 Form:  ( INCLUDE-BOOK "std/portcullis" ...)
 Rules: NIL
 Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
- "/home/peter/receipts/night2-dev/books/std/portcullis.lisp"
+ "/home/peter/acl2/books/std/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
- "/home/peter/receipts/night2-dev/books/cowles/portcullis.lisp"
+ "/home/peter/acl2/books/cowles/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
 Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
- "/home/peter/receipts/night2-dev/books/data-structures/portcullis.lisp"
+ "/home/peter/acl2/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
- "/home/peter/receipts/night2-dev/books/centaur/fty/portcullis.lisp"
+ "/home/peter/acl2/books/centaur/fty/portcullis.lisp"
 ACL2 !>>Bye.
  :EOF
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -132,7 +132,7 @@ Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
- "/home/peter/receipts/night2-dev/books/std/typed-lists/portcullis.lisp"
+ "/home/peter/acl2/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>
 The event ( INCLUDE-BOOK "cowles/portcullis" ...) is redundant.  See
 :DOC redundant-events.
@@ -173,7 +173,7 @@ ACL2 !>>Bye.
  :EOF
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/night2-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -212,20 +212,20 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../pkg2/base64" ...)
 Rules: NIL
-Time:  0.15 seconds (prove: 0.00, print: 0.00, other: 0.15)
-"/home/peter/receipts/w66-codex/final/stage/proofs/acl2/wire/pkg2/base64.lisp"
+Time:  0.16 seconds (prove: 0.00, print: 0.00, other: 0.16)
+"/home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg2/base64.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "../pkg6/receive" ...)
 Rules: NIL
 Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
-"/home/peter/receipts/w66-codex/final/stage/proofs/acl2/wire/pkg6/receive.lisp"
+"/home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg6/receive.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "../pkg8/fido-framing" ...)
 Rules: NIL
 Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
-"/home/peter/receipts/w66-codex/final/stage/proofs/acl2/wire/pkg8/fido-framing.lisp"
+"/home/peter/r2ps-ietf-draft/proofs/acl2/wire/pkg8/fido-framing.lisp"
 
 Summary
 Form:  ( DEFUN WP-P-FIELD ...)
@@ -496,10 +496,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "pdata" ...)
 Rules: NIL
-Time:  0.28 seconds (prove: 0.03, print: 0.00, other: 0.25)
+Time:  0.30 seconds (prove: 0.03, print: 0.00, other: 0.27)
 Prover steps counted:  8678
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.28 seconds realtime, 0.28 seconds runtime
-; (164,472,480 bytes allocated).
+; 0.30 seconds realtime, 0.30 seconds runtime
+; (161,606,320 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 44926 Dec 13 03:05 pdata.cert
+-rw-rw-r-- 1 peter peter 44789 Dec 13 10:06 pdata.cert

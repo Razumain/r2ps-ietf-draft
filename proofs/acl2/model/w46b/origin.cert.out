@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w46b-dev/final.jbd09TcX/stage/proofs/acl2/model/w46b
+/home/peter/r2ps-ietf-draft/proofs/acl2/model/w46b
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
-ACL2_SYSTEM_BOOKS=/home/peter/receipts/mi-dev/books
-ACL2=/home/peter/receipts/w46b-dev/final.jbd09TcX/measure
+ACL2_SYSTEM_BOOKS=/home/peter/acl2/books
+ACL2=/home/peter/acl2/saved_acl2
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -63,7 +63,7 @@ distribution for more information.
  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -72,7 +72,7 @@ Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
 * #<PACKAGE "ACL2">
 * 
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -88,7 +88,7 @@ NIL
 ACL2 !> T
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -97,7 +97,7 @@ ACL2 !>>Bye.
  :EOF
 ACL2 !>
 Project-dir-alist:
-((:SYSTEM . "/home/peter/receipts/mi-dev/books/")).
+((:SYSTEM . "/home/peter/acl2/books/")).
 Type :help for help.
 Type (quit) to quit completely out of ACL2.
 
@@ -110,13 +110,13 @@ Summary
 Form:  ( INCLUDE-BOOK "local" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
-"/home/peter/receipts/w46b-dev/final.jbd09TcX/stage/proofs/acl2/model/w46b/local.lisp"
+"/home/peter/r2ps-ietf-draft/proofs/acl2/model/w46b/local.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "../response/history" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-"/home/peter/receipts/w46b-dev/final.jbd09TcX/stage/proofs/acl2/model/response/history.lisp"
+"/home/peter/r2ps-ietf-draft/proofs/acl2/model/response/history.lisp"
 
 Summary
 Form:  ( IN-THEORY (DISABLE ...))
@@ -255,7 +255,7 @@ Hint-events: ((:USE RB-ADDRESSED)
               (:USE RB-EMISSION-RECORD)
               (:USE RB-G4A)
               (:USE RB-SIGNED-ORIGIN))
-Time:  0.06 seconds (prove: 0.06, print: 0.00, other: 0.00)
+Time:  0.07 seconds (prove: 0.07, print: 0.00, other: 0.00)
 Prover steps counted:  17874
 RB-G4B-ORIGIN
 
@@ -308,10 +308,10 @@ RB-G4B-FULL
 Summary
 Form:  (CERTIFY-BOOK "origin" ...)
 Rules: NIL
-Time:  0.13 seconds (prove: 0.10, print: 0.00, other: 0.03)
+Time:  0.13 seconds (prove: 0.10, print: 0.00, other: 0.02)
 Prover steps counted:  36848
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.13 seconds realtime, 0.13 seconds runtime
-; (36,879,392 bytes allocated).
+; (36,580,816 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 6076 Dec 13 03:27 origin.cert
+-rw-rw-r-- 1 peter peter 5816 Dec 13 10:06 origin.cert
