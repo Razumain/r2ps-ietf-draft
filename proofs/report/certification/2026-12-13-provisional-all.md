@@ -5,7 +5,7 @@
 **Three decisions for review**
 
 1. Keep the checked S384 response extension for the tested services. It preserves the 62 legacy formulas. The successful-delivery result assumes a single outstanding exchange. Peer origin also needs independent evidence of the server emission.
-2. Keep G7 labelled as a concrete lifecycle result. All six integrated G7 statements reach fixed N=2, K=4. The constraint audit verifies the N/K accounting interface but leaves generic G7 and a single conforming policy open.
+2. Count the [six generic G7 results](2026-12-13-g7-generic.md) at L1. The follow-up on `codex/g7-generic` recovers all six N=2, K=4 formulas exactly. It leaves the deployed block decision and joint policy conformance open.
 3. Resolve the six events absent from v1.1 and the extra receipt and rejection in four race or expiry samples. All 103 traces pass reference checks. Only seven branch checks are unconditional. An unconditional reference check establishes that links are well formed. It does not establish a security goal.
 
 ## Clean run on the 9950
@@ -70,7 +70,7 @@ Lean used `capped 16`. All audited declarations used only subsets of `propext`, 
 
 | L1 theorem | L3 transfer | Lean | Premises | Open |
 |---|---|---|---|---|
-| `g7-install-iff-notice`, `mi-write-history` | Conditional `r7-byte-install` relates the notice to the real slot and spent authority. | 18 conditional transitions and 1 incomplete unlock. | `r7-represented`, A3b/c, A5/A7a, fixed lifecycle. | Generic policy proof, complete installation history and unlock evidence. |
+| Six [generic lifecycle theorems](2026-12-13-g7-generic.md), including `gg-install-iff-notice` and `gg-write-history`. Exact N/K instances checked. | Conditional `r7-byte-install` relates the notice to the real slot and spent authority. | 18 conditional transitions and 1 incomplete unlock. | Serialized slot, symbolic evidence and arbitrary policy decisions at L1. The byte result needs `r7-represented`, A3b/c, A5/A7a. | Deployed policy and permanent-block semantics, complete byte history and unlock evidence. |
 
 ## G8 · Context separation
 
