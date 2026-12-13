@@ -279,3 +279,13 @@ Search before new proofs on `ae42e4c` for serialized handler writes, delivery hi
 - Searched Kestrel and Community Books for prefix, subsequence, deduction and privacy support. The list prefix and subsequence books do not implement per-owner indices. Use existing ACL2 list recursion and the model's trace and frame lemmas.
 - Checked the [W1.1 survey](report/reuse/W1.1-reuse.md) and [W3.1 inventory](report/reuse/W3.1-dsym-reuse.md) for Cryptis OPAQUE and WebAuthn. Neither surveyed result supplies a WSCA application handoff or the R2PS observer projection.
 - Reuse Package C's G3 publication, G4 consumption and G6 role results, W5.10a's serialized policy, and the certified handler reply, dispatch and client facts. Keep actual output production independent of secrecy conclusions.
+
+## 2026-12-13 · W5.10c slice C2
+
+Search before new proofs on `1e20007` for policy variants, decision logs and state transitions.
+
+- Searched [VCVio](report/reuse/W8.1-vcvio-audit.md) for credential, history and identifier arguments. Its computational primitives do not establish the symbolic adapter.
+- Searched Kestrel and Community Books for table lookup and history facts. Retain the certified ACL2 map and list operations already used by the handler proofs.
+- Compared [LeanDY and DyLean](report/reuse/W3.1-dsym-reuse.md) and [the DyLean spike](report/reuse/2026-12-13-w3.3-dylean-spike.md). Ordered event references are reusable ideas. The existing joint candidate provides the matching transitions.
+- Searched the [published model survey](report/reuse/W1.1-reuse.md) for OPAQUE and credential replacement models. These do not supply joint decision logs or policy variants.
+- Reuse W5.10a and W5.10b, Phase 4 H and Package A. Require an explicit relation before transferring a concrete handler fact to a generated symbolic history.
