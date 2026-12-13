@@ -291,3 +291,8 @@ import Statements
 #print axioms Statements.Joint.reopen_commit
 #print axioms Statements.Joint.success_reset
 #print axioms Statements.Joint.no_reuse
+#print axioms Statements.W510b.cancelFirst
+#print axioms Statements.W510b.finishFirst
+#print axioms Statements.W510b.localProjection
+#print axioms Statements.W510b.racePrefixes
+#print axioms Statements.W510b.preserveAliases

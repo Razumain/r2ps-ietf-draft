@@ -1,0 +1,7 @@
+{"schema":"r2ps-trace-1.2","layer":"L1","case":"G9reject/one"}
+{"view":1,"internal":{"at":1,"id":1,"event":"ClientSend","actor":"client","ctx":"c0","outcome":"ok","reason":null,"fields":{"q":1,"header":null,"wire":null},"facts":{}}}
+{"view":0,"internal":{"at":1,"id":2,"event":"PendingCreated","actor":"client","ctx":"c0","outcome":"ok","reason":null,"fields":{"p":1},"facts":{"sent":1,"live":true,"expires":102}}}
+{"view":0,"internal":{"at":1,"id":3,"event":"Observation","actor":"client","ctx":"c0","outcome":"ok","reason":null,"fields":{"observer":"network","source":1,"value":null},"facts":{}}}
+{"view":0,"internal":{"at":1,"id":4,"event":"RequestReceived","actor":"server","ctx":"c0","outcome":"ok","reason":null,"fields":{"server":"server0","route":"c0","wire":null},"facts":{}}}
+{"view":0,"internal":{"at":1,"id":5,"event":"Rejected","actor":"server","ctx":"c0","outcome":"rejected","reason":"protection","fields":{"rx":4,"stage":"decision","reason":"protection"},"facts":{}}}
+{"view":0,"internal":{"at":1,"id":6,"event":"TrustChecked","actor":"server","ctx":"c0","outcome":"ok","reason":null,"fields":{"endpoint":"server0","contract":"joint","target":1,"evidence":1,"ok":true},"facts":{"operation":"NONE","beforeGeneration":1,"generation":1,"sameRecord":true,"interval":0,"charged":0,"lifts":0,"short":0,"epoch":0,"busy":false,"blocked":false,"otherStable":true,"now":100}}}

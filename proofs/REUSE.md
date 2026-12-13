@@ -255,3 +255,10 @@ Searched before proving the joint step at `4d910aa`.
 - The same policy terms in LeanDY and DyLean produced no matching Lean source. The [symbolic inventory](report/reuse/W3.1-dsym-reuse.md) and [published-model survey](report/reuse/W1.1-reuse.md) cover Cryptis OPAQUE and WebAuthn. Neither surveyed result combines both credentials with R2PS admission and revocation.
 - Searched Kestrel and Community Books filenames for credentials, OPAQUE, WebAuthn, revocation and update-nth. The list update libraries do not provide this cross-slot transition. Keep the existing G7 accessors and ACL2 list operations.
 - Reuse the checked substitutions in `w510-layers`, pkg9 and pkg10, the FIDO log, G7 and Package A's run table, and the Package C response fixture. Keep provider approval, sampling and erasure contracts separate.
+
+## 2026-12-13 · W5.10b generated histories
+
+- Inspected the local [VCVio audit](report/reuse/W8.1-vcvio-audit.md), DyLean at 066c6f9 and LeanDY at e070598 for trace replay, witness indexing and atom renaming. Authentication examples and game interfaces give useful separation of events and conclusions, but no R2PS command interpreter.
+- Checked Kestrel's JSON, alist and cryptography books and the Community Books pipeline used by W5.9. Reuse the repository's certified event renderer, parser and state machines in preference to a second encoding.
+- Compared the published Cryptis OPAQUE and WebAuthn work in the [W1.1 survey](report/reuse/W1.1-reuse.md). Their factor-specific premises leave the R2PS policy and scoped replay store to the joint instance.
+- Inspected W5.10a's decision, fixtures and joint invariants, Package B's terminal and namespace checks, the W1.7 cases, event coverage 1.2 and Lean's replay12. Existing case projections are comparison data only. Drive the joint policy from inputs and observe its actual decisions before classifying a branch.
