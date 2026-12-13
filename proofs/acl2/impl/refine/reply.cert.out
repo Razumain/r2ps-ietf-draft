@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine
+/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
 ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
-ACL2=/home/peter/receipts/w74-codex/measure
+ACL2=/home/peter/receipts/w74b-codex/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -280,14 +280,14 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "reply-local" ...)
 Rules: NIL
-Time:  1.28 seconds (prove: 0.00, print: 0.00, other: 1.28)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/reply-local.lisp"
+Time:  1.24 seconds (prove: 0.00, print: 0.00, other: 1.24)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/reply-local.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "core" ...)
 Rules: NIL
 Time:  0.04 seconds (prove: 0.00, print: 0.00, other: 0.04)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/core.lisp"
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/core.lisp"
 
 Summary
 Form:  ( DEFUN R4-SERVER ...)
@@ -524,7 +524,7 @@ Rules: ((:DEFINITION NATP)
 Hint-events: ((:USE R4-C2-OCTETS)
               (:USE R4-DELIVERY-EVIDENCE)
               (:USE R4-EXACT-REPLY))
-Time:  0.03 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Time:  0.03 seconds (prove: 0.03, print: 0.00, other: 0.00)
 Prover steps counted:  9214
 R4-AGREEMENT
 
@@ -643,7 +643,7 @@ Hint-events: ((:USE R4-AGREEMENT)
               (:USE R4-DELIVERY-EVIDENCE)
               (:USE R4-LINK)
               (:USE R4-PROJECTION))
-Time:  1.11 seconds (prove: 1.10, print: 0.00, other: 0.00)
+Time:  1.10 seconds (prove: 1.10, print: 0.00, other: 0.00)
 Prover steps counted:  470851
 R4-G4B
 
@@ -657,10 +657,10 @@ Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Summary
 Form:  (CERTIFY-BOOK "reply" ...)
 Rules: NIL
-Time:  2.59 seconds (prove: 1.23, print: 0.00, other: 1.36)
+Time:  2.55 seconds (prove: 1.22, print: 0.00, other: 1.32)
 Prover steps counted:  538226
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 2.59 seconds realtime, 2.59 seconds runtime
-; (1,447,924,832 bytes allocated).
+; 2.55 seconds realtime, 2.55 seconds runtime
+; (1,448,111,040 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 103732 Dec 13 04:22 reply.cert
+-rw-rw-r-- 1 peter peter 103851 Dec 13 04:48 reply.cert

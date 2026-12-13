@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine
+/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
 ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
-ACL2=/home/peter/receipts/w74-codex/measure
+ACL2=/home/peter/receipts/w74b-codex/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -98,7 +98,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/receipts/w66-codex/vectors-test/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -383,20 +383,20 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "local-transfer" ...)
 Rules: NIL
-Time:  1.18 seconds (prove: 0.00, print: 0.00, other: 1.18)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/local-transfer.lisp"
+Time:  1.23 seconds (prove: 0.00, print: 0.00, other: 1.23)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/local-transfer.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "hd" ...)
 Rules: NIL
-Time:  0.54 seconds (prove: 0.00, print: 0.00, other: 0.54)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/hd.lisp"
+Time:  0.54 seconds (prove: 0.00, print: 0.00, other: 0.53)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/hd.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "sign-fixture" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/sign-fixture.lisp"
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/sign-fixture.lisp"
 
 Summary
 Form:  ( DEFUN RX-DISPATCH-CUT ...)
@@ -439,10 +439,10 @@ RX-BYTE-EXAMPLES
 Summary
 Form:  (CERTIFY-BOOK "local-tests" ...)
 Rules: NIL
-Time:  9.33 seconds (prove: 0.00, print: 0.00, other: 9.33)
+Time:  9.58 seconds (prove: 0.00, print: 0.00, other: 9.58)
 Prover steps counted:  28
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 9.33 seconds realtime, 9.33 seconds runtime
-; (18,466,077,808 bytes allocated).
+; 9.58 seconds realtime, 9.58 seconds runtime
+; (18,466,336,608 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 142787 Dec 13 04:23 local-tests.cert
+-rw-rw-r-- 1 peter peter 142972 Dec 13 04:49 local-tests.cert

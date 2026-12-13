@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine
+/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
 ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
-ACL2=/home/peter/receipts/w74-codex/measure
+ACL2=/home/peter/receipts/w74b-codex/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -239,13 +239,13 @@ Summary
 Form:  ( INCLUDE-BOOK "route-path" ...)
 Rules: NIL
 Time:  0.99 seconds (prove: 0.00, print: 0.00, other: 0.99)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/route-path.lisp"
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/route-path.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "../../model/g9-history" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/model/g9-history.lisp"
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/model/g9-history.lisp"
 
 Summary
 Form:  ( DEFUN R9-SAK ...)
@@ -825,7 +825,7 @@ Hint-events: ((:USE R9-AGREEMENT)
               (:USE R9-INNER)
               (:USE R9-OPENED)
               (:USE R9-ROUTED))
-Time:  0.03 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Time:  0.03 seconds (prove: 0.03, print: 0.00, other: 0.00)
 Prover steps counted:  12216
 R9-HEADERS
 
@@ -1039,7 +1039,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
 Hint-events: ((:USE R9-HEADERS)
               (:USE R9-OPENED)
               (:USE R9-TAIL))
-Time:  1.25 seconds (prove: 1.25, print: 0.00, other: 0.00)
+Time:  1.26 seconds (prove: 1.26, print: 0.00, other: 0.00)
 Prover steps counted:  856030
 R9-FACTOR-BOUNDARY
 Goal'
@@ -1073,10 +1073,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "route" ...)
 Rules: NIL
-Time:  2.41 seconds (prove: 1.38, print: 0.00, other: 1.03)
+Time:  2.42 seconds (prove: 1.39, print: 0.00, other: 1.03)
 Prover steps counted:  951260
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 2.41 seconds realtime, 2.41 seconds runtime
-; (767,678,192 bytes allocated).
+; 2.42 seconds realtime, 2.42 seconds runtime
+; (767,783,856 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 100247 Dec 13 04:22 route.cert
+-rw-rw-r-- 1 peter peter 100359 Dec 13 04:48 route.cert

@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine
+/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
 ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
-ACL2=/home/peter/receipts/w74-codex/measure
+ACL2=/home/peter/receipts/w74b-codex/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -99,7 +99,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/receipts/w66-codex/vectors-test/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -123,7 +123,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
  "/home/peter/receipts/w66-codex/vectors-test/books/centaur/fty/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -520,25 +520,25 @@ Summary
 Form:  ( INCLUDE-BOOK "simulation" ...)
 Rules: NIL
 Time:  1.14 seconds (prove: 0.00, print: 0.00, other: 1.14)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/simulation.lisp"
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/simulation.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "../handlers/development" ...)
 Rules: NIL
-Time:  0.41 seconds (prove: 0.00, print: 0.00, other: 0.41)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/handlers/development.lisp"
+Time:  0.39 seconds (prove: 0.00, print: 0.00, other: 0.39)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/handlers/development.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "../handlers/fido-development" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/handlers/fido-development.lisp"
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/handlers/fido-development.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "../handlers/registration-tests" ...)
 Rules: NIL
 Time:  0.11 seconds (prove: 0.00, print: 0.00, other: 0.11)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/handlers/registration-tests.lisp"
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/handlers/registration-tests.lisp"
 
 Summary
 Form:  ( DEFUN R-APPEND-STEP ...)
@@ -613,9 +613,9 @@ R-CHECK
 Summary
 Form:  (CERTIFY-BOOK "witness" ...)
 Rules: NIL
-Time:  1.69 seconds (prove: 0.00, print: 0.00, other: 1.69)
+Time:  1.68 seconds (prove: 0.00, print: 0.00, other: 1.68)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.69 seconds realtime, 1.69 seconds runtime
-; (1,447,839,920 bytes allocated).
+; 1.68 seconds realtime, 1.68 seconds runtime
+; (1,448,030,144 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 107366 Dec 13 04:22 witness.cert
+-rw-rw-r-- 1 peter peter 107525 Dec 13 04:48 witness.cert

@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine
+/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
 ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
-ACL2=/home/peter/receipts/w74-codex/measure
+ACL2=/home/peter/receipts/w74b-codex/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -175,14 +175,14 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "rows" ...)
 Rules: NIL
-Time:  1.00 seconds (prove: 0.00, print: 0.00, other: 0.99)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/rows.lisp"
+Time:  1.04 seconds (prove: 0.00, print: 0.00, other: 1.04)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/rows.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "../../model/ctx-state" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/model/ctx-state.lisp"
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/model/ctx-state.lisp"
 Subgoal 2
 Subgoal 2'
 Subgoal 2.8
@@ -451,7 +451,7 @@ Rules: ((:DEFINITION ASSOC-EQUAL)
         (:TYPE-PRESCRIPTION CX-PROJECT))
 Hint-events: ((:USE R-REAL-PROJECTIONS)
               (:USE R8-REAL-CONTEXT))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  2279
 R8-STORES-POST
 Goal'
@@ -533,10 +533,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "context" ...)
 Rules: NIL
-Time:  1.09 seconds (prove: 0.06, print: 0.00, other: 1.03)
+Time:  1.12 seconds (prove: 0.05, print: 0.00, other: 1.07)
 Prover steps counted:  46719
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.09 seconds realtime, 1.09 seconds runtime
-; (533,634,384 bytes allocated).
+; 1.12 seconds realtime, 1.12 seconds runtime
+; (533,682,736 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 96071 Dec 13 04:22 context.cert
+-rw-rw-r-- 1 peter peter 96176 Dec 13 04:48 context.cert

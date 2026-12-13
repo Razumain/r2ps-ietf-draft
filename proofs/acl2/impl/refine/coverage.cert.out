@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine
+/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
 ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
-ACL2=/home/peter/receipts/w74-codex/measure
+ACL2=/home/peter/receipts/w74b-codex/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -97,7 +97,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/receipts/w66-codex/vectors-test/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -274,14 +274,14 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "ledger-slice" ...)
 Rules: NIL
-Time:  1.11 seconds (prove: 0.00, print: 0.00, other: 1.11)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/ledger-slice.lisp"
+Time:  1.02 seconds (prove: 0.00, print: 0.00, other: 1.02)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/ledger-slice.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "simulation" ...)
 Rules: NIL
 Time:  0.05 seconds (prove: 0.00, print: 0.00, other: 0.05)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/simulation.lisp"
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/simulation.lisp"
 
 Summary
 Form:  ( DEFUN RC-RELEASE ...)
@@ -394,7 +394,7 @@ Rules: ((:DEFINITION RC-PROJECT)
         (:FAKE-RUNE-FOR-TYPE-SET NIL)
         (:REWRITE R5-SLICE-COUNT)
         (:REWRITE R5-SLICE-LENGTH))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  637
 RC-OCCURRENCES
 Goal'
@@ -418,17 +418,17 @@ RC-LINKED-INTERVAL
 Summary
 Form:  ( INCLUDE-BOOK "coverage" ...)
 Rules: NIL
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 
 
 
 Summary
 Form:  (CERTIFY-BOOK "coverage" ...)
 Rules: NIL
-Time:  1.24 seconds (prove: 0.04, print: 0.00, other: 1.19)
+Time:  1.14 seconds (prove: 0.04, print: 0.00, other: 1.10)
 Prover steps counted:  13673
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.24 seconds realtime, 1.24 seconds runtime
-; (561,775,232 bytes allocated).
+; 1.14 seconds realtime, 1.14 seconds runtime
+; (561,923,008 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 104762 Dec 13 04:22 coverage.cert
+-rw-rw-r-- 1 peter peter 104915 Dec 13 04:48 coverage.cert

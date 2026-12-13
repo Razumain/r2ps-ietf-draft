@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine
+/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
 ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
-ACL2=/home/peter/receipts/w74-codex/measure
+ACL2=/home/peter/receipts/w74b-codex/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -110,13 +110,13 @@ Summary
 Form:  ( INCLUDE-BOOK "../handlers/accounting" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/handlers/accounting.lisp"
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/handlers/accounting.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "../../model/opa-g5o" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/model/opa-g5o.lisp"
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/model/opa-g5o.lisp"
 
 Summary
 Form:  ( DEFUN R5-ADMIT ...)
@@ -509,7 +509,7 @@ Rules: ((:DEFINITION NFIX)
         (:REWRITE CAR-CONS)
         (:REWRITE CDR-CONS)
         (:TYPE-PRESCRIPTION R5-CONFORM))
-Time:  0.10 seconds (prove: 0.09, print: 0.00, other: 0.00)
+Time:  0.09 seconds (prove: 0.09, print: 0.00, other: 0.00)
 Prover steps counted:  78708
 R5-POLICY-STEP
 
@@ -655,10 +655,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "ledger" ...)
 Rules: NIL
-Time:  0.31 seconds (prove: 0.25, print: 0.00, other: 0.05)
+Time:  0.30 seconds (prove: 0.25, print: 0.00, other: 0.05)
 Prover steps counted:  232297
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.31 seconds realtime, 0.31 seconds runtime
-; (114,439,888 bytes allocated).
+; 0.30 seconds realtime, 0.30 seconds runtime
+; (114,473,168 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 9492 Dec 13 04:21 ledger.cert
+-rw-rw-r-- 1 peter peter 9509 Dec 13 04:48 ledger.cert

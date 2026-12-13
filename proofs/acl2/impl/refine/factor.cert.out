@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine
+/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
 ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
-ACL2=/home/peter/receipts/w74-codex/measure
+ACL2=/home/peter/receipts/w74b-codex/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -96,7 +96,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/receipts/w66-codex/vectors-test/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -165,8 +165,8 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "history" ...)
 Rules: NIL
-Time:  1.13 seconds (prove: 0.00, print: 0.00, other: 1.12)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/history.lisp"
+Time:  1.14 seconds (prove: 0.00, print: 0.00, other: 1.14)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/history.lisp"
 
 Summary
 Form:  ( DEFUN RH-FACTOR ...)
@@ -513,7 +513,7 @@ Rules: ((:CONGRUENCE STR::CHARLISTEQV-IMPLIES-CHARLISTEQV-CONS-2)
         (:TYPE-PRESCRIPTION TRUE-LISTP-APPEND))
 Hint-events: ((:USE RH-ADMIT-CURRENT)
               (:USE RH-VERIFIED-CEREMONY))
-Time:  0.02 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Time:  0.02 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  17714
 RH-ASSERTION
 Goal'
@@ -604,7 +604,7 @@ Rules: ((:CONGRUENCE STR::CHARLISTEQV-IMPLIES-CHARLISTEQV-CONS-2)
         (:TYPE-PRESCRIPTION H-RECORD-MATCH)
         (:TYPE-PRESCRIPTION H-SESSION-OK)
         (:TYPE-PRESCRIPTION TRUE-LISTP-APPEND))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  9151
 RH-OTHER
 Goal'
@@ -664,7 +664,7 @@ Rules: ((:DEFINITION H-DECIDE)
         (:REWRITE RH-OTHER)
         (:TYPE-PRESCRIPTION H-OPAQUE))
 Hint-events: ((:USE RH-ASSERTION) (:USE RH-KE3))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  2972
 RH-DECISION
 
@@ -689,7 +689,7 @@ Rules: ((:DEFINITION NOT)
         (:TYPE-PRESCRIPTION R-REAL))
 Hint-events: ((:USE R-REAL-PROJECTIONS)
               (:USE RH-DECISION))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1163
 RH-COMPLETION
 Subgoal 2
@@ -820,10 +820,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "factor" ...)
 Rules: NIL
-Time:  1.30 seconds (prove: 0.14, print: 0.00, other: 1.16)
+Time:  1.30 seconds (prove: 0.13, print: 0.00, other: 1.17)
 Prover steps counted:  103780
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 1.30 seconds realtime, 1.30 seconds runtime
-; (599,193,216 bytes allocated).
+; (599,341,248 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 106096 Dec 13 04:22 factor.cert
+-rw-rw-r-- 1 peter peter 106262 Dec 13 04:49 factor.cert

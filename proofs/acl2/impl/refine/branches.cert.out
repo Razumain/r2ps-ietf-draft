@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine
+/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
 ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
-ACL2=/home/peter/receipts/w74-codex/measure
+ACL2=/home/peter/receipts/w74b-codex/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -492,26 +492,26 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "boundary" ...)
 Rules: NIL
-Time:  1.11 seconds (prove: 0.00, print: 0.00, other: 1.11)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/boundary.lisp"
+Time:  1.17 seconds (prove: 0.00, print: 0.00, other: 1.17)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/boundary.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "coverage" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/coverage.lisp"
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/coverage.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "hd" ...)
 Rules: NIL
-Time:  0.52 seconds (prove: 0.00, print: 0.00, other: 0.52)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/hd.lisp"
+Time:  0.53 seconds (prove: 0.00, print: 0.00, other: 0.53)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/hd.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "fd" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/fd.lisp"
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/fd.lisp"
 
 Summary
 Form:  ( DEFUN RB-TAIL ...)
@@ -555,10 +555,10 @@ RB-EXPOSURES
 Summary
 Form:  (CERTIFY-BOOK "branches" ...)
 Rules: NIL
-Time:  24.53 seconds (prove: 0.00, print: 0.00, other: 24.53)
+Time:  25.04 seconds (prove: 0.00, print: 0.00, other: 25.04)
 Prover steps counted:  31
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 24.53 seconds realtime, 24.52 seconds runtime
-; (53,195,468,768 bytes allocated).
+; 25.04 seconds realtime, 25.03 seconds runtime
+; (53,195,679,408 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 140948 Dec 13 04:23 branches.cert
+-rw-rw-r-- 1 peter peter 141143 Dec 13 04:50 branches.cert

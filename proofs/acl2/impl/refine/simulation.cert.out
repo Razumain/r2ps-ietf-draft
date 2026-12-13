@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine
+/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
 ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
-ACL2=/home/peter/receipts/w74-codex/measure
+ACL2=/home/peter/receipts/w74b-codex/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -166,7 +166,7 @@ Summary
 Form:  ( INCLUDE-BOOK "project" ...)
 Rules: NIL
 Time:  1.04 seconds (prove: 0.00, print: 0.00, other: 1.04)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/project.lisp"
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/project.lisp"
 
 Summary
 Form:  ( DEFUN R-INITIAL ...)
@@ -324,7 +324,7 @@ Rules: ((:DEFINITION ATOM)
         (:REWRITE R-STUTTERING-SIMULATION)
         (:TYPE-PRESCRIPTION R-LOCAL-CHECKS)
         (:TYPE-PRESCRIPTION R-VALID))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  1125
 R-INDUCTION
 
@@ -364,10 +364,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "simulation" ...)
 Rules: NIL
-Time:  1.10 seconds (prove: 0.02, print: 0.00, other: 1.07)
+Time:  1.10 seconds (prove: 0.03, print: 0.00, other: 1.07)
 Prover steps counted:  3968
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 1.10 seconds realtime, 1.10 seconds runtime
-; (554,041,856 bytes allocated).
+; (554,209,344 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 105283 Dec 13 04:22 simulation.cert
+-rw-rw-r-- 1 peter peter 105432 Dec 13 04:48 simulation.cert

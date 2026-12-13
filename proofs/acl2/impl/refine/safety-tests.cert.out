@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine
+/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
 ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
-ACL2=/home/peter/receipts/w74-codex/measure
+ACL2=/home/peter/receipts/w74b-codex/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -492,26 +492,26 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "safety" ...)
 Rules: NIL
-Time:  1.18 seconds (prove: 0.00, print: 0.00, other: 1.17)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/safety.lisp"
+Time:  1.25 seconds (prove: 0.00, print: 0.00, other: 1.25)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/safety.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "route-factor-tests" ...)
 Rules: NIL
-Time:  0.43 seconds (prove: 0.00, print: 0.00, other: 0.43)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/route-factor-tests.lisp"
+Time:  0.44 seconds (prove: 0.00, print: 0.00, other: 0.44)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/route-factor-tests.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "local-tests" ...)
 Rules: NIL
 Time:  0.12 seconds (prove: 0.00, print: 0.00, other: 0.12)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/local-tests.lisp"
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/local-tests.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "fd" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/fd.lisp"
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/fd.lisp"
 
 Summary
 Form:  ( DEFUN RT-FIXTURE ...)
@@ -540,9 +540,9 @@ RT-TRIAL
 Summary
 Form:  (CERTIFY-BOOK "safety-tests" ...)
 Rules: NIL
-Time:  27.21 seconds (prove: 0.00, print: 0.00, other: 27.21)
+Time:  27.07 seconds (prove: 0.00, print: 0.00, other: 27.07)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 27.21 seconds realtime, 27.20 seconds runtime
-; (59,315,483,328 bytes allocated).
+; 27.07 seconds realtime, 27.07 seconds runtime
+; (59,315,840,944 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 113331 Dec 13 04:23 safety-tests.cert
+-rw-rw-r-- 1 peter peter 113541 Dec 13 04:50 safety-tests.cert

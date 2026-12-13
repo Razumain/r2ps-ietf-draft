@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine
+/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
 ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
-ACL2=/home/peter/receipts/w74-codex/measure
+ACL2=/home/peter/receipts/w74b-codex/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -274,14 +274,14 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "physical" ...)
 Rules: NIL
-Time:  1.07 seconds (prove: 0.00, print: 0.00, other: 1.07)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/physical.lisp"
+Time:  1.16 seconds (prove: 0.00, print: 0.00, other: 1.16)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/physical.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "install-generation" ...)
 Rules: NIL
 Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/install-generation.lisp"
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/install-generation.lisp"
 Goal'
 
 Summary
@@ -349,7 +349,7 @@ Rules: ((:DEFINITION LEN)
         (:FAKE-RUNE-FOR-TYPE-SET NIL)
         (:REWRITE CAR-CONS)
         (:REWRITE CDR-CONS))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  1025
 RE-SIGN-EXPOSURE
 Goal'
@@ -447,7 +447,7 @@ Rules: ((:DEFINITION ASSOC-EQUAL)
         (:REWRITE CAR-CONS)
         (:REWRITE CDR-CONS)
         (:TYPE-PRESCRIPTION H-DROP))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  561
 RE-DROP
 Goal'
@@ -505,7 +505,7 @@ Rules: ((:DEFINITION EQ)
 Hint-events: ((:USE R-REAL-COMMIT)
               (:USE R-REAL-PROJECTIONS)
               (:USE RE-NO-KEY))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1648
 RE-DISMISSED
 
@@ -519,10 +519,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "boundary" ...)
 Rules: NIL
-Time:  1.16 seconds (prove: 0.05, print: 0.00, other: 1.11)
+Time:  1.27 seconds (prove: 0.06, print: 0.00, other: 1.20)
 Prover steps counted:  22332
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.16 seconds realtime, 1.16 seconds runtime
-; (589,762,656 bytes allocated).
+; 1.27 seconds realtime, 1.26 seconds runtime
+; (589,989,520 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 108571 Dec 13 04:23 boundary.cert
+-rw-rw-r-- 1 peter peter 108751 Dec 13 04:49 boundary.cert

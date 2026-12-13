@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine
+/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
 ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
-ACL2=/home/peter/receipts/w74-codex/measure
+ACL2=/home/peter/receipts/w74b-codex/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -99,7 +99,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/receipts/w66-codex/vectors-test/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -501,26 +501,26 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "context" ...)
 Rules: NIL
-Time:  1.10 seconds (prove: 0.00, print: 0.00, other: 1.10)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/context.lisp"
+Time:  1.02 seconds (prove: 0.00, print: 0.00, other: 1.02)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/context.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "context-binding" ...)
 Rules: NIL
 Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/context-binding.lisp"
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/context-binding.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "route-dispatch" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/route-dispatch.lisp"
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/route-dispatch.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "../handlers/development" ...)
 Rules: NIL
-Time:  0.36 seconds (prove: 0.00, print: 0.00, other: 0.36)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/handlers/development.lisp"
+Time:  0.38 seconds (prove: 0.00, print: 0.00, other: 0.38)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/handlers/development.lisp"
 
 Summary
 Form:  ( DEFUN R9-FIXTURE-MAP ...)
@@ -553,9 +553,9 @@ R9-SCRIPT
 Summary
 Form:  (CERTIFY-BOOK "route-tests" ...)
 Rules: NIL
-Time:  14.05 seconds (prove: 0.00, print: 0.00, other: 14.05)
+Time:  13.94 seconds (prove: 0.00, print: 0.00, other: 13.94)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 14.05 seconds realtime, 14.05 seconds runtime
-; (28,830,087,248 bytes allocated).
+; 13.94 seconds realtime, 13.93 seconds runtime
+; (28,830,222,304 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 102387 Dec 13 04:22 route-tests.cert
+-rw-rw-r-- 1 peter peter 102513 Dec 13 04:49 route-tests.cert

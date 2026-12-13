@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine
+/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
 ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
-ACL2=/home/peter/receipts/w74-codex/measure
+ACL2=/home/peter/receipts/w74b-codex/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -165,8 +165,8 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "profile" ...)
 Rules: NIL
-Time:  1.14 seconds (prove: 0.00, print: 0.00, other: 1.14)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/profile.lisp"
+Time:  1.08 seconds (prove: 0.00, print: 0.00, other: 1.08)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/profile.lisp"
 
 Summary
 Form:  ( DEFUN R-EARLIER ...)
@@ -202,7 +202,7 @@ Rules: ((:DEFINITION ATOM)
         (:TYPE-PRESCRIPTION R-LOGGED)
         (:TYPE-PRESCRIPTION R-SIGN-ROW))
 Hint-events: ((:USE R-ACTUAL-MATCH))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  2272
 R-LOGGED-MATCH
 
@@ -246,7 +246,7 @@ Rules: ((:DEFINITION DY-SEAL)
 Hint-events: ((:USE SP-G1A-AGREEMENT-SLICE)
               (:USE SP-G1A-INJECTIVE-SLICE)
               (:USE SP-G1A-RECORD-SLICE))
-Time:  0.05 seconds (prove: 0.04, print: 0.00, other: 0.00)
+Time:  0.05 seconds (prove: 0.05, print: 0.00, other: 0.00)
 Prover steps counted:  19799
 R-OPAQUE-AGREES
 Goal'
@@ -367,10 +367,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "agreement" ...)
 Rules: NIL
-Time:  1.26 seconds (prove: 0.09, print: 0.00, other: 1.16)
+Time:  1.20 seconds (prove: 0.09, print: 0.00, other: 1.10)
 Prover steps counted:  39053
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.26 seconds realtime, 1.26 seconds runtime
-; (567,461,248 bytes allocated).
+; 1.20 seconds realtime, 1.20 seconds runtime
+; (567,648,016 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 103426 Dec 13 04:22 agreement.cert
+-rw-rw-r-- 1 peter peter 103579 Dec 13 04:49 agreement.cert

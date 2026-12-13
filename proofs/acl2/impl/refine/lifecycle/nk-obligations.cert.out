@@ -1,0 +1,560 @@
+"-*- Mode: auto-revert -*-"
+/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/lifecycle
+HOST: 9950-proof
+
+Environment variables:
+ACL2_CUSTOMIZATION=NONE
+ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
+ACL2=/home/peter/receipts/w74b-codex/measure
+ACL2_USELESS_RUNES=-25
+
+Temp lisp file:
+(acl2::value :q)
+(acl2::in-package "ACL2")
+; see github issue #638 (waterfall-parallelism and profiling): 
+#+(and hons (not acl2-par)) (profile-fn 'prove)
+#+(and hons (not acl2-par)) (profile-fn 'certify-book-fn)
+#+(and hons (not acl2-par)) (profile-fn 'include-book-fn)
+(acl2::lp)
+(set-debugger-enable :bt)
+(acl2::in-package "ACL2")
+
+(set-ld-error-action (quote (:exit 1)) state)
+(set-inhibit-output-lst (list (quote prove) (quote proof-tree) (quote warning) (quote observation) (quote event) (quote history)))
+
+(acl2::assign acl2::get-internal-time-as-realtime acl2::t)
+#-cmucl (acl2::gc-verbose t)
+; instructions from .acl2 file :
+
+
+; Prevent reset-prehistory while loading .port files
+(acl2::assign acl2::skip-reset-prehistory acl2::t)
+; portculli for included books:
+(acl2::ld "nk.port" :ld-missing-input-ok t :ld-always-skip-top-level-locals t)
+#!ACL2 (set-ld-error-action (quote :continue) state)
+
+; certify-book command flags: ? t
+#!ACL2 (er-progn (time$ (certify-book "nk-obligations" ? t  ))
+                                 (value (prog2$ #+hons (memsum)
+                                                 #-hons nil
+                                                 (exit 43))))
+--- End temp lisp file ---
+
+TARGET: proofs/acl2/impl/refine/lifecycle/nk-obligations
+STEP: certify
+Start of output:
+
+This is SBCL 2.6.0.debian, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ + ACL2 Version 8.7                                                     +
+ +   built December 11, 2026  11:16:07.                                 +
+ + Copyright (C) 2026, Regents of the University of Texas.              +
+ + ACL2 comes with ABSOLUTELY NO WARRANTY.  This is free software and   +
+ + you are welcome to redistribute it under certain conditions.  For    +
+ + details, see the LICENSE file distributed with ACL2.                 +
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>
+Exiting the ACL2 read-eval-print loop.  To re-enter, execute (LP).
+* #<PACKAGE "ACL2">
+* 
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !><state>
+ACL2 !> "ACL2"
+ACL2 !> (:EXIT 1)
+ACL2 !> (PROVE PROOF-TREE
+        WARNING OBSERVATION EVENT HISTORY)
+ACL2 !> T
+ACL2 !>GC-VERBOSE is not supported in this Common Lisp.
+Contact the ACL2 developers if you would like to help add such support.
+NIL
+ACL2 !> T
+ACL2 !>
+Project-dir-alist:
+((:SYSTEM . "/home/peter/receipts/w66-codex/vectors-test/books/")).
+Type :help for help.
+Type (quit) to quit completely out of ACL2.
+
+ACL2 !>> "ACL2"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/std/typed-lists/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "cowles/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/w66-codex/vectors-test/books/cowles/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/aes/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/aes/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
+Rules: NIL
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+ "/home/peter/receipts/w66-codex/vectors-test/books/data-structures/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "centaur/fty/portcullis" ...)
+Rules: NIL
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
+ "/home/peter/receipts/w66-codex/vectors-test/books/centaur/fty/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/sha-2/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/sha-2/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/padding/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/padding/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/ecurve/portcullis" ...)
+Rules: NIL
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/ecurve/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/hmac/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/hmac/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "kestrel/crypto/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/kestrel/crypto/portcullis.lisp"
+ACL2 !>>
+Summary
+Form:  ( INCLUDE-BOOK "std/omaps/portcullis" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+ "/home/peter/receipts/w66-codex/vectors-test/books/std/omaps/portcullis.lisp"
+ACL2 !>>Bye.
+ :EOF
+ACL2 !> :CONTINUE
+ACL2 !>
+Summary
+Form:  ( INCLUDE-BOOK "nk" ...)
+Rules: NIL
+Time:  1.14 seconds (prove: 0.00, print: 0.00, other: 1.13)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/lifecycle/nk.lisp"
+
+Summary
+Form:  ( IN-THEORY (DISABLE ...))
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+(:NUMBER-OF-ENABLED-RUNES 13286)
+Subgoal *1/2
+Subgoal *1/2'
+Subgoal *1/2.16
+Subgoal *1/2.16'
+Subgoal *1/2.15
+Subgoal *1/2.15'
+Subgoal *1/2.15''
+Subgoal *1/2.14
+Subgoal *1/2.14'
+Subgoal *1/2.13
+Subgoal *1/2.13'
+Subgoal *1/2.13''
+Subgoal *1/2.12
+Subgoal *1/2.12'
+Subgoal *1/2.11
+Subgoal *1/2.11'
+Subgoal *1/2.11''
+Subgoal *1/2.10
+Subgoal *1/2.10'
+Subgoal *1/2.9
+Subgoal *1/2.9'
+Subgoal *1/2.9''
+Subgoal *1/2.8
+Subgoal *1/2.8'
+Subgoal *1/2.7
+Subgoal *1/2.7'
+Subgoal *1/2.7''
+Subgoal *1/2.6
+Subgoal *1/2.6'
+Subgoal *1/2.5
+Subgoal *1/2.5'
+Subgoal *1/2.5''
+Subgoal *1/2.4
+Subgoal *1/2.4'
+Subgoal *1/2.3
+Subgoal *1/2.3'
+Subgoal *1/2.3''
+Subgoal *1/2.2
+Subgoal *1/2.2'
+Subgoal *1/2.1
+Subgoal *1/2.1'
+Subgoal *1/2.1''
+Subgoal *1/1
+Subgoal *1/1'
+Subgoal *1/1.2
+Subgoal *1/1.1
+
+Summary
+Form:  ( DEFTHM UL-NK-PREFIX ...)
+Rules: ((:COMPOUND-RECOGNIZER POSP-COMPOUND-RECOGNIZER)
+        (:COMPOUND-RECOGNIZER ZP-COMPOUND-RECOGNIZER)
+        (:DEFINITION NATP)
+        (:DEFINITION NFIX)
+        (:DEFINITION NK-ADMIT)
+        (:DEFINITION NK-EPOCH)
+        (:DEFINITION NK-PHASE)
+        (:DEFINITION NK-SERIAL)
+        (:DEFINITION NK-SHORT)
+        (:DEFINITION NOT)
+        (:DEFINITION NTHCDR)
+        (:DEFINITION PO-DATA)
+        (:DEFINITION SP-NK-CONFORM)
+        (:DEFINITION SP-NK-PERMITS)
+        (:DEFINITION SP-NK-VALID)
+        (:DEFINITION SP-TRACE-P)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART SP-TRACE-P)
+        (:FAKE-RUNE-FOR-LINEAR NIL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:INDUCTION NTHCDR)
+        (:REWRITE +-OF---AND-0)
+        (:REWRITE CAR-OF-NTHCDR)
+        (:REWRITE COMMUTATIVITY-OF-+)
+        (:REWRITE CONSP-OF-NTHCDR)
+        (:REWRITE DEFAULT-CDR)
+        (:REWRITE NTHCDR-IFF)
+        (:REWRITE NTHCDR-WHEN-NOT-CONSP-CHEAP)
+        (:REWRITE NTHCDR-WHEN-NOT-POSP)
+        (:REWRITE SP-TRACE-PREFIX)
+        (:TYPE-PRESCRIPTION LEN)
+        (:TYPE-PRESCRIPTION SP-NK-CONFORM)
+        (:TYPE-PRESCRIPTION SP-TRACE-P))
+Time:  0.79 seconds (prove: 0.79, print: 0.00, other: 0.00)
+Prover steps counted:  307148
+UL-NK-PREFIX
+Goal'
+Goal''
+Subgoal 16
+Subgoal 16'
+Subgoal 15
+Subgoal 15'
+Subgoal 14
+Subgoal 14'
+Subgoal 13
+Subgoal 13'
+Subgoal 12
+Subgoal 11
+Subgoal 10
+Subgoal 9
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 4'
+Subgoal 3
+Subgoal 3'
+Subgoal 2
+Subgoal 2'
+Subgoal 1
+Subgoal 1'
+
+Summary
+Form:  ( DEFTHM UL-NK-OBLIGATIONS ...)
+Rules: ((:COMPOUND-RECOGNIZER POSP-COMPOUND-RECOGNIZER)
+        (:COMPOUND-RECOGNIZER ZP-COMPOUND-RECOGNIZER)
+        (:DEFINITION LEN)
+        (:DEFINITION NATP)
+        (:DEFINITION NFIX)
+        (:DEFINITION NK-ADMIT)
+        (:DEFINITION NK-EPOCH)
+        (:DEFINITION NK-PHASE)
+        (:DEFINITION NK-SERIAL)
+        (:DEFINITION NK-SHORT)
+        (:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:DEFINITION PO-DATA)
+        (:DEFINITION SP-NK-CONFORM)
+        (:DEFINITION SP-NK-PERMITS)
+        (:EXECUTABLE-COUNTERPART <)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:EXECUTABLE-COUNTERPART SP-FRAME)
+        (:FAKE-RUNE-FOR-LINEAR-EQUALITIES NIL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-OF-NTHCDR)
+        (:REWRITE CONSP-OF-NTHCDR)
+        (:REWRITE NTHCDR-WHEN-NOT-CONSP-CHEAP)
+        (:REWRITE NTHCDR-WHEN-NOT-POSP)
+        (:TYPE-PRESCRIPTION DS-DERIVES)
+        (:TYPE-PRESCRIPTION LEN)
+        (:TYPE-PRESCRIPTION NO-DUPLICATESP-EQUAL)
+        (:TYPE-PRESCRIPTION R-ALPHA)
+        (:TYPE-PRESCRIPTION SP-COMMIT-EVIDENCE)
+        (:TYPE-PRESCRIPTION SP-NK-VALID)
+        (:TYPE-PRESCRIPTION SP-ORDINARY))
+Hint-events: ((:USE SP-NK-OBLIGATIONS)
+              (:USE UL-NK-PREFIX)
+              (:USE UL-NK-VALID))
+Time:  0.13 seconds (prove: 0.12, print: 0.00, other: 0.00)
+Prover steps counted:  59465
+UL-NK-OBLIGATIONS
+Goal'
+
+Summary
+Form:  ( DEFTHM UL-NK-ADMITTED ...)
+Rules: ((:DEFINITION SP-NK-CONFORM)
+        (:DEFINITION SP-NK-VALID))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  79
+UL-NK-ADMITTED
+Goal'
+
+Summary
+Form:  ( DEFTHM UL-POLICY-BOUND ...)
+Rules: ((:DEFINITION NOT)
+        (:DEFINITION PO-OK)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM))
+Hint-events: ((:USE SP-STATE-INVARIANT))
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Prover steps counted:  63
+UL-POLICY-BOUND
+Subgoal 5
+Subgoal 4
+Subgoal 3
+Subgoal 3.3
+Subgoal 3.2
+Subgoal 3.1
+Subgoal 2
+Subgoal 2.3
+Subgoal 2.2
+Subgoal 2.1
+Subgoal 1
+Subgoal 1'
+
+Summary
+Form:  ( DEFTHM UL-NK-BOUND ...)
+Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
+        (:DEFINITION ATOM)
+        (:DEFINITION EQ)
+        (:DEFINITION FIX)
+        (:DEFINITION MIN)
+        (:DEFINITION NATP)
+        (:DEFINITION NFIX)
+        (:DEFINITION NK-ADMIT)
+        (:DEFINITION NK-AUX-OK)
+        (:DEFINITION NK-B)
+        (:DEFINITION NK-EPOCH)
+        (:DEFINITION NK-PHASE)
+        (:DEFINITION NK-SERIAL)
+        (:DEFINITION NK-SHORT)
+        (:DEFINITION NK-STEP)
+        (:DEFINITION NK-UPDATE)
+        (:DEFINITION NOT)
+        (:DEFINITION PO-C)
+        (:DEFINITION PO-DATA)
+        (:DEFINITION PO-H)
+        (:DEFINITION PO-I)
+        (:DEFINITION PO-MOVE)
+        (:DEFINITION PO-REOPEN)
+        (:DEFINITION PO-SHAPE)
+        (:DEFINITION PO-U)
+        (:DEFINITION SP-NK-STATE)
+        (:DEFINITION SYNP)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NATP)
+        (:EXECUTABLE-COUNTERPART NK-SHORT)
+        (:EXECUTABLE-COUNTERPART PO-C)
+        (:EXECUTABLE-COUNTERPART PO-H)
+        (:EXECUTABLE-COUNTERPART PO-INIT)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE ASSOCIATIVITY-OF-+)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE COMMUTATIVITY-OF-*)
+        (:REWRITE DISTRIBUTIVITY)
+        (:REWRITE FOLD-CONSTS-IN-+)
+        (:REWRITE UNICITY-OF-0)
+        (:REWRITE UNICITY-OF-1)
+        (:TYPE-PRESCRIPTION NK-N-TYPE))
+Hint-events: ((:USE UL-POLICY-BOUND))
+Time:  0.08 seconds (prove: 0.08, print: 0.00, other: 0.00)
+Prover steps counted:  39843
+UL-NK-BOUND
+Goal'
+Subgoal 7
+Subgoal 6
+Subgoal 6'
+Subgoal 5
+Subgoal 5'
+Subgoal 4
+Subgoal 4'
+Subgoal 3
+Subgoal 3'
+Subgoal 2
+Subgoal 2'
+Subgoal 1
+Subgoal 1'
+
+Summary
+Form:  ( DEFTHM UL-NK-RELEASE ...)
+Rules: ((:DEFINITION EQ)
+        (:DEFINITION NATP)
+        (:DEFINITION NK-ADMIT)
+        (:DEFINITION NK-EPOCH)
+        (:DEFINITION NK-PHASE)
+        (:DEFINITION NK-SERIAL)
+        (:DEFINITION NK-SHORT)
+        (:DEFINITION NK-STEP)
+        (:DEFINITION NK-UPDATE)
+        (:DEFINITION NOT)
+        (:DEFINITION PO-C)
+        (:DEFINITION PO-DATA)
+        (:DEFINITION PO-MOVE)
+        (:DEFINITION PO-REOPEN)
+        (:DEFINITION PO-U)
+        (:DEFINITION SP-NK-PERMITS)
+        (:DEFINITION SP-NK-STATE)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART PO-INIT)
+        (:EXECUTABLE-COUNTERPART TAU-SYSTEM)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-CONS)
+        (:REWRITE CDR-CONS)
+        (:REWRITE NK-STALE-EPOCH-REJECTED))
+Time:  0.31 seconds (prove: 0.31, print: 0.00, other: 0.00)
+Prover steps counted:  168866
+UL-NK-RELEASE
+Goal'
+Goal''
+Subgoal 32
+Subgoal 32'
+Subgoal 31
+Subgoal 31'
+Subgoal 30
+Subgoal 30'
+Subgoal 29
+Subgoal 29'
+Subgoal 28
+Subgoal 27
+Subgoal 26
+Subgoal 25
+Subgoal 24
+Subgoal 24'
+Subgoal 23
+Subgoal 23'
+Subgoal 22
+Subgoal 22'
+Subgoal 21
+Subgoal 21'
+Subgoal 20
+Subgoal 19
+Subgoal 18
+Subgoal 17
+Subgoal 16
+Subgoal 15
+Subgoal 14
+Subgoal 13
+Subgoal 12
+Subgoal 12'
+Subgoal 11
+Subgoal 11'
+Subgoal 10
+Subgoal 10'
+Subgoal 9
+Subgoal 9'
+Subgoal 8
+Subgoal 7
+Subgoal 6
+Subgoal 5
+Subgoal 4
+Subgoal 4'
+Subgoal 3
+Subgoal 3'
+Subgoal 2
+Subgoal 2'
+Subgoal 1
+Subgoal 1'
+
+Summary
+Form:  ( DEFTHM UL-NK-PAID ...)
+Rules: ((:COMPOUND-RECOGNIZER POSP-COMPOUND-RECOGNIZER)
+        (:COMPOUND-RECOGNIZER ZP-COMPOUND-RECOGNIZER)
+        (:DEFINITION EQ)
+        (:DEFINITION LEN)
+        (:DEFINITION NFIX)
+        (:DEFINITION NOT)
+        (:DEFINITION NTH)
+        (:DEFINITION SP-NK-CONFORM)
+        (:EXECUTABLE-COUNTERPART <)
+        (:EXECUTABLE-COUNTERPART CAR)
+        (:EXECUTABLE-COUNTERPART CDR)
+        (:EXECUTABLE-COUNTERPART CONSP)
+        (:EXECUTABLE-COUNTERPART EQUAL)
+        (:EXECUTABLE-COUNTERPART NOT)
+        (:FAKE-RUNE-FOR-LINEAR-EQUALITIES NIL)
+        (:FAKE-RUNE-FOR-TYPE-SET NIL)
+        (:REWRITE CAR-OF-NTHCDR)
+        (:REWRITE CONSP-OF-NTHCDR)
+        (:REWRITE DEFAULT-CDR)
+        (:REWRITE NTHCDR-WHEN-NOT-CONSP-CHEAP)
+        (:REWRITE NTHCDR-WHEN-NOT-POSP)
+        (:TYPE-PRESCRIPTION LEN)
+        (:TYPE-PRESCRIPTION R-ALPHA)
+        (:TYPE-PRESCRIPTION SP-NK-PERMITS)
+        (:TYPE-PRESCRIPTION SP-NK-VALID))
+Hint-events: ((:USE UL-NK-ADMITTED)
+              (:USE UL-NK-BOUND)
+              (:USE UL-NK-PREFIX)
+              (:USE UL-NK-RELEASE)
+              (:USE UL-NK-VALID))
+Time:  0.06 seconds (prove: 0.05, print: 0.00, other: 0.00)
+Prover steps counted:  53421
+UL-NK-PAID
+
+Summary
+Form:  ( INCLUDE-BOOK "nk-obligations" ...)
+Rules: NIL
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+
+
+
+Summary
+Form:  (CERTIFY-BOOK "nk-obligations" ...)
+Rules: NIL
+Time:  2.51 seconds (prove: 1.36, print: 0.00, other: 1.15)
+Prover steps counted:  628885
+; (EV-REC *RETURN-LAST-ARG3* ...) took 
+; 2.51 seconds realtime, 2.51 seconds runtime
+; (823,835,296 bytes allocated).
+Exit code from ACL2 is 43
+-rw-rw-r-- 1 peter peter 104301 Dec 13 04:49 nk-obligations.cert

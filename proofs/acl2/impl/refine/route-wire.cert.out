@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine
+/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
 ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
-ACL2=/home/peter/receipts/w74-codex/measure
+ACL2=/home/peter/receipts/w74b-codex/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -266,14 +266,14 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "../handlers/dispatch" ...)
 Rules: NIL
-Time:  0.98 seconds (prove: 0.00, print: 0.00, other: 0.98)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/handlers/dispatch.lisp"
+Time:  0.94 seconds (prove: 0.00, print: 0.00, other: 0.94)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/handlers/dispatch.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "../../model/g9-enforce" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/model/g9-enforce.lisp"
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/model/g9-enforce.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "std/lists/sets" ...)
@@ -590,10 +590,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "route-wire" ...)
 Rules: NIL
-Time:  1.07 seconds (prove: 0.04, print: 0.00, other: 1.03)
+Time:  1.03 seconds (prove: 0.04, print: 0.00, other: 0.99)
 Prover steps counted:  16090
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.07 seconds realtime, 1.07 seconds runtime
-; (530,789,232 bytes allocated).
+; 1.03 seconds realtime, 1.03 seconds runtime
+; (530,857,488 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 94559 Dec 13 04:22 route-wire.cert
+-rw-rw-r-- 1 peter peter 94665 Dec 13 04:48 route-wire.cert

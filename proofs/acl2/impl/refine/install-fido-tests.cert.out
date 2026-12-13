@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine
+/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
 ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
-ACL2=/home/peter/receipts/w74-codex/measure
+ACL2=/home/peter/receipts/w74b-codex/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -283,14 +283,14 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "install-tests" ...)
 Rules: NIL
-Time:  1.77 seconds (prove: 0.00, print: 0.00, other: 1.77)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/install-tests.lisp"
+Time:  1.61 seconds (prove: 0.00, print: 0.00, other: 1.61)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/install-tests.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "../handlers/fido-development" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/handlers/fido-development.lisp"
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/handlers/fido-development.lisp"
 
 Summary
 Form:  ( DEFUN R7-FIDO-ROUND ...)
@@ -305,9 +305,9 @@ R7-FIDO-ROUND
 Summary
 Form:  (CERTIFY-BOOK "install-fido-tests" ...)
 Rules: NIL
-Time:  7.20 seconds (prove: 0.00, print: 0.00, other: 7.19)
+Time:  7.03 seconds (prove: 0.00, print: 0.00, other: 7.03)
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 7.20 seconds realtime, 7.20 seconds runtime
-; (13,202,496,800 bytes allocated).
+; 7.03 seconds realtime, 7.03 seconds runtime
+; (13,202,586,720 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 96956 Dec 13 04:22 install-fido-tests.cert
+-rw-rw-r-- 1 peter peter 97076 Dec 13 04:49 install-fido-tests.cert

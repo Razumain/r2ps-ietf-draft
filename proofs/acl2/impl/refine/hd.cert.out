@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine
+/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
 ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
-ACL2=/home/peter/receipts/w74-codex/measure
+ACL2=/home/peter/receipts/w74b-codex/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -165,8 +165,8 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "witness" ...)
 Rules: NIL
-Time:  1.83 seconds (prove: 0.00, print: 0.00, other: 1.83)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/witness.lisp"
+Time:  1.71 seconds (prove: 0.00, print: 0.00, other: 1.71)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/witness.lisp"
 
 Summary
 Form:  ( DEFCONST *R-HD* ...)
@@ -176,7 +176,7 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  ( MAKE-EVENT (VALUE ...))
 Rules: NIL
-Time:  5.93 seconds (prove: 0.00, print: 0.00, other: 5.93)
+Time:  5.95 seconds (prove: 0.00, print: 0.00, other: 5.95)
 *R-HD*
 
 Summary
@@ -200,10 +200,10 @@ R-HD-SYMBOLIC
 Summary
 Form:  (CERTIFY-BOOK "hd" ...)
 Rules: NIL
-Time:  15.18 seconds (prove: 0.00, print: 0.00, other: 15.18)
+Time:  15.09 seconds (prove: 0.00, print: 0.00, other: 15.09)
 Prover steps counted:  44
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 15.18 seconds realtime, 15.18 seconds runtime
-; (30,876,737,168 bytes allocated).
+; 15.09 seconds realtime, 15.08 seconds runtime
+; (30,876,853,136 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 162804 Dec 13 04:22 hd.cert
+-rw-rw-r-- 1 peter peter 162964 Dec 13 04:49 hd.cert

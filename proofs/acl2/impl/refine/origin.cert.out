@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine
+/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
 ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
-ACL2=/home/peter/receipts/w74-codex/measure
+ACL2=/home/peter/receipts/w74b-codex/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -96,7 +96,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
-Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
+Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
  "/home/peter/receipts/w66-codex/vectors-test/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -165,8 +165,8 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "simulation" ...)
 Rules: NIL
-Time:  1.11 seconds (prove: 0.00, print: 0.00, other: 1.11)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/simulation.lisp"
+Time:  1.16 seconds (prove: 0.00, print: 0.00, other: 1.16)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/simulation.lisp"
 
 Summary
 Form:  ( DEFUN R-LOGGED ...)
@@ -316,7 +316,9 @@ Rules: ((:CONGRUENCE LIST-EQUIV-IMPLIES-IFF-MEMBER-2)
         (:DEFINITION EQ)
         (:DEFINITION LEN)
         (:DEFINITION MEMBER-EQUAL)
+        (:DEFINITION NK-EPOCH)
         (:DEFINITION NOT)
+        (:DEFINITION PO-DATA)
         (:DEFINITION R-EXPIRY-VIEW)
         (:DEFINITION R-FIDO-FINISH)
         (:DEFINITION R-FIDO-START)
@@ -324,13 +326,15 @@ Rules: ((:CONGRUENCE LIST-EQUIV-IMPLIES-IFF-MEMBER-2)
         (:DEFINITION R-OPAQUE-FINISH)
         (:DEFINITION R-OPAQUE-START)
         (:DEFINITION R-TASK-VIEW)
+        (:DEFINITION SYNP)
+        (:EXECUTABLE-COUNTERPART BINARY-+)
         (:EXECUTABLE-COUNTERPART CAR)
         (:EXECUTABLE-COUNTERPART CONS)
         (:EXECUTABLE-COUNTERPART CONSP)
         (:EXECUTABLE-COUNTERPART EQUAL)
         (:EXECUTABLE-COUNTERPART H-GET)
+        (:EXECUTABLE-COUNTERPART NK-EPOCH)
         (:EXECUTABLE-COUNTERPART NOT)
-        (:EXECUTABLE-COUNTERPART PO-I)
         (:FAKE-RUNE-FOR-TYPE-SET NIL)
         (:REWRITE APPEND-OF-CONS-ARG1)
         (:REWRITE APPEND-OF-NIL-ARG2)
@@ -338,9 +342,10 @@ Rules: ((:CONGRUENCE LIST-EQUIV-IMPLIES-IFF-MEMBER-2)
         (:REWRITE CAR-CONS)
         (:REWRITE CDR-CONS)
         (:REWRITE DY-IN-APPEND)
+        (:REWRITE FOLD-CONSTS-IN-+)
         (:REWRITE LIST-FIX-UNDER-LIST-EQUIV))
-Time:  0.06 seconds (prove: 0.06, print: 0.00, other: 0.00)
-Prover steps counted:  58545
+Time:  0.07 seconds (prove: 0.07, print: 0.00, other: 0.00)
+Prover steps counted:  64934
 R-NO-LOGIN-SEND
 Goal'
 Subgoal 21
@@ -514,7 +519,7 @@ Rules: ((:DEFINITION DY-SEAL)
         (:REWRITE NTH-0-CONS)
         (:REWRITE NTH-ADD1)
         (:REWRITE TAKE-OF-1))
-Time:  0.05 seconds (prove: 0.05, print: 0.00, other: 0.00)
+Time:  0.06 seconds (prove: 0.06, print: 0.00, other: 0.00)
 Prover steps counted:  44029
 R-ACTUAL-MATCH
 
@@ -528,10 +533,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "origin" ...)
 Rules: NIL
-Time:  1.28 seconds (prove: 0.14, print: 0.00, other: 1.14)
-Prover steps counted:  113366
+Time:  1.34 seconds (prove: 0.17, print: 0.00, other: 1.18)
+Prover steps counted:  119755
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.28 seconds realtime, 1.28 seconds runtime
-; (602,553,584 bytes allocated).
+; 1.34 seconds realtime, 1.35 seconds runtime
+; (605,542,080 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 101881 Dec 13 04:22 origin.cert
+-rw-rw-r-- 1 peter peter 102031 Dec 13 04:48 origin.cert

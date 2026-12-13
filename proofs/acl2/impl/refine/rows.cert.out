@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine
+/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
 ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
-ACL2=/home/peter/receipts/w74-codex/measure
+ACL2=/home/peter/receipts/w74b-codex/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -96,7 +96,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/receipts/w66-codex/vectors-test/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -165,8 +165,8 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "core" ...)
 Rules: NIL
-Time:  1.01 seconds (prove: 0.00, print: 0.00, other: 1.01)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/core.lisp"
+Time:  0.99 seconds (prove: 0.00, print: 0.00, other: 0.99)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/core.lisp"
 Goal'
 Subgoal 2
 Subgoal 2'
@@ -286,7 +286,7 @@ Rules: ((:DEFINITION NOT)
         (:TYPE-PRESCRIPTION R-ENTER))
 Hint-events: ((:USE R-POST)
               (:USE R-REAL-PROJECTIONS))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1810
 R-REAL-COMMIT
 
@@ -300,10 +300,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "rows" ...)
 Rules: NIL
-Time:  1.09 seconds (prove: 0.07, print: 0.00, other: 1.02)
+Time:  1.06 seconds (prove: 0.07, print: 0.00, other: 1.00)
 Prover steps counted:  48792
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.09 seconds realtime, 1.09 seconds runtime
-; (556,870,960 bytes allocated).
+; 1.06 seconds realtime, 1.06 seconds runtime
+; (556,939,424 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 94259 Dec 13 04:22 rows.cert
+-rw-rw-r-- 1 peter peter 94362 Dec 13 04:48 rows.cert

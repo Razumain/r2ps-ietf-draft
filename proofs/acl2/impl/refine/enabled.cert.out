@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine
+/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
 ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
-ACL2=/home/peter/receipts/w74-codex/measure
+ACL2=/home/peter/receipts/w74b-codex/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -141,8 +141,8 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "primitive" ...)
 Rules: NIL
-Time:  0.36 seconds (prove: 0.00, print: 0.00, other: 0.35)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/primitive.lisp"
+Time:  0.30 seconds (prove: 0.00, print: 0.00, other: 0.30)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/primitive.lisp"
 
 Summary
 Form:  ( DEFUN R-OPAQUE-WINDOW ...)
@@ -201,7 +201,7 @@ Rules: ((:COMPOUND-RECOGNIZER NATP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION SP-SHAPE)
         (:TYPE-PRESCRIPTION SP-UNUSED-EPK)
         (:TYPE-PRESCRIPTION SP-UNUSED-IV))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  2409
 R-OPAQUE-ENABLED
 
@@ -322,10 +322,10 @@ Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Summary
 Form:  (CERTIFY-BOOK "enabled" ...)
 Rules: NIL
-Time:  0.44 seconds (prove: 0.02, print: 0.00, other: 0.42)
+Time:  0.37 seconds (prove: 0.02, print: 0.00, other: 0.35)
 Prover steps counted:  12066
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 0.44 seconds realtime, 0.44 seconds runtime
-; (224,349,104 bytes allocated).
+; 0.37 seconds realtime, 0.37 seconds runtime
+; (224,332,928 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 52654 Dec 13 04:22 enabled.cert
+-rw-rw-r-- 1 peter peter 52709 Dec 13 04:48 enabled.cert

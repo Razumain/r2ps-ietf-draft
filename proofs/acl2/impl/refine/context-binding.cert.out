@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine
+/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
 ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
-ACL2=/home/peter/receipts/w74-codex/measure
+ACL2=/home/peter/receipts/w74b-codex/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -238,14 +238,14 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "route-path" ...)
 Rules: NIL
-Time:  0.97 seconds (prove: 0.00, print: 0.00, other: 0.97)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/route-path.lisp"
+Time:  1.01 seconds (prove: 0.00, print: 0.00, other: 1.01)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/route-path.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "../../model/ctx-address" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/model/ctx-address.lisp"
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/model/ctx-address.lisp"
 
 Summary
 Form:  ( DEFUN R8-PARTIES ...)
@@ -391,7 +391,7 @@ Hint-events: ((:USE H-READ-CANDIDATE)
               (:USE H-READ-LIVE-SESSION)
               (:USE R9-ENTERED)
               (:USE R9-OPENED))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.02 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  5555
 R8-DIRECT-BINDING
 Goal'
@@ -427,10 +427,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "context-binding" ...)
 Rules: NIL
-Time:  1.05 seconds (prove: 0.06, print: 0.00, other: 0.99)
+Time:  1.10 seconds (prove: 0.07, print: 0.00, other: 1.03)
 Prover steps counted:  30151
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.05 seconds realtime, 1.05 seconds runtime
-; (539,619,152 bytes allocated).
+; 1.10 seconds realtime, 1.10 seconds runtime
+; (539,688,992 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 97673 Dec 13 04:22 context-binding.cert
+-rw-rw-r-- 1 peter peter 97785 Dec 13 04:48 context-binding.cert

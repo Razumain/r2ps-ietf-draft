@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine
+/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
 ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
-ACL2=/home/peter/receipts/w74-codex/measure
+ACL2=/home/peter/receipts/w74b-codex/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -274,14 +274,14 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "rows" ...)
 Rules: NIL
-Time:  1.01 seconds (prove: 0.00, print: 0.00, other: 1.01)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/rows.lisp"
+Time:  1.00 seconds (prove: 0.00, print: 0.00, other: 1.00)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/rows.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "route" ...)
 Rules: NIL
 Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/route.lisp"
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/route.lisp"
 Goal'
 Subgoal 6
 Subgoal 6'
@@ -440,7 +440,7 @@ Rules: ((:DEFINITION EQ)
         (:REWRITE H-INSERT-ONLY))
 Hint-events: ((:USE H-STAGE-FRAME)
               (:USE R9-ONLY-SIGN-WRITES))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  2201
 R9-BYTE-DISPATCH
 Subgoal 5
@@ -642,7 +642,7 @@ Rules: ((:COMPOUND-RECOGNIZER BOOLEANP-COMPOUND-RECOGNIZER)
         (:TYPE-PRESCRIPTION H-LIVE-CEREMONY)
         (:TYPE-PRESCRIPTION H-RECORD-MATCH)
         (:TYPE-PRESCRIPTION TRUE-LISTP-APPEND))
-Time:  0.02 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  21385
 R9-NONSIGN
 Goal'
@@ -918,10 +918,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "route-dispatch" ...)
 Rules: NIL
-Time:  1.34 seconds (prove: 0.28, print: 0.00, other: 1.05)
+Time:  1.31 seconds (prove: 0.27, print: 0.00, other: 1.04)
 Prover steps counted:  249798
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.34 seconds realtime, 1.34 seconds runtime
-; (585,912,304 bytes allocated).
+; 1.31 seconds realtime, 1.31 seconds runtime
+; (586,029,824 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 96454 Dec 13 04:22 route-dispatch.cert
+-rw-rw-r-- 1 peter peter 96568 Dec 13 04:48 route-dispatch.cert

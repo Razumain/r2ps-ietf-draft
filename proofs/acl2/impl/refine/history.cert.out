@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine
+/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
 ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
-ACL2=/home/peter/receipts/w74-codex/measure
+ACL2=/home/peter/receipts/w74b-codex/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -96,7 +96,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/receipts/w66-codex/vectors-test/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -165,8 +165,8 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "direct" ...)
 Rules: NIL
-Time:  1.18 seconds (prove: 0.00, print: 0.00, other: 1.18)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/direct.lisp"
+Time:  1.16 seconds (prove: 0.00, print: 0.00, other: 1.16)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/direct.lisp"
 Subgoal *1/3
 Subgoal *1/3'
 Subgoal *1/2
@@ -294,7 +294,7 @@ Rules: ((:DEFINITION ASSOC-EQUAL)
         (:FORWARD-CHAINING CONSP-ASSOC-EQUAL)
         (:REWRITE RH-ASSOC)
         (:TYPE-PRESCRIPTION ALISTP))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
 Prover steps counted:  2008
 RH-LOOKUP
 
@@ -389,7 +389,7 @@ Rules: ((:DEFINITION H-SAVE)
         (:REWRITE H-FIELD-STORE)
         (:REWRITE RH-PHASE)
         (:REWRITE RH-PUT))
-Time:  0.03 seconds (prove: 0.02, print: 0.00, other: 0.00)
+Time:  0.03 seconds (prove: 0.03, print: 0.00, other: 0.00)
 Prover steps counted:  24873
 RH-SAVE
 Subgoal 6
@@ -734,7 +734,7 @@ Rules: ((:DEFINITION ATOM)
         (:TYPE-PRESCRIPTION R-REAL)
         (:TYPE-PRESCRIPTION RH-ADMITTED))
 Hint-events: ((:USE RH-ROW))
-Time:  0.10 seconds (prove: 0.09, print: 0.00, other: 0.00)
+Time:  0.10 seconds (prove: 0.10, print: 0.00, other: 0.00)
 Prover steps counted:  51773
 RH-HISTORY
 
@@ -748,10 +748,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "history" ...)
 Rules: NIL
-Time:  1.48 seconds (prove: 0.26, print: 0.00, other: 1.21)
+Time:  1.46 seconds (prove: 0.27, print: 0.00, other: 1.19)
 Prover steps counted:  155722
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.48 seconds realtime, 1.48 seconds runtime
-; (625,205,200 bytes allocated).
+; 1.46 seconds realtime, 1.46 seconds runtime
+; (625,316,736 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 105395 Dec 13 04:22 history.cert
+-rw-rw-r-- 1 peter peter 105560 Dec 13 04:49 history.cert

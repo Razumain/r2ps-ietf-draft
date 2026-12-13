@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine
+/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
 ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
-ACL2=/home/peter/receipts/w74-codex/measure
+ACL2=/home/peter/receipts/w74b-codex/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -165,8 +165,8 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "ledger-transfer" ...)
 Rules: NIL
-Time:  1.03 seconds (prove: 0.00, print: 0.00, other: 1.02)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/ledger-transfer.lisp"
+Time:  1.05 seconds (prove: 0.00, print: 0.00, other: 1.05)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/ledger-transfer.lisp"
 
 Summary
 Form:  ( DEFUN R5-PUBLIC ...)
@@ -291,7 +291,7 @@ Rules: ((:DEFINITION ATOM)
         (:REWRITE CAR-CONS)
         (:REWRITE CDR-CONS)
         (:TYPE-PRESCRIPTION OA-HISTORY))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1000
 R5-SLICE-LENGTH
 Subgoal *1/2
@@ -324,7 +324,7 @@ Rules: ((:DEFINITION ATOM)
         (:REWRITE CAR-CONS)
         (:REWRITE CDR-CONS)
         (:TYPE-PRESCRIPTION OA-CHARGES))
-Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1198
 R5-SLICE-COUNT
 
@@ -373,10 +373,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "ledger-slice" ...)
 Rules: NIL
-Time:  1.11 seconds (prove: 0.06, print: 0.00, other: 1.05)
+Time:  1.14 seconds (prove: 0.07, print: 0.00, other: 1.07)
 Prover steps counted:  33013
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.11 seconds realtime, 1.11 seconds runtime
-; (540,200,416 bytes allocated).
+; 1.14 seconds realtime, 1.14 seconds runtime
+; (540,295,840 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 97703 Dec 13 04:22 ledger-slice.cert
+-rw-rw-r-- 1 peter peter 97819 Dec 13 04:48 ledger-slice.cert

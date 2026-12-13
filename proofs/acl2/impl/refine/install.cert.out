@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine
+/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
 ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
-ACL2=/home/peter/receipts/w74-codex/measure
+ACL2=/home/peter/receipts/w74b-codex/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -100,7 +100,7 @@ Summary
 Form:  ( INCLUDE-BOOK "../../model/g7-commit" ...)
 Rules: NIL
 Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/model/g7-commit.lisp"
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/model/g7-commit.lisp"
 
 Summary
 Form:  ( DEFUN R7-RECORD ...)
@@ -306,6 +306,6 @@ Time:  0.08 seconds (prove: 0.06, print: 0.00, other: 0.02)
 Prover steps counted:  100264
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
 ; 0.08 seconds realtime, 0.08 seconds runtime
-; (35,273,696 bytes allocated).
+; (35,276,032 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 5176 Dec 13 04:21 install.cert
+-rw-rw-r-- 1 peter peter 5182 Dec 13 04:48 install.cert

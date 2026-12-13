@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine
+/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
 ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
-ACL2=/home/peter/receipts/w74-codex/measure
+ACL2=/home/peter/receipts/w74b-codex/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -97,7 +97,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "std/typed-lists/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/receipts/w66-codex/vectors-test/books/std/typed-lists/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -115,7 +115,7 @@ ACL2 !>>
 Summary
 Form:  ( INCLUDE-BOOK "data-structures/portcullis" ...)
 Rules: NIL
-Time:  0.03 seconds (prove: 0.00, print: 0.00, other: 0.03)
+Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
  "/home/peter/receipts/w66-codex/vectors-test/books/data-structures/portcullis.lisp"
 ACL2 !>>
 Summary
@@ -274,14 +274,14 @@ ACL2 !>
 Summary
 Form:  ( INCLUDE-BOOK "route-dispatch" ...)
 Rules: NIL
-Time:  1.17 seconds (prove: 0.00, print: 0.00, other: 1.17)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/route-dispatch.lisp"
+Time:  1.06 seconds (prove: 0.00, print: 0.00, other: 1.06)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/route-dispatch.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "../handlers/atomic" ...)
 Rules: NIL
 Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/handlers/atomic.lisp"
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/handlers/atomic.lisp"
 
 Summary
 Form:  ( DEFUN R9-PROVIDER ...)
@@ -434,7 +434,7 @@ Rules: ((:CONGRUENCE NAT-EQUIV-IMPLIES-EQUAL-NFIX-1)
         (:REWRITE-QUOTED-CONSTANT NFIX-UNDER-NAT-EQUIV)
         (:TYPE-PRESCRIPTION ALISTP)
         (:TYPE-PRESCRIPTION NFIX))
-Time:  0.48 seconds (prove: 0.48, print: 0.00, other: 0.00)
+Time:  0.48 seconds (prove: 0.47, print: 0.00, other: 0.00)
 Prover steps counted:  293431
 R9-PROJECTIONS
 
@@ -1033,7 +1033,7 @@ Rules: ((:DEFINITION H-PROVIDER)
         (:EXECUTABLE-COUNTERPART EQUAL)
         (:FAKE-RUNE-FOR-TYPE-SET NIL)
         (:TYPE-PRESCRIPTION H-T-MAP-P))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1293
 R9-CALL-BOUND
 Goal'
@@ -1143,10 +1143,10 @@ Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.01)
 Summary
 Form:  (CERTIFY-BOOK "route-factor" ...)
 Rules: NIL
-Time:  2.14 seconds (prove: 0.89, print: 0.00, other: 1.24)
+Time:  2.01 seconds (prove: 0.88, print: 0.00, other: 1.13)
 Prover steps counted:  578381
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 2.14 seconds realtime, 2.14 seconds runtime
-; (762,031,312 bytes allocated).
+; 2.01 seconds realtime, 2.01 seconds runtime
+; (762,197,200 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 105092 Dec 13 04:22 route-factor.cert
+-rw-rw-r-- 1 peter peter 105208 Dec 13 04:49 route-factor.cert

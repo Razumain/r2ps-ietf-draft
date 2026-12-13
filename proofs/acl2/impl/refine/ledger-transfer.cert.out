@@ -1,11 +1,11 @@
 "-*- Mode: auto-revert -*-"
-/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine
+/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine
 HOST: 9950-proof
 
 Environment variables:
 ACL2_CUSTOMIZATION=NONE
 ACL2_SYSTEM_BOOKS=/home/peter/receipts/w66-codex/vectors-test/books
-ACL2=/home/peter/receipts/w74-codex/measure
+ACL2=/home/peter/receipts/w74b-codex/measure
 ACL2_USELESS_RUNES=-25
 
 Temp lisp file:
@@ -176,13 +176,13 @@ Summary
 Form:  ( INCLUDE-BOOK "ledger" ...)
 Rules: NIL
 Time:  0.02 seconds (prove: 0.00, print: 0.00, other: 0.02)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/ledger.lisp"
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/ledger.lisp"
 
 Summary
 Form:  ( INCLUDE-BOOK "rows" ...)
 Rules: NIL
-Time:  0.97 seconds (prove: 0.00, print: 0.00, other: 0.97)
-"/home/peter/receipts/w74-codex/final/stage/proofs/acl2/impl/refine/rows.lisp"
+Time:  1.02 seconds (prove: 0.00, print: 0.00, other: 1.02)
+"/home/peter/receipts/w74b-codex/final/stage/proofs/acl2/impl/refine/rows.lisp"
 
 Summary
 Form:  ( DEFUN R5-EVALUATION ...)
@@ -259,7 +259,7 @@ Rules: ((:DEFINITION H-CURRENT-ID)
         (:REWRITE UNSIGNED-BYTE-LISTP-WHEN-UNSIGNED-BYTE-LISTP-AND-<=)
         (:TYPE-PRESCRIPTION H-NONEMPTY-BYTES)
         (:TYPE-PRESCRIPTION UNSIGNED-BYTE-LISTP))
-Time:  0.01 seconds (prove: 0.01, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  6836
 R5-RESULT
 Goal'
@@ -307,7 +307,7 @@ Rules: ((:DEFINITION H-NONEMPTY-BYTES)
         (:TYPE-PRESCRIPTION R5-EVALUATION)
         (:TYPE-PRESCRIPTION R5-LINKED))
 Hint-events: ((:USE R5-ACTUAL) (:USE R5-PROJECTION))
-Time:  0.01 seconds (prove: 0.00, print: 0.00, other: 0.00)
+Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Prover steps counted:  1084
 R5-POST-LINK
 
@@ -391,10 +391,10 @@ Time:  0.00 seconds (prove: 0.00, print: 0.00, other: 0.00)
 Summary
 Form:  (CERTIFY-BOOK "ledger-transfer" ...)
 Rules: NIL
-Time:  1.07 seconds (prove: 0.05, print: 0.00, other: 1.02)
+Time:  1.10 seconds (prove: 0.04, print: 0.00, other: 1.06)
 Prover steps counted:  31637
 ; (EV-REC *RETURN-LAST-ARG3* ...) took 
-; 1.07 seconds realtime, 1.07 seconds runtime
-; (541,344,944 bytes allocated).
+; 1.10 seconds realtime, 1.10 seconds runtime
+; (541,465,824 bytes allocated).
 Exit code from ACL2 is 43
--rw-rw-r-- 1 peter peter 99367 Dec 13 04:22 ledger-transfer.cert
+-rw-rw-r-- 1 peter peter 99482 Dec 13 04:48 ledger-transfer.cert
