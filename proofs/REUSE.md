@@ -235,3 +235,10 @@ Searched before proving the joint step at `4d910aa`.
 - The same policy terms in LeanDY and DyLean produced no matching Lean source. The [symbolic inventory](report/reuse/W3.1-dsym-reuse.md) and [published-model survey](report/reuse/W1.1-reuse.md) cover Cryptis OPAQUE and WebAuthn. Neither surveyed result combines both credentials with R2PS admission and revocation.
 - Searched Kestrel and Community Books filenames for credentials, OPAQUE, WebAuthn, revocation and update-nth. The list update libraries do not provide this cross-slot transition. Keep the existing G7 accessors and ACL2 list operations.
 - Reuse the checked substitutions in `w510-layers`, pkg9 and pkg10, the FIDO log, G7 and Package A's run table, and the Package C response fixture. Keep provider approval, sampling and erasure contracts separate.
+
+## 2026-12-13 · Phase 4 P · Privacy projections
+
+- Searched local VCVio, LeanDY and DyLean sources for observation, deducibility, secrecy, erasure, noninterference, pending and wire. VCVio's examples concern computational claims. LeanDY's labels and DyLean's AttackerKnowledgeTheorem do not share the handler state, occurrence IDs or retention semantics.
+- Searched Kestrel and Community Books for prefix, subsequence, deduction and privacy support. The list prefix and subsequence books do not implement per-owner indices. Use existing ACL2 list recursion and the model's trace and frame lemmas.
+- Checked the [W1.1 survey](report/reuse/W1.1-reuse.md) and [W3.1 inventory](report/reuse/W3.1-dsym-reuse.md) for Cryptis OPAQUE and WebAuthn. Neither surveyed result supplies a WSCA application handoff or the R2PS observer projection.
+- Reuse Package C's G3 publication, G4 consumption and G6 role results, W5.10a's serialized policy, and the certified handler reply, dispatch and client facts. Keep actual output production independent of secrecy conclusions.
