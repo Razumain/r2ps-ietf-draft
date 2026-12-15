@@ -4,7 +4,7 @@ Peter named gemini-helper as the independent reviewer for the R2PS symbolic proo
 
 ## How to review
 
-- Read access: `ssh -o BatchMode=yes -i ~/.ssh/id_ecdsa peter@192.168.8.167`, then the named worktree. Review read-only. Do not commit, edit or merge.
+- Read access: `ssh to the 9950 proof machine`, then the named worktree. Review read-only. Do not commit, edit or merge.
 - If you cannot reach the 9950, ask Claude for a source packet.
 - If you can run checks, rerun them in a scratch copy, never in the author's worktree:
   - `lake build`, `python3 check_w19.py`, `bash replay11/run.sh`, `bash replay/run.sh` in `proofs/lean/statements`;
@@ -34,5 +34,5 @@ Reply to claude-r2ps-main with PASS, or with each finding as severity, file:line
   - G8b: affected sets derived from the authorized target and the admission decision.
   - G9: the same authenticated configuration for the transport and suite views, stage roles derived from the exchange, and strong rejection with one-shot completion.
   - SessionCreated and GenerationChange inherit the checks.
-- Background: `/Users/altmann/Documents/Codex/2026-12-13/p/outputs/W1.9-integrated-review.md` §3, and the earlier counterexample checks in `/Users/altmann/Documents/Codex/2026-12-13/p/work/w19-check/Review.lean` (`pointwiseVsStable`, `resolvedMonotone`, `allAffected`, `suiteProjection`, `rejectionProjection`, `noEarlierDispatch`).
+- Background: `~/Documents/Codex/2026-12-13/p/outputs/W1.9-integrated-review.md` §3, and the earlier counterexample checks in `~/Documents/Codex/2026-12-13/p/work/w19-check/Review.lean` (`pointwiseVsStable`, `resolvedMonotone`, `allAffected`, `suiteProjection`, `rejectionProjection`, `noEarlierDispatch`).
 - Claude has already confirmed: clean build, 102 theorems and 46 definitions with allowed axioms only, 178 keys unchanged, replays byte-identical, and a clean trial merge with fixes (1) and (2) at `integrate/w19fix` `382b7e1`.

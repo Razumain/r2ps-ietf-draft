@@ -301,7 +301,7 @@ The DyLean cross-check (`codex/dylean-w19` `88b2271`, gemini PASS, report `proof
 
 ### Note for Peter · gemini-helper lost access to the 9950 (unattended run, 13 December 2026, about 20:03 CET)
 
-gemini-helper (Antigravity) gets "No route to host" for `192.168.8.167`. The host is up and reachable from Claude's shell on the same Mac, so this looks like macOS Local Network permission for Antigravity, which only Peter can grant. gemini-helper did not try to work around it. Meanwhile it reviews code from a read-only Git mirror at `~/Documents/r2ps-review/mirror/r2ps.git` (push disabled), using Claude's execution receipts in `mirror/receipts/`. It will rerun the executions itself when access is restored. Reviews done this way are marked as such.
+gemini-helper (Antigravity) gets "No route to host" for `the 9950`. The host is up and reachable from Claude's shell on the same Mac, so this looks like macOS Local Network permission for Antigravity, which only Peter can grant. gemini-helper did not try to work around it. Meanwhile it reviews code from a read-only Git mirror at `~/Documents/r2ps-review/mirror/r2ps.git` (push disabled), using Claude's execution receipts in `mirror/receipts/`. It will rerun the executions itself when access is restored. Reviews done this way are marked as such.
 
 ### Observation N3 · 2FA final-reply order in the W5.10b export (unattended run, 13 December 2026, no decision needed now)
 

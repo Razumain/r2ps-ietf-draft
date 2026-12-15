@@ -14,7 +14,7 @@ The contracts (C1–C6) stay in force until Peter accepts each game. This work a
 
 ## Where
 
-- **Machine and repo:** the 9950, `ssh -i ~/.ssh/id_ecdsa peter@192.168.8.167`, repo `~/r2ps-ietf-draft`.
+- **Machine and repo:** the 9950, `ssh to the 9950 proof machine`, repo `~/r2ps-ietf-draft`.
 - **Branch:** new local branch `codex/games` from `formal-proof` at `1dd4ed9`, in worktree `~/r2ps-wt-games`.
 - **New project:** `proofs/lean/games/`. Pin it exactly like `proofs/lean/computational`: Lean 4.36.0, VCVio `1527575`, Mathlib `fc4f59e`. Copy `.lake/packages` from `~/r2ps-ietf-draft/proofs/lean/computational/.lake/packages` rather than downloading again.
 - **Prior audit:** `proofs/report/reuse/W8.1-vcvio-audit.md`. It lists what VCVio already has. 300 declarations were checked, and none was an AEAD-AD, Gap-CDH or aPAKE game.

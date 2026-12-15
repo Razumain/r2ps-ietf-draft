@@ -4,7 +4,7 @@ Peter approved this plan on 13 December 2026 (`../SYMBOLIC-PLAN.md`). The coordi
 
 ## Machine and repository
 
-- 9950: `ssh -o BatchMode=yes -i ~/.ssh/id_ecdsa peter@192.168.8.167`. Repo `~/r2ps-ietf-draft`. ACL2 8.7 at `/home/peter/acl2/saved_acl2`, books at `/home/peter/acl2/books`. Lean 4.36.0 via `~/.elan/bin`.
+- 9950: `ssh to the 9950 proof machine`. Repo `~/r2ps-ietf-draft`. ACL2 8.7 at `/home/peter/acl2/saved_acl2`, books at `/home/peter/acl2/books`. Lean 4.36.0 via `~/.elan/bin`.
 - **Base:** `integrate/w19fix` at `382b7e1`. That is `formal-proof` `19bceb0` with the three W1.9 statement fixes merged, still pending Peter's merge approval. If the base moves, Claude will tell you how to rebase. **Update, 13 December 2026:** Peter approved that merge, and `formal-proof` is now `7cee244` (W1.9 fixes plus Packages A and C, CERTIFICATION §5.7). Package B branches from `7cee244`.
 - Create your own worktree and branch from that base: `git worktree add -b <branch> ~/<worktree> 382b7e1` (Package B: use `7cee244`).
 - Local commits only. The push URL is disabled. Never push, open a PR, merge into `formal-proof`, or edit another package's files.
