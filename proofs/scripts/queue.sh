@@ -1,0 +1,3 @@
+#!/bin/bash
+# Run queued checks one after another. Usage: queue.sh "cmd1" "cmd2" ...
+for c in "$@"; do bash -c "$c"; done

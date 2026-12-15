@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# capped GB CMD...: run CMD in its own memory-capped scope inside proofs.slice (all proof work
+# together is capped at 104G, swap 2G). Exceeding the cap kills CMD (exit 137), not the machine.
+# ACL2 (SBCL) gets a heap of GB-1 gigabytes unless SBCL_USER_ARGS is already set, so it reports
+# "heap exhausted" inside the box instead of growing to its default heap. Lean ignores it.
+# Same interface as the capped wrapper on circuit.
+gb="$1"; shift
+if [ -z "${SBCL_USER_ARGS:-}" ] && [ "$gb" -ge 2 ] 2>/dev/null; then
+  export SBCL_USER_ARGS="--dynamic-space-size $(( (gb - 1) * 1000 ))"
+fi
+exec systemd-run --user --scope --quiet --slice=proofs.slice -p MemoryMax="${gb}G" -p MemorySwapMax=512M -- "$@"
