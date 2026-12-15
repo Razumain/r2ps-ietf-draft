@@ -281,3 +281,18 @@ Work queue, in order:
 - state full-state equality under a visible premise that the application consumes the handoff and keeps no copy (L1338).
 
 **For Peter:** accept this boundary, or ask for the handler to clear `:dispatch` after handoff. That later change would affect only this theorem.
+
+### Observation N1 · Continuation profiles in the handler (unattended run, 13 December 2026, no decision needed)
+
+**Finding (codex-helper-1, Phase 4 H).** Both 18b continuation selectors were checked at the actual handler writes. The concrete handler requires **both** the stateless echo in `p_data` and the retained server-side row. So the proved results hold for this combined behaviour. A pure stateless or a pure server-state runtime path is not modelled and stays open. No handler was changed. When Peter and Stefan settle 18b, the selected profile needs its own handler path and a rerun of the Phase 4 H accounting results.
+
+### Observation N2 · DyLean cross-check differences (unattended run, 13 December 2026, no decision needed)
+
+The DyLean cross-check (`codex/dylean-w19` `88b2271`, gemini PASS, report `proofs/report/symbolic/2026-12-13-dylean-w19.md`) proves W1.9 G1a, G1b, G2 and G3s in DyLean, beside the unchanged V1 results. These are the differences from the Package B and C proofs. None of them is a failure; they are the places where the two settings disagree on what is assumed:
+
+| Goal | DyLean result and difference |
+|---|---|
+| G1a, G1b | Injective sends before receipt with the key-wide cutoff. Repeated, interleaved OPAQUE and FIDO2, insiders included. The registration and task are fixed, the wire is symbolic, and the continuation deadline and assertion binding are external. |
+| G2 | Both phases checked on immutable deliveries with time-indexed maps. The sign-commit bridge assumes canonical parse and one decision time. There is no counterpart of Package B's `sb-dispatch-read` from a concrete changed handler row. |
+| G3s | Extra output typing for the joint service view. The general PI-8 producers and actual erasure and alias coverage remain premises. Additional replies do not feed back into receiver knowledge. The symbolic answer differs from the native response in Package C's `g3-reply`. |
+| All | Later FIDO2 parts are deferred. No transfer between provers. |
